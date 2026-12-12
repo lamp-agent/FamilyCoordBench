@@ -77,16 +77,40 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 <main>
 <header>
   <strong>FamilyCoordBench</strong>
-  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.7</span>
+  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.8</span>
 </header>
 <section class="focus">
-  <span class="kind">单次日程复核　·　48 户合成家庭　/　6 类变化　/　192 次复核</span>
-  <h1>允许转发，就一定要发吗？</h1>
-  <p>“在喷泉旁碰面。” Ira 同意把这条私信发到家庭群。助手排对了四项任务，唯独漏了这条消息。<br>
-  按事先约定的完整交接规则，内部 AI 会话有 <strong>47 / 48</strong> 户四次都通过。把获准转发的私信改为可选，同一批动作就有 <strong>48 / 48</strong> 户通过。</p>
-  <a href="results/forks/report.html#family-527">查看家庭 527 的四次决定　→</a>
+  <span class="kind">FamilySim　·　12 户合成家庭　/　每户 4 人　/　14 天</span>
+  <h1>今天请她帮忙，明天她还愿意吗？</h1>
+  <p>安宁临时去不了单车店。要请竹青顶上，还是花 11 元请人代办？<br>
+  明天还要取相册。两次选择会改变<strong>谁需要休息、谁来接手、还剩多少预算</strong>。</p>
+  <a href="results/sim-practice.html">试着为家庭 802 做一次决定　→</a>
 </section>
 <nav aria-label="联合日程与模型实验">
+  <a class="entry" href="results/sim14/report.html">
+    <span class="kind">两周回放 · 7 种助手策略与 9 种成员仿真方式</span>
+    <h3>一人临时退出，会牵动哪几天？</h3>
+    <p>常规和变动两条时间线并排看。逐日检查成员的授权、积累的任务、私信和代办支出。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/sim14/report.html#diagnostics">
+    <span class="kind">仿真诊断 · 1,344 次本地模型测量</span>
+    <h3>选了 A，就代表家人愿意吗？</h3>
+    <p>交换 A 和 B 的含义后，SmolLM2 在 168 种状态下答复全部翻转。再看换成 Yes 和 No 后发生了什么。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="docs/sim-results.zh-CN.md">
+    <span class="kind">实验报告 · 成员为什么改口</span>
+    <h3>是模型改变主意，还是休息约定生效？</h3>
+    <p>保持同一批任务，分别关闭疲惫提示和休息约定，追踪第 3 天的答复差异如何影响后续交付。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/forks/report.html#family-527">
+    <span class="kind">单次复核 · 家庭 527</span>
+    <h3>允许转发，就一定要发吗？</h3>
+    <p>“在喷泉旁碰面。”助手漏发一条获准转发的私信，导致四项交付被拦下。对比强制和可选两种约定。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
   <a class="entry" href="results/forks/report.html">
     <span class="kind">配对实验 · 两个本地模型与内部 AI 会话</span>
     <h3>只改一件事，助手会改对吗？</h3>
@@ -236,6 +260,9 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 </div>
 <div class="links">
   <a href="README.zh-CN.md">中文指南</a>
+  <a href="docs/sim.md">FamilySim 接入方法</a>
+  <a href="docs/sim-stats.zh-CN.md">家庭配对统计</a>
+  <a href="results/sim-effects.json">疲惫与休息约定拆分结果</a>
   <a href="docs/forks-results.zh-CN.md">复核研究报告</a>
   <a href="docs/forks.md">复核协议</a>
   <a href="docs/forks-worker.md">接入复核任务</a>

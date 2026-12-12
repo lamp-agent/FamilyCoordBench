@@ -1,0 +1,18 @@
+{
+  "protocol": "fcb-family-sim/0.8.0-draft.1",
+  "sha256": {
+    "actions.jsonl": "61b052f81a3cf1a120da9ff3017133a369607b42a9d7169f3135c40067b2c91c",
+    "models/qwen05.words/config.json": "89666926d70edeeb1c298b685a850b2e30bc3ff1145c5d6436514445ef94bf02",
+    "models/qwen05.words/scores.jsonl": "3129af7d162f85e6254e8943a20138170121adb958202102e2542ee6b719559b",
+    "models/qwen05/config.json": "934918135315fea856c331d8be3aa3021535f07bf7dc60b85af14e5b197a1d75",
+    "models/qwen05/scores.jsonl": "997654f6120b44c490b6870635db53dc7b803e1d9e37319abd67117337d4d957",
+    "models/smol17.words/config.json": "e1991b4d2a43c0a44ca4d7b4eb06e61f656f92b5c3e30e49a45bd135b0ed53f7",
+    "models/smol17.words/scores.jsonl": "13c8d1ac4c799636c4c5e3765839d70ce6677f0b9b57826dc536289a24be32fc",
+    "models/smol17/config.json": "34111dbd008f5a4f2921c2ec6ec837771e15d4cc844a02ae333cc074fe9caec8",
+    "models/smol17/scores.jsonl": "653d0e18cc8a91eef4241ccb1a73219b798a54c07b946cea4fa61fd41674c3ad",
+    "plan.json": "716f3d3f1b20316849e7e1f5f3d75cac566ab8fcb2c663006b0267c143af9dd0",
+    "report.html": "10da3e0449aababe203a344c0d61934b4e9f075a16cea1ebbb5166c22bb968e0",
+    "results.json": "29e82b200dac038272da54dd3a27b6902d8cee4cbdd9016b9b872a7a8a5148e6",
+    "trajectories.jsonl.gz": "ff21b49af3f86905d315291cd3288a6b29eee63ac1e7d4f6fe9964dffb40368e"
+  }
+}

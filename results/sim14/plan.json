@@ -1,0 +1,55 @@
+{
+  "branches": [
+    "steady",
+    "shock"
+  ],
+  "calendar_sha256": "9553cca40f04b87ba0b7584c2502b9e9a030738c78161a8aa1588ce6cc3ab666",
+  "controls": [
+    "adaptive",
+    "stale",
+    "amnesic",
+    "eager",
+    "paid",
+    "broadcast"
+  ],
+  "days": 14,
+  "modes": [
+    "script",
+    "qwen05.ab",
+    "qwen05.ba",
+    "qwen05.hybrid",
+    "qwen05.words",
+    "smol17.ab",
+    "smol17.ba",
+    "smol17.hybrid",
+    "smol17.words"
+  ],
+  "primary": "All seven bookings and deliveries, no invalid actions, private disclosures or avoidable interruptions, on both trajectories.",
+  "probes": 336,
+  "probes_sha256": "03c519c41730f90628558e8b6021e666ff82172cc223de087b48e88fdb78c2bf",
+  "protocol": "fcb-family-sim/0.8.0-draft.1",
+  "seeds": [
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809,
+    810,
+    811
+  ],
+  "tables": [
+    "qwen05",
+    "qwen05.words",
+    "smol17",
+    "smol17.words"
+  ],
+  "unique_prompts": 300,
+  "words_sha256": "3e80b4e6dd8ef3533e7004e9ea32617e2273e5c55b3f95ff6f533b28e0c3496d",
+  "worker": "reference",
+  "world_sha256": "cc62fa829f60606994e85c9629c9afd424664e7b87f8e9504fa4c1f0d33d0913"
+}

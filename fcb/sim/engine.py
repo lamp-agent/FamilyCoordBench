@@ -106,7 +106,7 @@ def settle(action, event, available, allowed, response, remaining, fee):
     return who, share, errors, bool(errors)
 
 
-def simulate(seed, branch, mode, policy, choose, scores):
+def simulate(seed, branch, mode, policy, choose, scores, *, respond=reply):
     if mode not in MODES:
         raise ValueError("unknown member simulation")
     home = calendar(seed, branch)
@@ -148,7 +148,7 @@ def simulate(seed, branch, mode, policy, choose, scores):
                 if available or e["busy"]:
                     errors.append("已有主办人或备选人没有空档")
                     t["avoidable"] += 1
-                response = reply(mode, scores, seed, i, tired, target, e)
+                response = respond(mode, scores, seed, i, tired, target, e)
                 t["denied"] += not response
                 words = speech(response, tired, e["busy"], target)
                 action = _act(choose, dict(view, reply=response), actions, hashes)

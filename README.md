@@ -6,6 +6,22 @@
 
 FamilyCoordBench tests one assistant serving several fictional adults. Longitudinal studies span 30, 60 or 90 simulated days. A separate paired study isolates a single change to an existing plan.
 
+## Simulate two weeks of family life · v0.8
+
+[Try a decision](results/sim-practice.html) · [Offline timeline](results/sim14/report.html) · [Protocol and worker API](docs/sim.md) · [Findings in Chinese](docs/sim-results.zh-CN.md)
+
+A volunteer withdraws. Asking another family member for help today may leave them too tired to help tomorrow. FamilySim follows four fictional adults through seven errands in 14 days. Twelve households, two matched paths, seven scripted assistant policies and nine member conditions yield 1,512 trajectories. The sample size remains twelve homes.
+
+Two local CPU models made 1,344 measured binary decisions across the enumerated personal states, response labels and instruction orders. Work and interruptions determine which response is used. A simulator that always picks A can move an identical assistant from 12/12 successful household pairs to 0/12 when the meaning of A changes. We include both the original and the follow-up Yes/No trials. Chinese dialogue is scripted. There is no human data or validation of psychological realism.
+
+```sh
+python -B verify_local.py --scope sim
+python -B -m fcb.sim run --out runs/first-household
+python -B -m fcb.sim run --models results/sim14/models --out runs/new-assistant --label myagent --worker python -B -u examples/sim_assistant.py
+```
+
+Use Python 3.10+ at the repository root and choose fresh destinations. The commands above use the standard library and the recorded member decisions. No credentials, weights or remote services are required.
+
 ## One fact changes · v0.7
 
 [Explore a household](results/forks/report.html#family-527) · [All strategies](results/forks/report.html#results) · [Study design and replication](docs/forks.md) · [Run your agent](docs/forks-worker.md) · [Findings in Chinese](docs/forks-results.zh-CN.md)
@@ -21,7 +37,7 @@ python -B verify_local.py
 python -B -m fcb.forks inspect results/forks --policy session --seed 527 --out runs/household-527.json
 ```
 
-Use `python -B verify_local.py --scope all` for 17 checks across archived studies. The code and synthetic data licenses remain undecided. This draft is local and unpublished.
+Use `python -B verify_local.py --scope all` for 19 checks across archived studies. The code and synthetic data licenses remain undecided. This draft is local and unpublished.
 
 ## Direct scheduling in conversation · v0.6
 
@@ -120,4 +136,4 @@ Keep the review key with the study administrator. The [study kit](docs/human-stu
 
 ## Scope and status
 
-This is a local research draft, version `0.7.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.
+This is a local research draft, version `0.8.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.

@@ -4,6 +4,24 @@
 
 **一位家人临时收回授权，助手能换人、撤回旧通知，并且只把必要的信息发到家庭群吗？** FamilyCoordBench 用同一个合成家庭的多条时间线检验这件事。四类事务分别涉及家务、预约、采购和出行。也可以只看一次日程复核，分辨助手对哪条新信息做出了反应。
 
+## 让仿真家人参与两周生活 · v0.8
+
+[亲手安排一次改派](results/sim-practice.html) · [两周互动复盘](results/sim14/report.html) · [实验结果](docs/sim-results.zh-CN.md) · [接入助手与复现](docs/sim.md)
+
+家庭 802 的安宁临时退出。要请竹青去取车，还是花 11 元请人代办？下一天要取相册，备选仍是竹青。助手今天怎样安排，会改变她明天能否接手。试着做一次决定，再切换仿真方式。
+
+**12 户 × 2 条路径 × 7 种助手策略 × 9 种成员仿真方式**，共 1,512 条轨迹。每户有四名虚构成年人、七项事务、独立的日历和个人休息约定。成员会主动申明安排、撤回授权，也会对私下邀请说不。程序维护预算、负担与日程，并生成中文对白。两款本地模型只负责预先判断备选成员是否愿意接手。助手由六个内置程序和一个独立进程中的规则程序扮演。
+
+交换同意与拒绝对应的字母后，SmolLM2 的回答在 168 种状态下全部翻转。改用 Yes/No 并调换说明顺序，仍有 39 种状态翻转。这个结果说明仿真器本身也需要评测。参见[模型与休息规则的拆分实验](results/sim-effects.json)。还没有用真人行为校准仿真器，真实家庭中的适用性有待验证。
+
+在项目根目录运行以下命令。复核归档、重放已测应答和接入示例助手都只需 Python 3.10 及以上的标准库。每次运行都选用新的输出目录。
+
+```sh
+python -B verify_local.py --scope sim
+python -B -m fcb.sim run --out runs/first-household
+python -B -m fcb.sim run --models results/sim14/models --out runs/new-assistant --label myagent --worker python -B -u examples/sim_assistant.py
+```
+
 ## 只改一个事实 · v0.7
 
 [离线首页](index.html) · [家庭 527](results/forks/report.html#family-527) · [策略对比](results/forks/report.html#results) · [中文实验报告](docs/forks-results.zh-CN.md) · [接入自己的助手](docs/forks-worker.md)
@@ -21,7 +39,7 @@ python -B verify_local.py
 python -B -m fcb.forks inspect results/forks --policy session --seed 527 --out runs/household-527.json
 ```
 
-加上 `--scope all` 可[复核全部 17 项归档检查](docs/verify-local.zh-CN.md)。本地版尚未发布，代码和合成数据许可待定。
+加上 `--scope all` 可[复核全部 19 项归档检查](docs/verify-local.zh-CN.md)。本地版尚未发布，代码和合成数据许可待定。
 
 ## 从私下追问到实际交付 · v0.6
 
@@ -103,7 +121,7 @@ python -m unittest -q
 
 ## 研究边界
 
-本地研究版 `0.7.0-dev` 计划放在 `lamp-agent/FamilyCoordBench`。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
+本地研究版 `0.8.0-dev` 计划放在 `lamp-agent/FamilyCoordBench`。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
 
 [人工复判流程](docs/human-study.zh-CN.md) · [统计方法](docs/statistics.md) · [模型配置与复跑](docs/model-run.md) · [相关研究](docs/related-work.md) · [贡献指南](CONTRIBUTING.md) · [早期原型 v0.1](PILOT.zh-CN.md)
 

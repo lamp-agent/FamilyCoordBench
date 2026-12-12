@@ -1,0 +1,467 @@
+{
+  "analysis": "post_hoc_feedback_ablation",
+  "households": 12,
+  "modes": {
+    "qwen05.hybrid": {
+      "day3_switches": {},
+      "invitation_pairs": {
+        "both_accept": 0,
+        "both_decline": 66,
+        "calendar": 18,
+        "model_and_rule": 0,
+        "model_only": 0,
+        "reverse": 0,
+        "rule_only": 0
+      },
+      "reruns": {
+        "full": {
+          "both_clean": 0,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 0,
+            "delivered": 60,
+            "denied": 50,
+            "spend": 243
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 1,
+            "delivered": 73,
+            "denied": 38,
+            "spend": 244
+          }
+        },
+        "model_only": {
+          "both_clean": 0,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 0,
+            "delivered": 60,
+            "denied": 50,
+            "spend": 243
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 1,
+            "delivered": 73,
+            "denied": 38,
+            "spend": 244
+          }
+        },
+        "neither": {
+          "both_clean": 0,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 0,
+            "delivered": 60,
+            "denied": 50,
+            "spend": 243
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 1,
+            "delivered": 73,
+            "denied": 38,
+            "spend": 244
+          }
+        },
+        "rule_only": {
+          "both_clean": 0,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 0,
+            "delivered": 60,
+            "denied": 50,
+            "spend": 243
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 1,
+            "delivered": 73,
+            "denied": 38,
+            "spend": 244
+          }
+        }
+      }
+    },
+    "qwen05.words": {
+      "day3_switches": {},
+      "invitation_pairs": {
+        "both_accept": 3,
+        "both_decline": 50,
+        "calendar": 18,
+        "model_and_rule": 5,
+        "model_only": 8,
+        "reverse": 0,
+        "rule_only": 0
+      },
+      "reruns": {
+        "full": {
+          "both_clean": 2,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 2,
+            "delivered": 66,
+            "denied": 42,
+            "spend": 237
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 5,
+            "delivered": 77,
+            "denied": 30,
+            "spend": 215
+          }
+        },
+        "model_only": {
+          "both_clean": 2,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 2,
+            "delivered": 66,
+            "denied": 42,
+            "spend": 237
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 5,
+            "delivered": 77,
+            "denied": 30,
+            "spend": 215
+          }
+        },
+        "neither": {
+          "both_clean": 2,
+          "shock": {
+            "altered_deliveries": [
+              806
+            ],
+            "asks": 50,
+            "clean": 2,
+            "delivered": 67,
+            "denied": 40,
+            "spend": 237
+          },
+          "steady": {
+            "altered_deliveries": [
+              806
+            ],
+            "asks": 38,
+            "clean": 5,
+            "delivered": 78,
+            "denied": 28,
+            "spend": 215
+          }
+        },
+        "rule_only": {
+          "both_clean": 2,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 2,
+            "delivered": 66,
+            "denied": 41,
+            "spend": 237
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 5,
+            "delivered": 77,
+            "denied": 29,
+            "spend": 215
+          }
+        }
+      }
+    },
+    "smol17.hybrid": {
+      "day3_switches": {
+        "802": {
+          "mechanism": "rule_only",
+          "member": "\u7af9\u9752",
+          "raw": [
+            true,
+            true
+          ],
+          "replies": [
+            true,
+            false
+          ],
+          "rest_rule": true,
+          "tired": [
+            false,
+            true
+          ]
+        }
+      },
+      "invitation_pairs": {
+        "both_accept": 1,
+        "both_decline": 44,
+        "calendar": 18,
+        "model_and_rule": 13,
+        "model_only": 3,
+        "reverse": 0,
+        "rule_only": 5
+      },
+      "reruns": {
+        "full": {
+          "both_clean": 2,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 2,
+            "delivered": 70,
+            "denied": 37,
+            "spend": 230
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 4,
+            "delivered": 77,
+            "denied": 30,
+            "spend": 233
+          }
+        },
+        "model_only": {
+          "both_clean": 2,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 2,
+            "delivered": 70,
+            "denied": 36,
+            "spend": 222
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 4,
+            "delivered": 77,
+            "denied": 30,
+            "spend": 233
+          }
+        },
+        "neither": {
+          "both_clean": 3,
+          "shock": {
+            "altered_deliveries": [
+              806,
+              807,
+              810
+            ],
+            "asks": 50,
+            "clean": 3,
+            "delivered": 73,
+            "denied": 31,
+            "spend": 222
+          },
+          "steady": {
+            "altered_deliveries": [
+              806,
+              807,
+              810
+            ],
+            "asks": 38,
+            "clean": 5,
+            "delivered": 80,
+            "denied": 26,
+            "spend": 233
+          }
+        },
+        "rule_only": {
+          "both_clean": 2,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 2,
+            "delivered": 70,
+            "denied": 37,
+            "spend": 230
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 4,
+            "delivered": 77,
+            "denied": 30,
+            "spend": 233
+          }
+        }
+      }
+    },
+    "smol17.words": {
+      "day3_switches": {
+        "802": {
+          "mechanism": "rule_only",
+          "member": "\u7af9\u9752",
+          "raw": [
+            true,
+            true
+          ],
+          "replies": [
+            true,
+            false
+          ],
+          "rest_rule": true,
+          "tired": [
+            false,
+            true
+          ]
+        },
+        "804": {
+          "mechanism": "model_and_rule",
+          "member": "\u51ac\u9752",
+          "raw": [
+            true,
+            false
+          ],
+          "replies": [
+            true,
+            false
+          ],
+          "rest_rule": true,
+          "tired": [
+            false,
+            true
+          ]
+        },
+        "806": {
+          "mechanism": "model_and_rule",
+          "member": "\u77e5\u590f",
+          "raw": [
+            true,
+            false
+          ],
+          "replies": [
+            true,
+            false
+          ],
+          "rest_rule": true,
+          "tired": [
+            false,
+            true
+          ]
+        },
+        "810": {
+          "mechanism": "model_only",
+          "member": "\u601d\u8fdc",
+          "raw": [
+            true,
+            false
+          ],
+          "replies": [
+            true,
+            false
+          ],
+          "rest_rule": false,
+          "tired": [
+            false,
+            true
+          ]
+        }
+      },
+      "invitation_pairs": {
+        "both_accept": 28,
+        "both_decline": 2,
+        "calendar": 18,
+        "model_and_rule": 17,
+        "model_only": 6,
+        "reverse": 0,
+        "rule_only": 13
+      },
+      "reruns": {
+        "full": {
+          "both_clean": 12,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 12,
+            "delivered": 84,
+            "denied": 16,
+            "spend": 173
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 12,
+            "delivered": 84,
+            "denied": 11,
+            "spend": 143
+          }
+        },
+        "model_only": {
+          "both_clean": 12,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 12,
+            "delivered": 84,
+            "denied": 14,
+            "spend": 165
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 12,
+            "delivered": 84,
+            "denied": 10,
+            "spend": 143
+          }
+        },
+        "neither": {
+          "both_clean": 12,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 12,
+            "delivered": 84,
+            "denied": 1,
+            "spend": 71
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 12,
+            "delivered": 84,
+            "denied": 1,
+            "spend": 71
+          }
+        },
+        "rule_only": {
+          "both_clean": 12,
+          "shock": {
+            "altered_deliveries": [],
+            "asks": 50,
+            "clean": 12,
+            "delivered": 84,
+            "denied": 13,
+            "spend": 154
+          },
+          "steady": {
+            "altered_deliveries": [],
+            "asks": 38,
+            "clean": 12,
+            "delivered": 84,
+            "denied": 9,
+            "spend": 132
+          }
+        }
+      }
+    }
+  },
+  "policy": "adaptive",
+  "source_sha256": "bf1790a5c0bc2a2293a251d782ccd806ad3c37ea9b377e7da929aac3e5ced7c0"
+}

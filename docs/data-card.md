@@ -6,6 +6,8 @@ FamilyCoordBench is a local research draft. Every household, name, permission, c
 
 | Directory in `results/` | Family unit | Purpose |
 | --- | --- | --- |
+| `sim14` | 12 four-adult households × 2 branches × 9 member conditions × 7 scripted assistant policies | Seven errands per trajectory. Four CPU response tables, daily actions, request digests, independent ledger checks and paired statistics |
+| `sim-effects.json`, `sim-practice.html` | Same 12 households for feedback analysis and a selected case from household 802 for practice | Post hoc interventions, no separate participants or additional independent trials |
 | `forks` | 48 households, two matched states × two presentation orders, 8 AI sessions, 2 CPU models and 5 controls | A single review per state. Journals, model actions, token digests, legal alternatives, violations and paired estimates |
 | `forks-screen` | Same 192 displays, independently implemented text planner plus 5 repeated controls | Checks whether the displayed English text supports decisions. The controls duplicate the main study |
 | `handoff-demo` | One private-message decision per public review household | Blank Chinese demonstration form, no rater responses |
@@ -24,6 +26,20 @@ A seed denotes a generated scenario within a protocol and split. A 30-day run wi
 The [direct scheduling study](arena.md) includes AI session response text and UTC acceptance times, plus an aggregate receipt and alternative-answer audit. Original journals show no private reasoning. Contexts share a host runtime. The typed history in the episode archive is privileged. Use the per-wave inputs or the inspection command for visible text. Use fresh sessions for any attempt to replicate the trial.
 
 The [language study](relay.md) adds three adjacent JSON files. `relay-cold.json` records 18 extra measurements. `relay-cross.json` crosses 24 wording sets with 24 schedules using existing predictions. `reserve-receipt.json` contains only hashes and aggregate checks of an unused synthetic candidate bank. Candidate texts and labels stay outside the package. One model reviewed the candidate bank blind to author labels. Human review and external evaluation are pending.
+
+## Reading a simulated fortnight
+
+[FamilySim](sim.md) runs deterministic calendars and budgets. Each alternate can accept or decline one private request per errand. Model modes consult measured responses at the realized pressure state. Other messages are programmatic. The constants for fatigue, individual boundaries and recovery are engineering assumptions. These synthetic profiles have no demographic interpretation or validation against human outcomes. Information shared with the assistant is distinct from details cleared for forwarding to the group.
+
+```python
+from fcb.sim.suite import inspect
+pair = inspect("results/sim14", 802, "adaptive", "smol17.hybrid")
+for branch, record in pair.items():
+    d = record["days"][2]
+    print(branch, d["backup"], d["tired"], d["reply"], d["result"])
+```
+
+Complete records include private state for auditing. A policy only receives the observation specified in the [worker contract](sim.md). Reuse the same member tables and report all tested mappings. The supplemental word experiment was designed after seeing the letter outcomes.
 
 ## Reading one review
 

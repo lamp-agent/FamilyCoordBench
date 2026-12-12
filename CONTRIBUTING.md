@@ -30,4 +30,6 @@ Model reports should describe the model snapshot, agent code, tools, sampling pa
 
 For one-fact reviews, read [the design](docs/forks.md) and [worker protocol](docs/forks-worker.md). Use a fresh worker label. The labels `session` and `screen_planner` require the archived session receipt or exact agreement with the included text policy, respectively. Verify all four cells of every household and report attempted questions, answered questions and valid questions separately. Keep the full handoff rule fixed. Report a changed scoring contract as a separate analysis.
 
+For FamilySim, read [the worker and simulation contract](docs/sim.md). Keep household state private, expose only current events and choices, and preserve the first accepted decision. Test the same household in both branches. Register member-model prompt changes separately and check order dependence, impossible promises and the difference between a model's choice and an imposed rule. Recompute the ledger with `python -B verify_local.py --scope sim`.
+
 This local draft is awaiting a licensing decision before public release.

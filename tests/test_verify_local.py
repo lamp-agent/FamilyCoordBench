@@ -19,7 +19,7 @@ class VerifyLocalTests(unittest.TestCase):
         self.root = Path(tmp.name) / "project with spaces"
         self.root.mkdir()
         self.output = self.root.parent / "status.json"
-        for check in local.FORKS + local.EARLIER:
+        for check in local.SIM + local.FORKS + local.EARLIER:
             for name in check.required:
                 path = self.root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -51,6 +51,12 @@ class VerifyLocalTests(unittest.TestCase):
                 self.assertEqual(call.kwargs[key], subprocess.DEVNULL)
         self.assertFalse(self.output.exists())
 
+    def test_sim_only(self):
+        self.assertEqual(local.main(["--scope", "sim"]), 0)
+        self.assertEqual(self.launch.call_args_list[0].args[0][2:], ["-m", "fcb.sim", "verify", "results/sim14"])
+        self.assertEqual(self.launch.call_args_list[1].args[0][2:],
+                         ["-m", "fcb.sim.effects", "results/sim14", "--verify", "results/sim-effects.json"])
+
     def test_all_includes_only_offline_verifiers(self):
         self.assertEqual(local.main(["--scope", "all", "--json", str(self.output)]), 0)
         status = json.loads(self.output.read_bytes())
@@ -61,7 +67,7 @@ class VerifyLocalTests(unittest.TestCase):
             "forks-design-audit", "forks", "forks-screen", "forks-handoff", "arena90",
             "arena-alternatives", "relay90", "relay-cold", "relay-cross", "stream90",
             "stream-qwen30", "stream-smol30", "dev90", "transfer90", "stress90", "model30",
-            "menu30",
+            "menu30", "sim14", "sim-effects",
         })
         for name, call in zip(names, self.launch.call_args_list, strict=True):
             args = call.args[0][2:]

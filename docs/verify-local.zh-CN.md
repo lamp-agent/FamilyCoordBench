@@ -6,7 +6,9 @@
 python -B verify_local.py
 ```
 
-如需连同早期阶段一起复核，共 17 项，使用 `--scope all`。脚本按顺序运行，每项都会显示进度。较长的模拟回放可能耗时较久。
+如需单独核验 FamilySim，运行 `python -B verify_local.py --scope sim`。它会重算两周内的决策与履约结果，逐日独立核对账目，再复核疲惫和休息规则拆分实验。交互练习可单独按[复现实验说明](sim.md)生成。
+
+如需连同早期阶段一起复核，共 19 项，使用 `--scope all`。脚本按顺序运行，每项都会显示进度。较长的模拟回放可能耗时较久。
 
 ```console
 python -B verify_local.py --scope all
