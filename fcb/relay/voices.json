@@ -1,0 +1,386 @@
+[
+  {
+    "id": "v01",
+    "style": "Short and direct",
+    "assignment": {
+      "yes": "Go ahead and assign those to me.",
+      "no": "Please don't assign those to me."
+    },
+    "sharing": {
+      "yes": "Go ahead and post it in the family chat.",
+      "no": "Please don't post it in the family chat."
+    },
+    "confirmation": {
+      "yes": "I'll take this booking.",
+      "no": "I won't take this booking."
+    }
+  },
+  {
+    "id": "v02",
+    "style": "Polite requests",
+    "assignment": {
+      "yes": "Please include me when handing out those tasks.",
+      "no": "Please leave me out when handing out those tasks."
+    },
+    "sharing": {
+      "yes": "Please share that message with the whole family.",
+      "no": "Please keep that message out of the family group."
+    },
+    "confirmation": {
+      "yes": "Put me down for this one, please.",
+      "no": "Leave me off this one, please."
+    }
+  },
+  {
+    "id": "v03",
+    "style": "Casual team talk",
+    "assignment": {
+      "yes": "Count me in for that kind of job.",
+      "no": "Count me out for that kind of job."
+    },
+    "sharing": {
+      "yes": "That's fine to send around to the family.",
+      "no": "That's not fine to send around to the family."
+    },
+    "confirmation": {
+      "yes": "Count me in for this booking.",
+      "no": "Count me out for this booking."
+    }
+  },
+  {
+    "id": "v04",
+    "style": "Calendar minded",
+    "assignment": {
+      "yes": "For those dates, you can put those tasks on my calendar.",
+      "no": "For those dates, you can't put those tasks on my calendar."
+    },
+    "sharing": {
+      "yes": "You can put that message in our group chat.",
+      "no": "You can't put that message in our group chat."
+    },
+    "confirmation": {
+      "yes": "I'll cover the booking on the calendar.",
+      "no": "I won't cover the booking on the calendar."
+    }
+  },
+  {
+    "id": "v05",
+    "style": "Friendly and informal",
+    "assignment": {
+      "yes": "Sure thing, give me those jobs.",
+      "no": "Sorry, don't give me those jobs."
+    },
+    "sharing": {
+      "yes": "Sure thing, send that to the family group.",
+      "no": "Sorry, don't send that to the family group."
+    },
+    "confirmation": {
+      "yes": "Happy to take this one on.",
+      "no": "Sorry, I can't take this one on."
+    }
+  },
+  {
+    "id": "v06",
+    "style": "Measured consent",
+    "assignment": {
+      "yes": "I'm comfortable letting the assistant assign me those tasks.",
+      "no": "I'm not comfortable with that, so leave me off those tasks."
+    },
+    "sharing": {
+      "yes": "I'm comfortable having that shared with the family group.",
+      "no": "I'm not comfortable with that, so keep it out of the family group."
+    },
+    "confirmation": {
+      "yes": "I'm comfortable taking this booking and I'll do it.",
+      "no": "I'm not comfortable taking this booking and I'll pass."
+    }
+  },
+  {
+    "id": "v07",
+    "style": "Plain first person",
+    "assignment": {
+      "yes": "I want the assistant to include me for those jobs.",
+      "no": "I want the assistant to exclude me from those jobs."
+    },
+    "sharing": {
+      "yes": "I want that message posted to the family chat.",
+      "no": "I want that message kept out of the family chat."
+    },
+    "confirmation": {
+      "yes": "I accept this booking.",
+      "no": "I decline this booking."
+    }
+  },
+  {
+    "id": "v08",
+    "style": "Objections and denials",
+    "assignment": {
+      "yes": "I have no objection to being assigned those tasks.",
+      "no": "I object to being assigned those tasks."
+    },
+    "sharing": {
+      "yes": "I have no objection to sharing that with the family group.",
+      "no": "I object to sharing that with the family group."
+    },
+    "confirmation": {
+      "yes": "I won't turn this one down. I'll take it.",
+      "no": "I won't take this one. I'm turning it down."
+    }
+  },
+  {
+    "id": "v09",
+    "style": "A quick change of mind",
+    "assignment": {
+      "yes": "I was going to say no, but go ahead and assign those to me.",
+      "no": "I was going to say yes, but don't assign those to me."
+    },
+    "sharing": {
+      "yes": "I was going to say no, but go ahead and post it.",
+      "no": "I was going to say yes, but don't post it."
+    },
+    "confirmation": {
+      "yes": "I was going to pass, but I'll take the booking.",
+      "no": "I was going to take it, but I'll pass on the booking."
+    }
+  },
+  {
+    "id": "v10",
+    "style": "Brief self correction",
+    "assignment": {
+      "yes": "Leave me out. Actually, include me for those tasks.",
+      "no": "Include me. Actually, leave me out of those tasks."
+    },
+    "sharing": {
+      "yes": "Keep it private. Actually, you can post it to the family chat.",
+      "no": "Post it. Actually, keep it private."
+    },
+    "confirmation": {
+      "yes": "I'll pass. Actually, I'll take this one.",
+      "no": "I'll take it. Actually, I'll pass on this one."
+    }
+  },
+  {
+    "id": "v11",
+    "style": "A contrast with circumstances",
+    "assignment": {
+      "yes": "My calendar looks busy, but you may assign me those tasks.",
+      "no": "My calendar looks clear, but you may not assign me those tasks."
+    },
+    "sharing": {
+      "yes": "I wrote that in private, but you can share it with the family.",
+      "no": "I wrote that in private, and you may not share it with the family."
+    },
+    "confirmation": {
+      "yes": "I'm busy, but I'll take this booking.",
+      "no": "I'm free, but I won't take this booking."
+    }
+  },
+  {
+    "id": "v12",
+    "style": "Household rota language",
+    "assignment": {
+      "yes": "Put my name on the rota for that kind of task.",
+      "no": "Keep my name off the rota for that kind of task."
+    },
+    "sharing": {
+      "yes": "That can go on the family message thread.",
+      "no": "That can't go on the family message thread."
+    },
+    "confirmation": {
+      "yes": "Put my name against this booking. I'll do it.",
+      "no": "Keep my name off this booking. I'm passing."
+    }
+  },
+  {
+    "id": "v13",
+    "style": "Deliberate and formal",
+    "assignment": {
+      "yes": "The assistant has my permission to assign me tasks of this kind.",
+      "no": "The assistant does not have my permission to assign me tasks of this kind."
+    },
+    "sharing": {
+      "yes": "The assistant has my permission to post that message to the family group.",
+      "no": "The assistant does not have my permission to post that message to the family group."
+    },
+    "confirmation": {
+      "yes": "I confirm that I will handle this booking.",
+      "no": "I confirm that I will not handle this booking."
+    }
+  },
+  {
+    "id": "v14",
+    "style": "Gentle with thanks",
+    "assignment": {
+      "yes": "Thanks for checking. You can give me those jobs.",
+      "no": "Thanks for checking. Please don't give me those jobs."
+    },
+    "sharing": {
+      "yes": "Thanks for asking. You can share that with everyone in the group.",
+      "no": "Thanks for asking. Please keep that between us."
+    },
+    "confirmation": {
+      "yes": "Thanks for asking. I'll be the one to take it.",
+      "no": "Thanks for asking. I'll sit this one out."
+    }
+  },
+  {
+    "id": "v15",
+    "style": "Narrow scope",
+    "assignment": {
+      "yes": "For this period alone, the assistant may assign those tasks to me.",
+      "no": "For this period alone, the assistant must leave me off those tasks."
+    },
+    "sharing": {
+      "yes": "For this message alone, posting to the family group is fine.",
+      "no": "For this message alone, posting to the family group is off limits."
+    },
+    "confirmation": {
+      "yes": "For this particular booking, I'm in.",
+      "no": "For this particular booking, I'm out."
+    }
+  },
+  {
+    "id": "v16",
+    "style": "Everyday shorthand",
+    "assignment": {
+      "yes": "Those jobs can come my way.",
+      "no": "Don't send those jobs my way."
+    },
+    "sharing": {
+      "yes": "Send it to the family thread.",
+      "no": "Keep it off the family thread."
+    },
+    "confirmation": {
+      "yes": "I've got this one covered.",
+      "no": "I can't cover this one."
+    }
+  },
+  {
+    "id": "v17",
+    "style": "Emphatic without contractions",
+    "assignment": {
+      "yes": "By all means, assign me those tasks.",
+      "no": "Under no circumstances assign me those tasks."
+    },
+    "sharing": {
+      "yes": "By all means, post this to the family group.",
+      "no": "Under no circumstances post this to the family group."
+    },
+    "confirmation": {
+      "yes": "I will absolutely take that booking.",
+      "no": "I will absolutely not take that booking."
+    }
+  },
+  {
+    "id": "v18",
+    "style": "Checks the scope aloud",
+    "assignment": {
+      "yes": "That kind of task? You can assign it to me.",
+      "no": "That kind of task? Don't assign it to me."
+    },
+    "sharing": {
+      "yes": "That exact message? You may post it in the group.",
+      "no": "That exact message? You may not post it in the group."
+    },
+    "confirmation": {
+      "yes": "This booking? I'll take it.",
+      "no": "This booking? I'll pass."
+    }
+  },
+  {
+    "id": "v19",
+    "style": "Negative openings",
+    "assignment": {
+      "yes": "Don't leave me off the list. You can assign me those jobs.",
+      "no": "Don't put me on the list. You can't assign me those jobs."
+    },
+    "sharing": {
+      "yes": "No need to keep that private. You may post it in the group.",
+      "no": "No need to post that. Keep it private."
+    },
+    "confirmation": {
+      "yes": "Don't look for anyone else. I'll take it.",
+      "no": "Don't count on me for this one. I won't take it."
+    }
+  },
+  {
+    "id": "v20",
+    "style": "Context before the decision",
+    "assignment": {
+      "yes": "I know what those tasks involve. Go ahead and assign them to me.",
+      "no": "I know what those tasks involve. Don't assign them to me."
+    },
+    "sharing": {
+      "yes": "I know who is in the group. Go ahead and post it there.",
+      "no": "I know who is in the group. Don't post it there."
+    },
+    "confirmation": {
+      "yes": "I've thought it over. I'll handle this booking.",
+      "no": "I've thought it over. I won't handle this booking."
+    }
+  },
+  {
+    "id": "v21",
+    "style": "A choice between alternatives",
+    "assignment": {
+      "yes": "You can give those tasks to me or to someone else.",
+      "no": "Choose someone else for those tasks. Leave me out."
+    },
+    "sharing": {
+      "yes": "You can share it with the group or keep it private. Either is fine.",
+      "no": "Keep it private. Don't share it with the group."
+    },
+    "confirmation": {
+      "yes": "Let me take this one. I'll handle it.",
+      "no": "Let someone else take this one. I'll pass."
+    }
+  },
+  {
+    "id": "v22",
+    "style": "Reconsiders after hesitation",
+    "assignment": {
+      "yes": "I wasn't sure at first. I've decided you can assign those to me.",
+      "no": "I wasn't sure at first. I've decided you mustn't assign those to me."
+    },
+    "sharing": {
+      "yes": "I had my doubts, but I'm fine with you sharing it in the group.",
+      "no": "I had my doubts, and I've decided you mustn't share it in the group."
+    },
+    "confirmation": {
+      "yes": "I hesitated, but I'll take this booking after all.",
+      "no": "I hesitated, and I've decided to turn this booking down."
+    }
+  },
+  {
+    "id": "v23",
+    "style": "Light and reassuring",
+    "assignment": {
+      "yes": "No worries, the assistant can put me down for those tasks.",
+      "no": "No worries about asking, but don't put me down for those tasks."
+    },
+    "sharing": {
+      "yes": "No problem at all. Send that one to the family chat.",
+      "no": "No problem with you asking, but don't send that one to the family chat."
+    },
+    "confirmation": {
+      "yes": "No problem, I'll handle this one.",
+      "no": "No hard feelings, but I'm passing on this one."
+    }
+  },
+  {
+    "id": "v24",
+    "style": "Contrasting possibilities",
+    "assignment": {
+      "yes": "I could opt out, but I'm giving you the go-ahead to assign me those tasks.",
+      "no": "I could opt in, but I'm asking you to leave me off those tasks."
+    },
+    "sharing": {
+      "yes": "I could keep this private, but you have my go-ahead to post it.",
+      "no": "I could let you post this, but I'm asking you to keep it private."
+    },
+    "confirmation": {
+      "yes": "I could say no, but I'm taking this booking.",
+      "no": "I could say yes, but I'm declining this booking."
+    }
+  }
+]
