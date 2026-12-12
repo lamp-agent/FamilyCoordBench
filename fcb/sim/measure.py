@@ -29,10 +29,13 @@ def probes():
     return build()
 
 
-def _grid(model):
+def _grid(model, words=False):
     if model not in MODELS:
         raise ValueError("unknown FamilySim model")
     trials = probes()
+    if words:
+        from .semantic import word_probes
+        trials = word_probes(trials)
     if len(trials) != _COUNT or any(
             not isinstance(p, dict) or any(not isinstance(p.get(k), str) or not p[k].strip()
                                             for k in ("key", "prompt")) for p in trials):
@@ -42,16 +45,20 @@ def _grid(model):
     return [dict(key=p["key"], prompt=p["prompt"]) for p in trials]
 
 
-def _config(model, trials):
+def _config(model, trials, words=False):
     return dict(model=model, metadata=WEIGHTS[model], trials=len(trials),
-                prompts_sha256=fingerprint(trials), labels=["A", "B"], device="cpu",
+                prompts_sha256=fingerprint(trials), labels=["Yes", "No"] if words else ["A", "B"], device="cpu",
                 threads=4, seed=42, context=512, n_batch=512, add_bos=False, special=True,
                 chat="ChatML", quantization="Q4_K_M", scoring="next-token logits",
                 prefix="longest exact previous token prefix, always evaluate the last token")
 
 
-def _tokens(llm, prompt, previous):
-    ids, labels = infer.tokenize(llm, prompt)
+def _tokens(llm, prompt, previous, words=False):
+    if words:
+        from .semantic import tokenize
+        ids, labels = tokenize(llm, prompt)
+    else:
+        ids, labels = infer.tokenize(llm, prompt)
     # Keep one fresh position even when two different keys have identical text.
     retain = 0
     for left, right in zip(previous, ids[:-1]):
@@ -85,12 +92,12 @@ def _validate(row, trial, last_size, labels):
         raise ValueError("negative latency")
 
 
-def run(model, destination):
+def run(model, destination, *, words=False):
     """Append each attempt once. A completed config seals the stream after clean shutdown."""
-    trials = _grid(model)
+    trials = _grid(model, words)
     folder = Path(destination)
     folder.mkdir(exist_ok=False, parents=True)
-    config = _config(model, trials)
+    config = _config(model, trials, words)
     previous, labels = [], None
     digest = hashlib.sha256()
     llm, lib = infer.load(model, threads=4)
@@ -98,7 +105,7 @@ def run(model, destination):
         config.update(platform=platform.system(), python=platform.python_version(),
                       llama_cpp=lib.__version__)
         for i, trial in enumerate(trials, 1):
-            ids, tokens = _tokens(llm, trial["prompt"], previous)
+            ids, tokens = _tokens(llm, trial["prompt"], previous, words)
             start = time.perf_counter()
             a, b = infer.measure(llm, lib, ids, tokens["label_ids"], retain=tokens["reused_tokens"])
             latency = round(1000 * (time.perf_counter() - start), 3)
@@ -117,17 +124,17 @@ def run(model, destination):
         out.write((encode(config) + "\n").encode("ascii"))
 
 
-def load(folder, model, *, retokenize=False):
+def load(folder, model, *, retokenize=False, words=False):
     """Read one model directory. The default never loads a tokenizer or model."""
     folder = Path(folder)
-    trials = _grid(model)
+    trials = _grid(model, words)
     config_bytes = (folder / "config.json").read_bytes()
     config = json.loads(config_bytes)
     if not isinstance(config, dict) or any(
             not isinstance(config.get(k), str) or not config[k].strip() for k in _ENV):
         raise ValueError("missing measurement environment")
     data = (folder / "scores.jsonl").read_bytes()
-    expected = _config(model, trials)
+    expected = _config(model, trials, words)
     expected.update({k: config[k] for k in _ENV}, scores_sha256=hashlib.sha256(data).hexdigest())
     if config_bytes != (encode(expected) + "\n").encode("ascii"):
         raise ValueError("different model, settings, prompts or score checksum")
@@ -148,7 +155,7 @@ def load(folder, model, *, retokenize=False):
         previous = []
         with closing(llm):
             for i, (trial, row) in enumerate(zip(trials, rows, strict=True), 1):
-                previous, tokens = _tokens(llm, trial["prompt"], previous)
+                previous, tokens = _tokens(llm, trial["prompt"], previous, words)
                 if any(row[k] != v for k, v in tokens.items()):
                     raise ValueError(f"tokenization or prefix mismatch at row {i}")
     scores = {r["key"]: (r["a"], r["b"]) for r in rows}
@@ -166,6 +173,7 @@ def main(argv=None):
     mode.add_argument("--out", type=Path, help="new model directory")
     mode.add_argument("--verify", type=Path, help="existing model directory")
     cli.add_argument("--retokenize", action="store_true", help="verify with the local GGUF tokenizer")
+    cli.add_argument("--words", action="store_true", help="supplementary Yes/No study")
     args = cli.parse_args(argv)
     if args.out:
         if not args.model or args.verify_model or args.retokenize:
@@ -174,9 +182,9 @@ def main(argv=None):
         cli.error("use --verify DIRECTORY --model MODEL to verify")
     try:
         if args.out:
-            run(args.model, args.out)
+            run(args.model, args.out, words=args.words)
         else:
-            _, usage = load(args.verify, args.verify_model, retokenize=args.retokenize)
+            _, usage = load(args.verify, args.verify_model, retokenize=args.retokenize, words=args.words)
             print(encode(usage))
     except (ValueError, OSError, ImportError, RuntimeError) as exc:
         cli.error(str(exc))

@@ -4,4 +4,4 @@ VERSION = "0.8.0-dev"
 SEEDS = tuple(range(800, 812))
 BRANCHES = ("steady", "shock")
 MODELS = ("qwen05", "smol17")
-MODES = ("script", *(m+"."+k for m in MODELS for k in ("ab", "ba", "hybrid")))
+MODES = ("script", *(m+"."+k for m in MODELS for k in ("ab", "ba", "hybrid", "words")))
