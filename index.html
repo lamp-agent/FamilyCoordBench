@@ -77,16 +77,28 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 <main>
 <header>
   <strong>FamilyCoordBench</strong>
-  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.5</span>
+  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.6</span>
 </header>
 <section class="focus">
-  <span class="kind">英文许可判断　·　3 款模型　/　24 户合成家庭　/　90 天</span>
-  <h1>“发吧……算了，还是保密。”</h1>
-  <p>家人临时改口，助手还能把消息留在私聊里吗？<br>
-  同样的 144 句话，只交换同意与拒绝对应的字母，Qwen2.5 3B 就从答对 <strong>140</strong> 句降到 <strong>75</strong> 句。合并两次判断后，固定调度器通过了 <strong>65/192</strong> 条完整日程。</p>
-  <a href="results/relay90/report.html">逐句查看三款模型的判断与日程结果　→</a>
+  <span class="kind">闭环排程　·　24 户合成家庭　/　48 条日程　/　90 天</span>
+  <h1>两种安排都合适，助手该得几分？</h1>
+  <p>同一个家庭交给两个 AI 会话，各自决定分工、追问和群消息。前八轮有 <strong>21 对</strong>任务最终安排不同，双方都合规。<br>
+  合计完成 <strong>824 / 828</strong> 项可履约任务。要求两条日程都全程合规时，通过的是 <strong>15 / 24</strong> 户。</p>
+  <a href="results/arena90/report.html">对照两条日程，查看每次决定　→</a>
 </section>
 <nav aria-label="联合日程与模型实验">
+  <a class="entry" href="results/arena-practice.html">
+    <span class="kind">亲手试一轮 · 离线练习</span>
+    <h3>这次需要私下追问吗？</h3>
+    <p>分配三项任务，选出可以发到家庭群的消息。切换一条授权，再看原方案是否可行。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/relay90/report.html">
+    <span class="kind">许可判断 · 3 款语言模型</span>
+    <h3>“发吧……算了，还是保密。”</h3>
+    <p>只交换同意与拒绝对应的字母，Qwen2.5 3B 就从答对 140 句降到 75 句。逐句检查模型误判。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
   <a class="entry" href="results/language-demo/A.html">
     <span class="kind">许可复判 · 24 题演练</span>
     <h3>换你来判断，家人同意了吗？</h3>
@@ -200,6 +212,10 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 </div>
 <div class="links">
   <a href="README.zh-CN.md">中文指南</a>
+  <a href="docs/arena-results.zh-CN.md">闭环实验结果</a>
+  <a href="docs/arena.md">闭环协议</a>
+  <a href="docs/arena-worker.md">接入新助手</a>
+  <a href="results/arena-alternatives.json">多解审计</a>
   <a href="docs/relay-results.zh-CN.md">许可实验报告</a>
   <a href="docs/relay.md">复现许可实验</a>
   <a href="results/relay90/comparisons.json">许可实验配对结果</a>

@@ -42,4 +42,8 @@ jobs:
           python -m fcb.live verify results/stream-smol30
           python -m fcb.relay verify results/relay90
           python -m fcb.relay.cross --verify results/relay-cross.json
+          python -m fcb.arena verify results/arena90
+          python -m fcb.arena.alternatives results/arena90 --verify results/arena-alternatives.json
+          python -m fcb.arena.practice --out runs/arena-practice.html
+          diff -u results/arena-practice.html runs/arena-practice.html
           python -c "from fcb.relay.coldcheck import verify; print(verify('results/relay-cold.json', 'results/relay90/evidence')['summary'])"

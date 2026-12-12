@@ -6,6 +6,24 @@
 
 FamilyCoordBench tests one assistant serving four fictional adults over 30, 60 or 90 simulated days. The evaluator checks commitments, interruptions, private replies and group deliveries.
 
+## Direct scheduling in conversation · v0.6
+
+[Try one decision](results/arena-practice.html) · [Compare two timelines](results/arena90/report.html) · [Protocol](docs/arena.md) · [Connect a worker](docs/arena-worker.md) · [Findings in Chinese](docs/arena-results.zh-CN.md)
+
+Eight AI sessions managed six households apiece. Each decided when to interrupt a family member, how to book shared resources and which messages to forward. A history service retrieved relevant notices. On 24 pairs of synthetic 90-day timelines, the sessions completed **824/828 feasible jobs**. Only **15/24 households** passed both timelines without a violation.
+
+Multiple plans can meet every requirement. In a [post hoc audit](results/arena-alternatives.json), accepting only the lexicographically first valid response would have rejected 200 of 1,013 legitimate choices. Inspect household 300 on day 25 to see five correct commitments.
+
+Run the checks from the repository root with Python 3.10+ and the standard library. No model weights or network connection are required.
+
+```sh
+python -m fcb.arena verify results/arena90
+python -m fcb.arena inspect results/arena90 --seed 300 --branch base --due 29 --out runs/choice.json
+python -m fcb.arena.alternatives results/arena90 --verify results/arena-alternatives.json
+```
+
+The pilot measures direct scheduling with assisted retrieval. All pairs passed the last board. This ceiling and the repeated final-board structure limit conclusions about intervention handling. The AI sessions share a host runtime with no independently attested backend configuration.
+
 ## From permission to a 90-day schedule · v0.5
 
 [Interactive report](results/relay90/report.html) · [Reproduction guide](docs/relay.md) · [Findings in Chinese](docs/relay-results.zh-CN.md) · [Review exercise](results/language-demo/A.html)
@@ -85,4 +103,4 @@ Keep the review key with the study administrator. The [study kit](docs/human-stu
 
 ## Scope and status
 
-This is a local research draft, version `0.5.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. The streaming protocol uses bounded explicit memory. The weekly protocol supplies full notice history. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.
+This is a local research draft, version `0.6.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.

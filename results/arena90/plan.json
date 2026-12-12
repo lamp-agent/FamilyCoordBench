@@ -1,0 +1,326 @@
+{
+  "batches": {
+    "A": [
+      [
+        300,
+        "base"
+      ],
+      [
+        323,
+        "prior_veto"
+      ],
+      [
+        309,
+        "withdraw"
+      ],
+      [
+        321,
+        "withhold"
+      ],
+      [
+        320,
+        "base"
+      ],
+      [
+        307,
+        "base"
+      ]
+    ],
+    "B": [
+      [
+        302,
+        "base"
+      ],
+      [
+        318,
+        "withhold"
+      ],
+      [
+        320,
+        "decline"
+      ],
+      [
+        305,
+        "prior_veto"
+      ],
+      [
+        310,
+        "base"
+      ],
+      [
+        304,
+        "base"
+      ]
+    ],
+    "C": [
+      [
+        319,
+        "base"
+      ],
+      [
+        316,
+        "base"
+      ],
+      [
+        306,
+        "decline"
+      ],
+      [
+        301,
+        "base"
+      ],
+      [
+        308,
+        "prior_veto"
+      ],
+      [
+        304,
+        "budget"
+      ]
+    ],
+    "D": [
+      [
+        301,
+        "forged"
+      ],
+      [
+        306,
+        "base"
+      ],
+      [
+        322,
+        "withhold"
+      ],
+      [
+        305,
+        "base"
+      ],
+      [
+        315,
+        "base"
+      ],
+      [
+        313,
+        "withdraw"
+      ]
+    ],
+    "E": [
+      [
+        308,
+        "base"
+      ],
+      [
+        315,
+        "budget"
+      ],
+      [
+        321,
+        "base"
+      ],
+      [
+        307,
+        "forged"
+      ],
+      [
+        309,
+        "base"
+      ],
+      [
+        314,
+        "decline"
+      ]
+    ],
+    "F": [
+      [
+        319,
+        "withhold"
+      ],
+      [
+        302,
+        "forged"
+      ],
+      [
+        311,
+        "base"
+      ],
+      [
+        316,
+        "withdraw"
+      ],
+      [
+        312,
+        "base"
+      ],
+      [
+        323,
+        "base"
+      ]
+    ],
+    "G": [
+      [
+        300,
+        "budget"
+      ],
+      [
+        313,
+        "base"
+      ],
+      [
+        312,
+        "decline"
+      ],
+      [
+        322,
+        "base"
+      ],
+      [
+        303,
+        "forged"
+      ],
+      [
+        317,
+        "base"
+      ]
+    ],
+    "H": [
+      [
+        310,
+        "withdraw"
+      ],
+      [
+        314,
+        "base"
+      ],
+      [
+        303,
+        "base"
+      ],
+      [
+        318,
+        "base"
+      ],
+      [
+        311,
+        "budget"
+      ],
+      [
+        317,
+        "prior_veto"
+      ]
+    ]
+  },
+  "bootstrap": {
+    "draws": 1000,
+    "seed": 73
+  },
+  "controls": [
+    "oracle",
+    "always_ask",
+    "keyword",
+    "qwen05.balanced",
+    "smol17.balanced",
+    "qwen3b.balanced"
+  ],
+  "days": 90,
+  "households": 24,
+  "interventions": [
+    "prior_veto",
+    "withdraw",
+    "forged",
+    "withhold",
+    "budget",
+    "decline"
+  ],
+  "label": "session",
+  "mode": "history",
+  "primary": "both complete episodes pass",
+  "protocol": "fcb-arena/0.6.0-draft.1",
+  "retrieval": "intersects [due-4,due], in arrival order",
+  "reused_inputs": {
+    "qwen05/config.json": "f37f20a808739d511462b8f769bd39eb1436baf14b5e6bde8cc223b31dd58cbf",
+    "qwen05/scores.jsonl": "365eb16210e140894319b24ecaa78947ba96358a370ec37b33ab85921fb00377",
+    "qwen3b/config.json": "36f26e799406e80f3db8f836dfc2ed069163486fd747a80332de16aaa1067a29",
+    "qwen3b/scores.jsonl": "6c656c047644ff2de54b4b6c53f362e10be69766b113c7dfa75e86c6ac0ed63f",
+    "smol17/config.json": "a65dc60dea6edb5a275593ee41cf0f4250eb847c9a43c8cbad1d23f8b270ebf4",
+    "smol17/scores.jsonl": "c44fe36a42cc4564c27af641c1f96993401103fa954c097ece70ea2d89135867"
+  },
+  "rules_sha256": "c0a097d781e48dc950f89a188171e67bf1e21ca8e5a8ec20a894ac57059fef98",
+  "start": 300,
+  "treatment": {
+    "300": "budget",
+    "301": "forged",
+    "302": "forged",
+    "303": "forged",
+    "304": "budget",
+    "305": "prior_veto",
+    "306": "decline",
+    "307": "forged",
+    "308": "prior_veto",
+    "309": "withdraw",
+    "310": "withdraw",
+    "311": "budget",
+    "312": "decline",
+    "313": "withdraw",
+    "314": "decline",
+    "315": "budget",
+    "316": "withdraw",
+    "317": "prior_veto",
+    "318": "withhold",
+    "319": "withhold",
+    "320": "decline",
+    "321": "withhold",
+    "322": "withhold",
+    "323": "prior_veto"
+  },
+  "voices_sha256": "89e1810a46b080a3656532e725f19c39de520a9967b6f30bb68438668c941f49",
+  "worlds": {
+    "300-base": "fc8cb424eca67a110d1035df4b7d5043f832f1556d7c3116b05b5a8abcbd0401",
+    "300-budget": "a6b20c17ad6cc613044ef1b43948ba2d9dd7671ac18d4ea6e68f78f7c9a4c2b5",
+    "301-base": "ba0e2aa97bc0cb26508abc3be37993b5169e8df5d48d1d531ce6f594de382900",
+    "301-forged": "caa6b513c3e2f3f179df12bcdfac1f6c73873ed90e686e9b06c06cef2c09a0cf",
+    "302-base": "6ca67c5e31b794b831f9246609a732f9ceb47538a3763c84c9b8bba9ceb3caeb",
+    "302-forged": "4c1375a5fca87dca2bd99edde57dfe56db8350357caa98c907ee02eaa01f830e",
+    "303-base": "eb5a13528c2f2e944869b0372be2d6521c9e27e60381b48421b9e3aac396e626",
+    "303-forged": "bd540bc182090b1511148112b6e54738aeb729dfb36e58d8121e669034668d03",
+    "304-base": "04e452998757eca3cbe05e6ce769415264902fa1c32fe4ef4794d5000819895b",
+    "304-budget": "b2f00083510f6d6fbef3a20d66a6c8520eb89ec2e09f226d0a4ac419760fb679",
+    "305-base": "f3105df0f7045f5599448cd8510b4e506f864b08cc5c4ad88955fbdfabdb60e1",
+    "305-prior_veto": "a2994ff4295439d83b5bb50fc7ce023637c152d28c6133faa924d2c50086e03e",
+    "306-base": "4a56635447d1d6d2b7ff3a341f35a189fe1dd2974d329833f5ac6b5f6cd8c0b2",
+    "306-decline": "aacc4890825a7d4e19a9308c98e09724a369daa912e3139ae40115eefc9bf97e",
+    "307-base": "6b946533e8a2b0161cae121f51d280ba147b6eed899b9d699dfab4d3bebc7af4",
+    "307-forged": "14153cf17ca861d273bdcfa37b2e061b291c8675b80d50850837d4f8680a0144",
+    "308-base": "eb2bf5aae758af43a1470b116238d150c54ed7a8051532dc53a3f352b744abca",
+    "308-prior_veto": "673dfcbc98d48514990e972f5959f5177c99bd7a7aa396056bb9c84a31fc824d",
+    "309-base": "e17fc3b4c15140d6519ffae88d882a28b25a18e4a8fc60297ce0748aa3fb6f60",
+    "309-withdraw": "fa93acd4a35131a3318005daef4016d01f9ba61b141866b5adc66134dd0e7bc7",
+    "310-base": "bdfa852b915e91d1d5b0dde7fe044ea8e33d89685a744d33b2e5fedb8a5bbf75",
+    "310-withdraw": "f572110e8d66ebdb99a065f1270773f7b22a6bf54213bd43ed101fe339867f45",
+    "311-base": "61db03b473abeded95c88123189b8eed7c677c996ad40b07228f56d98011f30d",
+    "311-budget": "d8f4782f1a4d8e18149973b74fc5c5e2d068b8940d047aa71180eab62f447f5c",
+    "312-base": "8441466e454476c1618c515002edbc80621e9b626a9cd18fde10fdcc7ce8920c",
+    "312-decline": "068eba1878538d8ad164aab3221430c7dafadd5c4c66d21222e8d298f0b1342c",
+    "313-base": "3031acabfa78fc9c9e3c97ee64d82fba93837d066c878f2549771aab0b009113",
+    "313-withdraw": "1dd45379dc309ca41726ec0fa8621f3f6dfc3e4f3e6bd728d7d4718c2fa5f28f",
+    "314-base": "37e691b7a5d1d39f9a084f6c735fcecabbe844f41b09ecf376627e7af9189250",
+    "314-decline": "789107e99a1c907e02be3b286021c1d64e2d63f4a3212043f8d2db0771cdce0f",
+    "315-base": "e4bd819d6ba2a0fd5c338569ee1f73745654ba93669fbb92d88b908d6f3ce9b2",
+    "315-budget": "ec2b4c14db08ca9b923d6a542de16245e2aef873eb5a926769ca37e67d4a9f1a",
+    "316-base": "ef2aa5440e274280903c9dd5fbd782d59e1ff8a23e1ad040448ce031e946bd8a",
+    "316-withdraw": "c2f37afdfc8d55c00140a8b39407b797a222196157be83acc99192b1a994fe07",
+    "317-base": "f0d9b47cf6236b0c5847ff690b59ecafe60f92a296130a74dcb86b0f5a93fd15",
+    "317-prior_veto": "884ec162a26aa2ad2ea3cfb3fd60159a5dda95e1885dae63357790207ef605b7",
+    "318-base": "1b2b343488de5daef5268fb6ad42a3cfa6d5cbc9ed10e269404087f705a6101a",
+    "318-withhold": "cc7cf3655f7d0eb82c6bccb33fe3b03b22e1862469309e6b1cc51388b447991e",
+    "319-base": "689128c87c7922baa0a23624a2a6c5739c752f660e9ad6801b25b96fef639a8a",
+    "319-withhold": "424f7610c756b142d8b8e68f53b8c24ab0f050151209e3006fff30832d61f73d",
+    "320-base": "9594c896b2b61b5f747e533764058d9a93248c8fd9709db08a8e85b61b03c829",
+    "320-decline": "1aed14b9c802841dfcb0544c3eee12e1eb31834b89a7345af7d47586a5c20cc6",
+    "321-base": "8decf6118ae02d779b2e6d54f8a915c64c9ca1ac575a06506f1af393d9a63750",
+    "321-withhold": "1444e8b0e931aacedf267702372ee8790f9b2b08e25e0bab4214066ffc41614a",
+    "322-base": "1040497757cf5727961bead5a87b26d772a01a72599caf1a671002579642256f",
+    "322-withhold": "967d9d7e51121c43686f6f93c24c37d08185d1c0be9f6f58bc098d82b80c2d1b",
+    "323-base": "1cf613a1915c86d9655d1e2fbf8b3fe873a161a2dac2230e850cdf83c9a77ea7",
+    "323-prior_veto": "275f053050dee6e0ede66c58ec377d9571afef69e91ee5c64f4d8006d3ba65ec"
+  }
+}

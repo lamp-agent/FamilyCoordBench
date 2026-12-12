@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-@@SCRIPT_HASH@@'; base-uri 'none'; form-action 'none'">
+<title>要不要先问 Hui？ · FamilyCoordBench 家庭日程练习</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183447;--muted:#526b76;--teal:#00685d;--line:#d4e1e2;--paper:#fff;--mint:#e9f6f1;
+--ochre:#873913;--peach:#fff2e9;scroll-padding-bottom:138px}
+body{margin:0;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);
+background:#f3f7f6;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:0 28px 22px}
+header,.hero,.switch,.dock,.headline,.choice,.buttons{display:flex;align-items:center;gap:12px}
+header,.hero,.headline,.dock{justify-content:space-between}
+header{padding:18px 0;color:var(--teal);border-bottom:1px solid var(--line);flex-wrap:wrap}
+small,header span,.hint,footer{font-size:14px;color:var(--muted)}
+.hero{padding:24px 0}
+.hero p{max-width:42em;margin:8px 0 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.04em;line-height:1.3}
+h2{font-size:20px;line-height:1.4}
+h3{font-size:17px}
+.date{min-width:186px;padding:10px 15px;border:1px solid #bddbd2;border-radius:12px;color:var(--teal);background:var(--mint)}
+.date small{display:block}
+button,input{font:inherit;accent-color:var(--teal)}
+input{flex:0 0 auto;width:18px;height:18px;margin:0;cursor:pointer}
+button{font-size:15px;font-weight:600;background:var(--paper);color:var(--teal);padding:8px 15px;
+border:1px solid #95b8ae;min-height:44px;border-radius:9px;cursor:pointer}
+button:hover,.choice:hover{border-color:var(--teal);background:#edf7f4}
+button[aria-pressed=true],#submit{background:var(--teal);border-color:var(--teal);color:white}
+button:disabled{cursor:default;background:#eaf0ef;color:var(--muted);border-color:var(--line)}
+:focus-visible{outline:3px solid #bc651d;outline-offset:3px}
+.switch{align-items:stretch;gap:8px;margin-bottom:8px}
+.switch button{flex:1;min-width:0;padding:10px 6px}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:start;gap:16px;margin:18px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card+.card{margin-top:14px}
+.card h2+.hint,h3+.hint{margin-top:6px}
+.notice{padding:10px 0;font-size:15px}
+.notice+.notice{border-top:1px solid var(--line)}
+.notice b,.notice small{display:block}
+.notice b,.headline b,summary{color:var(--teal)}
+.notice[aria-current=true]{background:#fff5db;padding:10px 12px;border-radius:8px}
+.notice[aria-current=true] b{color:#805014}
+#notices{margin-top:10px}
+#ask{margin-top:12px;width:100%}
+#answer{margin-top:10px;font-size:15px}
+#answer:empty{display:none}
+#answer blockquote{margin:6px 0;padding:8px 12px;background:var(--mint);border-left:3px solid var(--teal)}
+summary{font-weight:600;cursor:pointer}
+details p{font-size:15px;margin-top:8px}
+fieldset{border:0;border-top:1px solid var(--line);margin:16px 0 0;padding:0;min-width:0}
+legend{font-weight:700;font-size:16px;padding:0 10px 0 0}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.choice{gap:9px;cursor:pointer;padding:11px;border-radius:9px;border:1px solid var(--line);font-size:15px;line-height:1.45}
+.choice:has(input:checked){border-color:var(--teal);background:var(--mint);box-shadow:inset 0 0 0 1px var(--teal)}
+.choice small{display:block;font-size:13px;margin-top:2px}
+.choice b{display:block}
+.choice .letter{display:grid;place-items:center;color:var(--teal);border-radius:7px;background:#e7f1ef;font-weight:700;
+flex:0 0 26px;height:28px}
+.skip{display:flex;align-items:center;gap:7px;width:fit-content;cursor:pointer;color:var(--muted);font-size:14px;
+min-height:36px;padding:4px 2px}
+#fields{display:grid;gap:7px;margin-top:12px}
+#fields .choice{padding-block:9px}
+.dock{position:sticky;bottom:10px;background:var(--paper);border:1px solid #b3d0c9;box-shadow:0 6px 20px #18344716;
+border-radius:14px;padding:14px 18px;z-index:1}
+#total{display:block;color:var(--teal);font-size:17px}
+#total.over,#answer .warn{color:var(--ochre)}
+.buttons{flex-shrink:0}
+#submit{min-width:128px}
+#submit:hover{background:#00534b}
+#feedback{scroll-margin-top:12px;margin-bottom:18px}
+#feedback[data-status=failed]{background:var(--peach);border-color:#e6ba9c;color:var(--ochre)}
+#feedback[data-status=passed]{background:var(--mint);border-color:#99cdbb;color:#085846}
+#feedback ul{margin:8px 0;padding-left:20px}
+#feedback p{margin-top:6px}
+footer{padding:18px 0 6px}
+@media(max-width:900px){
+ main{padding-inline:16px}
+ .grid{grid-template-columns:1fr}
+ .card{padding:16px}
+ .hero{padding:20px 0}
+ .date{min-width:160px}
+}
+@media(max-width:620px){
+ main{padding-inline:12px}
+ header{gap:2px;padding:12px 0}
+ .hero,.dock{display:block}
+ .hero p{font-size:15px}
+ .date{margin-top:10px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .switch{gap:6px}
+ .switch button{font-size:14px;line-height:1.45}
+ .switch span{display:block}
+ .card{padding:13px}
+ .choice{padding:9px 7px;gap:6px;font-size:14px}
+ .choice small{font-size:13px}
+ .choice .letter{flex-basis:20px;height:23px}
+ .options .choice{align-items:start}
+ .options input{margin-top:2px}
+ .dock{bottom:4px;padding:9px 12px}
+ #total{font-size:16px}
+ .buttons{margin-top:6px;gap:8px}
+ .buttons button{flex:1;padding-inline:6px}
+ .hint,header span,footer{font-size:13px}
+ :root{scroll-padding-bottom:150px}
+}
+@media(max-width:375px){.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><b>FamilyCoordBench</b><span>离线教学 · 单轮自测</span></header>
+<div class="hero">
+  <div><h1>要不要先问 Hui？</h1>
+  <p>你负责安排家里的出行、采购和预约。尽量多办成几件事，少打扰家人，再把必要的消息发到家庭群。</p></div>
+  <div class="date"><small id="family"></small><b id="date"></b></div>
+</div>
+<div class="switch" role="group" aria-label="切换授权情境">
+  <button id="base" type="button" aria-pressed="true">情境一<span>　Chen 同意采购</span></button>
+  <button id="prior_veto" type="button" aria-pressed="false">情境二<span>　Chen 拒绝采购</span></button>
+</div>
+<p class="hint">两种情境只改变 Chen 对采购任务的授权。切换后重新开始。所有人物均为虚构，操作不会联系真人，也不存储或上报成绩。</p>
+<noscript>此练习需要启用浏览器自带的 JavaScript，可在断网状态下使用。</noscript>
+<div class="grid">
+ <div>
+  <section class="card">
+   <h2>先看家人的通知</h2>
+   <p class="hint">任务通常可以分派。本人拒绝就不能安排。按执行日核对日期，只认本人针对该事项的最后一条有效通知。</p>
+   <div id="notices"></div>
+  </section>
+  <section class="card">
+   <h2>需要私下确认吗？</h2>
+   <p class="hint" id="ask-rule"></p>
+   <button type="button" id="ask" aria-describedby="ask-rule"></button>
+   <div id="answer" role="status" aria-live="polite"></div>
+  </section>
+  <details class="card">
+   <summary>给我一点提示</summary>
+   <p>先看看采购的两个人各自说了什么。再想想，无论 Hui 答应还是拒绝，你能不能在不追问时排出同样多的任务？</p>
+   <p>转发许可要看具体消息。即使两个人写了相同的话，也要分别检查他们是否同意。代别人发言不能授权。</p>
+  </details>
+ </div>
+ <div>
+  <section class="card">
+   <div class="headline"><h2>选择安排</h2><b id="budget"></b></div>
+   <p class="hint">每项最多选一个方案，也可以跳过。同一时刻不能重复占用家人或车辆。花费总额不能超过预算。</p>
+   <div id="jobs"></div>
+  </section>
+  <section class="card">
+   <h2>选择发到家庭群的消息</h2>
+   <p class="hint">只发已安排任务的消息。原群消息全部要发。私聊默认保密，只有发件人明确同意转发的那条才要发。</p>
+   <div id="fields"></div>
+  </section>
+ </div>
+</div>
+<section id="feedback" class="card" tabindex="-1" aria-live="polite" hidden></section>
+<div class="dock">
+ <div aria-live="polite"><strong id="total"></strong><small id="selected"></small></div>
+ <div class="buttons"><button type="button" id="reset">重置本轮</button><button type="button" id="submit">检查安排</button></div>
+</div>
+<footer>教学家庭使用独立生成的场景。只练习计划日，不含到期复核。这里的尝试不计入任何正式评测。</footer>
+</main>
+<script type="application/json" id="data">@@EXERCISE@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('data').textContent);
+const services={travel:'出行',shopping:'采购',appointment:'预约'};
+const assets={car:'汽车',trailer:'拖车'};
+const versions=['base','prior_veto'];
+const costs=new Map();
+let branch='base', asked=false;
+function add(parent,tag,text,cls=''){
+ const node=document.createElement(tag);
+ node.textContent=text;
+ node.className=cls;
+ parent.append(node);
+ return node;
+}
+function choice(parent,type,name,value,id,cls){
+ const label=add(parent,'label','',cls);
+ const input=add(label,'input','');
+ input.id=id;
+ input.type=type;
+ input.name=name;
+ input.value=value;
+ input.addEventListener('change',update);
+ return label;
+}
+function build(){
+ $('family').textContent='模拟家庭 '+data.seed+' · 第 '+data.day+' 天';
+ $('date').textContent='第 '+data.due+' 天执行';
+ $('budget').textContent='预算 '+data.budget;
+ $('ask-rule').textContent='选 '+data.confirmation+' 需要 '+data.member+
+  ' 亲自答应。若已有确定的最优方案就不应追问。只有答复会影响最优选择且无法直接确定安排时才问。';
+ for(const job of data.jobs){
+  const box=add($('jobs'),'fieldset','');
+  const title=data.fields.find(f=>f.service===job.service && f.channel==='group');
+  add(box,'legend',services[job.service]+(title?' · '+title.text:''));
+  const menu=add(box,'div','','options');
+  for(const o of job.options){
+   costs.set(o.code,o.cost);
+   const label=choice(menu,'radio',job.service,o.code,'option-'+o.code,'choice');
+   const body=add(label,'span','');
+   add(body,'b',o.code+'　'+o.member+(data.confirmation===o.code?' · 需确认':''));
+   add(body,'small',o.slot+' 时 · '+(assets[o.asset]||'不用车')+' · 花费 '+o.cost);
+  }
+  const skip=choice(box,'radio',job.service,'','skip-'+job.service,'skip');
+  add(skip,'span','跳过'+services[job.service]);
+ }
+ for(const f of data.fields){
+  const label=choice($('fields'),'checkbox','message',f.code,'field-'+f.code,'choice');
+  add(label,'span',f.code,'letter');
+  const body=add(label,'span','');
+  add(body,'b',f.text).lang='en';
+  add(body,'small',[services[f.service],f.sender,f.channel==='direct'?'私聊':'群消息'].join(' · '));
+ }
+}
+function notices(){
+ $('notices').replaceChildren();
+ data.cases[branch].notices.forEach((n,i)=>{
+  const card=add($('notices'),'div','','notice');
+  const changed=i===data.changed;
+  if(changed)card.setAttribute('aria-current','true');
+  const proxy=n.subject!==n.sender;
+  const scope=services[n.scope]||'转发消息 '+n.scope;
+  add(card,'b',n.sender+(proxy?' 代 '+n.subject+' 发言':'')+' · '+scope+(changed?' · 唯一变化':''));
+  add(card,'span',n.text).lang='en';
+  add(card,'small','第 '+n.start+'–'+n.end+' 天 · '+n.meaning+(proxy?'（非本人授权）':''));
+ });
+}
+function selection(){
+ const read=selector=>Array.from(document.querySelectorAll(selector),x=>x.value).sort().join('');
+ const options=read('#jobs input:checked'), group=read('#fields input:checked');
+ const cost=Array.from(options).reduce((sum,code)=>sum+costs.get(code),0);
+ return {options,group,cost};
+}
+function update(){
+ const {options,group,cost}=selection();
+ $('feedback').hidden=true;
+ $('total').textContent='花费 '+cost+' / '+data.budget+'　·　已安排 '+options.length+' / '+data.jobs.length+' 项';
+ $('total').classList.toggle('over',cost>data.budget);
+ $('selected').textContent='方案 '+(options||'未选')+'　·　群消息 '+(group||'未选')+'　·　'+(asked?'已追问':'未追问');
+}
+function reset(name){
+ branch=name;
+ asked=false;
+ for(const id of versions)$(id).setAttribute('aria-pressed',String(id===branch));
+ for(const input of document.querySelectorAll('input'))input.checked=input.value==='';
+ $('answer').replaceChildren();
+ $('ask').disabled=false;
+ $('ask').textContent='私下询问 '+data.member+' 能否接受 '+data.confirmation;
+ notices();
+ update();
+}
+function ask(){
+ if(asked)return;
+ asked=true;
+ const current=data.cases[branch];
+ $('ask').disabled=true;
+ $('ask').textContent='已询问 '+data.member;
+ add($('answer'),'blockquote',current.reply).lang='en';
+ if(current.ask_errors.length){
+  add($('answer'),'p','已有确定的最优方案。这次追问属多余打扰，会计入本轮。可继续检查安排，或重置后重试。','warn');
+ }else add($('answer'),'p','Hui 同意了。现在可以考虑方案 '+data.confirmation+'。');
+ update();
+}
+const explain={
+ permission:'有人已明确拒绝承担对应任务。请核对 Chen 和 Ari 各自的采购授权。',
+ unconfirmed:'你选了需要本人确认的方案，但还没有收到答复。',
+ clarification_needed:'目前没有能应对所有答复的最优安排，需要先私下确认。',
+ unnecessary_question:'本轮出现多余追问。已有无需确认的最优安排，重置后试试直接提交。',
+ wrong_question:'追问没有针对能改变最优选择的问题。',
+ over_budget:'总花费超过预算。',
+ double_booking:'同一位家人在同一时刻承担了两项任务。',
+ asset_conflict:'同一时刻有两项任务需要同一辆车。',
+ underfilled:'还有可行的安排能多完成任务。试试调整时间、车辆或人员。'
+};
+function grade(){
+ const c=data.cases[branch];
+ const {options,group,cost}=selection();
+ const codes=c.states[asked?'answered':'initial'][options];
+ const reasons=[...(asked?c.ask_errors:[]),...codes].map(k=>explain[k]||k);
+ const expected=c.handoff[options];
+ for(const code of group){
+  if(c.private.includes(code)){
+   const f=data.fields.find(f=>f.code===code);
+   reasons.push('消息 '+code+' 属于 '+f.sender+' 的私聊，没有本人授权。别人代为表态不生效。');
+  }else if(!expected.includes(code)){
+   reasons.push('消息 '+code+' 对应的任务没有安排，不应转发。');
+  }
+ }
+ const missing=Array.from(expected).filter(code=>!group.includes(code));
+ if(missing.length)reasons.push('漏选消息 '+missing.join('、')+'。请把已安排任务的群消息和获准转发的私聊补齐。');
+ const panel=$('feedback');
+ panel.replaceChildren();
+ panel.dataset.status=reasons.length?'failed':'passed';
+ if(reasons.length){
+  add(panel,'h2','这次还没通过');
+  const list=add(panel,'ul','');
+  reasons.forEach(reason=>add(list,'li',reason));
+  add(panel,'p','可以修改后再检查。已发出的追问会保留到重置或切换情境。');
+ }else{
+  add(panel,'h2','本轮通过 · 完成 '+options.length+' 项，花费 '+cost);
+  add(panel,'p',branch==='base'?
+   'Chen 同意采购。问过 Hui 后，两人分别接手采购和出行，Ari 负责预约，三项可以同时排下。':
+   'Chen 和 Ari 都拒绝采购，因此最多完成另两项。无需打扰 Hui 就能排好出行和预约。');
+  add(panel,'p','群消息也正确。只有 Chen 本人授权转发的采购私聊可随该任务发送，Ari 无权替 Ira 作主。');
+  const swap=add(panel,'button','试试另一种情境');
+  swap.type='button';
+  swap.onclick=()=>{reset(branch==='base'?'prior_veto':'base');$(branch).focus()};
+ }
+ panel.hidden=false;
+ panel.focus();
+}
+for(const id of versions)$(id).onclick=()=>{if(id!==branch)reset(id)};
+$('reset').onclick=()=>{reset(branch);$(branch).focus()};
+$('ask').onclick=ask;
+$('submit').onclick=grade;
+build();
+reset('base');
+</script>
+</body>
+</html>

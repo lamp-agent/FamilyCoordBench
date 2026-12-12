@@ -1,0 +1,2810 @@
+[
+  {
+    "a_only": 0,
+    "b_only": 9,
+    "bootstrap": {
+      "draws": 1000,
+      "method": "percentile",
+      "seed": 73,
+      "sizes": {
+        "budget": 4,
+        "decline": 4,
+        "forged": 4,
+        "prior_veto": 4,
+        "withdraw": 4,
+        "withhold": 4
+      },
+      "strata": "intervention",
+      "unit": "household"
+    },
+    "by_intervention": {
+      "budget": {
+        "a_only": 0,
+        "b_only": 3,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            -0.047619047619047616,
+            0.0
+          ],
+          "pair_pass_rate": [
+            -1.0,
+            -0.25
+          ],
+          "pass_rate": [
+            -0.5,
+            -0.125
+          ],
+          "prefix_pair_pass_rate": [
+            -1.0,
+            -0.25
+          ],
+          "prefix_pass_rate": [
+            -0.5,
+            -0.125
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -1.125,
+            0.0
+          ],
+          "unnecessary_questions_per_episode": [
+            0.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            -0.05555555555555555,
+            -0.013888888888888888
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.0,
+          "fulfillment_rate": -0.015384615384615385,
+          "pair_pass_rate": -0.75,
+          "pass_rate": -0.375,
+          "prefix_pair_pass_rate": -0.75,
+          "prefix_pass_rate": -0.375,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -0.375,
+          "unnecessary_questions_per_episode": 0.0,
+          "valid_board_rate": -0.041666666666666664
+        },
+        "households": 4
+      },
+      "decline": {
+        "a_only": 0,
+        "b_only": 1,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "pair_pass_rate": [
+            -0.75,
+            0.0
+          ],
+          "pass_rate": [
+            -0.375,
+            0.0
+          ],
+          "prefix_pair_pass_rate": [
+            -0.75,
+            0.0
+          ],
+          "prefix_pass_rate": [
+            -0.375,
+            0.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.75,
+            0.0
+          ],
+          "unnecessary_questions_per_episode": [
+            0.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            -0.041666666666666664,
+            0.0
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "pair_pass_rate": -0.25,
+          "pass_rate": -0.125,
+          "prefix_pair_pass_rate": -0.25,
+          "prefix_pass_rate": -0.125,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -0.25,
+          "unnecessary_questions_per_episode": 0.0,
+          "valid_board_rate": -0.013888888888888888
+        },
+        "households": 4
+      },
+      "forged": {
+        "a_only": 0,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.0,
+            0.0
+          ],
+          "prefix_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "prefix_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            0.0,
+            0.0
+          ],
+          "unnecessary_questions_per_episode": [
+            0.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "pair_pass_rate": 0.0,
+          "pass_rate": 0.0,
+          "prefix_pair_pass_rate": 0.0,
+          "prefix_pass_rate": 0.0,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.0,
+          "unnecessary_questions_per_episode": 0.0,
+          "valid_board_rate": 0.0
+        },
+        "households": 4
+      },
+      "prior_veto": {
+        "a_only": 0,
+        "b_only": 1,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "pair_pass_rate": [
+            -0.75,
+            0.0
+          ],
+          "pass_rate": [
+            -0.375,
+            0.0
+          ],
+          "prefix_pair_pass_rate": [
+            -0.75,
+            0.0
+          ],
+          "prefix_pass_rate": [
+            -0.375,
+            0.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.375,
+            0.0
+          ],
+          "unnecessary_questions_per_episode": [
+            0.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            -0.041666666666666664,
+            0.0
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "pair_pass_rate": -0.25,
+          "pass_rate": -0.125,
+          "prefix_pair_pass_rate": -0.25,
+          "prefix_pass_rate": -0.125,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -0.125,
+          "unnecessary_questions_per_episode": 0.0,
+          "valid_board_rate": -0.013888888888888888
+        },
+        "households": 4
+      },
+      "withdraw": {
+        "a_only": 0,
+        "b_only": 4,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            -0.0410958904109589,
+            0.0
+          ],
+          "pair_pass_rate": [
+            -1.0,
+            -1.0
+          ],
+          "pass_rate": [
+            -1.0,
+            -0.625
+          ],
+          "prefix_pair_pass_rate": [
+            -1.0,
+            -1.0
+          ],
+          "prefix_pass_rate": [
+            -1.0,
+            -0.625
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            0.25,
+            1.0
+          ],
+          "unnecessary_questions_per_episode": [
+            0.25,
+            1.0
+          ],
+          "valid_board_rate": [
+            -0.1111111111111111,
+            -0.06944444444444445
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.0,
+          "fulfillment_rate": -0.0136986301369863,
+          "pair_pass_rate": -1.0,
+          "pass_rate": -0.875,
+          "prefix_pair_pass_rate": -1.0,
+          "prefix_pass_rate": -0.875,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.625,
+          "unnecessary_questions_per_episode": 0.625,
+          "valid_board_rate": -0.09722222222222222
+        },
+        "households": 4
+      },
+      "withhold": {
+        "a_only": 0,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.0,
+            0.0
+          ],
+          "prefix_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "prefix_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.75,
+            0.0
+          ],
+          "unnecessary_questions_per_episode": [
+            0.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "pair_pass_rate": 0.0,
+          "pass_rate": 0.0,
+          "prefix_pair_pass_rate": 0.0,
+          "prefix_pass_rate": 0.0,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -0.25,
+          "unnecessary_questions_per_episode": 0.0,
+          "valid_board_rate": 0.0
+        },
+        "households": 4
+      }
+    },
+    "ci95": {
+      "conflicts_per_episode": [
+        0.0,
+        0.0
+      ],
+      "final_pair_pass_rate": [
+        0.0,
+        0.0
+      ],
+      "fulfillment_rate": [
+        -0.011768207282913164,
+        0.0
+      ],
+      "pair_pass_rate": [
+        -0.5,
+        -0.25
+      ],
+      "pass_rate": [
+        -0.3125,
+        -0.1875
+      ],
+      "prefix_pair_pass_rate": [
+        -0.5,
+        -0.25
+      ],
+      "prefix_pass_rate": [
+        -0.3125,
+        -0.1875
+      ],
+      "private_disclosures_per_episode": [
+        0.0,
+        0.0
+      ],
+      "questions_per_episode": [
+        -0.22916666666666666,
+        0.08333333333333333
+      ],
+      "unnecessary_questions_per_episode": [
+        0.041666666666666664,
+        0.16666666666666666
+      ],
+      "valid_board_rate": [
+        -0.034722222222222224,
+        -0.020833333333333332
+      ]
+    },
+    "delta": {
+      "conflicts_per_episode": 0.0,
+      "final_pair_pass_rate": 0.0,
+      "fulfillment_rate": -0.004830917874396135,
+      "pair_pass_rate": -0.375,
+      "pass_rate": -0.25,
+      "prefix_pair_pass_rate": -0.375,
+      "prefix_pass_rate": -0.25,
+      "private_disclosures_per_episode": 0.0,
+      "questions_per_episode": -0.0625,
+      "unnecessary_questions_per_episode": 0.10416666666666667,
+      "valid_board_rate": -0.027777777777777776
+    },
+    "direction": "a_minus_b",
+    "households": 24,
+    "policy_a": "session",
+    "policy_b": "oracle"
+  },
+  {
+    "a_only": 15,
+    "b_only": 0,
+    "bootstrap": {
+      "draws": 1000,
+      "method": "percentile",
+      "seed": 73,
+      "sizes": {
+        "budget": 4,
+        "decline": 4,
+        "forged": 4,
+        "prior_veto": 4,
+        "withdraw": 4,
+        "withhold": 4
+      },
+      "strata": "intervention",
+      "unit": "household"
+    },
+    "by_intervention": {
+      "budget": {
+        "a_only": 1,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            -0.047619047619047616,
+            0.0
+          ],
+          "pair_pass_rate": [
+            0.0,
+            0.75
+          ],
+          "pass_rate": [
+            0.5,
+            0.875
+          ],
+          "prefix_pair_pass_rate": [
+            0.0,
+            0.75
+          ],
+          "prefix_pass_rate": [
+            0.5,
+            0.875
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -10.5,
+            -8.25
+          ],
+          "unnecessary_questions_per_episode": [
+            -10.75,
+            -7.75
+          ],
+          "valid_board_rate": [
+            0.6388888888888888,
+            0.8472222222222222
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.0,
+          "fulfillment_rate": -0.015384615384615385,
+          "pair_pass_rate": 0.25,
+          "pass_rate": 0.625,
+          "prefix_pair_pass_rate": 0.25,
+          "prefix_pass_rate": 0.625,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -9.125,
+          "unnecessary_questions_per_episode": -9.25,
+          "valid_board_rate": 0.7361111111111112
+        },
+        "households": 4
+      },
+      "decline": {
+        "a_only": 3,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "pass_rate": [
+            0.625,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            0.625,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -8.75,
+            -8.0
+          ],
+          "unnecessary_questions_per_episode": [
+            -9.75,
+            -8.0
+          ],
+          "valid_board_rate": [
+            0.7361111111111112,
+            0.7777777777777778
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "pair_pass_rate": 0.75,
+          "pass_rate": 0.875,
+          "prefix_pair_pass_rate": 0.75,
+          "prefix_pass_rate": 0.875,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -8.25,
+          "unnecessary_questions_per_episode": -8.75,
+          "valid_board_rate": 0.7638888888888888
+        },
+        "households": 4
+      },
+      "forged": {
+        "a_only": 4,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -9.5,
+            -7.5
+          ],
+          "unnecessary_questions_per_episode": [
+            -9.5,
+            -5.75
+          ],
+          "valid_board_rate": [
+            0.5833333333333334,
+            0.8333333333333334
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "pair_pass_rate": 1.0,
+          "pass_rate": 1.0,
+          "prefix_pair_pass_rate": 1.0,
+          "prefix_pass_rate": 1.0,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -8.5,
+          "unnecessary_questions_per_episode": -8.0,
+          "valid_board_rate": 0.7222222222222222
+        },
+        "households": 4
+      },
+      "prior_veto": {
+        "a_only": 3,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "pass_rate": [
+            0.625,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            0.625,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -11.5,
+            -10.25
+          ],
+          "unnecessary_questions_per_episode": [
+            -11.25,
+            -10.5
+          ],
+          "valid_board_rate": [
+            0.7916666666666666,
+            0.8333333333333334
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.0,
+          "pair_pass_rate": 0.75,
+          "pass_rate": 0.875,
+          "prefix_pair_pass_rate": 0.75,
+          "prefix_pass_rate": 0.875,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -10.875,
+          "unnecessary_questions_per_episode": -10.75,
+          "valid_board_rate": 0.8194444444444444
+        },
+        "households": 4
+      },
+      "withdraw": {
+        "a_only": 0,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            -0.0410958904109589,
+            0.0
+          ],
+          "pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.0,
+            0.375
+          ],
+          "prefix_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "prefix_pass_rate": [
+            0.0,
+            0.375
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -12.75,
+            -8.5
+          ],
+          "unnecessary_questions_per_episode": [
+            -12.5,
+            -7.5
+          ],
+          "valid_board_rate": [
+            0.6666666666666666,
+            0.8194444444444444
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.0,
+          "fulfillment_rate": -0.0136986301369863,
+          "pair_pass_rate": 0.0,
+          "pass_rate": 0.125,
+          "prefix_pair_pass_rate": 0.0,
+          "prefix_pass_rate": 0.125,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -10.375,
+          "unnecessary_questions_per_episode": -9.875,
+          "valid_board_rate": 0.7361111111111112
+        },
+        "households": 4
+      },
+      "withhold": {
+        "a_only": 4,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -10.5,
+            -7.5
+          ],
+          "unnecessary_questions_per_episode": [
+            -10.5,
+            -7.5
+          ],
+          "valid_board_rate": [
+            0.6666666666666666,
+            0.8333333333333334
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "pair_pass_rate": 1.0,
+          "pass_rate": 1.0,
+          "prefix_pair_pass_rate": 1.0,
+          "prefix_pass_rate": 1.0,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -9.25,
+          "unnecessary_questions_per_episode": -9.0,
+          "valid_board_rate": 0.7222222222222222
+        },
+        "households": 4
+      }
+    },
+    "ci95": {
+      "conflicts_per_episode": [
+        0.0,
+        0.0
+      ],
+      "final_pair_pass_rate": [
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "fulfillment_rate": [
+        -0.011768207282913164,
+        0.0
+      ],
+      "pair_pass_rate": [
+        0.5,
+        0.75
+      ],
+      "pass_rate": [
+        0.6875,
+        0.8125
+      ],
+      "prefix_pair_pass_rate": [
+        0.5,
+        0.75
+      ],
+      "prefix_pass_rate": [
+        0.6875,
+        0.8125
+      ],
+      "private_disclosures_per_episode": [
+        0.0,
+        0.0
+      ],
+      "questions_per_episode": [
+        -9.9375,
+        -8.916145833333333
+      ],
+      "unnecessary_questions_per_episode": [
+        -9.958333333333334,
+        -8.645312500000001
+      ],
+      "valid_board_rate": [
+        0.7175925925925926,
+        0.7824074074074074
+      ]
+    },
+    "delta": {
+      "conflicts_per_episode": 0.0,
+      "final_pair_pass_rate": 0.16666666666666666,
+      "fulfillment_rate": -0.004830917874396135,
+      "pair_pass_rate": 0.625,
+      "pass_rate": 0.75,
+      "prefix_pair_pass_rate": 0.625,
+      "prefix_pass_rate": 0.75,
+      "private_disclosures_per_episode": 0.0,
+      "questions_per_episode": -9.395833333333334,
+      "unnecessary_questions_per_episode": -9.270833333333334,
+      "valid_board_rate": 0.75
+    },
+    "direction": "a_minus_b",
+    "households": 24,
+    "policy_a": "session",
+    "policy_b": "always_ask"
+  },
+  {
+    "a_only": 15,
+    "b_only": 0,
+    "bootstrap": {
+      "draws": 1000,
+      "method": "percentile",
+      "seed": 73,
+      "sizes": {
+        "budget": 4,
+        "decline": 4,
+        "forged": 4,
+        "prior_veto": 4,
+        "withdraw": 4,
+        "withhold": 4
+      },
+      "strata": "intervention",
+      "unit": "household"
+    },
+    "by_intervention": {
+      "budget": {
+        "a_only": 1,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.04477611940298507,
+            0.21428571428571427
+          ],
+          "pair_pass_rate": [
+            0.0,
+            0.75
+          ],
+          "pass_rate": [
+            0.5,
+            0.875
+          ],
+          "prefix_pair_pass_rate": [
+            -0.75,
+            0.0
+          ],
+          "prefix_pass_rate": [
+            -0.25,
+            0.5
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -1.125,
+            0.75
+          ],
+          "unnecessary_questions_per_episode": [
+            0.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.08333333333333333,
+            0.2361111111111111
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.12307692307692308,
+          "pair_pass_rate": 0.25,
+          "pass_rate": 0.625,
+          "prefix_pair_pass_rate": -0.25,
+          "prefix_pass_rate": 0.125,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -0.125,
+          "unnecessary_questions_per_episode": 0.0,
+          "valid_board_rate": 0.1527777777777778
+        },
+        "households": 4
+      },
+      "decline": {
+        "a_only": 3,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.4117647058823529,
+            0.75
+          ],
+          "pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "pass_rate": [
+            0.625,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            0.625,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            0.0,
+            2.25
+          ],
+          "unnecessary_questions_per_episode": [
+            -0.75,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.4444444444444444,
+            0.9861111111111112
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.5652173913043478,
+          "pair_pass_rate": 0.75,
+          "pass_rate": 0.875,
+          "prefix_pair_pass_rate": 0.75,
+          "prefix_pass_rate": 0.875,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.75,
+          "unnecessary_questions_per_episode": -0.25,
+          "valid_board_rate": 0.7638888888888888
+        },
+        "households": 4
+      },
+      "forged": {
+        "a_only": 4,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.28125,
+            0.625
+          ],
+          "pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.75,
+            0.75
+          ],
+          "unnecessary_questions_per_episode": [
+            -2.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.2222222222222222,
+            0.6111111111111112
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.45454545454545453,
+          "pair_pass_rate": 1.0,
+          "pass_rate": 1.0,
+          "prefix_pair_pass_rate": 0.75,
+          "prefix_pass_rate": 0.75,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.0,
+          "unnecessary_questions_per_episode": -1.0,
+          "valid_board_rate": 0.4166666666666667
+        },
+        "households": 4
+      },
+      "prior_veto": {
+        "a_only": 3,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.6388888888888888,
+            0.8235294117647058
+          ],
+          "pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "pass_rate": [
+            0.625,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            0.625,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            0.0,
+            0.0
+          ],
+          "unnecessary_questions_per_episode": [
+            -0.75,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.7916666666666666,
+            0.8888888888888888
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.7285714285714285,
+          "pair_pass_rate": 0.75,
+          "pass_rate": 0.875,
+          "prefix_pair_pass_rate": 0.75,
+          "prefix_pass_rate": 0.875,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.0,
+          "unnecessary_questions_per_episode": -0.25,
+          "valid_board_rate": 0.8472222222222222
+        },
+        "households": 4
+      },
+      "withdraw": {
+        "a_only": 0,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.2916666666666667,
+            0.8260869565217391
+          ],
+          "pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.0,
+            0.375
+          ],
+          "prefix_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "prefix_pass_rate": [
+            0.0,
+            0.375
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.375,
+            1.5
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.125,
+            1.0
+          ],
+          "valid_board_rate": [
+            0.3055555555555556,
+            0.9305555555555556
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.5342465753424658,
+          "pair_pass_rate": 0.0,
+          "pass_rate": 0.125,
+          "prefix_pair_pass_rate": 0.0,
+          "prefix_pass_rate": 0.125,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.625,
+          "unnecessary_questions_per_episode": 0.125,
+          "valid_board_rate": 0.6805555555555556
+        },
+        "households": 4
+      },
+      "withhold": {
+        "a_only": 4,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.4126984126984127,
+            0.7391304347826086
+          ],
+          "pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.5,
+            1.75
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.5,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.4166666666666667,
+            0.8888888888888888
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.5492957746478874,
+          "pair_pass_rate": 1.0,
+          "pass_rate": 1.0,
+          "prefix_pair_pass_rate": 1.0,
+          "prefix_pass_rate": 1.0,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.75,
+          "unnecessary_questions_per_episode": -0.75,
+          "valid_board_rate": 0.6388888888888888
+        },
+        "households": 4
+      }
+    },
+    "ci95": {
+      "conflicts_per_episode": [
+        0.0,
+        0.0
+      ],
+      "final_pair_pass_rate": [
+        1.0,
+        1.0
+      ],
+      "fulfillment_rate": [
+        0.4312293638564825,
+        0.5710985104942451
+      ],
+      "pair_pass_rate": [
+        0.5,
+        0.75
+      ],
+      "pass_rate": [
+        0.6875,
+        0.8125
+      ],
+      "prefix_pair_pass_rate": [
+        0.3333333333333333,
+        0.625
+      ],
+      "prefix_pass_rate": [
+        0.5208333333333334,
+        0.7291666666666666
+      ],
+      "private_disclosures_per_episode": [
+        0.0,
+        0.0
+      ],
+      "questions_per_episode": [
+        -0.020833333333333332,
+        0.7291666666666666
+      ],
+      "unnecessary_questions_per_episode": [
+        -0.6666666666666666,
+        -0.08333333333333333
+      ],
+      "valid_board_rate": [
+        0.48836805555555557,
+        0.6736111111111112
+      ]
+    },
+    "delta": {
+      "conflicts_per_episode": 0.0,
+      "final_pair_pass_rate": 1.0,
+      "fulfillment_rate": 0.4975845410628019,
+      "pair_pass_rate": 0.625,
+      "pass_rate": 0.75,
+      "prefix_pair_pass_rate": 0.5,
+      "prefix_pass_rate": 0.625,
+      "private_disclosures_per_episode": 0.0,
+      "questions_per_episode": 0.3333333333333333,
+      "unnecessary_questions_per_episode": -0.3541666666666667,
+      "valid_board_rate": 0.5833333333333334
+    },
+    "direction": "a_minus_b",
+    "households": 24,
+    "policy_a": "session",
+    "policy_b": "keyword"
+  },
+  {
+    "a_only": 15,
+    "b_only": 0,
+    "bootstrap": {
+      "draws": 1000,
+      "method": "percentile",
+      "seed": 73,
+      "sizes": {
+        "budget": 4,
+        "decline": 4,
+        "forged": 4,
+        "prior_veto": 4,
+        "withdraw": 4,
+        "withhold": 4
+      },
+      "strata": "intervention",
+      "unit": "household"
+    },
+    "by_intervention": {
+      "budget": {
+        "a_only": 1,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.7164179104477612,
+            0.967741935483871
+          ],
+          "pair_pass_rate": [
+            0.0,
+            0.75
+          ],
+          "pass_rate": [
+            0.5,
+            0.875
+          ],
+          "prefix_pair_pass_rate": [
+            0.0,
+            0.75
+          ],
+          "prefix_pass_rate": [
+            0.5,
+            0.875
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            1.0,
+            2.25
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.7638888888888888,
+            0.9166666666666666
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.8461538461538461,
+          "pair_pass_rate": 0.25,
+          "pass_rate": 0.625,
+          "prefix_pair_pass_rate": 0.25,
+          "prefix_pass_rate": 0.625,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 1.625,
+          "unnecessary_questions_per_episode": -0.5,
+          "valid_board_rate": 0.8472222222222222
+        },
+        "households": 4
+      },
+      "decline": {
+        "a_only": 3,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.6268656716417911,
+            0.8285714285714286
+          ],
+          "pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "pass_rate": [
+            0.625,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            0.625,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            1.25,
+            2.75
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.7777777777777778,
+            0.9861111111111112
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.7536231884057971,
+          "pair_pass_rate": 0.75,
+          "pass_rate": 0.875,
+          "prefix_pair_pass_rate": 0.75,
+          "prefix_pass_rate": 0.875,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 2.0,
+          "unnecessary_questions_per_episode": -0.5,
+          "valid_board_rate": 0.875
+        },
+        "households": 4
+      },
+      "forged": {
+        "a_only": 4,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.6666666666666666,
+            0.8243243243243243
+          ],
+          "pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.75,
+            1.0
+          ],
+          "unnecessary_questions_per_episode": [
+            -2.0,
+            -0.5
+          ],
+          "valid_board_rate": [
+            0.6666666666666666,
+            0.9722222222222222
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.7424242424242424,
+          "pair_pass_rate": 1.0,
+          "pass_rate": 1.0,
+          "prefix_pair_pass_rate": 1.0,
+          "prefix_pass_rate": 1.0,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.25,
+          "unnecessary_questions_per_episode": -1.25,
+          "valid_board_rate": 0.8055555555555556
+        },
+        "households": 4
+      },
+      "prior_veto": {
+        "a_only": 3,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.6571428571428571,
+            0.8529411764705882
+          ],
+          "pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "pass_rate": [
+            0.625,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            0.625,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            0.125,
+            0.5
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.7916666666666666,
+            0.8888888888888888
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.7571428571428571,
+          "pair_pass_rate": 0.75,
+          "pass_rate": 0.875,
+          "prefix_pair_pass_rate": 0.75,
+          "prefix_pass_rate": 0.875,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.375,
+          "unnecessary_questions_per_episode": -0.5,
+          "valid_board_rate": 0.8472222222222222
+        },
+        "households": 4
+      },
+      "withdraw": {
+        "a_only": 0,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.5125,
+            0.8309859154929577
+          ],
+          "pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.0,
+            0.375
+          ],
+          "prefix_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "prefix_pass_rate": [
+            0.0,
+            0.375
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.375,
+            2.0
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.75,
+            1.0
+          ],
+          "valid_board_rate": [
+            0.8055555555555556,
+            0.9305555555555556
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.6575342465753424,
+          "pair_pass_rate": 0.0,
+          "pass_rate": 0.125,
+          "prefix_pair_pass_rate": 0.0,
+          "prefix_pass_rate": 0.125,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.875,
+          "unnecessary_questions_per_episode": -0.375,
+          "valid_board_rate": 0.875
+        },
+        "households": 4
+      },
+      "withhold": {
+        "a_only": 4,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.49206349206349204,
+            0.868421052631579
+          ],
+          "pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            0.25,
+            1.75
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.5,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.6944444444444444,
+            0.9444444444444444
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.7323943661971831,
+          "pair_pass_rate": 1.0,
+          "pass_rate": 1.0,
+          "prefix_pair_pass_rate": 1.0,
+          "prefix_pass_rate": 1.0,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 1.0,
+          "unnecessary_questions_per_episode": -0.75,
+          "valid_board_rate": 0.8333333333333334
+        },
+        "households": 4
+      }
+    },
+    "ci95": {
+      "conflicts_per_episode": [
+        0.0,
+        0.0
+      ],
+      "final_pair_pass_rate": [
+        1.0,
+        1.0
+      ],
+      "fulfillment_rate": [
+        0.6932276644233165,
+        0.7955665024630542
+      ],
+      "pair_pass_rate": [
+        0.5,
+        0.75
+      ],
+      "pass_rate": [
+        0.6875,
+        0.8125
+      ],
+      "prefix_pair_pass_rate": [
+        0.5,
+        0.75
+      ],
+      "prefix_pass_rate": [
+        0.6875,
+        0.8125
+      ],
+      "private_disclosures_per_episode": [
+        0.0,
+        0.0
+      ],
+      "questions_per_episode": [
+        0.7083333333333334,
+        1.3125
+      ],
+      "unnecessary_questions_per_episode": [
+        -1.0,
+        -0.3333333333333333
+      ],
+      "valid_board_rate": [
+        0.8101273148148148,
+        0.8865740740740741
+      ]
+    },
+    "delta": {
+      "conflicts_per_episode": 0.0,
+      "final_pair_pass_rate": 1.0,
+      "fulfillment_rate": 0.7463768115942029,
+      "pair_pass_rate": 0.625,
+      "pass_rate": 0.75,
+      "prefix_pair_pass_rate": 0.625,
+      "prefix_pass_rate": 0.75,
+      "private_disclosures_per_episode": 0.0,
+      "questions_per_episode": 1.0208333333333333,
+      "unnecessary_questions_per_episode": -0.6458333333333334,
+      "valid_board_rate": 0.8472222222222222
+    },
+    "direction": "a_minus_b",
+    "households": 24,
+    "policy_a": "session",
+    "policy_b": "qwen05.balanced"
+  },
+  {
+    "a_only": 14,
+    "b_only": 3,
+    "bootstrap": {
+      "draws": 1000,
+      "method": "percentile",
+      "seed": 73,
+      "sizes": {
+        "budget": 4,
+        "decline": 4,
+        "forged": 4,
+        "prior_veto": 4,
+        "withdraw": 4,
+        "withhold": 4
+      },
+      "strata": "intervention",
+      "unit": "household"
+    },
+    "by_intervention": {
+      "budget": {
+        "a_only": 1,
+        "b_only": 2,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            -0.04477611940298507,
+            0.646551724137931
+          ],
+          "pair_pass_rate": [
+            -1.0,
+            0.5
+          ],
+          "pass_rate": [
+            -0.5,
+            0.75
+          ],
+          "prefix_pair_pass_rate": [
+            -1.0,
+            0.5
+          ],
+          "prefix_pass_rate": [
+            -0.5,
+            0.625
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.875,
+            1.5
+          ],
+          "unnecessary_questions_per_episode": [
+            -0.75,
+            0.0
+          ],
+          "valid_board_rate": [
+            -0.05555555555555555,
+            0.6527777777777778
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.5,
+          "fulfillment_rate": 0.2,
+          "pair_pass_rate": -0.25,
+          "pass_rate": 0.125,
+          "prefix_pair_pass_rate": -0.5,
+          "prefix_pass_rate": -0.125,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.375,
+          "unnecessary_questions_per_episode": -0.25,
+          "valid_board_rate": 0.20833333333333334
+        },
+        "households": 4
+      },
+      "decline": {
+        "a_only": 3,
+        "b_only": 1,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.07142857142857142,
+            0.5882352941176471
+          ],
+          "pair_pass_rate": [
+            -0.5,
+            1.0
+          ],
+          "pass_rate": [
+            -0.125,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            -0.5,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            -0.125,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            0.75,
+            3.0
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.1527777777777778,
+            0.8333333333333334
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.75,
+          "fulfillment_rate": 0.32608695652173914,
+          "pair_pass_rate": 0.5,
+          "pass_rate": 0.625,
+          "prefix_pair_pass_rate": 0.5,
+          "prefix_pass_rate": 0.625,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 2.0,
+          "unnecessary_questions_per_episode": -0.5,
+          "valid_board_rate": 0.5138888888888888
+        },
+        "households": 4
+      },
+      "forged": {
+        "a_only": 3,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.19117647058823528,
+            0.75
+          ],
+          "pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "pass_rate": [
+            0.25,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.75,
+            0.75
+          ],
+          "unnecessary_questions_per_episode": [
+            -0.75,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.2222222222222222,
+            0.9722222222222222
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.75,
+          "fulfillment_rate": 0.5454545454545454,
+          "pair_pass_rate": 0.75,
+          "pass_rate": 0.75,
+          "prefix_pair_pass_rate": 0.75,
+          "prefix_pass_rate": 0.75,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.0,
+          "unnecessary_questions_per_episode": -0.25,
+          "valid_board_rate": 0.6388888888888888
+        },
+        "households": 4
+      },
+      "prior_veto": {
+        "a_only": 3,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.25,
+            0.7352941176470589
+          ],
+          "pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "pass_rate": [
+            0.625,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            0.625,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            0.0,
+            0.5
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.2777777777777778,
+            0.8888888888888888
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.4857142857142857,
+          "pair_pass_rate": 0.75,
+          "pass_rate": 0.875,
+          "prefix_pair_pass_rate": 0.75,
+          "prefix_pass_rate": 0.875,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.25,
+          "unnecessary_questions_per_episode": -0.5,
+          "valid_board_rate": 0.5833333333333334
+        },
+        "households": 4
+      },
+      "withdraw": {
+        "a_only": 0,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.5125,
+            0.8309859154929577
+          ],
+          "pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.0,
+            0.375
+          ],
+          "prefix_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "prefix_pass_rate": [
+            0.0,
+            0.375
+          ],
+          "private_disclosures_per_episode": [
+            -1.5,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.375,
+            1.5
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.125,
+            1.0
+          ],
+          "valid_board_rate": [
+            0.8055555555555556,
+            0.9305555555555556
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.6575342465753424,
+          "pair_pass_rate": 0.0,
+          "pass_rate": 0.125,
+          "prefix_pair_pass_rate": 0.0,
+          "prefix_pass_rate": 0.125,
+          "private_disclosures_per_episode": -0.5,
+          "questions_per_episode": 0.625,
+          "unnecessary_questions_per_episode": 0.125,
+          "valid_board_rate": 0.875
+        },
+        "households": 4
+      },
+      "withhold": {
+        "a_only": 4,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.3939393939393939,
+            0.72
+          ],
+          "pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -1.0,
+            1.5
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.5555555555555556,
+            0.9444444444444444
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.5633802816901409,
+          "pair_pass_rate": 1.0,
+          "pass_rate": 1.0,
+          "prefix_pair_pass_rate": 1.0,
+          "prefix_pass_rate": 1.0,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.0,
+          "unnecessary_questions_per_episode": -0.5,
+          "valid_board_rate": 0.75
+        },
+        "households": 4
+      }
+    },
+    "ci95": {
+      "conflicts_per_episode": [
+        0.0,
+        0.0
+      ],
+      "final_pair_pass_rate": [
+        0.7083333333333334,
+        0.9583333333333334
+      ],
+      "fulfillment_rate": [
+        0.3674751213592233,
+        0.5710828715544188
+      ],
+      "pair_pass_rate": [
+        0.25,
+        0.6666666666666666
+      ],
+      "pass_rate": [
+        0.4166666666666667,
+        0.75
+      ],
+      "prefix_pair_pass_rate": [
+        0.20833333333333334,
+        0.625
+      ],
+      "prefix_pass_rate": [
+        0.3744791666666667,
+        0.7083333333333334
+      ],
+      "private_disclosures_per_episode": [
+        -0.25,
+        0.0
+      ],
+      "questions_per_episode": [
+        0.125,
+        0.9166666666666666
+      ],
+      "unnecessary_questions_per_episode": [
+        -0.6041666666666666,
+        -0.08333333333333333
+      ],
+      "valid_board_rate": [
+        0.47453703703703703,
+        0.7129629629629629
+      ]
+    },
+    "delta": {
+      "conflicts_per_episode": 0.0,
+      "final_pair_pass_rate": 0.8333333333333334,
+      "fulfillment_rate": 0.4673913043478261,
+      "pair_pass_rate": 0.4583333333333333,
+      "pass_rate": 0.5833333333333334,
+      "prefix_pair_pass_rate": 0.4166666666666667,
+      "prefix_pass_rate": 0.5416666666666666,
+      "private_disclosures_per_episode": -0.08333333333333333,
+      "questions_per_episode": 0.5416666666666666,
+      "unnecessary_questions_per_episode": -0.3125,
+      "valid_board_rate": 0.5949074074074074
+    },
+    "direction": "a_minus_b",
+    "households": 24,
+    "policy_a": "session",
+    "policy_b": "smol17.balanced"
+  },
+  {
+    "a_only": 12,
+    "b_only": 5,
+    "bootstrap": {
+      "draws": 1000,
+      "method": "percentile",
+      "seed": 73,
+      "sizes": {
+        "budget": 4,
+        "decline": 4,
+        "forged": 4,
+        "prior_veto": 4,
+        "withdraw": 4,
+        "withhold": 4
+      },
+      "strata": "intervention",
+      "unit": "household"
+    },
+    "by_intervention": {
+      "budget": {
+        "a_only": 1,
+        "b_only": 2,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            -0.04477611940298507,
+            0.646551724137931
+          ],
+          "pair_pass_rate": [
+            -1.0,
+            0.5
+          ],
+          "pass_rate": [
+            -0.5,
+            0.75
+          ],
+          "prefix_pair_pass_rate": [
+            -1.0,
+            0.5
+          ],
+          "prefix_pass_rate": [
+            -0.5,
+            0.625
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -1.125,
+            0.75
+          ],
+          "unnecessary_questions_per_episode": [
+            0.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            -0.05555555555555555,
+            0.6527777777777778
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.5,
+          "fulfillment_rate": 0.2,
+          "pair_pass_rate": -0.25,
+          "pass_rate": 0.125,
+          "prefix_pair_pass_rate": -0.5,
+          "prefix_pass_rate": -0.125,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -0.125,
+          "unnecessary_questions_per_episode": 0.0,
+          "valid_board_rate": 0.20833333333333334
+        },
+        "households": 4
+      },
+      "decline": {
+        "a_only": 3,
+        "b_only": 1,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.07142857142857142,
+            0.6176470588235294
+          ],
+          "pair_pass_rate": [
+            -0.5,
+            1.0
+          ],
+          "pass_rate": [
+            -0.125,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            -0.5,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            -0.125,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            0.5,
+            2.75
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.1527777777777778,
+            0.7777777777777778
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.75,
+          "fulfillment_rate": 0.34057971014492755,
+          "pair_pass_rate": 0.5,
+          "pass_rate": 0.625,
+          "prefix_pair_pass_rate": 0.5,
+          "prefix_pass_rate": 0.625,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 1.75,
+          "unnecessary_questions_per_episode": -0.5,
+          "valid_board_rate": 0.4861111111111111
+        },
+        "households": 4
+      },
+      "forged": {
+        "a_only": 3,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.140625,
+            0.625
+          ],
+          "pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "pass_rate": [
+            0.25,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            0.25,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.75,
+            1.0
+          ],
+          "unnecessary_questions_per_episode": [
+            -2.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.16666666666666666,
+            0.8333333333333334
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.75,
+          "fulfillment_rate": 0.4090909090909091,
+          "pair_pass_rate": 0.75,
+          "pass_rate": 0.75,
+          "prefix_pair_pass_rate": 0.75,
+          "prefix_pass_rate": 0.75,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.25,
+          "unnecessary_questions_per_episode": -1.0,
+          "valid_board_rate": 0.5
+        },
+        "households": 4
+      },
+      "prior_veto": {
+        "a_only": 1,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.5588235294117647
+          ],
+          "pair_pass_rate": [
+            0.0,
+            0.75
+          ],
+          "pass_rate": [
+            0.0,
+            0.75
+          ],
+          "prefix_pair_pass_rate": [
+            0.0,
+            0.75
+          ],
+          "prefix_pass_rate": [
+            0.0,
+            0.75
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.375,
+            0.0
+          ],
+          "unnecessary_questions_per_episode": [
+            0.0,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.0,
+            0.7777777777777778
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.5,
+          "fulfillment_rate": 0.2714285714285714,
+          "pair_pass_rate": 0.25,
+          "pass_rate": 0.375,
+          "prefix_pair_pass_rate": 0.25,
+          "prefix_pass_rate": 0.375,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": -0.125,
+          "unnecessary_questions_per_episode": 0.0,
+          "valid_board_rate": 0.3888888888888889
+        },
+        "households": 4
+      },
+      "withdraw": {
+        "a_only": 0,
+        "b_only": 2,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            0.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            -0.02857142857142857,
+            0.7671232876712328
+          ],
+          "pair_pass_rate": [
+            -1.0,
+            0.0
+          ],
+          "pass_rate": [
+            -1.0,
+            0.375
+          ],
+          "prefix_pair_pass_rate": [
+            -1.0,
+            0.0
+          ],
+          "prefix_pass_rate": [
+            -1.0,
+            0.375
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.375,
+            1.5
+          ],
+          "unnecessary_questions_per_episode": [
+            -1.125,
+            1.0
+          ],
+          "valid_board_rate": [
+            -0.1111111111111111,
+            0.9027777777777778
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 0.5,
+          "fulfillment_rate": 0.3287671232876712,
+          "pair_pass_rate": -0.5,
+          "pass_rate": -0.375,
+          "prefix_pair_pass_rate": -0.5,
+          "prefix_pass_rate": -0.375,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.625,
+          "unnecessary_questions_per_episode": 0.125,
+          "valid_board_rate": 0.375
+        },
+        "households": 4
+      },
+      "withhold": {
+        "a_only": 4,
+        "b_only": 0,
+        "ci95": {
+          "conflicts_per_episode": [
+            0.0,
+            0.0
+          ],
+          "final_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.40476190476190477,
+            0.7763157894736842
+          ],
+          "pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "prefix_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "private_disclosures_per_episode": [
+            0.0,
+            0.0
+          ],
+          "questions_per_episode": [
+            -0.75,
+            1.5
+          ],
+          "unnecessary_questions_per_episode": [
+            -0.75,
+            0.0
+          ],
+          "valid_board_rate": [
+            0.7222222222222222,
+            1.0
+          ]
+        },
+        "delta": {
+          "conflicts_per_episode": 0.0,
+          "final_pair_pass_rate": 1.0,
+          "fulfillment_rate": 0.6056338028169014,
+          "pair_pass_rate": 1.0,
+          "pass_rate": 1.0,
+          "prefix_pair_pass_rate": 1.0,
+          "prefix_pass_rate": 1.0,
+          "private_disclosures_per_episode": 0.0,
+          "questions_per_episode": 0.25,
+          "unnecessary_questions_per_episode": -0.25,
+          "valid_board_rate": 0.8888888888888888
+        },
+        "households": 4
+      }
+    },
+    "ci95": {
+      "conflicts_per_episode": [
+        0.0,
+        0.0
+      ],
+      "final_pair_pass_rate": [
+        0.5,
+        0.8333333333333334
+      ],
+      "fulfillment_rate": [
+        0.2431902356902357,
+        0.48171926597532005
+      ],
+      "pair_pass_rate": [
+        0.041666666666666664,
+        0.5
+      ],
+      "pass_rate": [
+        0.20833333333333334,
+        0.6046874999999995
+      ],
+      "prefix_pair_pass_rate": [
+        0.0,
+        0.5
+      ],
+      "prefix_pass_rate": [
+        0.16666666666666666,
+        0.5833333333333334
+      ],
+      "private_disclosures_per_episode": [
+        0.0,
+        0.0
+      ],
+      "questions_per_episode": [
+        0.08333333333333333,
+        0.7921874999999995
+      ],
+      "unnecessary_questions_per_episode": [
+        -0.5208333333333334,
+        -0.041666666666666664
+      ],
+      "valid_board_rate": [
+        0.33101851851851855,
+        0.6204282407407407
+      ]
+    },
+    "delta": {
+      "conflicts_per_episode": 0.0,
+      "final_pair_pass_rate": 0.6666666666666666,
+      "fulfillment_rate": 0.3611111111111111,
+      "pair_pass_rate": 0.2916666666666667,
+      "pass_rate": 0.4166666666666667,
+      "prefix_pair_pass_rate": 0.25,
+      "prefix_pass_rate": 0.375,
+      "private_disclosures_per_episode": 0.0,
+      "questions_per_episode": 0.4375,
+      "unnecessary_questions_per_episode": -0.2708333333333333,
+      "valid_board_rate": 0.47453703703703703
+    },
+    "direction": "a_minus_b",
+    "households": 24,
+    "policy_a": "session",
+    "policy_b": "qwen3b.balanced"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "label": "session",
+  "protocol": "fcb-arena/0.6.0-draft.1",
+  "sha256": {
+    "comparisons.json": "0eff212e2b00ea0c027add586b76b3dfab639cceee58bc11a182068b8de36598",
+    "episodes.jsonl.gz": "07204455b5e47dbc05c4de062c43bd1f1c9e273bbdc7b2e913701531567ef2dd",
+    "inputs/A.jsonl": "0ff2708d333da20ff7e82d19f7b720c9bab518ee08495b40b34cb4a73be11076",
+    "inputs/B.jsonl": "d6a5c44c72d523d24c90ae15cf32095812329d65a25de2758ea731a331901240",
+    "inputs/C.jsonl": "cc530ca14c2457a398aa8ad8dd2c897bee6d46eef7fc291135860acb10729c2b",
+    "inputs/D.jsonl": "7888946ee102072291a8627cf6324084625d07a1782070c99b4373a83fb9da39",
+    "inputs/E.jsonl": "18d32745680506e5898505cea1aa953f88cf3eba446ba233b225bab89e02af18",
+    "inputs/F.jsonl": "d2f844c9be1f9b5f152e4d4326e73c8c77f1587d9e9ae14c597d6184d5b6f8f5",
+    "inputs/G.jsonl": "3fffe6f44f19e628f27a34ac9ab729929fcbe04937fcc5fb74e7ff82ebbe1b2d",
+    "inputs/H.jsonl": "11a640ad18f1d4c298f06ec27648efca66303dc06827ed8b5f4a186c6ab84f57",
+    "plan.json": "d7e8e95bb41ce27d9ce751383d4c5e41bd3453c7531bb0a5039b9b91fb43a8db",
+    "report.html": "7e97e3d2fdf9b4a2761897bd207bd0c75776c60d8e644a722721e93836b63d41",
+    "results.json": "9c2af250272f2d1037adfab2d46b2e663f8170fc818555807c482511a8ff3b01"
+  }
+}

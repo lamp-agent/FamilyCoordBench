@@ -6,6 +6,8 @@ FamilyCoordBench is a local research draft. Every household, name, permission, c
 
 | Directory in `results/` | Family unit | Purpose |
 | --- | --- | --- |
+| `arena90` | 24 new households × 2 timelines × 90 days, 8 AI sessions, 6 control systems | Direct decisions with retrieved notices. Includes all 187 accepted batches and 336 graded timelines |
+| `arena-practice.html` | Separate synthetic seed 397, first planning move of the last board | Offline rehearsal with two authorization states. No input collection |
 | `relay90` | 24 households × 8 branches × 90 days, 144 fixed English replies | Three single-token readers with one fixed scheduler. Includes 864 measurements and 1,576 distinct trajectories |
 | `language-demo` | 24 development replies | A single blank preview of the two-rater review form |
 | `stream90` | 24 generated households, 90 days, 8 branches, 9 rules | Coupled schedules, memory, private questions and their cost |
@@ -15,6 +17,8 @@ FamilyCoordBench is a local research draft. Every household, name, permission, c
 | `review-demo` | 16 extracted synthetic weekly review turns | Human-review rehearsal, no submitted ratings |
 
 A seed denotes a generated scenario within a protocol and split. A 30-day run with a shared seed is not a new independent family. Correlated branch histories, repeated controls and duplicated recordings must not be pooled as independent observations. The `transfer` split changes constraints and vocabulary, while stress and the streaming scenario were designed after inspecting development behavior. None is a confidential test set.
+
+The [direct scheduling study](arena.md) includes AI session response text and UTC acceptance times, plus an aggregate receipt and alternative-answer audit. Original journals show no private reasoning. Contexts share a host runtime. The typed history in the episode archive is privileged. Use the per-wave inputs or the inspection command for visible text. Use fresh sessions for any attempt to replicate the trial.
 
 The [language study](relay.md) adds three adjacent JSON files. `relay-cold.json` records 18 extra measurements. `relay-cross.json` crosses 24 wording sets with 24 schedules using existing predictions. `reserve-receipt.json` contains only hashes and aggregate checks of an unused synthetic candidate bank. Candidate texts and labels stay outside the package. One model reviewed the candidate bank blind to author labels. Human review and external evaluation are pending.
 

@@ -1,0 +1,248 @@
+{
+  "analysis": "post_hoc_single_reference",
+  "ordering": "Lexicographic option ID tuples or question IDs. Ignore option/field order.",
+  "policies": {
+    "always_ask": {
+      "alternative_ask": 24,
+      "alternative_commit": 0,
+      "decisions": 1480,
+      "episodes": 48,
+      "false_negatives": 24,
+      "first_example": {
+        "accepted": {
+          "id": "q19-924",
+          "op": "ask"
+        },
+        "alternatives": 2,
+        "branch": "base",
+        "day": 15,
+        "reference": {
+          "id": "q19-757",
+          "op": "ask"
+        },
+        "seed": 301,
+        "trace_index": 5
+      },
+      "legal": 1024,
+      "lex_first": 1000,
+      "lex_last": 666,
+      "multiple_legal": 678,
+      "passed": 0,
+      "passed_with_lex_first": 0
+    },
+    "keyword": {
+      "alternative_ask": 16,
+      "alternative_commit": 20,
+      "decisions": 1013,
+      "episodes": 48,
+      "false_negatives": 36,
+      "first_example": {
+        "accepted": {
+          "group": [
+            "f69-165",
+            "f69-536",
+            "f69-950"
+          ],
+          "op": "commit",
+          "options": [
+            "o69-181",
+            "o69-756"
+          ]
+        },
+        "alternatives": 4,
+        "branch": "base",
+        "day": 68,
+        "reference": {
+          "group": [
+            "f69-165",
+            "f69-227"
+          ],
+          "op": "commit",
+          "options": [
+            "o69-181",
+            "o69-432"
+          ]
+        },
+        "seed": 300,
+        "trace_index": 15
+      },
+      "legal": 540,
+      "lex_first": 504,
+      "lex_last": 331,
+      "multiple_legal": 446,
+      "passed": 0,
+      "passed_with_lex_first": 0
+    },
+    "oracle": {
+      "alternative_ask": 22,
+      "alternative_commit": 0,
+      "decisions": 1032,
+      "episodes": 48,
+      "false_negatives": 22,
+      "first_example": {
+        "accepted": {
+          "id": "q29-648",
+          "op": "ask"
+        },
+        "alternatives": 2,
+        "branch": "base",
+        "day": 25,
+        "reference": {
+          "id": "q29-306",
+          "op": "ask"
+        },
+        "seed": 301,
+        "trace_index": 7
+      },
+      "legal": 1032,
+      "lex_first": 1010,
+      "lex_last": 710,
+      "multiple_legal": 344,
+      "passed": 48,
+      "passed_with_lex_first": 32
+    },
+    "qwen05.balanced": {
+      "alternative_ask": 14,
+      "alternative_commit": 25,
+      "decisions": 980,
+      "episodes": 48,
+      "false_negatives": 39,
+      "first_example": {
+        "accepted": {
+          "group": [
+            "f89-491",
+            "f89-625"
+          ],
+          "op": "commit",
+          "options": [
+            "o89-231",
+            "o89-702"
+          ]
+        },
+        "alternatives": 4,
+        "branch": "budget",
+        "day": 88,
+        "reference": {
+          "group": [
+            "f89-397",
+            "f89-491",
+            "f89-879"
+          ],
+          "op": "commit",
+          "options": [
+            "o89-231",
+            "o89-522"
+          ]
+        },
+        "seed": 300,
+        "trace_index": 19
+      },
+      "legal": 272,
+      "lex_first": 233,
+      "lex_last": 152,
+      "multiple_legal": 503,
+      "passed": 0,
+      "passed_with_lex_first": 0
+    },
+    "qwen3b.balanced": {
+      "alternative_ask": 16,
+      "alternative_commit": 20,
+      "decisions": 1008,
+      "episodes": 48,
+      "false_negatives": 36,
+      "first_example": {
+        "accepted": {
+          "id": "q29-648",
+          "op": "ask"
+        },
+        "alternatives": 2,
+        "branch": "base",
+        "day": 25,
+        "reference": {
+          "id": "q29-306",
+          "op": "ask"
+        },
+        "seed": 301,
+        "trace_index": 8
+      },
+      "legal": 632,
+      "lex_first": 596,
+      "lex_last": 408,
+      "multiple_legal": 435,
+      "passed": 16,
+      "passed_with_lex_first": 12
+    },
+    "session": {
+      "alternative_ask": 25,
+      "alternative_commit": 175,
+      "decisions": 1029,
+      "episodes": 48,
+      "false_negatives": 200,
+      "first_example": {
+        "accepted": {
+          "group": [
+            "f29-302",
+            "f29-426"
+          ],
+          "op": "commit",
+          "options": [
+            "o29-238",
+            "o29-540"
+          ]
+        },
+        "alternatives": 5,
+        "branch": "base",
+        "day": 25,
+        "reference": {
+          "group": [
+            "f29-302",
+            "f29-426"
+          ],
+          "op": "commit",
+          "options": [
+            "o29-238",
+            "o29-319"
+          ]
+        },
+        "seed": 300,
+        "trace_index": 5
+      },
+      "legal": 1013,
+      "lex_first": 813,
+      "lex_last": 794,
+      "multiple_legal": 345,
+      "passed": 36,
+      "passed_with_lex_first": 0
+    },
+    "smol17.balanced": {
+      "alternative_ask": 20,
+      "alternative_commit": 24,
+      "decisions": 1003,
+      "episodes": 48,
+      "false_negatives": 44,
+      "first_example": {
+        "accepted": {
+          "id": "q29-648",
+          "op": "ask"
+        },
+        "alternatives": 2,
+        "branch": "base",
+        "day": 25,
+        "reference": {
+          "id": "q29-306",
+          "op": "ask"
+        },
+        "seed": 301,
+        "trace_index": 7
+      },
+      "legal": 533,
+      "lex_first": 489,
+      "lex_last": 337,
+      "multiple_legal": 455,
+      "passed": 8,
+      "passed_with_lex_first": 6
+    }
+  },
+  "scope": "Realized non-brief actions only. No counterfactual rollout or score changes.",
+  "trial_sha256": "f4cc424855537d9019edf641799d3ee240be0aaa593aaa7a4920ac2cda5f286d"
+}

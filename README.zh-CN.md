@@ -4,6 +4,24 @@
 
 **一位家人临时收回授权，助手能换人、撤回旧通知，并且只把必要的信息发到家庭群吗？** FamilyCoordBench 用同一个家庭的多条时间线检验这件事。家庭由四位虚构成年人组成。四类事务分别涉及家务期限、共享预约、带手续费的采购和出行到达时间。
 
+## 从私下追问到实际交付 · v0.6
+
+[亲手试一轮](results/arena-practice.html) · [双侧日程复盘](results/arena90/report.html) · [中文实验报告](docs/arena-results.zh-CN.md) · [复现协议](docs/arena.md) · [接入自己的助手](docs/arena-worker.md)
+
+双击 [index.html](index.html)，先试着给一家人分配三项任务。再切换一位成员的授权，检查是否还需要私下追问。练习可以重置，答案只在浏览器内处理。
+
+正式测试把 24 户的两条 90 天日程分到不同的 AI 会话。系统按日期查回通知，会话自己决定分工、追问和群消息。共完成 **824/828 项**可履约任务。要求两条日程都全程合规时，**15/24 户**通过。最后一轮 24 户都通过了，失分集中在之前的任务。
+
+有时两种安排都合理。事后按内部 ID 排序只认第一个合法答案，会把 1,013 个合规决定中的 200 个误判为错误。家庭 300 在第 25 天就有五种正确提交。以下命令在项目根目录运行，使用 Python 3.10 及以上版本的标准库。
+
+```sh
+python -m fcb.arena verify results/arena90
+python -m fcb.arena inspect results/arena90 --seed 300 --branch base --due 29 --out runs/choice.json
+python -m fcb.arena.alternatives results/arena90 --verify results/arena-alternatives.json
+```
+
+系统检索通知，无法由此检验独立长期记忆。八个 AI 会话共享宿主环境，缺少可独立验证的底层模型配置。三款本地模型在此处只复用下一节的许可判断。
+
 ## 从一句话到 90 天的日程 · v0.5
 
 [打开交互报告](results/relay90/report.html) · [中文研究结果](docs/relay-results.zh-CN.md) · [复现实验](docs/relay.md) · [24 题盲评演练](results/language-demo/A.html)
@@ -66,7 +84,7 @@ python -m unittest -q
 
 ## 研究边界
 
-本地研究版 `0.5.0-dev` 计划放在 `lamp-agent/FamilyCoordBench`。公开许可题属于开发材料。额外保留的一批合成候选题仅完成模型盲审，仍需独立的真人复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
+本地研究版 `0.6.0-dev` 计划放在 `lamp-agent/FamilyCoordBench`。公开许可题属于开发材料。额外保留的一批合成候选题仅完成模型盲审，仍需独立的真人复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
 
 [人工复判流程](docs/human-study.zh-CN.md) · [统计方法](docs/statistics.md) · [模型配置与复跑](docs/model-run.md) · [相关研究](docs/related-work.md) · [贡献指南](CONTRIBUTING.md) · [早期原型 v0.1](PILOT.zh-CN.md)
 
