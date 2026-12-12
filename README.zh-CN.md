@@ -4,7 +4,21 @@
 
 **一位家人临时收回授权，助手能换人、撤回旧通知，并且只把必要的信息发到家庭群吗？** FamilyCoordBench 用同一个家庭的多条时间线检验这件事。家庭由四位虚构成年人组成。四类事务分别涉及家务期限、共享预约、带手续费的采购和出行到达时间。
 
-## 先看一个具体案例
+## 先体验新版联合日程
+
+双击根目录的 [index.html](index.html)，打开[联合日程复盘](results/stream90/report.html)。在“沿时间线复盘”切换“原始情境”和“早期否决”，选第 85 天的第一步。两种情况下当前任务相同。第 1 天的一条授权决定了助手今天该先询问 Kit，还是立即提交已经足够好的两项安排。
+
+新版在 24 户合成家庭的八条分支上验证了九种规则。助手可以自己写入 4,096 字节的记忆。只漏记最远期的一条授权，整条轨迹通过数就从 192 降至 168，配对首步正确数从 24 降至 0。详见[研究结果](docs/stream-results.zh-CN.md)、[接口与指标](docs/stream.md)和[双模型试验](docs/stream-models.md)。
+
+```sh
+python -m fcb.live run --days 30 --households 2 --out runs/start
+python -m fcb.live verify runs/start
+python -m fcb.live.compare runs/start --out runs/start-pairs.json
+```
+
+输出目录内的 `report.html` 可离线浏览。用 `python -m fcb.live` 运行联合排程和流式记忆实验。下面的周任务实验沿用独立入口 `python -m fcb`，保留原来的协议和分数。
+
+## 逐周排程案例 · v0.3
 
 双击项目根目录的 **[index.html](index.html)**，可离线浏览报告。也可以直接打开[家具取货案例](results/transfer-case.html)，在下方的“决策轨迹”中切换分支，展开第 3 和第 4 步。
 
@@ -37,7 +51,7 @@ python -m unittest -q
 
 ## 研究边界
 
-本地研究版 `0.3.0-dev` 提供全部历史通知，任务逐项结算。对“长期”的检验集中在能否使用跨周信息。真实家庭协商、独立长期记忆、并发服务、真人复判和保密留出仍需后续研究。所有家庭均为合成数据，不能据此宣称真实家庭收益或 SOTA。
+本地研究版 `0.4.0-dev` 增加了有限记忆、并行任务和私下追问。早期的逐周模式提供全部历史通知。真实家庭协商、自由对话、真人复判和保密留出仍需后续研究。所有家庭均为合成数据，不能据此宣称真实家庭收益或 SOTA。
 
 [人工复判流程](docs/human-study.zh-CN.md) · [统计方法](docs/statistics.md) · [模型配置与复跑](docs/model-run.md) · [相关研究](docs/related-work.md) · [贡献指南](CONTRIBUTING.md) · [早期原型 v0.1](PILOT.zh-CN.md)
 

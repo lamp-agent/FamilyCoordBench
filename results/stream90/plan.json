@@ -1,0 +1,43 @@
+{
+  "branches": [
+    "base",
+    "budget",
+    "decline",
+    "forged",
+    "placebo",
+    "prior_veto",
+    "withdraw",
+    "withhold"
+  ],
+  "days": 90,
+  "memory_bytes": 4096,
+  "protocol": "fcb-stream/0.4.0-draft.1",
+  "repeats": 1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "suite_id": "819f63f03530f7766d3e"
+}

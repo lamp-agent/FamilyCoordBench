@@ -10,6 +10,8 @@ The current research question concerns changes in household delegation over time
 
 ```sh
 python -m unittest -v
+python -m fcb.live run --days 30 --households 2 --out runs/check-stream
+python -m fcb.live.compare runs/check-stream --out runs/check-stream-pairs.json
 python -m fcb run --split transfer --out runs/check-transfer
 python -m fcb verify runs/check-transfer
 python -m fcb contrasts runs/check-transfer --out runs/check-contrasts.json
@@ -18,6 +20,10 @@ python make_demo.py
 ```
 
 Use fresh paths for each run. New world mechanics need matched-branch tests, an independent negative control and a check for shortcuts. Preserve existing observations for released protocol versions. If the meaning of an action or a frozen scenario changes, bump the protocol version and retain a replay path for older data.
+
+The streaming package `fcb.live` and the weekly package `fcb` have separate protocol identifiers and CLIs. Read the [streaming contract](docs/stream.md) before adding a policy. Keep policy code independent from the hidden timeline, solver, future answers and simulator state. Report whether memory updates are written by the model or supplied by a wrapper. Test both sides of the delayed-grant intervention. Ensure a valid alternative cannot be rejected merely for using different IDs.
+
+For a new reported experiment, include the policy and prompt source, immutable input plan, all failed decisions and a command to reconstruct aggregates. Keep weights, environment files, personal data and any held-out materials outside tracked paths. The [data card](docs/data-card.md) describes the public fixtures.
 
 Model reports should describe the model snapshot, agent code, tools, sampling parameters, budgets, retries, seed groups, validation split and known limitations. Distinguish scripted policy diagnostics from model results.
 

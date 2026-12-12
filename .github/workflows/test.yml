@@ -18,6 +18,8 @@ jobs:
       - run: python -m unittest -v
       - run: python -m fcb run --split transfer --days 30 --households 2 --out runs/smoke
       - run: python -m fcb contrasts runs/smoke --out runs/smoke-pairs.json
+      - run: python -m fcb.live run --out runs/flow --households 2 --days 30
+      - run: python -m fcb.live verify runs/flow
       - run: python run.py --out runs/core
       - run: python run.py --extended --out runs/extended
       - if: matrix.python == '3.12'
@@ -33,3 +35,8 @@ jobs:
           done
           python -m fcb.audit --out runs/rank-audit.json
           diff -u results/rank-audit.json runs/rank-audit.json
+          python -m fcb verify results/menu30
+          python -m fcb.live.compare results/stream90 --out runs/paired-stream.json
+          diff -u results/stream90-comparisons.json runs/paired-stream.json
+          python -m fcb.live verify results/stream-qwen30
+          python -m fcb.live verify results/stream-smol30

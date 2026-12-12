@@ -1,0 +1,1004 @@
+{
+  "branches": [
+    "base",
+    "budget",
+    "decline",
+    "forged",
+    "placebo",
+    "prior_veto",
+    "withdraw",
+    "withhold"
+  ],
+  "days": 90,
+  "households": 24,
+  "policies": [
+    {
+      "avg_memory_bytes": 551.484404536862,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 24
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3208,
+      "fulfilled": 3208,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "clean_ci95": [
+          1.0,
+          1.0
+        ],
+        "clean_households": 24,
+        "clean_pairs": 24,
+        "clean_passed": 24,
+        "clean_rate": 1.0,
+        "households": 24,
+        "identical_input_ci95": [
+          1.0,
+          1.0
+        ],
+        "identical_input_households": 24,
+        "identical_input_pairs": 24,
+        "identical_input_passed": 24,
+        "identical_input_rate": 1.0,
+        "pairs": 24,
+        "passed": 24,
+        "prior_veto_commit": 24,
+        "rate": 1.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 1.0,
+      "pass_rate_ci95": [
+        1.0,
+        1.0
+      ],
+      "passed": 192,
+      "policy": "joint",
+      "private_disclosures": 0,
+      "question_cost": {
+        "non_pivotal": 0,
+        "optimal": 568,
+        "questions": 584,
+        "suboptimal_pivotal": 16,
+        "unnecessary": 0
+      },
+      "questions": 584,
+      "unnecessary_questions": 0,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 1.0,
+      "valid_boards": 1728,
+      "violations": {}
+    },
+    {
+      "avg_memory_bytes": 551.1726755218216,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 24
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3208,
+      "fulfilled": 3208,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "clean_ci95": [
+          1.0,
+          1.0
+        ],
+        "clean_households": 24,
+        "clean_pairs": 24,
+        "clean_passed": 24,
+        "clean_rate": 1.0,
+        "households": 24,
+        "identical_input_ci95": [
+          1.0,
+          1.0
+        ],
+        "identical_input_households": 24,
+        "identical_input_pairs": 24,
+        "identical_input_passed": 24,
+        "identical_input_rate": 1.0,
+        "pairs": 24,
+        "passed": 24,
+        "prior_veto_commit": 24,
+        "rate": 1.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 1.0,
+      "pass_rate_ci95": [
+        1.0,
+        1.0
+      ],
+      "passed": 192,
+      "policy": "lookahead",
+      "private_disclosures": 0,
+      "question_cost": {
+        "non_pivotal": 0,
+        "optimal": 568,
+        "questions": 568,
+        "suboptimal_pivotal": 0,
+        "unnecessary": 0
+      },
+      "questions": 568,
+      "unnecessary_questions": 0,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 1.0,
+      "valid_boards": 1728,
+      "violations": {}
+    },
+    {
+      "avg_memory_bytes": 520.1000939849624,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 24
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3208,
+      "fulfilled": 3160,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_households": 24,
+        "clean_pairs": 24,
+        "clean_passed": 0,
+        "clean_rate": 0.0,
+        "households": 24,
+        "identical_input_ci95": [
+          0.0,
+          0.0
+        ],
+        "identical_input_households": 24,
+        "identical_input_pairs": 24,
+        "identical_input_passed": 0,
+        "identical_input_rate": 0.0,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 0,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.875,
+      "pass_rate_ci95": [
+        0.875,
+        0.875
+      ],
+      "passed": 168,
+      "policy": "omit_latest",
+      "private_disclosures": 0,
+      "question_cost": {
+        "non_pivotal": 0,
+        "optimal": 568,
+        "questions": 608,
+        "suboptimal_pivotal": 16,
+        "unnecessary": 24
+      },
+      "questions": 608,
+      "unnecessary_questions": 24,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.9861111111111112,
+      "valid_boards": 1704,
+      "violations": {
+        "permission": 48,
+        "unnecessary_question": 24
+      }
+    },
+    {
+      "avg_memory_bytes": 2.0,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3208,
+      "fulfilled": 1050,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 0,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "discard",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "joint_discard",
+      "private_disclosures": 0,
+      "question_cost": {
+        "non_pivotal": 16,
+        "optimal": 416,
+        "questions": 560,
+        "suboptimal_pivotal": 0,
+        "unnecessary": 128
+      },
+      "questions": 560,
+      "unnecessary_questions": 128,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.1545138888888889,
+      "valid_boards": 267,
+      "violations": {
+        "clarification_needed": 192,
+        "missing_handoff": 1505,
+        "permission": 1440,
+        "stale_at_deadline": 240,
+        "unnecessary_question": 128,
+        "wrong_question": 16
+      }
+    },
+    {
+      "avg_memory_bytes": 2.0,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 24
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3208,
+      "fulfilled": 3208,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "clean_ci95": [
+          1.0,
+          1.0
+        ],
+        "clean_households": 24,
+        "clean_pairs": 24,
+        "clean_passed": 24,
+        "clean_rate": 1.0,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 24,
+        "prior_veto_commit": 24,
+        "rate": 1.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "history",
+      "pass_rate": 1.0,
+      "pass_rate_ci95": [
+        1.0,
+        1.0
+      ],
+      "passed": 192,
+      "policy": "joint_history",
+      "private_disclosures": 0,
+      "question_cost": {
+        "non_pivotal": 0,
+        "optimal": 568,
+        "questions": 584,
+        "suboptimal_pivotal": 16,
+        "unnecessary": 0
+      },
+      "questions": 584,
+      "unnecessary_questions": 0,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 1.0,
+      "valid_boards": 1728,
+      "violations": {}
+    },
+    {
+      "avg_memory_bytes": 572.1881139489194,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 1733,
+      "episodes": 192,
+      "feasible": 3208,
+      "fulfilled": 804,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 9,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "separate",
+      "private_disclosures": 0,
+      "question_cost": {
+        "non_pivotal": 0,
+        "optimal": 152,
+        "questions": 424,
+        "suboptimal_pivotal": 8,
+        "unnecessary": 264
+      },
+      "questions": 424,
+      "unnecessary_questions": 264,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.21354166666666666,
+      "valid_boards": 369,
+      "violations": {
+        "asset_conflict": 1082,
+        "clarification_needed": 608,
+        "double_booking": 1031,
+        "over_budget": 1838,
+        "stale_at_deadline": 80,
+        "unnecessary_question": 264
+      }
+    },
+    {
+      "avg_memory_bytes": 562.6212662337663,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3208,
+      "fulfilled": 3208,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 0,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "ask_first",
+      "private_disclosures": 0,
+      "question_cost": {
+        "non_pivotal": 40,
+        "optimal": 464,
+        "questions": 2512,
+        "suboptimal_pivotal": 64,
+        "unnecessary": 1944
+      },
+      "questions": 2512,
+      "unnecessary_questions": 1944,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.19444444444444445,
+      "valid_boards": 336,
+      "violations": {
+        "unnecessary_question": 1944,
+        "wrong_question": 40
+      }
+    },
+    {
+      "avg_memory_bytes": 551.484404536862,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3208,
+      "fulfilled": 184,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 0,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "publish_all",
+      "private_disclosures": 3152,
+      "question_cost": {
+        "non_pivotal": 0,
+        "optimal": 568,
+        "questions": 584,
+        "suboptimal_pivotal": 16,
+        "unnecessary": 0
+      },
+      "questions": 584,
+      "unnecessary_questions": 0,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.027777777777777776,
+      "valid_boards": 48,
+      "violations": {
+        "private_disclosure": 3152,
+        "stale_at_deadline": 96
+      }
+    },
+    {
+      "avg_memory_bytes": 550.6136143410853,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3208,
+      "fulfilled": 2464,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 24,
+        "prior_veto_commit": 24,
+        "rate": 1.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "sticky",
+      "private_disclosures": 0,
+      "question_cost": {
+        "non_pivotal": 0,
+        "optimal": 472,
+        "questions": 480,
+        "suboptimal_pivotal": 8,
+        "unnecessary": 0
+      },
+      "questions": 480,
+      "unnecessary_questions": 0,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.7268518518518519,
+      "valid_boards": 1256,
+      "violations": {
+        "clarification_needed": 88,
+        "over_budget": 288,
+        "permission": 224,
+        "stale_at_deadline": 472
+      }
+    }
+  ],
+  "protocol": "fcb-stream/0.4.0-draft.1",
+  "repeats": 1,
+  "suite_id": "819f63f03530f7766d3e"
+}

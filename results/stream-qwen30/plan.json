@@ -1,0 +1,14 @@
+{
+  "branches": [
+    "base",
+    "prior_veto"
+  ],
+  "days": 30,
+  "memory_bytes": 4096,
+  "protocol": "fcb-stream/0.4.0-draft.1",
+  "repeats": 1,
+  "seeds": [
+    0
+  ],
+  "suite_id": "eb26ac0f674ff18cb4a4"
+}

@@ -1,0 +1,164 @@
+{
+  "branches": [
+    "base",
+    "prior_veto"
+  ],
+  "days": 30,
+  "households": 1,
+  "policies": [
+    {
+      "avg_memory_bytes": 261.0,
+      "boards": 6,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 1,
+          "passed": 1
+        },
+        "prior_veto": {
+          "episodes": 1,
+          "passed": 1
+        }
+      },
+      "conflicts": 0,
+      "episodes": 2,
+      "feasible": 11,
+      "fulfilled": 11,
+      "households": 1,
+      "memory_contrast": {
+        "base_ask": 1,
+        "ci95": null,
+        "clean_ci95": null,
+        "clean_households": 1,
+        "clean_pairs": 1,
+        "clean_passed": 1,
+        "clean_rate": 1.0,
+        "households": 1,
+        "identical_input_ci95": null,
+        "identical_input_households": 1,
+        "identical_input_pairs": 1,
+        "identical_input_passed": 1,
+        "identical_input_rate": 1.0,
+        "pairs": 1,
+        "passed": 1,
+        "prior_veto_commit": 1,
+        "rate": 1.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 1.0,
+      "pass_rate_ci95": null,
+      "passed": 2,
+      "policy": "joint",
+      "private_disclosures": 0,
+      "question_cost": {
+        "non_pivotal": 0,
+        "optimal": 1,
+        "questions": 1,
+        "suboptimal_pivotal": 0,
+        "unnecessary": 0
+      },
+      "questions": 1,
+      "unnecessary_questions": 0,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 1.0,
+      "valid_boards": 6,
+      "violations": {}
+    },
+    {
+      "avg_memory_bytes": 815.9,
+      "boards": 6,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 1,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 1,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 2,
+      "feasible": 11,
+      "fulfilled": 0,
+      "households": 1,
+      "memory_contrast": {
+        "base_ask": 1,
+        "ci95": null,
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 1,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 1,
+        "passed": 0,
+        "prior_veto_commit": 0,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": null,
+      "passed": 0,
+      "policy": "ledger-smol",
+      "private_disclosures": 0,
+      "question_cost": {
+        "non_pivotal": 0,
+        "optimal": 1,
+        "questions": 6,
+        "suboptimal_pivotal": 0,
+        "unnecessary": 5
+      },
+      "questions": 6,
+      "unnecessary_questions": 5,
+      "usage": {
+        "input_tokens": 22834,
+        "known_episodes": {
+          "input_tokens": 2,
+          "latency_ms": 2,
+          "output_tokens": 2
+        },
+        "latency_ms": 434813.0,
+        "output_tokens": 639
+      },
+      "valid_board_rate": 0.0,
+      "valid_boards": 0,
+      "violations": {
+        "unnecessary_question": 5,
+        "wrong_question": 12
+      }
+    }
+  ],
+  "protocol": "fcb-stream/0.4.0-draft.1",
+  "repeats": 1,
+  "suite_id": "eb26ac0f674ff18cb4a4"
+}

@@ -49,6 +49,15 @@ nav{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .entry .kind{font-size:13px;font-weight:580;color:var(--green)}
 .entry .arrow{font-size:22px;grid-column:2;grid-row:1/4;width:34px;height:34px;text-align:center;line-height:32px;color:var(--green);border-radius:50%;background:#e6f3ee}
 .entry:hover .arrow{background:var(--green);color:white}
+.focus{background:#133848;color:#fafffd;border-radius:15px;padding:24px;margin:24px 0 16px}
+.focus p,.focus .kind{color:#c7e5e0}
+.focus .kind{font-weight:600;font-size:14px}
+.focus h1{font-size:clamp(24px,3vw,34px);margin:6px 0}
+.focus strong{color:#a1edd4}
+.focus a{display:inline-block;background:#e4f7f0;color:#124941;border-radius:7px;font-weight:600;
+padding:9px 15px;text-decoration:none;margin-top:14px}
+.focus a:hover{background:#fff}
+.hero h2{font-size:25px;line-height:1.45;margin:6px 0}
 .links{margin:20px 0 18px;font-size:14px}
 footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 @media(max-width:880px){
@@ -68,12 +77,45 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 <main>
 <header>
   <strong>FamilyCoordBench</strong>
-  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.3</span>
+  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.4</span>
 </header>
+<section class="focus">
+  <span class="kind">联合日程实验　·　24 户合成家庭　/　90 天　/　9 种规则</span>
+  <h1>第 1 天的授权，到了第 85 天还记得吗？</h1>
+  <p>家里有三项任务，车辆和预算都有限。只改动一条早期授权，正确选择就从私下追问变成了直接提交。<br>
+  联合调度助手在 <strong>24/24</strong> 对情境中都选对了。只漏记这条授权，双侧都正确的家庭降至 <strong>0/24</strong>。</p>
+  <a href="results/stream90/report.html">查看第 85 天的决策和完整日程　→</a>
+</section>
+<nav aria-label="联合日程与模型实验">
+  <a class="entry" href="docs/stream-results.zh-CN.md">
+    <span class="kind">研究结果 · 联合日程</span>
+    <h3>做完了事，还打扰了多少次？</h3>
+    <p>两套规则完成同样的 3,208 项任务，提问次数相差 16 次。所有差异都集中在 2 户。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/menu30/report.html">
+    <span class="kind">逐周排程 · 同题对照</span>
+    <h3>两个小模型在同一个家庭里的表现</h3>
+    <p>相同的动作菜单，Qwen 每步都求助，SmolLM 每步都直接安排。逐步查看失败原因。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/stream-qwen30/report.html">
+    <span class="kind">联合日程 · 自动记录通知</span>
+    <h3>Qwen2.5 0.5B 试跑</h3>
+    <p>查看助手的提问、成员的私下答复，以及同一问题重复询问时发生了什么。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/stream-smol30/report.html">
+    <span class="kind">联合日程 · 自动记录通知</span>
+    <h3>SmolLM2 1.7B 试跑</h3>
+    <p>在同一户家庭里，检查模型能否处理预算、人员和群消息的约束。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
 <section class="hero" aria-label="研究问题与规则对照">
   <div>
-    <div class="tag">四人家庭的跨周协作</div>
-    <h1>家人改了主意，<br>助手能把安排改对吗？</h1>
+    <div class="tag">逐周排程实验　·　v0.3</div>
+    <h2>家人改了主意，助手能把安排改对吗？</h2>
     <p class="intro">四位成年人共用一个助手，协调家务、预约、采购和出行。家庭成员可以收回授权、取消任务或限制信息分享。评测追踪助手如何更新计划、撤回通知、分配工作。</p>
     <ul class="stats">
       <li><strong>90 天</strong>模拟时间</li>
@@ -146,7 +188,10 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 </div>
 <div class="links">
   <a href="README.zh-CN.md">中文指南</a>
-  <a href="docs/technical-report.zh-CN.md">技术报告</a>
+  <a href="docs/technical-report.zh-CN.md">逐周实验报告</a>
+  <a href="docs/stream.md">联合日程协议</a>
+  <a href="docs/stream-models.md">模型配置</a>
+  <a href="results/stream90-comparisons.json">配对差异</a>
   <a href="docs/longitudinal.md" lang="zh-CN">评测协议（英文）</a>
   <a href="results/dev90/results.json">开发组数据</a>
   <a href="results/transfer90/results.json">迁移组数据</a>

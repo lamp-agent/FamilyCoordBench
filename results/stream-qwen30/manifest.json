@@ -1,0 +1,21 @@
+{
+  "policies": [
+    {
+      "mode": "stream",
+      "policy": "joint",
+      "source": "rule"
+    },
+    {
+      "mode": "stream",
+      "policy": "ledger-qwen",
+      "source": "one-shot-stdio"
+    }
+  ],
+  "sha256": {
+    "joint.jsonl.gz": "19bba4923ee70e16f9cbc3979e4d2dc527a60023bb012ec4fc69d67bb773e825",
+    "ledger-qwen.jsonl.gz": "26d93ef46a002feaf1a6592c10cfe317ec3fe965401b4eb2704e5ac0872cb8e8",
+    "plan.json": "fb9049682fe3acababee70459b7a5e07dc807b15a9dee88e0ec2b72fbb752562",
+    "report.html": "eaeec8dcd0955198e4e7a1c13bf9e45f0492faa6c66ff5e1ee427da9e515d47b",
+    "results.json": "6ae6fcd63ff85a0375f3ff0ea279b035d3a8983d812e033d4d6e6b5ee0dcd6c7"
+  }
+}

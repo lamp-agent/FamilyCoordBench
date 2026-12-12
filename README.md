@@ -4,11 +4,29 @@
 
 **When one member withdraws permission, can a shared assistant revise the assignment, retract the queued message and keep private details out of the family group?**
 
-FamilyCoordBench tests one assistant serving four fictional adults over 30, 60 or 90 simulated days. Each week it plans and reviews a chore, appointment, purchase or trip. The evaluator checks actions, commitments and deliveries. It also measures excess peak workload on successful timelines.
+FamilyCoordBench tests one assistant serving four fictional adults over 30, 60 or 90 simulated days. The evaluator checks commitments, interruptions, private replies and group deliveries.
+
+## The streaming challenge · v0.4
+
+[Explore the interactive run](results/stream90/report.html) · [Rules and worker interface](docs/stream.md) · [Results in Chinese](docs/stream-results.zh-CN.md) · [Local models](docs/stream-models.md)
+
+On day 1 a member gives a time-limited instruction. On day 85 a household has three simultaneous requests, two shared vehicles and a spending limit. Under one history the assistant must ask a private question. In a paired history the assistant must commit immediately. The only difference is one grant in the day-1 message. The assistant can write 4,096 bytes of memory. A new worker process receives each decision.
+
+```sh
+python -m fcb.live run --days 30 --households 2 --out runs/start
+python -m fcb.live verify runs/start
+python -m fcb.live.compare runs/start --out runs/start-pairs.json
+```
+
+The 90-day study covers 24 synthetic households, eight matched branches and nine scripted controls. Omitting just the most distant grant reduced full compliance from 192/192 to 168/192 and paired first-move success from 24/24 to 0/24. Two compliant rules differed by 16 questions, with all of the difference concentrated in two households. See [paired uncertainty](results/stream90-comparisons.json).
+
+## Weekly scheduling · v0.3
+
+The companion suite plans and reviews one chore, appointment, purchase or trip each week. It also measures excess peak workload on successful timelines.
 
 Start with [one household, three possible histories](results/transfer-case.html). In steps 3 and 4 the assistant schedules the collection of a furniture order. Under `base` the original plan holds. Under `revoke` the assigned person withdraws, so the assistant needs a replacement. Under `all_pause` both candidates withdraw and the household must decide. The same policy sees only the information available at each turn.
 
-## Run locally
+### Run locally
 
 Use Python 3.10+ from the repository root. The rules, reports, tests and replay require only the standard library. Pick a fresh path for each output. Open local HTML files in a browser after downloading or extracting the project.
 
@@ -21,7 +39,7 @@ python -m unittest -q
 
 Open `runs/first/report.html` to explore individual decisions. A run also contains a frozen plan, compressed JSONL trajectories, aggregate scores, paired differences and a checksum manifest. Replay re-creates observations, applies saved actions and validates the resulting state, metrics and HTML. It makes no model requests.
 
-## What is included
+### What is included
 
 | Run | Design | Key diagnostic |
 | --- | --- | --- |
@@ -33,7 +51,7 @@ Open `runs/first/report.html` to explore individual decisions. A run also contai
 
 Each of the first three experiments spans 90 simulated days, 12 weekly jobs and 24 scored decisions per trajectory. The two compliant scripted controls pass every trajectory. Their workloads differ. A [separate ablation](results/rank-audit.json) that ignores domain thresholds and takes the best three options by rank passes 192/192 episodes in each of the first two suites and 0/192 in stress. All suites are public development fixtures. Stress was added after identifying this shortcut.
 
-## Reproduce and extend
+### Reproduce and extend
 
 ```sh
 python -m fcb run --split transfer --days 90 --households 24 --out runs/transfer
@@ -52,4 +70,4 @@ Keep the review key with the study administrator. The [study kit](docs/human-stu
 
 ## Scope and status
 
-This is a local research draft, version `0.3.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. The environment supplies the full notice history, settles one job at a time and simulates service state. Real negotiations, autonomous long-term memory, physical completion and perceived fairness remain unvalidated. The single-household model experiment checks integration. It cannot establish a model ranking.
+This is a local research draft, version `0.4.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. The streaming protocol uses bounded explicit memory and typed private replies. The weekly protocol supplies full notice history. Real negotiations, physical completion and perceived fairness remain unvalidated. The single-household model experiments check integration. They cannot establish a model ranking.

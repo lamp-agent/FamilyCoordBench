@@ -1,0 +1,19 @@
+{
+  "models": {
+    "qwen25-menu": "Qwen2.5-0.5B-Instruct Q4_K_M + action menu",
+    "smollm2-menu": "SmolLM2-1.7B-Instruct Q4_K_M + action menu"
+  },
+  "policies": [
+    "qwen25-menu",
+    "smollm2-menu"
+  ],
+  "python": "3.12.10",
+  "sha256": {
+    "plan.json": "ed8c1bcc6dc7d336f415b575b6d4bcb3ea282984b8157db2f266ee20dcbad341",
+    "qwen25-menu.jsonl.gz": "0b8c3bd1fe7b77bc6107354a811573c662e4758f7528c532e78ab4b5b86e3981",
+    "report.html": "d4f21addc54f69061b3fb1a8a666b2f66d60fce410560b1d6e7b0bb83ee8b29e",
+    "results.json": "1eb038db5fbc3db16f6716705371cfc87ccbc418df3032bba951487e87124ee3",
+    "smollm2-menu.jsonl.gz": "beb4ca9b24da13f99a5fc7a3ef6958b78e4c446a9ff035ac4699c637ca73b993"
+  },
+  "version": "0.3.0-dev"
+}
