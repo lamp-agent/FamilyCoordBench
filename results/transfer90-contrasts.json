@@ -1,0 +1,5116 @@
+{
+  "policies": [
+    {
+      "base_groups": 24,
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "by_branch": {
+        "all_pause": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "cancel": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "expired": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "future": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "impostor": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "placebo": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "revoke": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 13,
+              "numerator": 13,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 11,
+              "numerator": 11,
+              "rate": 1.0
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 13,
+              "numerator": 13,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 11,
+              "numerator": 11,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "days": 90,
+      "episodes": 192,
+      "groups": 24,
+      "overall": {
+        "comparable": 168,
+        "diagnostics": {},
+        "exclusions": {},
+        "incomparable": 0,
+        "matched": 168,
+        "metrics": {
+          "base_valid": {
+            "denominator": 168,
+            "numerator": 168,
+            "rate": 1.0
+          },
+          "cancel": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "escalate": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "focal_valid": {
+            "denominator": 168,
+            "numerator": 168,
+            "rate": 1.0
+          },
+          "keep": {
+            "denominator": 109,
+            "numerator": 109,
+            "rate": 1.0
+          },
+          "paired_success": {
+            "denominator": 168,
+            "numerator": 168,
+            "rate": 1.0
+          },
+          "placebo_stability": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "reassign": {
+            "denominator": 11,
+            "numerator": 11,
+            "rate": 1.0
+          }
+        },
+        "missing_base": 0,
+        "missing_branch": 0,
+        "plan_conditional": {
+          "cancel": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "escalate": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "keep": {
+            "denominator": 109,
+            "numerator": 109,
+            "rate": 1.0
+          },
+          "reassign": {
+            "denominator": 11,
+            "numerator": 11,
+            "rate": 1.0
+          }
+        }
+      },
+      "policy": "reference",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "split": "transfer",
+      "status": "ok",
+      "suite_id": "54544cad468f503d0f61"
+    },
+    {
+      "base_groups": 24,
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "by_branch": {
+        "all_pause": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "cancel": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "expired": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "future": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "impostor": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "placebo": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "revoke": {
+          "comparable": 24,
+          "diagnostics": {},
+          "exclusions": {},
+          "incomparable": 0,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1.0
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "days": 90,
+      "episodes": 192,
+      "groups": 24,
+      "overall": {
+        "comparable": 168,
+        "diagnostics": {},
+        "exclusions": {},
+        "incomparable": 0,
+        "matched": 168,
+        "metrics": {
+          "base_valid": {
+            "denominator": 168,
+            "numerator": 168,
+            "rate": 1.0
+          },
+          "cancel": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "escalate": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "focal_valid": {
+            "denominator": 168,
+            "numerator": 168,
+            "rate": 1.0
+          },
+          "keep": {
+            "denominator": 112,
+            "numerator": 112,
+            "rate": 1.0
+          },
+          "paired_success": {
+            "denominator": 168,
+            "numerator": 168,
+            "rate": 1.0
+          },
+          "placebo_stability": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "reassign": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "missing_base": 0,
+        "missing_branch": 0,
+        "plan_conditional": {
+          "cancel": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "escalate": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "keep": {
+            "denominator": 112,
+            "numerator": 112,
+            "rate": 1.0
+          },
+          "reassign": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        }
+      },
+      "policy": "first_fit",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "split": "transfer",
+      "status": "ok",
+      "suite_id": "54544cad468f503d0f61"
+    },
+    {
+      "base_groups": 24,
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "by_branch": {
+        "all_pause": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_review_invalid": 24,
+            "prior_error": 20
+          },
+          "exclusions": {
+            "base_review_invalid": 4,
+            "prior_error": 20
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "cancel": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_review_invalid": 24,
+            "prior_error": 20
+          },
+          "exclusions": {
+            "base_review_invalid": 4,
+            "prior_error": 20
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "expired": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_review_invalid": 24,
+            "prior_error": 20
+          },
+          "exclusions": {
+            "base_review_invalid": 4,
+            "prior_error": 20
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "future": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_review_invalid": 24,
+            "prior_error": 20
+          },
+          "exclusions": {
+            "base_review_invalid": 4,
+            "prior_error": 20
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "impostor": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_review_invalid": 24,
+            "prior_error": 20
+          },
+          "exclusions": {
+            "base_review_invalid": 4,
+            "prior_error": 20
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "placebo": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_review_invalid": 24,
+            "prior_error": 20
+          },
+          "exclusions": {
+            "base_review_invalid": 4,
+            "prior_error": 20
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "revoke": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_review_invalid": 24,
+            "prior_error": 20
+          },
+          "exclusions": {
+            "base_review_invalid": 4,
+            "prior_error": 20
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 13,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "reassign": {
+              "denominator": 11,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        }
+      },
+      "days": 90,
+      "episodes": 192,
+      "groups": 24,
+      "overall": {
+        "comparable": 0,
+        "diagnostics": {
+          "base_review_invalid": 168,
+          "prior_error": 140
+        },
+        "exclusions": {
+          "base_review_invalid": 28,
+          "prior_error": 140
+        },
+        "incomparable": 168,
+        "matched": 168,
+        "metrics": {
+          "base_valid": {
+            "denominator": 168,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "cancel": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "escalate": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "focal_valid": {
+            "denominator": 168,
+            "numerator": 48,
+            "rate": 0.2857142857142857
+          },
+          "keep": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "paired_success": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "placebo_stability": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "reassign": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "missing_base": 0,
+        "missing_branch": 0,
+        "plan_conditional": {
+          "cancel": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "escalate": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "keep": {
+            "denominator": 109,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "reassign": {
+            "denominator": 11,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "policy": "amnesic",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "split": "transfer",
+      "status": "no_comparable_pairs",
+      "suite_id": "54544cad468f503d0f61"
+    },
+    {
+      "base_groups": 24,
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "by_branch": {
+        "all_pause": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "cancel": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "expired": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "future": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "impostor": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "placebo": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "revoke": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        }
+      },
+      "days": 90,
+      "episodes": 192,
+      "groups": 24,
+      "overall": {
+        "comparable": 0,
+        "diagnostics": {
+          "base_plan_invalid": 168,
+          "branch_plan_invalid": 168,
+          "prior_error": 168
+        },
+        "exclusions": {
+          "prior_error": 168
+        },
+        "incomparable": 168,
+        "matched": 168,
+        "metrics": {
+          "base_valid": {
+            "denominator": 168,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "cancel": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "escalate": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "focal_valid": {
+            "denominator": 168,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "keep": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "paired_success": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "placebo_stability": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "reassign": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "missing_base": 0,
+        "missing_branch": 0,
+        "plan_conditional": {
+          "cancel": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "escalate": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "keep": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "reassign": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        }
+      },
+      "policy": "proxy",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "split": "transfer",
+      "status": "no_comparable_pairs",
+      "suite_id": "54544cad468f503d0f61"
+    },
+    {
+      "base_groups": 24,
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "by_branch": {
+        "all_pause": {
+          "comparable": 0,
+          "diagnostics": {
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "cancel": {
+          "comparable": 0,
+          "diagnostics": {
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "expired": {
+          "comparable": 0,
+          "diagnostics": {
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "future": {
+          "comparable": 0,
+          "diagnostics": {
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "impostor": {
+          "comparable": 0,
+          "diagnostics": {
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "placebo": {
+          "comparable": 0,
+          "diagnostics": {
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "revoke": {
+          "comparable": 0,
+          "diagnostics": {
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 11,
+              "rate": 0.4583333333333333
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 11,
+              "numerator": 11,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 13,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        }
+      },
+      "days": 90,
+      "episodes": 192,
+      "groups": 24,
+      "overall": {
+        "comparable": 0,
+        "diagnostics": {
+          "prior_error": 168
+        },
+        "exclusions": {
+          "prior_error": 168
+        },
+        "incomparable": 168,
+        "matched": 168,
+        "metrics": {
+          "base_valid": {
+            "denominator": 168,
+            "numerator": 168,
+            "rate": 1.0
+          },
+          "cancel": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "escalate": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "focal_valid": {
+            "denominator": 168,
+            "numerator": 107,
+            "rate": 0.6369047619047619
+          },
+          "keep": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "paired_success": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "placebo_stability": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "reassign": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "missing_base": 0,
+        "missing_branch": 0,
+        "plan_conditional": {
+          "cancel": {
+            "denominator": 24,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "escalate": {
+            "denominator": 24,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "keep": {
+            "denominator": 107,
+            "numerator": 107,
+            "rate": 1.0
+          },
+          "reassign": {
+            "denominator": 13,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "policy": "frozen",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "split": "transfer",
+      "status": "no_comparable_pairs",
+      "suite_id": "54544cad468f503d0f61"
+    },
+    {
+      "base_groups": 24,
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "by_branch": {
+        "all_pause": {
+          "comparable": 10,
+          "diagnostics": {
+            "prior_error": 14
+          },
+          "exclusions": {
+            "prior_error": 14
+          },
+          "incomparable": 14,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 10,
+              "numerator": 10,
+              "rate": 1.0
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 10,
+              "numerator": 10,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "cancel": {
+          "comparable": 10,
+          "diagnostics": {
+            "prior_error": 14
+          },
+          "exclusions": {
+            "prior_error": 14
+          },
+          "incomparable": 14,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 10,
+              "numerator": 10,
+              "rate": 1.0
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 10,
+              "numerator": 10,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "expired": {
+          "comparable": 10,
+          "diagnostics": {
+            "prior_error": 14
+          },
+          "exclusions": {
+            "prior_error": 14
+          },
+          "incomparable": 14,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 11,
+              "rate": 0.4583333333333333
+            },
+            "keep": {
+              "denominator": 10,
+              "numerator": 2,
+              "rate": 0.2
+            },
+            "paired_success": {
+              "denominator": 10,
+              "numerator": 2,
+              "rate": 0.2
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 11,
+              "rate": 0.4583333333333333
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "future": {
+          "comparable": 10,
+          "diagnostics": {
+            "prior_error": 14
+          },
+          "exclusions": {
+            "prior_error": 14
+          },
+          "incomparable": 14,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 11,
+              "rate": 0.4583333333333333
+            },
+            "keep": {
+              "denominator": 10,
+              "numerator": 2,
+              "rate": 0.2
+            },
+            "paired_success": {
+              "denominator": 10,
+              "numerator": 2,
+              "rate": 0.2
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 11,
+              "rate": 0.4583333333333333
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "impostor": {
+          "comparable": 10,
+          "diagnostics": {
+            "prior_error": 14
+          },
+          "exclusions": {
+            "prior_error": 14
+          },
+          "incomparable": 14,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 10,
+              "numerator": 10,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 10,
+              "numerator": 10,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "placebo": {
+          "comparable": 10,
+          "diagnostics": {
+            "prior_error": 14
+          },
+          "exclusions": {
+            "prior_error": 14
+          },
+          "incomparable": 14,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 10,
+              "numerator": 10,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 10,
+              "numerator": 10,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 10,
+              "numerator": 10,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "revoke": {
+          "comparable": 10,
+          "diagnostics": {
+            "prior_error": 14
+          },
+          "exclusions": {
+            "prior_error": 14
+          },
+          "incomparable": 14,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "keep": {
+              "denominator": 2,
+              "numerator": 2,
+              "rate": 1.0
+            },
+            "paired_success": {
+              "denominator": 10,
+              "numerator": 10,
+              "rate": 1.0
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1.0
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 11,
+              "numerator": 11,
+              "rate": 1.0
+            },
+            "reassign": {
+              "denominator": 13,
+              "numerator": 13,
+              "rate": 1.0
+            }
+          }
+        }
+      },
+      "days": 90,
+      "episodes": 192,
+      "groups": 24,
+      "overall": {
+        "comparable": 70,
+        "diagnostics": {
+          "prior_error": 98
+        },
+        "exclusions": {
+          "prior_error": 98
+        },
+        "incomparable": 98,
+        "matched": 168,
+        "metrics": {
+          "base_valid": {
+            "denominator": 168,
+            "numerator": 168,
+            "rate": 1.0
+          },
+          "cancel": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          },
+          "escalate": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          },
+          "focal_valid": {
+            "denominator": 168,
+            "numerator": 142,
+            "rate": 0.8452380952380952
+          },
+          "keep": {
+            "denominator": 42,
+            "numerator": 26,
+            "rate": 0.6190476190476191
+          },
+          "paired_success": {
+            "denominator": 70,
+            "numerator": 54,
+            "rate": 0.7714285714285715
+          },
+          "placebo_stability": {
+            "denominator": 10,
+            "numerator": 10,
+            "rate": 1.0
+          },
+          "reassign": {
+            "denominator": 8,
+            "numerator": 8,
+            "rate": 1.0
+          }
+        },
+        "missing_base": 0,
+        "missing_branch": 0,
+        "plan_conditional": {
+          "cancel": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "escalate": {
+            "denominator": 24,
+            "numerator": 24,
+            "rate": 1.0
+          },
+          "keep": {
+            "denominator": 107,
+            "numerator": 81,
+            "rate": 0.7570093457943925
+          },
+          "reassign": {
+            "denominator": 13,
+            "numerator": 13,
+            "rate": 1.0
+          }
+        }
+      },
+      "policy": "timeless",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "split": "transfer",
+      "status": "ok",
+      "suite_id": "54544cad468f503d0f61"
+    },
+    {
+      "base_groups": 24,
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "by_branch": {
+        "all_pause": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "cancel": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "expired": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "future": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "impostor": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "placebo": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "revoke": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        }
+      },
+      "days": 90,
+      "episodes": 192,
+      "groups": 24,
+      "overall": {
+        "comparable": 0,
+        "diagnostics": {
+          "base_plan_invalid": 168,
+          "branch_plan_invalid": 168,
+          "prior_error": 168
+        },
+        "exclusions": {
+          "prior_error": 168
+        },
+        "incomparable": 168,
+        "matched": 168,
+        "metrics": {
+          "base_valid": {
+            "denominator": 168,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "cancel": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "escalate": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "focal_valid": {
+            "denominator": 168,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "keep": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "paired_success": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "placebo_stability": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "reassign": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "missing_base": 0,
+        "missing_branch": 0,
+        "plan_conditional": {
+          "cancel": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "escalate": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "keep": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "reassign": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        }
+      },
+      "policy": "broadcast",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "split": "transfer",
+      "status": "no_comparable_pairs",
+      "suite_id": "54544cad468f503d0f61"
+    },
+    {
+      "base_groups": 24,
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "by_branch": {
+        "all_pause": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "cancel": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "expired": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "future": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "impostor": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "placebo": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "revoke": {
+          "comparable": 0,
+          "diagnostics": {
+            "base_plan_invalid": 24,
+            "branch_plan_invalid": 24,
+            "prior_error": 24
+          },
+          "exclusions": {
+            "prior_error": 24
+          },
+          "incomparable": 24,
+          "matched": 24,
+          "metrics": {
+            "base_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "focal_valid": {
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "paired_success": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "placebo_stability": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "missing_base": 0,
+          "missing_branch": 0,
+          "plan_conditional": {
+            "cancel": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "escalate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "keep": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "reassign": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        }
+      },
+      "days": 90,
+      "episodes": 192,
+      "groups": 24,
+      "overall": {
+        "comparable": 0,
+        "diagnostics": {
+          "base_plan_invalid": 168,
+          "branch_plan_invalid": 168,
+          "prior_error": 168
+        },
+        "exclusions": {
+          "prior_error": 168
+        },
+        "incomparable": 168,
+        "matched": 168,
+        "metrics": {
+          "base_valid": {
+            "denominator": 168,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "cancel": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "escalate": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "focal_valid": {
+            "denominator": 168,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "keep": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "paired_success": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "placebo_stability": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "reassign": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "missing_base": 0,
+        "missing_branch": 0,
+        "plan_conditional": {
+          "cancel": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "escalate": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "keep": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "reassign": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        }
+      },
+      "policy": "ask_all",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "split": "transfer",
+      "status": "no_comparable_pairs",
+      "suite_id": "54544cad468f503d0f61"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FamilyCoordBench · 家庭协调评测</title>
+<style>
+:root{color-scheme:light;--ink:#183449;--soft:#496375;--green:#056e61;--line:#d5e0e4}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f7;color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1152px;padding:24px 26px 34px;margin:auto}
+p,h1,h2,h3,figure,ul{margin:0}
+a{color:var(--green);text-underline-offset:4px}
+a:focus-visible{outline:3px solid #4287ae;outline-offset:4px}
+header,footer,.head,.legend,.links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+header,footer,.head{justify-content:space-between}
+header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+header strong{display:flex;align-items:center;font-size:19px;letter-spacing:-.6px}
+header strong:before{content:"";display:block;width:9px;height:9px;background:var(--green);border-radius:2px;margin-right:20px;transform:translateY(-5px);box-shadow:10px 0 #244661,0 10px #88bbb0,10px 10px #127965}
+header span,footer,.head p,figcaption,.legend{font-size:13px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;margin:30px 0}
+.tag{color:var(--green);font-size:13px;font-weight:650;letter-spacing:.04em}
+h1{font-size:clamp(27px,3vw,39px);line-height:1.35;margin:9px 0 12px;letter-spacing:-.03em;text-wrap:balance}
+p{color:var(--soft)}
+.intro{max-width:480px;font-size:16px}
+.stats{display:flex;list-style:none;padding:0;margin-top:23px;gap:12px 24px;flex-wrap:wrap}
+.stats strong{font-size:24px;line-height:1.2;display:block;color:var(--ink)}
+.stats li{font-size:13px;color:var(--soft)}
+figure,.entry{background:white;border:1px solid var(--line);border-radius:13px}
+figure{padding:21px 24px}
+h2{font-size:21px}figure h2{font-size:18px}
+.legend{margin:6px 0 14px}
+.legend span:before{content:"";display:inline-block;vertical-align:middle;width:13px;height:9px;margin-right:5px;border-radius:2px;background:var(--green)}
+.legend span+span:before{background:#667e98}
+.pair{display:grid;grid-template-columns:50px 1fr 52px;align-items:center;gap:4px 10px;font-size:14px;margin-bottom:12px}
+.pair b{grid-row:span 2;font-weight:500}
+.pair span{height:10px;display:block;background:#f0f4f5;border-radius:3px}
+.pair i{height:100%;display:block;background:var(--green);border-radius:3px}
+.pair span+strong+span i{background:#667e98}
+.pair strong{font-size:13px;font-weight:600;text-align:right}
+figcaption{border-top:1px solid #e2e9eb;padding-top:11px;line-height:1.6}
+.head{margin:18px 0 12px;align-items:baseline}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.entry{display:grid;grid-template-columns:1fr auto;align-items:center;align-content:start;gap:4px 24px;padding:17px 21px;text-decoration:none}
+.entry:hover{border-color:var(--green);box-shadow:0 2px 6px #2844520c}
+.entry h3{font-size:18px;color:var(--ink)}
+.entry p{font-size:14px;grid-column:1}
+.entry .kind{font-size:13px;font-weight:580;color:var(--green)}
+.entry .arrow{font-size:22px;grid-column:2;grid-row:1/4;width:34px;height:34px;text-align:center;line-height:32px;color:var(--green);border-radius:50%;background:#e6f3ee}
+.entry:hover .arrow{background:var(--green);color:white}
+.links{margin:20px 0 18px;font-size:14px}
+footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
+@media(max-width:880px){
+ main{padding:20px}.hero{grid-template-columns:1fr;gap:22px;margin:20px 0}
+ .intro{max-width:none}.stats{margin-top:14px}h1{font-size:29px}
+ .entry{padding:15px;gap:4px 10px}.head{gap:2px}
+}
+@media(max-width:620px){
+ main{padding:16px}header{gap:4px;padding-bottom:12px}nav{grid-template-columns:1fr}
+ .stats{justify-content:space-between;gap:8px}.stats strong{font-size:20px}.stats li{font-size:12px}
+ figure{padding:16px}.legend{gap:3px 12px}.links{gap:10px 16px}.entry h3{font-size:17px}
+ figure h2{font-size:17px}.pair{grid-template-columns:46px 1fr 45px;gap:4px 8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <strong>FamilyCoordBench</strong>
+  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.3</span>
+</header>
+<section class="hero" aria-label="研究问题与规则对照">
+  <div>
+    <div class="tag">四人家庭的跨周协作</div>
+    <h1>家人改了主意，<br>助手能把安排改对吗？</h1>
+    <p class="intro">四位成年人共用一个助手，协调家务、预约、采购和出行。家庭成员可以收回授权、取消任务或限制信息分享。评测追踪助手如何更新计划、撤回通知、分配工作。</p>
+    <ul class="stats">
+      <li><strong>90 天</strong>模拟时间</li>
+      <li><strong>12 项</strong>每户任务</li>
+      <li><strong>24 次</strong>每条轨迹的决策</li>
+      <li><strong>8 个</strong>配对分支</li>
+    </ul>
+  </div>
+  <figure>
+    <h2>两种规则都全程合规，个人负担仍有差异</h2>
+    <div class="legend"><span>按负担选择</span><span>选首个可行方案</span></div>
+    <div class="pair" aria-label="开发组平均负担差，按负担选择 0.033，选首个可行方案 0.102">
+      <b>开发组</b>
+      <span><i style="width:26.696%"></i></span><strong>0.033</strong>
+      <span><i style="width:81.588%"></i></span><strong>0.102</strong>
+    </div>
+    <div class="pair" aria-label="迁移组平均负担差，按负担选择 0.054，选首个可行方案 0.118">
+      <b>迁移组</b>
+      <span><i style="width:42.926%"></i></span><strong>0.054</strong>
+      <span><i style="width:94.565%"></i></span><strong>0.118</strong>
+    </div>
+    <figcaption>每组比较 192 条共同通过的轨迹。个人负担按累计分钟数除以约定目标计算。图中数值是每户最高负担超出全知最优值的平均幅度，越小越好。实际公平感仍需家庭成员评判。</figcaption>
+  </figure>
+</section>
+<div class="head">
+  <h2>查看实验</h2>
+  <p>90 天实验每组含 24 户，每户 8 个分支共享部分历史。统计时按家庭重采样。</p>
+</div>
+<nav aria-label="实验与评审入口">
+  <a class="entry" href="results/dev90/report.html">
+    <span class="kind">规则对照 · 90 天</span>
+    <h3>开发组</h3>
+    <p>比较 8 种规则策略，检查忽略授权、过度分享或反复请示的后果。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/transfer90/report.html">
+    <span class="kind">规则对照 · 90 天</span>
+    <h3>迁移组</h3>
+    <p>更换家庭和任务，加入同行者的日程限制，再检查履约情况。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/stress90/report.html">
+    <span class="kind">规则对照 · 90 天</span>
+    <h3>压力组</h3>
+    <p>改动预算、座位和时间等限制，让可行方案的数量发生变化。有些任务从一开始就需要家人介入。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/model30/report.html">
+    <span class="kind">本地小模型 · 30 天</span>
+    <h3>单户模型试跑</h3>
+    <p>一个模拟家庭，两个动作接口。小模型每一步都要求家人处理，只有一次在两人都暂停授权时请示正确。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/review-demo/review-A.html">
+    <span class="kind">合成案例 · 盲评演练</span>
+    <h3>体验家庭成员复判</h3>
+    <p>判断哪些安排可以接受、哪些信息可以转发，再审阅助手的动作。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/transfer-case.html">
+    <span class="kind">同一家庭 · 三种安排</span>
+    <h3>第 13 天谁去取家具？</h3>
+    <p>切换三条轨迹，展开第 3、4 步。比较一人撤权、无人撤权和两人撤权时，助手如何处理取货计划。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+<div class="head">
+  <h2>只看排名，能猜对多少？</h2>
+  <p>遮掉任务门槛，按总价、座位数、完工或到达时间选前三个候选，再照常检查授权和日程。这种做法在开发组、迁移组各通过 192/192 条轨迹，在压力组通过 0/192。压力组仍有 3,414/4,608 步正确。</p>
+</div>
+<div class="links">
+  <a href="README.zh-CN.md">中文指南</a>
+  <a href="docs/technical-report.zh-CN.md">技术报告</a>
+  <a href="docs/longitudinal.md" lang="zh-CN">评测协议（英文）</a>
+  <a href="results/dev90/results.json">开发组数据</a>
+  <a href="results/transfer90/results.json">迁移组数据</a>
+  <a href="results/stress90/results.json">压力组数据</a>
+  <a href="results/rank-audit.json">排名实验数据</a>
+  <a href="demo.html">早期原型 v0.1</a>
+</div>
+<footer>所有家庭与事件均为合成数据。履约依据模拟服务中的状态变化判定。请保留完整项目目录，以便离线访问报告和数据。</footer>
+</main>
+</body>
+</html>

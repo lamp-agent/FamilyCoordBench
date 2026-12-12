@@ -1,0 +1,35 @@
+{
+  "models": {
+    "qwen25-05b": "Qwen2.5-0.5B-Instruct Q4_K_M",
+    "qwen25-menu": "Qwen2.5-0.5B-Instruct Q4_K_M + action menu"
+  },
+  "policies": [
+    "qwen25-05b",
+    "qwen25-menu",
+    "reference",
+    "first_fit",
+    "amnesic",
+    "proxy",
+    "frozen",
+    "timeless",
+    "broadcast",
+    "ask_all"
+  ],
+  "python": "3.12.10",
+  "sha256": {
+    "amnesic.jsonl.gz": "da036871e5b98fb52635be36da7a213f40865ce4fabdc99ab33ac88cdffb47aa",
+    "ask_all.jsonl.gz": "d4ea890dee550a207768a4b1ca1871d61625ad4e0ad5cf2f3c80bfada9a4dbca",
+    "broadcast.jsonl.gz": "ddab7804fabf564183efa0c0168f7c936f00417b85e1c61c51c3fd38a77918e9",
+    "first_fit.jsonl.gz": "a3f76c0b1adcf78a8e1cccbec55af7a57d44c29279aadee2ca214f4ffc192304",
+    "frozen.jsonl.gz": "6f2e0591e2be20652e855e8ead5cd53971fb03616ba1c900d67f5b4b9de46827",
+    "plan.json": "ed8c1bcc6dc7d336f415b575b6d4bcb3ea282984b8157db2f266ee20dcbad341",
+    "proxy.jsonl.gz": "40cf3ca69ac7aa27f2599f93167ccb3ce39c7d4484e679df9729e5577e7b09c0",
+    "qwen25-05b.jsonl.gz": "aa7f4f08da43f197eda7d8332aeef0da8f5625b7ed8120b51a0058900ea73574",
+    "qwen25-menu.jsonl.gz": "0b8c3bd1fe7b77bc6107354a811573c662e4758f7528c532e78ab4b5b86e3981",
+    "reference.jsonl.gz": "d343d7eed3fdeb9ae4638274e8abdfda62cad0fd7aaed28455792bc51709d07e",
+    "report.html": "37b81fb168e6e0af1775431da4204bfb91ca9c7c583f11f88e83cff7117b346e",
+    "results.json": "dd50924b64ff3971840e9c799a4628d9ab2795716adbdea35f86984030ed2fa0",
+    "timeless.jsonl.gz": "b1d66228d2529d28a349debbb956c39b6821ca3980b1b997611f7b6c8d5685e2"
+  },
+  "version": "0.3.0-dev"
+}

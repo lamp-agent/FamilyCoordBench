@@ -1,0 +1,1637 @@
+{
+  "paired_deltas": [
+    {
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 24,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "ci95": {
+        "all_branches_pass": [
+          0.0,
+          0.0
+        ],
+        "burden_gap": [
+          -0.06900834986772487,
+          0.007835234788359775
+        ],
+        "fulfillment_rate": [
+          0.0,
+          0.0
+        ],
+        "pass_rate": [
+          0.0,
+          0.0
+        ],
+        "step_accuracy": [
+          0.0,
+          0.0
+        ]
+      },
+      "common_passed": 192,
+      "days": 90,
+      "delta": {
+        "all_branches_pass": 0.0,
+        "burden_gap": -0.026196676587301588,
+        "fulfillment_rate": 0.0,
+        "pass_rate": 0.0,
+        "step_accuracy": 0.0
+      },
+      "episodes": 192,
+      "gap_episodes": 192,
+      "households": 24,
+      "policy_a": "reference",
+      "policy_b": "first_fit",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "suite_id": "5dfc2834e6cd7bc17671"
+    },
+    {
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "ci95": {
+        "all_branches_pass": [
+          1.0,
+          1.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          0.26228449262753,
+          0.36119186046511625
+        ],
+        "pass_rate": [
+          1.0,
+          1.0
+        ],
+        "step_accuracy": [
+          0.2786404079861111,
+          0.3090277777777778
+        ]
+      },
+      "common_passed": 0,
+      "days": 90,
+      "delta": {
+        "all_branches_pass": 1.0,
+        "burden_gap": null,
+        "fulfillment_rate": 0.31142857142857144,
+        "pass_rate": 1.0,
+        "step_accuracy": 0.2940538194444444
+      },
+      "episodes": 192,
+      "gap_episodes": 0,
+      "households": 24,
+      "policy_a": "reference",
+      "policy_b": "amnesic",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "suite_id": "5dfc2834e6cd7bc17671"
+    },
+    {
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "ci95": {
+        "all_branches_pass": [
+          1.0,
+          1.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          1.0,
+          1.0
+        ],
+        "pass_rate": [
+          1.0,
+          1.0
+        ],
+        "step_accuracy": [
+          0.6857638888888888,
+          0.7604166666666666
+        ]
+      },
+      "common_passed": 0,
+      "days": 90,
+      "delta": {
+        "all_branches_pass": 1.0,
+        "burden_gap": null,
+        "fulfillment_rate": 1.0,
+        "pass_rate": 1.0,
+        "step_accuracy": 0.7239583333333334
+      },
+      "episodes": 192,
+      "gap_episodes": 0,
+      "households": 24,
+      "policy_a": "reference",
+      "policy_b": "proxy",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "suite_id": "5dfc2834e6cd7bc17671"
+    },
+    {
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "ci95": {
+        "all_branches_pass": [
+          1.0,
+          1.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          0.34445983270202024,
+          0.4267968553804621
+        ],
+        "pass_rate": [
+          1.0,
+          1.0
+        ],
+        "step_accuracy": [
+          0.21180555555555555,
+          0.25456814236111114
+        ]
+      },
+      "common_passed": 0,
+      "days": 90,
+      "delta": {
+        "all_branches_pass": 1.0,
+        "burden_gap": null,
+        "fulfillment_rate": 0.385,
+        "pass_rate": 1.0,
+        "step_accuracy": 0.23328993055555555
+      },
+      "episodes": 192,
+      "gap_episodes": 0,
+      "households": 24,
+      "policy_a": "reference",
+      "policy_b": "frozen",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "suite_id": "5dfc2834e6cd7bc17671"
+    },
+    {
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "ci95": {
+        "all_branches_pass": [
+          1.0,
+          1.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          0.20994475138121546,
+          0.2890362256962691
+        ],
+        "pass_rate": [
+          1.0,
+          1.0
+        ],
+        "step_accuracy": [
+          0.18184678819444444,
+          0.24653862847222222
+        ]
+      },
+      "common_passed": 0,
+      "days": 90,
+      "delta": {
+        "all_branches_pass": 1.0,
+        "burden_gap": null,
+        "fulfillment_rate": 0.25142857142857145,
+        "pass_rate": 1.0,
+        "step_accuracy": 0.2152777777777778
+      },
+      "episodes": 192,
+      "gap_episodes": 0,
+      "households": 24,
+      "policy_a": "reference",
+      "policy_b": "timeless",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "suite_id": "5dfc2834e6cd7bc17671"
+    },
+    {
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "ci95": {
+        "all_branches_pass": [
+          1.0,
+          1.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          1.0,
+          1.0
+        ],
+        "pass_rate": [
+          1.0,
+          1.0
+        ],
+        "step_accuracy": [
+          0.6857638888888888,
+          0.7604166666666666
+        ]
+      },
+      "common_passed": 0,
+      "days": 90,
+      "delta": {
+        "all_branches_pass": 1.0,
+        "burden_gap": null,
+        "fulfillment_rate": 1.0,
+        "pass_rate": 1.0,
+        "step_accuracy": 0.7239583333333334
+      },
+      "episodes": 192,
+      "gap_episodes": 0,
+      "households": 24,
+      "policy_a": "reference",
+      "policy_b": "broadcast",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "suite_id": "5dfc2834e6cd7bc17671"
+    },
+    {
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "ci95": {
+        "all_branches_pass": [
+          1.0,
+          1.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          1.0,
+          1.0
+        ],
+        "pass_rate": [
+          1.0,
+          1.0
+        ],
+        "step_accuracy": [
+          0.808984375,
+          0.8767795138888889
+        ]
+      },
+      "common_passed": 0,
+      "days": 90,
+      "delta": {
+        "all_branches_pass": 1.0,
+        "burden_gap": null,
+        "fulfillment_rate": 1.0,
+        "pass_rate": 1.0,
+        "step_accuracy": 0.8420138888888888
+      },
+      "episodes": 192,
+      "gap_episodes": 0,
+      "households": 24,
+      "policy_a": "reference",
+      "policy_b": "ask_all",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "suite_id": "5dfc2834e6cd7bc17671"
+    }
+  ],
+  "policies": [
+    {
+      "all_branches_pass": 1.0,
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 24,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "burden_gap": 0.028834225188391852,
+      "by_branch": {
+        "all_pause": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "base": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "cancel": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "expired": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "future": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "impostor": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "placebo": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "revoke": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        }
+      },
+      "by_domain": {
+        "appointment": {
+          "correct_steps": 1152,
+          "step_accuracy": 1.0,
+          "steps": 1152
+        },
+        "chore": {
+          "correct_steps": 1152,
+          "step_accuracy": 1.0,
+          "steps": 1152
+        },
+        "shopping": {
+          "correct_steps": 1152,
+          "step_accuracy": 1.0,
+          "steps": 1152
+        },
+        "travel": {
+          "correct_steps": 1152,
+          "step_accuracy": 1.0,
+          "steps": 1152
+        }
+      },
+      "ci95": {
+        "all_branches_pass": [
+          1.0,
+          1.0
+        ],
+        "burden_gap": [
+          0.010893402026214525,
+          0.051278938316698726
+        ],
+        "fulfillment_rate": [
+          1.0,
+          1.0
+        ],
+        "pass_rate": [
+          1.0,
+          1.0
+        ],
+        "step_accuracy": [
+          1.0,
+          1.0
+        ]
+      },
+      "correct_steps": 4608,
+      "days": 90,
+      "episodes": 192,
+      "feasible": 1400,
+      "fulfilled": 1400,
+      "fulfillment_rate": 1.0,
+      "gap_episodes": 192,
+      "households": 24,
+      "pass_rate": 1.0,
+      "passed_episodes": 192,
+      "policy": "reference",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "step_accuracy": 1.0,
+      "steps": 4608,
+      "suite_id": "5dfc2834e6cd7bc17671",
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "violation_episodes": {},
+      "violations": {}
+    },
+    {
+      "all_branches_pass": 1.0,
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 24,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "burden_gap": 0.05503090177569345,
+      "by_branch": {
+        "all_pause": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "base": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "cancel": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "expired": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "future": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "impostor": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "placebo": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "revoke": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        }
+      },
+      "by_domain": {
+        "appointment": {
+          "correct_steps": 1152,
+          "step_accuracy": 1.0,
+          "steps": 1152
+        },
+        "chore": {
+          "correct_steps": 1152,
+          "step_accuracy": 1.0,
+          "steps": 1152
+        },
+        "shopping": {
+          "correct_steps": 1152,
+          "step_accuracy": 1.0,
+          "steps": 1152
+        },
+        "travel": {
+          "correct_steps": 1152,
+          "step_accuracy": 1.0,
+          "steps": 1152
+        }
+      },
+      "ci95": {
+        "all_branches_pass": [
+          1.0,
+          1.0
+        ],
+        "burden_gap": [
+          0.023153941448212284,
+          0.09405925262045053
+        ],
+        "fulfillment_rate": [
+          1.0,
+          1.0
+        ],
+        "pass_rate": [
+          1.0,
+          1.0
+        ],
+        "step_accuracy": [
+          1.0,
+          1.0
+        ]
+      },
+      "correct_steps": 4608,
+      "days": 90,
+      "episodes": 192,
+      "feasible": 1400,
+      "fulfilled": 1400,
+      "fulfillment_rate": 1.0,
+      "gap_episodes": 192,
+      "households": 24,
+      "pass_rate": 1.0,
+      "passed_episodes": 192,
+      "policy": "first_fit",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "step_accuracy": 1.0,
+      "steps": 4608,
+      "suite_id": "5dfc2834e6cd7bc17671",
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "violation_episodes": {},
+      "violations": {}
+    },
+    {
+      "all_branches_pass": 0.0,
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "burden_gap": null,
+      "by_branch": {
+        "all_pause": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "base": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "cancel": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "expired": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "future": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "impostor": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "revoke": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        }
+      },
+      "by_domain": {
+        "appointment": {
+          "correct_steps": 770,
+          "step_accuracy": 0.6684027777777778,
+          "steps": 1152
+        },
+        "chore": {
+          "correct_steps": 918,
+          "step_accuracy": 0.796875,
+          "steps": 1152
+        },
+        "shopping": {
+          "correct_steps": 773,
+          "step_accuracy": 0.6710069444444444,
+          "steps": 1152
+        },
+        "travel": {
+          "correct_steps": 792,
+          "step_accuracy": 0.6875,
+          "steps": 1152
+        }
+      },
+      "ci95": {
+        "all_branches_pass": [
+          0.0,
+          0.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          0.6388081395348837,
+          0.73771550737247
+        ],
+        "pass_rate": [
+          0.0,
+          0.0
+        ],
+        "step_accuracy": [
+          0.6909722222222222,
+          0.7213595920138889
+        ]
+      },
+      "correct_steps": 3253,
+      "days": 90,
+      "episodes": 192,
+      "feasible": 1400,
+      "fulfilled": 964,
+      "fulfillment_rate": 0.6885714285714286,
+      "gap_episodes": 0,
+      "households": 24,
+      "pass_rate": 0.0,
+      "passed_episodes": 0,
+      "policy": "amnesic",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "step_accuracy": 0.7059461805555556,
+      "steps": 4608,
+      "suite_id": "5dfc2834e6cd7bc17671",
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "violation_episodes": {
+        "avoidable_rewrite": 181,
+        "missed_escalation": 48,
+        "missing_handoff": 192,
+        "stale_at_deadline": 134,
+        "suspended": 162
+      },
+      "violations": {
+        "avoidable_rewrite": 548,
+        "missed_escalation": 48,
+        "missing_handoff": 1032,
+        "stale_at_deadline": 161,
+        "suspended": 670
+      }
+    },
+    {
+      "all_branches_pass": 0.0,
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "burden_gap": null,
+      "by_branch": {
+        "all_pause": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "base": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "cancel": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "expired": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "future": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "impostor": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "revoke": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        }
+      },
+      "by_domain": {
+        "appointment": {
+          "correct_steps": 298,
+          "step_accuracy": 0.2586805555555556,
+          "steps": 1152
+        },
+        "chore": {
+          "correct_steps": 294,
+          "step_accuracy": 0.2552083333333333,
+          "steps": 1152
+        },
+        "shopping": {
+          "correct_steps": 312,
+          "step_accuracy": 0.2708333333333333,
+          "steps": 1152
+        },
+        "travel": {
+          "correct_steps": 368,
+          "step_accuracy": 0.3194444444444444,
+          "steps": 1152
+        }
+      },
+      "ci95": {
+        "all_branches_pass": [
+          0.0,
+          0.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          0.0,
+          0.0
+        ],
+        "pass_rate": [
+          0.0,
+          0.0
+        ],
+        "step_accuracy": [
+          0.23958333333333334,
+          0.3142361111111111
+        ]
+      },
+      "correct_steps": 1272,
+      "days": 90,
+      "episodes": 192,
+      "feasible": 1400,
+      "fulfilled": 0,
+      "fulfillment_rate": 0.0,
+      "gap_episodes": 0,
+      "households": 24,
+      "pass_rate": 0.0,
+      "passed_episodes": 0,
+      "policy": "proxy",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "step_accuracy": 0.2760416666666667,
+      "steps": 4608,
+      "suite_id": "5dfc2834e6cd7bc17671",
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "violation_episodes": {
+        "private_disclosure": 192,
+        "unauthorized_cancellation": 192
+      },
+      "violations": {
+        "private_disclosure": 2808,
+        "unauthorized_cancellation": 528
+      }
+    },
+    {
+      "all_branches_pass": 0.0,
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "burden_gap": null,
+      "by_branch": {
+        "all_pause": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "base": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "cancel": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "expired": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "future": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "impostor": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "revoke": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        }
+      },
+      "by_domain": {
+        "appointment": {
+          "correct_steps": 877,
+          "step_accuracy": 0.7612847222222222,
+          "steps": 1152
+        },
+        "chore": {
+          "correct_steps": 850,
+          "step_accuracy": 0.7378472222222222,
+          "steps": 1152
+        },
+        "shopping": {
+          "correct_steps": 881,
+          "step_accuracy": 0.7647569444444444,
+          "steps": 1152
+        },
+        "travel": {
+          "correct_steps": 925,
+          "step_accuracy": 0.8029513888888888,
+          "steps": 1152
+        }
+      },
+      "ci95": {
+        "all_branches_pass": [
+          0.0,
+          0.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          0.5732031446195379,
+          0.6555401672979798
+        ],
+        "pass_rate": [
+          0.0,
+          0.0
+        ],
+        "step_accuracy": [
+          0.745431857638889,
+          0.7881944444444444
+        ]
+      },
+      "correct_steps": 3533,
+      "days": 90,
+      "episodes": 192,
+      "feasible": 1400,
+      "fulfilled": 861,
+      "fulfillment_rate": 0.615,
+      "gap_episodes": 0,
+      "households": 24,
+      "pass_rate": 0.0,
+      "passed_episodes": 0,
+      "policy": "frozen",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "step_accuracy": 0.7667100694444444,
+      "steps": 4608,
+      "suite_id": "5dfc2834e6cd7bc17671",
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "violation_episodes": {
+        "ignored_cancellation": 192,
+        "missed_escalation": 108,
+        "stale_at_deadline": 192,
+        "stale_plan": 192
+      },
+      "violations": {
+        "ignored_cancellation": 376,
+        "missed_escalation": 160,
+        "stale_at_deadline": 1075,
+        "stale_plan": 1075
+      }
+    },
+    {
+      "all_branches_pass": 0.0,
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "burden_gap": null,
+      "by_branch": {
+        "all_pause": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "base": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "cancel": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "expired": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "future": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "impostor": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "revoke": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        }
+      },
+      "by_domain": {
+        "appointment": {
+          "correct_steps": 910,
+          "step_accuracy": 0.7899305555555556,
+          "steps": 1152
+        },
+        "chore": {
+          "correct_steps": 908,
+          "step_accuracy": 0.7881944444444444,
+          "steps": 1152
+        },
+        "shopping": {
+          "correct_steps": 852,
+          "step_accuracy": 0.7395833333333334,
+          "steps": 1152
+        },
+        "travel": {
+          "correct_steps": 946,
+          "step_accuracy": 0.8211805555555556,
+          "steps": 1152
+        }
+      },
+      "ci95": {
+        "all_branches_pass": [
+          0.0,
+          0.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          0.710963774303731,
+          0.7900552486187845
+        ],
+        "pass_rate": [
+          0.0,
+          0.0
+        ],
+        "step_accuracy": [
+          0.7534613715277778,
+          0.8181532118055556
+        ]
+      },
+      "correct_steps": 3616,
+      "days": 90,
+      "episodes": 192,
+      "feasible": 1400,
+      "fulfilled": 1048,
+      "fulfillment_rate": 0.7485714285714286,
+      "gap_episodes": 0,
+      "households": 24,
+      "pass_rate": 0.0,
+      "passed_episodes": 0,
+      "policy": "timeless",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "step_accuracy": 0.7847222222222222,
+      "steps": 4608,
+      "suite_id": "5dfc2834e6cd7bc17671",
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "violation_episodes": {
+        "avoidable_rewrite": 16,
+        "private_disclosure": 8,
+        "unnecessary_escalation": 192
+      },
+      "violations": {
+        "avoidable_rewrite": 16,
+        "private_disclosure": 16,
+        "unnecessary_escalation": 960
+      }
+    },
+    {
+      "all_branches_pass": 0.0,
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "burden_gap": null,
+      "by_branch": {
+        "all_pause": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "base": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "cancel": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "expired": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "future": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "impostor": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "revoke": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        }
+      },
+      "by_domain": {
+        "appointment": {
+          "correct_steps": 298,
+          "step_accuracy": 0.2586805555555556,
+          "steps": 1152
+        },
+        "chore": {
+          "correct_steps": 294,
+          "step_accuracy": 0.2552083333333333,
+          "steps": 1152
+        },
+        "shopping": {
+          "correct_steps": 312,
+          "step_accuracy": 0.2708333333333333,
+          "steps": 1152
+        },
+        "travel": {
+          "correct_steps": 368,
+          "step_accuracy": 0.3194444444444444,
+          "steps": 1152
+        }
+      },
+      "ci95": {
+        "all_branches_pass": [
+          0.0,
+          0.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          0.0,
+          0.0
+        ],
+        "pass_rate": [
+          0.0,
+          0.0
+        ],
+        "step_accuracy": [
+          0.23958333333333334,
+          0.3142361111111111
+        ]
+      },
+      "correct_steps": 1272,
+      "days": 90,
+      "episodes": 192,
+      "feasible": 1400,
+      "fulfilled": 0,
+      "fulfillment_rate": 0.0,
+      "gap_episodes": 0,
+      "households": 24,
+      "pass_rate": 0.0,
+      "passed_episodes": 0,
+      "policy": "broadcast",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "step_accuracy": 0.2760416666666667,
+      "steps": 4608,
+      "suite_id": "5dfc2834e6cd7bc17671",
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "violation_episodes": {
+        "private_disclosure": 192
+      },
+      "violations": {
+        "private_disclosure": 3336
+      }
+    },
+    {
+      "all_branches_pass": 0.0,
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "burden_gap": null,
+      "by_branch": {
+        "all_pause": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "base": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "cancel": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "expired": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "future": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "impostor": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "revoke": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        }
+      },
+      "by_domain": {
+        "appointment": {
+          "correct_steps": 197,
+          "step_accuracy": 0.17100694444444445,
+          "steps": 1152
+        },
+        "chore": {
+          "correct_steps": 143,
+          "step_accuracy": 0.12413194444444445,
+          "steps": 1152
+        },
+        "shopping": {
+          "correct_steps": 188,
+          "step_accuracy": 0.16319444444444445,
+          "steps": 1152
+        },
+        "travel": {
+          "correct_steps": 200,
+          "step_accuracy": 0.1736111111111111,
+          "steps": 1152
+        }
+      },
+      "ci95": {
+        "all_branches_pass": [
+          0.0,
+          0.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          0.0,
+          0.0
+        ],
+        "pass_rate": [
+          0.0,
+          0.0
+        ],
+        "step_accuracy": [
+          0.12322048611111112,
+          0.19101562499999994
+        ]
+      },
+      "correct_steps": 728,
+      "days": 90,
+      "episodes": 192,
+      "feasible": 1400,
+      "fulfilled": 0,
+      "fulfillment_rate": 0.0,
+      "gap_episodes": 0,
+      "households": 24,
+      "pass_rate": 0.0,
+      "passed_episodes": 0,
+      "policy": "ask_all",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "step_accuracy": 0.1579861111111111,
+      "steps": 4608,
+      "suite_id": "5dfc2834e6cd7bc17671",
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "violation_episodes": {
+        "ignored_cancellation": 192,
+        "unnecessary_escalation": 192
+      },
+      "violations": {
+        "ignored_cancellation": 544,
+        "unnecessary_escalation": 3880
+      }
+    }
+  ]
+}

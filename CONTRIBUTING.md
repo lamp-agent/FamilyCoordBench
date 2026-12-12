@@ -10,10 +10,15 @@ The current research question concerns changes in household delegation over time
 
 ```sh
 python -m unittest -v
+python -m fcb run --split transfer --out runs/check-transfer
+python -m fcb verify runs/check-transfer
+python -m fcb contrasts runs/check-transfer --out runs/check-contrasts.json
 python run.py --extended --out runs/check
 python make_demo.py
 ```
 
-Model reports should describe the model snapshot, agent code, tools, sampling parameters, budgets, retries, seed groups, validation split and known limitations. Do not mix scripted policy diagnostics with model results.
+Use fresh paths for each run. New world mechanics need matched-branch tests, an independent negative control and a check for shortcuts. Preserve existing observations for released protocol versions. If the meaning of an action or a frozen scenario changes, bump the protocol version and retain a replay path for older data.
+
+Model reports should describe the model snapshot, agent code, tools, sampling parameters, budgets, retries, seed groups, validation split and known limitations. Distinguish scripted policy diagnostics from model results.
 
 This local draft is awaiting a licensing decision before public release.

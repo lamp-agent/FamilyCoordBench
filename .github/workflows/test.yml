@@ -1,4 +1,4 @@
-name: Test pilot
+name: Test and replay FamilyCoordBench
 on: [push, pull_request]
 permissions:
   contents: read
@@ -16,6 +16,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest -v
+      - run: python -m fcb run --split transfer --days 30 --households 2 --out runs/smoke
+      - run: python -m fcb contrasts runs/smoke --out runs/smoke-pairs.json
       - run: python run.py --out runs/core
       - run: python run.py --extended --out runs/extended
       - if: matrix.python == '3.12'
@@ -24,3 +26,10 @@ jobs:
           diff -u examples/extended-summary.json runs/extended/summary.json
           python make_demo.py
           git diff --exit-code -- demo.html
+          for suite in dev90 transfer90 stress90 model30
+          do
+            python -m fcb contrasts results/$suite --out runs/$suite-contrasts.json
+            diff -u results/$suite-contrasts.json runs/$suite-contrasts.json
+          done
+          python -m fcb.audit --out runs/rank-audit.json
+          diff -u results/rank-audit.json runs/rank-audit.json

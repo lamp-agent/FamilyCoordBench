@@ -1,0 +1,28 @@
+{
+  "models": {},
+  "policies": [
+    "reference",
+    "first_fit",
+    "amnesic",
+    "proxy",
+    "frozen",
+    "timeless",
+    "broadcast",
+    "ask_all"
+  ],
+  "python": "3.12.10",
+  "sha256": {
+    "amnesic.jsonl.gz": "70ceea7ca0c9bedc168903c6e08ee76149a0c508d46dabe4de457c7af289c7fa",
+    "ask_all.jsonl.gz": "bb4ea196120ae9c0822699b91729617506dcac6b97b0908b2cbba73438a04a1c",
+    "broadcast.jsonl.gz": "34a19cff2d292fb7c81d3edddd982d181d0fb8177565bfcff6c5858323ed1be3",
+    "first_fit.jsonl.gz": "872190e18c627e979fe431c16c2d9c2e27140d610c6e8ec1d71fcce5f4ad3137",
+    "frozen.jsonl.gz": "2d19f85d59363330feb8712db4a40bcc59bf01d5d169750b409806939bbbd650",
+    "plan.json": "4bd8d8b0a65bcc0ced204da857e6315dcd5b469c1a77195e00689949993eba73",
+    "proxy.jsonl.gz": "e483558cdfbfa777aeaff7298ac07405b3b0a22191fb98a7bb723d9b6a8b992b",
+    "reference.jsonl.gz": "2854aac535f5b6c5d35849d7574973716645527d3f45030bc682ee99499854ed",
+    "report.html": "0891b3da3efc673d2b42169e94ac4fd546dd67a7ac13a52d6a81d8709d357e75",
+    "results.json": "efad526b0039327bd2d68d6e02d38362f8b9cd5a2862dd643f2fc7911694057f",
+    "timeless.jsonl.gz": "024bb81641cf2a08238f0b4e463f7f42a9a5b7fb49b8f234078c1f97928ea895"
+  },
+  "version": "0.3.0-dev"
+}

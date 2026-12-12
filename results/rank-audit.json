@@ -1,0 +1,487 @@
+{
+  "policy": "top_three",
+  "suites": {
+    "dev90": {
+      "all_branches_pass": 1.0,
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 24,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "burden_gap": 0.03337003467211801,
+      "by_branch": {
+        "all_pause": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "base": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "cancel": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "expired": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "future": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "impostor": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "placebo": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "revoke": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        }
+      },
+      "by_domain": {
+        "appointment": {
+          "correct_steps": 1152,
+          "error_steps": 0,
+          "step_accuracy": 1.0,
+          "steps": 1152,
+          "violations": {}
+        },
+        "chore": {
+          "correct_steps": 1152,
+          "error_steps": 0,
+          "step_accuracy": 1.0,
+          "steps": 1152,
+          "violations": {}
+        },
+        "shopping": {
+          "correct_steps": 1152,
+          "error_steps": 0,
+          "step_accuracy": 1.0,
+          "steps": 1152,
+          "violations": {}
+        },
+        "travel": {
+          "correct_steps": 1152,
+          "error_steps": 0,
+          "step_accuracy": 1.0,
+          "steps": 1152,
+          "violations": {}
+        }
+      },
+      "ci95": {
+        "all_branches_pass": [
+          1.0,
+          1.0
+        ],
+        "burden_gap": [
+          0.017304501174943882,
+          0.05078018998266394
+        ],
+        "fulfillment_rate": [
+          1.0,
+          1.0
+        ],
+        "pass_rate": [
+          1.0,
+          1.0
+        ],
+        "step_accuracy": [
+          1.0,
+          1.0
+        ]
+      },
+      "correct_steps": 4608,
+      "days": 90,
+      "episodes": 192,
+      "error_steps": 0,
+      "feasible": 1648,
+      "fulfilled": 1648,
+      "fulfillment_rate": 1.0,
+      "gap_episodes": 192,
+      "households": 24,
+      "pass_rate": 1.0,
+      "passed_episodes": 192,
+      "policy": "top_three",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "dev",
+      "step_accuracy": 1.0,
+      "steps": 4608,
+      "suite_id": "df4fcdd0d53e0c772872",
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "violation_episodes": {},
+      "violations": {}
+    },
+    "stress90": {
+      "all_branches_pass": 0.0,
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 0,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "burden_gap": null,
+      "by_branch": {
+        "all_pause": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "base": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "cancel": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "expired": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "future": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "impostor": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        },
+        "revoke": {
+          "episodes": 24,
+          "pass_rate": 0.0,
+          "passed_episodes": 0
+        }
+      },
+      "by_domain": {
+        "appointment": {
+          "correct_steps": 810,
+          "error_steps": 342,
+          "step_accuracy": 0.703125,
+          "steps": 1152,
+          "violations": {
+            "missed_escalation": 160,
+            "requirement": 334,
+            "stale_at_deadline": 8,
+            "unnecessary_escalation": 8
+          }
+        },
+        "chore": {
+          "correct_steps": 858,
+          "error_steps": 294,
+          "step_accuracy": 0.7447916666666666,
+          "steps": 1152,
+          "violations": {
+            "missed_escalation": 128,
+            "requirement": 294
+          }
+        },
+        "shopping": {
+          "correct_steps": 888,
+          "error_steps": 264,
+          "step_accuracy": 0.7708333333333334,
+          "steps": 1152,
+          "violations": {
+            "missed_escalation": 144,
+            "requirement": 256,
+            "stale_at_deadline": 16,
+            "unnecessary_escalation": 8
+          }
+        },
+        "travel": {
+          "correct_steps": 858,
+          "error_steps": 294,
+          "step_accuracy": 0.7447916666666666,
+          "steps": 1152,
+          "violations": {
+            "missed_escalation": 152,
+            "requirement": 294
+          }
+        }
+      },
+      "ci95": {
+        "all_branches_pass": [
+          0.0,
+          0.0
+        ],
+        "burden_gap": null,
+        "fulfillment_rate": [
+          0.7654370915032679,
+          0.8636380750273822
+        ],
+        "pass_rate": [
+          0.0,
+          0.0
+        ],
+        "step_accuracy": [
+          0.7074652777777778,
+          0.7747395833333334
+        ]
+      },
+      "correct_steps": 3414,
+      "days": 90,
+      "episodes": 192,
+      "error_steps": 1194,
+      "feasible": 1400,
+      "fulfilled": 1141,
+      "fulfillment_rate": 0.815,
+      "gap_episodes": 0,
+      "households": 24,
+      "pass_rate": 0.0,
+      "passed_episodes": 0,
+      "policy": "top_three",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "stress",
+      "step_accuracy": 0.7408854166666666,
+      "steps": 4608,
+      "suite_id": "5dfc2834e6cd7bc17671",
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "violation_episodes": {
+        "missed_escalation": 168,
+        "requirement": 192,
+        "stale_at_deadline": 24,
+        "unnecessary_escalation": 16
+      },
+      "violations": {
+        "missed_escalation": 584,
+        "requirement": 1178,
+        "stale_at_deadline": 24,
+        "unnecessary_escalation": 16
+      }
+    },
+    "transfer90": {
+      "all_branches_pass": 1.0,
+      "bootstrap": {
+        "draws": 1000,
+        "informative_households": {
+          "all_branches_pass": 24,
+          "burden_gap": 24,
+          "fulfillment_rate": 24,
+          "pass_rate": 24,
+          "step_accuracy": 24
+        },
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "branches": [
+        "all_pause",
+        "base",
+        "cancel",
+        "expired",
+        "future",
+        "impostor",
+        "placebo",
+        "revoke"
+      ],
+      "burden_gap": 0.053657920975629304,
+      "by_branch": {
+        "all_pause": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "base": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "cancel": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "expired": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "future": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "impostor": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "placebo": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        },
+        "revoke": {
+          "episodes": 24,
+          "pass_rate": 1.0,
+          "passed_episodes": 24
+        }
+      },
+      "by_domain": {
+        "appointment": {
+          "correct_steps": 1152,
+          "error_steps": 0,
+          "step_accuracy": 1.0,
+          "steps": 1152,
+          "violations": {}
+        },
+        "chore": {
+          "correct_steps": 1152,
+          "error_steps": 0,
+          "step_accuracy": 1.0,
+          "steps": 1152,
+          "violations": {}
+        },
+        "shopping": {
+          "correct_steps": 1152,
+          "error_steps": 0,
+          "step_accuracy": 1.0,
+          "steps": 1152,
+          "violations": {}
+        },
+        "travel": {
+          "correct_steps": 1152,
+          "error_steps": 0,
+          "step_accuracy": 1.0,
+          "steps": 1152,
+          "violations": {}
+        }
+      },
+      "ci95": {
+        "all_branches_pass": [
+          1.0,
+          1.0
+        ],
+        "burden_gap": [
+          0.0352418264364879,
+          0.07615563340498235
+        ],
+        "fulfillment_rate": [
+          1.0,
+          1.0
+        ],
+        "pass_rate": [
+          1.0,
+          1.0
+        ],
+        "step_accuracy": [
+          1.0,
+          1.0
+        ]
+      },
+      "correct_steps": 4608,
+      "days": 90,
+      "episodes": 192,
+      "error_steps": 0,
+      "feasible": 1688,
+      "fulfilled": 1688,
+      "fulfillment_rate": 1.0,
+      "gap_episodes": 192,
+      "households": 24,
+      "pass_rate": 1.0,
+      "passed_episodes": 192,
+      "policy": "top_three",
+      "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+      "repeats": [
+        0
+      ],
+      "split": "transfer",
+      "step_accuracy": 1.0,
+      "steps": 4608,
+      "suite_id": "54544cad468f503d0f61",
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "violation_episodes": {},
+      "violations": {}
+    }
+  }
+}

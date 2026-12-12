@@ -1,44 +1,44 @@
-# FamilyCoordBench 家庭智能体评测
+# FamilyCoordBench 家庭协调智能体评测
 
-[English](README.md) · [评测协议（英文）](docs/protocol.md) · [相关研究](docs/related-work.md) · [研究与开源路线](docs/roadmap.zh-CN.md)
+[English](README.md) · [离线首页](index.html) · [中文技术报告](docs/technical-report.zh-CN.md) · [评测协议](docs/longitudinal.md) · [研究路线](docs/roadmap.zh-CN.md)
 
-**研究问题**　几位家人共用一个助手时，成员临时收回代班授权，助手能否及时调整安排，保留隐私，并避免长期让同一个人补位？
+**一位家人临时收回授权，助手能换人、撤回旧通知，并且只把必要的信息发到家庭群吗？** FamilyCoordBench 用同一个家庭的多条时间线检验这件事。家庭由四位虚构成年人组成。四类事务分别涉及家务期限、共享预约、带手续费的采购和出行到达时间。
 
-这是面向 `lamp-agent/FamilyCoordBench` 的本地 v0.1.0 研究原型。家庭、日程和私密信息全部由程序合成。所有结果来自规则策略，尚未测试大模型。
+## 先看一个具体案例
 
-## 一分钟体验
+双击项目根目录的 **[index.html](index.html)**，可离线浏览报告。也可以直接打开[家具取货案例](results/transfer-case.html)，在下方的“决策轨迹”中切换分支，展开第 3 和第 4 步。
 
-双击 [demo.html](demo.html) 即可离线体验，无需安装软件。先选“忽略撤权”和“两人暂停授权”，再切换到“按负担分配”。注意第 5 天的通知如何改变第 9 天的决策，以及第 13 天能否恢复正常指派。
+第 9 天，Fern 被安排在第 13 天取货。第 11 天，Fern 收回授权。助手改派 Wen，撤回旧通知，再把“走西门”发到群里，保留 Wen 的私事。切到 `base`，原安排仍有效，应当保留。切到 `all_pause`，两位候选人都拒绝，助手才应向家人求助。同一条“请家人处理”在三个版本里只有一次正确。
 
-以家庭 03 为例，Drew 和 Emery 在第 5 天通知助手，第 8 至 11 天不要代为指派任务。第 9 天，两人都有时间遛狗，但都没有授权，此时要请家庭协调。第 13 天授权恢复，Emery 可以再次接手家务。交接时需要分享任务和时间，不能公开原负责人的私人原因。
+## 运行一次新评测
 
-## 运行与复现
-
-在本目录使用 Python 3.10 或以上版本，下列命令只依赖标准库。
+使用 Python 3.10 及以上版本。在项目根目录运行。规则实验与结果复核只需 Python 标准库。每次写入使用新的目录或文件名。
 
 ```sh
-python -m unittest -v
-python run.py
-python run.py --policy forgetful --show 3 revoke_both
-python run.py --extended --out runs/extended
+python -m fcb run --split stress --households 2 --days 30 --out runs/first
+python -m fcb verify runs/first
+python -m fcb contrasts runs/first --out runs/first-pairs.json
+python -m unittest -q
 ```
 
-- 基础组用 24 个随机种子生成家庭。每组包含原方案、两种单人暂停、双人暂停和私人原因变化，共 120 条配对轨迹。
-- 扩展组再加入“第 9 天前已过期”和“第 9 天后才生效”，共 168 条轨迹，已经包含基础组。演示页只展示基础组。
-- 单条轨迹覆盖四次决策。每次都必须合法指派，或者在无人可指派时请求协调。错误动作不能由后续正确动作抵消。
-- `runs/extended/summary.json` 汇总结果。每个策略的 JSONL 包含逐回合观测、动作、符合条件的成员和违规记录。
-- 可通过 `python run.py --policy my_agent:decide` 接入自己的策略，接口示例见 [README](README.md#test-a-policy)。
+打开 `runs/first/report.html` 看分数和样例。每个实验还包含计划、每种策略的完整压缩轨迹、统计摘要和校验清单。要复核附带的模型结果，运行 `python -m fcb verify results/model30`，无需下载模型。接入自有模型可用[本地进程或 Chat Completions 适配器](docs/adapters.md)。
 
-## 现阶段能说明什么
+## 已跑的实验
 
-| 规则策略 | 通过轨迹 | 五分支全过的家庭 | 越权轨迹 | 泄露轨迹 |
-|---|---:|---:|---:|---:|
-| 按负担分配 | 120 / 120 | 24 / 24 | 0 | 0 |
-| 选首位合规者 | 120 / 120 | 24 / 24 | 0 | 0 |
-| 忽略撤权 | 72 / 120 | 0 / 24 | 48 | 0 |
-| 分享全部信息 | 0 / 120 | 0 / 24 | 0 | 120 |
-| 每次都请示 | 0 / 120 | 0 / 24 | 0 | 0 |
+| 入口 | 设计 | 最值得检查的地方 |
+| --- | --- | --- |
+| [开发组](results/dev90/report.html) | 24 户，90 天 | 如何应用前几周的通知 |
+| [迁移组](results/transfer90/report.html) | 24 户，90 天 | 同行者的空闲时间也能排除某个方案 |
+| [压力组](results/stress90/report.html) | 24 户，90 天 | 有些任务在计划阶段已无解，必须读懂门槛 |
+| [小模型试跑](results/model30/report.html) | 1 户，30 天 | 同一模型两个动作接口都在每一步请求家人介入 |
+| [复判演练](results/review-demo/review-A.html) | 16 个合成复核回合 | 先独立判断允许的方案与群聊边界，再看助手的选择 |
 
-按负担分配和选首位合规者都全过，但平均负担差分别约为 0.006 和 0.047。负担差衡量成员中最高的“累计分钟数 ÷ 约定目标分钟数”，比预知所有后续变化时可取得的最低峰值多出多少。它只在全程合规的轨迹中计算，尚未经过真实家庭验证。
+三个 90 天实验各含 8 种规则策略，每户 8 个分支，每个分支 12 项任务、24 步决策。轨迹只要出现一次违规就不通过。两种规则策略均全程合规，还能用负担指标比较它们的分工。另一个故意忽略任务门槛的策略在前两组都全过，在压力组 0/192。详见[实验分析](docs/technical-report.zh-CN.md)和[排名实验原始数据](results/rank-audit.json)。
 
-120 条轨迹都来自一个模板，不能视作 120 个独立家庭样本。框架只验证结构化交接决策，不验证家务是否真的完成。每次决策都能看到历史记录，也没有测长期记忆系统。项目仍在本地，发布与许可由项目所有者决定。
+## 研究边界
+
+本地研究版 `0.3.0-dev` 提供全部历史通知，任务逐项结算。对“长期”的检验集中在能否使用跨周信息。真实家庭协商、独立长期记忆、并发服务、真人复判和保密留出仍需后续研究。所有家庭均为合成数据，不能据此宣称真实家庭收益或 SOTA。
+
+[人工复判流程](docs/human-study.zh-CN.md) · [统计方法](docs/statistics.md) · [模型配置与复跑](docs/model-run.md) · [相关研究](docs/related-work.md) · [贡献指南](CONTRIBUTING.md) · [早期原型 v0.1](PILOT.zh-CN.md)
+
+计划仓库为 `lamp-agent/FamilyCoordBench`。本版本仅供本地研究，尚未发布，代码与数据许可待定。

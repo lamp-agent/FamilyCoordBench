@@ -7,3 +7,10 @@ runs/
 .pytest_cache/
 .DS_Store
 Thumbs.db
+.local/
+*.gguf
+*.safetensors
+*.egg-info/
+build/
+dist/
+study-private/

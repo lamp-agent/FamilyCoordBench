@@ -1,0 +1,43 @@
+{
+  "branches": [
+    "all_pause",
+    "base",
+    "cancel",
+    "expired",
+    "future",
+    "impostor",
+    "placebo",
+    "revoke"
+  ],
+  "days": 90,
+  "protocol_version": "fcb-longitudinal/0.3.0-draft.1",
+  "repeats": 1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "split": "transfer",
+  "suite_id": "54544cad468f503d0f61"
+}

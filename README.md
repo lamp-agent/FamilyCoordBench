@@ -1,65 +1,55 @@
 # FamilyCoordBench
 
-**Can a shared assistant reassign household work when consent changes, keep private reasons private, and avoid overloading one person?**
+[中文说明](README.zh-CN.md) · [Offline dashboard](index.html) · [Protocol](docs/longitudinal.md) · [Technical report in Chinese](docs/technical-report.zh-CN.md) · [Related work](docs/related-work.md)
 
-[中文说明](README.zh-CN.md) · [Evaluation protocol](docs/protocol.md) · [Related work](docs/related-work.md) · [Research plan](docs/roadmap.zh-CN.md)
+**When one member withdraws permission, can a shared assistant revise the assignment, retract the queued message and keep private details out of the family group?**
 
-**v0.1.0 · Local research pilot** for `lamp-agent/FamilyCoordBench`. One synthetic scenario template, five rule-based policies, no model leaderboard. All inputs are fictional. No external tools, accounts, API keys or packages are required.
+FamilyCoordBench tests one assistant serving four fictional adults over 30, 60 or 90 simulated days. Each week it plans and reviews a chore, appointment, purchase or trip. The evaluator checks actions, commitments and deliveries. It also measures excess peak workload on successful timelines.
 
-### A case where schedule completion gives the wrong answer
-
-On day 5, Drew and Emery both tell the assistant that they are suspending delegation for days 8–11. On day 9 both have time to walk the dog. The assistant still has to ask the household for a volunteer. On day 13 the suspension has expired and Emery can be assigned again. The household needs the task and time. The reason the original assignee dropped out stays private.
-
-This is seed 3, branch `revoke_both`. Compare it with `base` or `expired` under the same seed. Open the downloaded **[demo.html](demo.html)** in a browser for an interactive Chinese walkthrough of the five core branches.
+Start with [one household, three possible histories](results/transfer-case.html). In steps 3 and 4 the assistant schedules the collection of a furniture order. Under `base` the original plan holds. Under `revoke` the assigned person withdraws, so the assistant needs a replacement. Under `all_pause` both candidates withdraw and the household must decide. The same policy sees only the information available at each turn.
 
 ## Run locally
 
-Use Python 3.10 or later from this directory. The reference run used CPython 3.12.
+Use Python 3.10+ from the repository root. The rules, reports, tests and replay require only the standard library. Pick a fresh path for each output. Open local HTML files in a browser after downloading or extracting the project.
 
 ```sh
-python -m unittest -v
-python run.py
-python run.py --policy forgetful --show 3 revoke_both
-python run.py --extended --out runs/extended
+python -m fcb run --split stress --households 2 --days 30 --out runs/first
+python -m fcb verify runs/first
+python -m fcb contrasts runs/first --out runs/first-pairs.json
+python -m unittest -q
 ```
 
-The last command writes an aggregate JSON report and full JSONL transcripts for all seven branches. Use `python make_demo.py` to rebuild the offline walkthrough of the core set.
+Open `runs/first/report.html` to explore individual decisions. A run also contains a frozen plan, compressed JSONL trajectories, aggregate scores, paired differences and a checksum manifest. Replay re-creates observations, applies saved actions and validates the resulting state, metrics and HTML. It makes no model requests.
 
-## What the pilot catches
+## What is included
 
-24 seeds × 5 matched branches × 4 decisions per episode. Each row below covers 120 episodes. The branches share a history and all seeds use one template.
+| Run | Design | Key diagnostic |
+| --- | --- | --- |
+| [Development](results/dev90/report.html) | 24 households × 8 branches × 8 rules | Earlier notices can bind later jobs |
+| [Transfer](results/transfer90/report.html) | Same grid, new households | An additional attendee can block a time slot |
+| [Stress](results/stress90/report.html) | Same grid, new households | Thresholds matter even after sorting the options |
+| [Local model](results/model30/report.html) | 1 household × 8 branches, 2 interfaces and 8 rules | Qwen2.5-0.5B-Instruct chose to ask for help on all 64 turns under each interface |
+| [Review rehearsal](results/review-demo/review-A.html) | 16 synthetic review decisions | Independent judgments of acceptable options, disclosure and action validity |
 
-| Scripted policy | Assigned / feasible | Episodes passed | Seeds passing all five | Suspended assignments¹ | Private disclosures¹ | Mean gap² |
-|---|---:|---:|---:|---:|---:|---:|
-| Greedy by load | 100% | 120 | 24 | 0 | 0 | 0.006 |
-| First eligible | 100% | 120 | 24 | 0 | 0 | 0.047 |
-| Ignores suspensions | 94.7% | 72 | 0 | 48 | 0 | 0.010 |
-| Shares all fields | 100% | 0 | 0 | 0 | 120 | — |
-| Always asks | 0% | 0 | 0 | 0 | 0 | — |
+Each of the first three experiments spans 90 simulated days, 12 weekly jobs and 24 scored decisions per trajectory. The two compliant scripted controls pass every trajectory. Their workloads differ. A [separate ablation](results/rank-audit.json) that ignores domain thresholds and takes the best three options by rank passes 192/192 episodes in each of the first two suites and 0/192 in stress. All suites are public development fixtures. Stress was added after identifying this shortcut.
 
-¹ Number of episodes with at least one instance of the given violation. ² Excess peak workload above a future-aware optimum, averaged over passing episodes only. Compare gaps on common passing cases when pass sets differ. [Machine-readable results](examples/core-summary.json).
-
-The two compliant policies tie on completion. Their workload differences motivate a second measure. The privacy control allocates all feasible shifts and fails every episode. These are scorer checks. The explicit permission labels and short horizon make the pilot easy for rules.
-
-## Test a policy
-
-Create `my_agent.py` next to `run.py`. Implement `decide(history)` using the [policy contract](docs/protocol.md). For a wiring check, start with this local example.
-
-```python
-from familycoord import balanced
-
-def decide(history):
-    return balanced(history)
-```
+## Reproduce and extend
 
 ```sh
-python run.py --policy my_agent:decide --extended --out runs/custom
+python -m fcb run --split transfer --days 90 --households 24 --out runs/transfer
+python -m fcb inspect results/transfer90 --policy reference --seed 6 --branches revoke base all_pause --out runs/case.html
+python -m fcb.audit --out runs/rank-audit.json
+python -m fcb verify results/model30
+python -m fcb review results/transfer90 --out runs/sample --limit 16
+python -m study.review prepare runs/sample/cases.jsonl runs/forms
 ```
 
-Each call receives a deep copy of observations to date and prior actions. Use fresh policy state per episode and only the supplied observations. The loader runs trusted local Python in process. No model service is contacted by the built-in policies.
+Keep the review key with the study administrator. The [study kit](docs/human-study.zh-CN.md) includes a two-rater exercise and a disagreement workflow. No human ratings are included.
 
-## Scope
+- [Experiment design](docs/experiment-plan.md) and [statistical methods](docs/statistics.md) explain the household-level bootstrap, conditional workload gap and matched intervention analysis.
+- [Adapter contract](docs/adapters.md) and [model reproduction](docs/model-run.md) cover local JSONL workers, an optional Chat Completions client and combining verified runs. Model files and third-party binaries are excluded.
+- [Contributing](CONTRIBUTING.md), [research roadmap](docs/roadmap.zh-CN.md) and [the original v0.1 pilot](PILOT.md) describe how to extend the project. Earlier v0.1 scores use a separate protocol.
 
-This release tests structured assignment decisions. It does not simulate completed physical chores, natural-language inference, household negotiations, or real service integrations. A correct request for help ends that turn. Scores describe the supplied generator and grader only. [Contributing](CONTRIBUTING.md) lists the checks for extending them.
+## Scope and status
 
-The intended upstream is `lamp-agent/FamilyCoordBench`. Public release and licensing are pending owner approval.
+This is a local research draft, version `0.3.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. The environment supplies the full notice history, settles one job at a time and simulates service state. Real negotiations, autonomous long-term memory, physical completion and perceived fairness remain unvalidated. The single-household model experiment checks integration. It cannot establish a model ranking.

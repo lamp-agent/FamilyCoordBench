@@ -1,4 +1,8 @@
-# Diagnostic fixtures
+# Examples
+
+The current [local model experiment](../docs/model-run.md) uses `qwen_worker.py` and `qwen_factorized.py`. For the full replayable comparison see [the 30-day run](../results/model30/report.html).
+
+## v0.1 diagnostic fixtures
 
 Recreate these files locally with CPython 3.12 using the following commands from the repository root.
 
