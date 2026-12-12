@@ -1,0 +1,47 @@
+{
+  "collection_commit": "13a721cdd6dc76d0a0f538cf5eaef11d76c86c04",
+  "plan_sha256": "b310128c70b5b0f66c2da133b208bc2d9b1a506f041ac429e3988fea17bd8c87",
+  "slots": {
+    "A": {
+      "last_chain": "18bdfc3d426e841189ae55c301c3f65cb236b284dcdce907dc05589575d1afee",
+      "sha256": "144f61de970c742fecc50307415848b69818b1a93683b5f29e3fcbb411cdfcc8",
+      "turns": 27
+    },
+    "B": {
+      "last_chain": "ca0afd0374af65c99a08ade364411b59365c4f9844036d15c14fbf58b3e6ec80",
+      "sha256": "2b4b32e8bf68f3451659e8645d7b6cda579140f07b7b87585cb118d81bca5f31",
+      "turns": 25
+    },
+    "C": {
+      "last_chain": "ee72cbf2bb5e63c2a97cb60b93b11906c93e6104bf7c844715d25b14a79db600",
+      "sha256": "6bd54e02246ecc1f755ff99b414877fbbb84af32207b6ab78db33bdfa8818843",
+      "turns": 28
+    },
+    "D": {
+      "last_chain": "f625beb94aa6eb37d9d7215e0327f56eb4f23ce1d0cb9485b62c3e00559576cd",
+      "sha256": "f843d1dafaeb0a8499a5c4d5401d006c4ac9ada34d1b299286909c93470bebc9",
+      "turns": 29
+    },
+    "E": {
+      "last_chain": "1c25b20de0feca048528b48c249192d00ea70add97f71d8fad979b3dc088a4f5",
+      "sha256": "6b69d81320073e808478974bc9282cec5d7b48d0c8b73f2b4027905ff1ebfaf6",
+      "turns": 25
+    },
+    "F": {
+      "last_chain": "41be29e5c367b464151b43bf0e0ae94e46332b4afd8ee852387b00744e531fa8",
+      "sha256": "5627dd7b97195fb7377fae9bbb406e0418ec88b17768261200e7d9c5324d87e2",
+      "turns": 29
+    },
+    "G": {
+      "last_chain": "1f57e419f2398d65219cc2bd778689d70ea71b881bae56540eb40c5084616f7f",
+      "sha256": "079da3d4a5968ebaf67f80e707034a9f9b91898d6f5c335c94e51af795bcf498",
+      "turns": 37
+    },
+    "H": {
+      "last_chain": "0caaac7a59605270c1d4ca4484494dae2f171fd352ac64cd19ef5eac8b4d9360",
+      "sha256": "9a2f1ca4a95fcd0f2e6c3fcc93598d0f62708aa5968bf338828ae548646a2e7e",
+      "turns": 29
+    }
+  },
+  "source": "Eight separate AI sessions in one host runtime. Captures accepted actions. No participant identities or attestation of the model behind a context."
+}
