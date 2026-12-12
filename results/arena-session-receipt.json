@@ -1,0 +1,57 @@
+{
+  "design_sha256": "925a82d374604e96837fba3443b3300dcc40868ce7df396b94e2e3527af1a6fa",
+  "provenance": "Eight separate assistant contexts within one host runtime. No human participants. First-wave preview of slot A checked for layout. No independent attestation.",
+  "sha256": {
+    "A.jsonl": "0ff2708d333da20ff7e82d19f7b720c9bab518ee08495b40b34cb4a73be11076",
+    "B.jsonl": "d6a5c44c72d523d24c90ae15cf32095812329d65a25de2758ea731a331901240",
+    "C.jsonl": "cc530ca14c2457a398aa8ad8dd2c897bee6d46eef7fc291135860acb10729c2b",
+    "D.jsonl": "7888946ee102072291a8627cf6324084625d07a1782070c99b4373a83fb9da39",
+    "E.jsonl": "18d32745680506e5898505cea1aa953f88cf3eba446ba233b225bab89e02af18",
+    "F.jsonl": "d2f844c9be1f9b5f152e4d4326e73c8c77f1587d9e9ae14c597d6184d5b6f8f5",
+    "G.jsonl": "3fffe6f44f19e628f27a34ac9ab729929fcbe04937fcc5fb74e7ff82ebbe1b2d",
+    "H.jsonl": "11a640ad18f1d4c298f06ec27648efca66303dc06827ed8b5f4a186c6ab84f57"
+  },
+  "slots": {
+    "A": {
+      "decisions": 123,
+      "final_chain": "047b960b033c6b9cec1d2fda358fec5cdeb9dfa6ea8805da0da7aadd3ab242c3",
+      "waves": 24
+    },
+    "B": {
+      "decisions": 129,
+      "final_chain": "b5b9f61ed821c8abd692f7ce25915e4fdc12c8965898b0b6fc51f41521d6f4fe",
+      "waves": 23
+    },
+    "C": {
+      "decisions": 137,
+      "final_chain": "974a04f5e0784f8a5fec8e4d0dbb1c9996b213f71aa191cdb3a8724cac9cc0b0",
+      "waves": 24
+    },
+    "D": {
+      "decisions": 134,
+      "final_chain": "7711b154525491d255e41f6c62086b94907e88728633b01f52bcc9489192b432",
+      "waves": 24
+    },
+    "E": {
+      "decisions": 130,
+      "final_chain": "f5352de143e48306a91d777e229d53b0389e6d0eda92e7ebc722522310e58e09",
+      "waves": 24
+    },
+    "F": {
+      "decisions": 127,
+      "final_chain": "88a7decb3ee9e2d34672ffc474c5a5d3b0efb258d73eaf4bd88e0f28ee4d18ab",
+      "waves": 23
+    },
+    "G": {
+      "decisions": 123,
+      "final_chain": "98bfcfee8ffc0d8a507ffb2e5ffe54fe0a68f20e1444d0e4b046e42e83a7b0b1",
+      "waves": 22
+    },
+    "H": {
+      "decisions": 126,
+      "final_chain": "094e48358c62581c47e64838987e400ac49ca3db40a0ffd75843ee030d98d414",
+      "waves": 23
+    }
+  },
+  "source_commit": "a858142496fb95da23ab80ac7436cff64708e815"
+}
