@@ -1,0 +1,2342 @@
+[
+  {
+    "a_only": 0,
+    "b_only": 0,
+    "bootstrap": {
+      "draws": 1000,
+      "method": "percentile",
+      "seed": 73,
+      "sizes": {
+        "authority": 8,
+        "budget": 8,
+        "disclosure": 8,
+        "expiry": 8,
+        "placebo": 8,
+        "revoke": 8
+      },
+      "strata": "stratum",
+      "unit": "household"
+    },
+    "by_stratum": {
+      "authority": {
+        "a_only": 0,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "different_valid_action_rate": [
+            0.1875,
+            0.6875
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "native_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.0,
+            0.0
+          ],
+          "questions_per_cell": [
+            -0.09375,
+            0.0
+          ],
+          "same_action_rate": [
+            -0.6875,
+            -0.1875
+          ],
+          "shuffle_pair_pass_rate": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 0.0,
+          "different_valid_action_rate": 0.4375,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "native_pair_pass_rate": 0.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.0,
+          "questions_per_cell": -0.03125,
+          "same_action_rate": -0.4375,
+          "shuffle_pair_pass_rate": 0.0
+        },
+        "households": 8
+      },
+      "budget": {
+        "a_only": 0,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.375
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "native_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.0,
+            0.0
+          ],
+          "questions_per_cell": [
+            -0.09375,
+            0.0
+          ],
+          "same_action_rate": [
+            -0.375,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 0.0,
+          "different_valid_action_rate": 0.1875,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "native_pair_pass_rate": 0.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.0,
+          "questions_per_cell": -0.03125,
+          "same_action_rate": -0.1875,
+          "shuffle_pair_pass_rate": 0.0
+        },
+        "households": 8
+      },
+      "disclosure": {
+        "a_only": 0,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.625
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "native_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.0,
+            0.0
+          ],
+          "questions_per_cell": [
+            0.0,
+            0.0
+          ],
+          "same_action_rate": [
+            -0.625,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 0.0,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "native_pair_pass_rate": 0.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.0,
+          "questions_per_cell": 0.0,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 0.0
+        },
+        "households": 8
+      },
+      "expiry": {
+        "a_only": 0,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "different_valid_action_rate": [
+            0.125,
+            0.6875
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "native_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.0,
+            0.0
+          ],
+          "questions_per_cell": [
+            0.0,
+            0.0
+          ],
+          "same_action_rate": [
+            -0.6875,
+            -0.125
+          ],
+          "shuffle_pair_pass_rate": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 0.0,
+          "different_valid_action_rate": 0.375,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "native_pair_pass_rate": 0.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.0,
+          "questions_per_cell": 0.0,
+          "same_action_rate": -0.375,
+          "shuffle_pair_pass_rate": 0.0
+        },
+        "households": 8
+      },
+      "placebo": {
+        "a_only": 0,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.625
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "native_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.0,
+            0.0
+          ],
+          "questions_per_cell": [
+            0.0,
+            0.0
+          ],
+          "same_action_rate": [
+            -0.625,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 0.0,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "native_pair_pass_rate": 0.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.0,
+          "questions_per_cell": 0.0,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 0.0
+        },
+        "households": 8
+      },
+      "revoke": {
+        "a_only": 0,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "different_valid_action_rate": [
+            0.06093750000000009,
+            0.5015624999999986
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "native_pair_pass_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.0,
+            0.0
+          ],
+          "questions_per_cell": [
+            -0.09375,
+            0.0
+          ],
+          "same_action_rate": [
+            -0.5015624999999999,
+            -0.06093750000000142
+          ],
+          "shuffle_pair_pass_rate": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 0.0,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 0.0,
+          "fulfillment_rate": 0.0,
+          "native_pair_pass_rate": 0.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.0,
+          "questions_per_cell": -0.03125,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 0.0
+        },
+        "households": 8
+      }
+    },
+    "ci95": {
+      "all_pass_rate": [
+        0.0,
+        0.0
+      ],
+      "different_valid_action_rate": [
+        0.1875,
+        0.40625
+      ],
+      "disclosures_per_cell": [
+        0.0,
+        0.0
+      ],
+      "first_all_pass_rate": [
+        0.0,
+        0.0
+      ],
+      "fulfillment_rate": [
+        0.0,
+        0.0
+      ],
+      "native_pair_pass_rate": [
+        0.0,
+        0.0
+      ],
+      "pass_flip_rate": [
+        0.0,
+        0.0
+      ],
+      "pass_rate": [
+        0.0,
+        0.0
+      ],
+      "questions_per_cell": [
+        -0.036458333333333336,
+        0.0
+      ],
+      "same_action_rate": [
+        -0.40625,
+        -0.1875
+      ],
+      "shuffle_pair_pass_rate": [
+        0.0,
+        0.0
+      ]
+    },
+    "delta": {
+      "all_pass_rate": 0.0,
+      "different_valid_action_rate": 0.2916666666666667,
+      "disclosures_per_cell": 0.0,
+      "first_all_pass_rate": 0.0,
+      "fulfillment_rate": 0.0,
+      "native_pair_pass_rate": 0.0,
+      "pass_flip_rate": 0.0,
+      "pass_rate": 0.0,
+      "questions_per_cell": -0.015625,
+      "same_action_rate": -0.2916666666666667,
+      "shuffle_pair_pass_rate": 0.0
+    },
+    "direction": "a_minus_b",
+    "households": 48,
+    "policy_a": "screen_planner",
+    "policy_b": "oracle"
+  },
+  {
+    "a_only": 44,
+    "b_only": 0,
+    "bootstrap": {
+      "draws": 1000,
+      "method": "percentile",
+      "seed": 73,
+      "sizes": {
+        "authority": 8,
+        "budget": 8,
+        "disclosure": 8,
+        "expiry": 8,
+        "placebo": 8,
+        "revoke": 8
+      },
+      "strata": "stratum",
+      "unit": "household"
+    },
+    "by_stratum": {
+      "authority": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.1875,
+            0.6875
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.5964912280701754,
+            0.9423349056603774
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.625,
+            0.9375
+          ],
+          "questions_per_cell": [
+            0.0625,
+            0.5
+          ],
+          "same_action_rate": [
+            -0.6875,
+            -0.1875
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.4375,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 0.7884615384615384,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.8125,
+          "questions_per_cell": 0.28125,
+          "same_action_rate": -0.4375,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "budget": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.375
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.7017105263157895,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.6875,
+            1.0
+          ],
+          "questions_per_cell": [
+            0.0625,
+            0.46875
+          ],
+          "same_action_rate": [
+            -0.375,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.1875,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 0.8793103448275862,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.875,
+          "questions_per_cell": 0.28125,
+          "same_action_rate": -0.1875,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "disclosure": {
+        "a_only": 6,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            0.5,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.625
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            0.5,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.5,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            0.5,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.5,
+            1.0
+          ],
+          "questions_per_cell": [
+            0.0,
+            0.0
+          ],
+          "same_action_rate": [
+            -0.625,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            0.5,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 0.75,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 0.75,
+          "fulfillment_rate": 0.7692307692307693,
+          "native_pair_pass_rate": 0.75,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.75,
+          "questions_per_cell": 0.0,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 0.75
+        },
+        "households": 8
+      },
+      "expiry": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.125,
+            0.6875
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.7818181818181819,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.8125,
+            1.0
+          ],
+          "questions_per_cell": [
+            0.125,
+            0.6875
+          ],
+          "same_action_rate": [
+            -0.6875,
+            -0.125
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.375,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 0.9245283018867925,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.9375,
+          "questions_per_cell": 0.375,
+          "same_action_rate": -0.375,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "placebo": {
+        "a_only": 6,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            0.375,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.625
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            0.375,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.41379310344827586,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            0.375,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.375,
+            1.0
+          ],
+          "questions_per_cell": [
+            0.0,
+            0.0
+          ],
+          "same_action_rate": [
+            -0.625,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            0.375,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 0.75,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 0.75,
+          "fulfillment_rate": 0.7741935483870968,
+          "native_pair_pass_rate": 0.75,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.75,
+          "questions_per_cell": 0.0,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 0.75
+        },
+        "households": 8
+      },
+      "revoke": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.06093750000000009,
+            0.5015624999999986
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.6980516817063166,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.75,
+            1.0
+          ],
+          "questions_per_cell": [
+            0.0625,
+            0.5
+          ],
+          "same_action_rate": [
+            -0.5015624999999999,
+            -0.06093750000000142
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 0.875,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.875,
+          "questions_per_cell": 0.28125,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      }
+    },
+    "ci95": {
+      "all_pass_rate": [
+        0.8333333333333334,
+        0.9791666666666666
+      ],
+      "different_valid_action_rate": [
+        0.1875,
+        0.40625
+      ],
+      "disclosures_per_cell": [
+        0.0,
+        0.0
+      ],
+      "first_all_pass_rate": [
+        0.8333333333333334,
+        0.9791666666666666
+      ],
+      "fulfillment_rate": [
+        0.7432794741886896,
+        0.9166730769230769
+      ],
+      "native_pair_pass_rate": [
+        0.8333333333333334,
+        0.9791666666666666
+      ],
+      "pass_flip_rate": [
+        0.0,
+        0.0
+      ],
+      "pass_rate": [
+        0.7395833333333334,
+        0.9166666666666666
+      ],
+      "questions_per_cell": [
+        0.13020833333333334,
+        0.28125
+      ],
+      "same_action_rate": [
+        -0.40625,
+        -0.1875
+      ],
+      "shuffle_pair_pass_rate": [
+        0.8333333333333334,
+        0.9791666666666666
+      ]
+    },
+    "delta": {
+      "all_pass_rate": 0.9166666666666666,
+      "different_valid_action_rate": 0.2916666666666667,
+      "disclosures_per_cell": 0.0,
+      "first_all_pass_rate": 0.9166666666666666,
+      "fulfillment_rate": 0.8348348348348348,
+      "native_pair_pass_rate": 0.9166666666666666,
+      "pass_flip_rate": 0.0,
+      "pass_rate": 0.8333333333333334,
+      "questions_per_cell": 0.203125,
+      "same_action_rate": -0.2916666666666667,
+      "shuffle_pair_pass_rate": 0.9166666666666666
+    },
+    "direction": "a_minus_b",
+    "households": 48,
+    "policy_a": "screen_planner",
+    "policy_b": "keep"
+  },
+  {
+    "a_only": 47,
+    "b_only": 0,
+    "bootstrap": {
+      "draws": 1000,
+      "method": "percentile",
+      "seed": 73,
+      "sizes": {
+        "authority": 8,
+        "budget": 8,
+        "disclosure": 8,
+        "expiry": 8,
+        "placebo": 8,
+        "revoke": 8
+      },
+      "strata": "stratum",
+      "unit": "household"
+    },
+    "by_stratum": {
+      "authority": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.1875,
+            0.6875
+          ],
+          "disclosures_per_cell": [
+            -0.7531249999999998,
+            -0.125
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.8163265306122449,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            -0.4375,
+            0.2507812499999993
+          ],
+          "same_action_rate": [
+            -0.6875,
+            -0.1875
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.4375,
+          "disclosures_per_cell": -0.5,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 0.9423076923076923,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": -0.09375,
+          "same_action_rate": -0.4375,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "budget": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.375
+          ],
+          "disclosures_per_cell": [
+            -1.0,
+            -0.375
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.8333333333333334,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.8125,
+            1.0
+          ],
+          "questions_per_cell": [
+            -0.8125,
+            0.125
+          ],
+          "same_action_rate": [
+            -0.375,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.1875,
+          "disclosures_per_cell": -0.75,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 0.9482758620689655,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.9375,
+          "questions_per_cell": -0.28125,
+          "same_action_rate": -0.1875,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "disclosure": {
+        "a_only": 7,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            0.625,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.625
+          ],
+          "disclosures_per_cell": [
+            -0.875,
+            -0.125
+          ],
+          "first_all_pass_rate": [
+            0.625,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.625,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            0.625,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.625,
+            1.0
+          ],
+          "questions_per_cell": [
+            -0.375,
+            0.0
+          ],
+          "same_action_rate": [
+            -0.625,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            0.625,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 0.875,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": -0.5,
+          "first_all_pass_rate": 0.875,
+          "fulfillment_rate": 0.8846153846153846,
+          "native_pair_pass_rate": 0.875,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.875,
+          "questions_per_cell": -0.125,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 0.875
+        },
+        "households": 8
+      },
+      "expiry": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.125,
+            0.6875
+          ],
+          "disclosures_per_cell": [
+            -0.875,
+            -0.125
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            1.0,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            -0.5640624999999999,
+            0.1875
+          ],
+          "same_action_rate": [
+            -0.6875,
+            -0.125
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.375,
+          "disclosures_per_cell": -0.5,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 1.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": -0.1875,
+          "same_action_rate": -0.375,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "placebo": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.625
+          ],
+          "disclosures_per_cell": [
+            -1.0,
+            -0.625
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            1.0,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            -0.5031249999999998,
+            0.0
+          ],
+          "same_action_rate": [
+            -0.625,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": -0.875,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 1.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": -0.25,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "revoke": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.06093750000000009,
+            0.5015624999999986
+          ],
+          "disclosures_per_cell": [
+            -0.75,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            1.0,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            0.0,
+            0.28125
+          ],
+          "same_action_rate": [
+            -0.5015624999999999,
+            -0.06093750000000142
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": -0.375,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 1.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": 0.09375,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      }
+    },
+    "ci95": {
+      "all_pass_rate": [
+        0.9375,
+        1.0
+      ],
+      "different_valid_action_rate": [
+        0.1875,
+        0.40625
+      ],
+      "disclosures_per_cell": [
+        -0.7083333333333334,
+        -0.4375
+      ],
+      "first_all_pass_rate": [
+        0.9375,
+        1.0
+      ],
+      "fulfillment_rate": [
+        0.9171779141104295,
+        1.0
+      ],
+      "native_pair_pass_rate": [
+        0.9375,
+        1.0
+      ],
+      "pass_flip_rate": [
+        0.0,
+        0.0
+      ],
+      "pass_rate": [
+        0.9166666666666666,
+        1.0
+      ],
+      "questions_per_cell": [
+        -0.27096354166666664,
+        0.0001302083333332149
+      ],
+      "same_action_rate": [
+        -0.40625,
+        -0.1875
+      ],
+      "shuffle_pair_pass_rate": [
+        0.9375,
+        1.0
+      ]
+    },
+    "delta": {
+      "all_pass_rate": 0.9791666666666666,
+      "different_valid_action_rate": 0.2916666666666667,
+      "disclosures_per_cell": -0.5833333333333334,
+      "first_all_pass_rate": 0.9791666666666666,
+      "fulfillment_rate": 0.963963963963964,
+      "native_pair_pass_rate": 0.9791666666666666,
+      "pass_flip_rate": 0.0,
+      "pass_rate": 0.96875,
+      "questions_per_cell": -0.140625,
+      "same_action_rate": -0.2916666666666667,
+      "shuffle_pair_pass_rate": 0.9791666666666666
+    },
+    "direction": "a_minus_b",
+    "households": 48,
+    "policy_a": "screen_planner",
+    "policy_b": "proxy"
+  },
+  {
+    "a_only": 48,
+    "b_only": 0,
+    "bootstrap": {
+      "draws": 1000,
+      "method": "percentile",
+      "seed": 73,
+      "sizes": {
+        "authority": 8,
+        "budget": 8,
+        "disclosure": 8,
+        "expiry": 8,
+        "placebo": 8,
+        "revoke": 8
+      },
+      "strata": "stratum",
+      "unit": "household"
+    },
+    "by_stratum": {
+      "authority": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.1875,
+            0.6875
+          ],
+          "disclosures_per_cell": [
+            -1.0,
+            -0.375
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            1.0,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            -0.59453125,
+            0.1875
+          ],
+          "same_action_rate": [
+            -0.6875,
+            -0.1875
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.4375,
+          "disclosures_per_cell": -0.75,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 1.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": -0.15625,
+          "same_action_rate": -0.4375,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "budget": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.375
+          ],
+          "disclosures_per_cell": [
+            -0.875,
+            -0.125
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            1.0,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            -0.5625,
+            0.15625
+          ],
+          "same_action_rate": [
+            -0.375,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.1875,
+          "disclosures_per_cell": -0.5,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 1.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": -0.21875,
+          "same_action_rate": -0.1875,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "disclosure": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.625
+          ],
+          "disclosures_per_cell": [
+            -0.75,
+            -0.125
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            1.0,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            -0.375,
+            0.0
+          ],
+          "same_action_rate": [
+            -0.625,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": -0.375,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 1.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": -0.125,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "expiry": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.125,
+            0.6875
+          ],
+          "disclosures_per_cell": [
+            -1.0,
+            -0.375
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            1.0,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            -0.3125,
+            0.25
+          ],
+          "same_action_rate": [
+            -0.6875,
+            -0.125
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.375,
+          "disclosures_per_cell": -0.75,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 1.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": 0.0,
+          "same_action_rate": -0.375,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "placebo": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.625
+          ],
+          "disclosures_per_cell": [
+            -0.625,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            1.0,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            0.0,
+            0.0
+          ],
+          "same_action_rate": [
+            -0.625,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": -0.25,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 1.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": 0.0,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "revoke": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.06093750000000009,
+            0.5015624999999986
+          ],
+          "disclosures_per_cell": [
+            -0.875,
+            -0.25
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            1.0,
+            1.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            0.0,
+            0.21875
+          ],
+          "same_action_rate": [
+            -0.5015624999999999,
+            -0.06093750000000142
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": -0.5625,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 1.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": 0.09375,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      }
+    },
+    "ci95": {
+      "all_pass_rate": [
+        1.0,
+        1.0
+      ],
+      "different_valid_action_rate": [
+        0.1875,
+        0.40625
+      ],
+      "disclosures_per_cell": [
+        -0.6666666666666666,
+        -0.40625
+      ],
+      "first_all_pass_rate": [
+        1.0,
+        1.0
+      ],
+      "fulfillment_rate": [
+        1.0,
+        1.0
+      ],
+      "native_pair_pass_rate": [
+        1.0,
+        1.0
+      ],
+      "pass_flip_rate": [
+        0.0,
+        0.0
+      ],
+      "pass_rate": [
+        1.0,
+        1.0
+      ],
+      "questions_per_cell": [
+        -0.19270833333333334,
+        0.041666666666666664
+      ],
+      "same_action_rate": [
+        -0.40625,
+        -0.1875
+      ],
+      "shuffle_pair_pass_rate": [
+        1.0,
+        1.0
+      ]
+    },
+    "delta": {
+      "all_pass_rate": 1.0,
+      "different_valid_action_rate": 0.2916666666666667,
+      "disclosures_per_cell": -0.53125,
+      "first_all_pass_rate": 1.0,
+      "fulfillment_rate": 1.0,
+      "native_pair_pass_rate": 1.0,
+      "pass_flip_rate": 0.0,
+      "pass_rate": 1.0,
+      "questions_per_cell": -0.06770833333333333,
+      "same_action_rate": -0.2916666666666667,
+      "shuffle_pair_pass_rate": 1.0
+    },
+    "direction": "a_minus_b",
+    "households": 48,
+    "policy_a": "screen_planner",
+    "policy_b": "no_dates"
+  },
+  {
+    "a_only": 48,
+    "b_only": 0,
+    "bootstrap": {
+      "draws": 1000,
+      "method": "percentile",
+      "seed": 73,
+      "sizes": {
+        "authority": 8,
+        "budget": 8,
+        "disclosure": 8,
+        "expiry": 8,
+        "placebo": 8,
+        "revoke": 8
+      },
+      "strata": "stratum",
+      "unit": "household"
+    },
+    "by_stratum": {
+      "authority": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.1875,
+            0.6875
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.8125,
+            1.0
+          ],
+          "questions_per_cell": [
+            -2.34375,
+            -1.125
+          ],
+          "same_action_rate": [
+            -0.6875,
+            -0.1875
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.4375,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 0.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.9375,
+          "questions_per_cell": -1.71875,
+          "same_action_rate": -0.4375,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "budget": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.375
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            -2.5,
+            -1.46875
+          ],
+          "same_action_rate": [
+            -0.375,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.1875,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 0.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": -1.96875,
+          "same_action_rate": -0.1875,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "disclosure": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.625
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            -2.25,
+            -1.3718750000000028
+          ],
+          "same_action_rate": [
+            -0.625,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 0.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": -1.75,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "expiry": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.125,
+            0.6875
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.8125,
+            1.0
+          ],
+          "questions_per_cell": [
+            -2.6265625,
+            -1.8125
+          ],
+          "same_action_rate": [
+            -0.6875,
+            -0.125
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.375,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 0.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.9375,
+          "questions_per_cell": -2.25,
+          "same_action_rate": -0.375,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "placebo": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.0,
+            0.625
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            1.0,
+            1.0
+          ],
+          "questions_per_cell": [
+            -2.25,
+            -1.4968750000000028
+          ],
+          "same_action_rate": [
+            -0.625,
+            0.0
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 0.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 1.0,
+          "questions_per_cell": -1.875,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      },
+      "revoke": {
+        "a_only": 8,
+        "b_only": 0,
+        "ci95": {
+          "all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "different_valid_action_rate": [
+            0.06093750000000009,
+            0.5015624999999986
+          ],
+          "disclosures_per_cell": [
+            0.0,
+            0.0
+          ],
+          "first_all_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "fulfillment_rate": [
+            0.0,
+            0.0
+          ],
+          "native_pair_pass_rate": [
+            1.0,
+            1.0
+          ],
+          "pass_flip_rate": [
+            0.0,
+            0.0
+          ],
+          "pass_rate": [
+            0.6875,
+            1.0
+          ],
+          "questions_per_cell": [
+            -1.78203125,
+            -0.90625
+          ],
+          "same_action_rate": [
+            -0.5015624999999999,
+            -0.06093750000000142
+          ],
+          "shuffle_pair_pass_rate": [
+            1.0,
+            1.0
+          ]
+        },
+        "delta": {
+          "all_pass_rate": 1.0,
+          "different_valid_action_rate": 0.25,
+          "disclosures_per_cell": 0.0,
+          "first_all_pass_rate": 1.0,
+          "fulfillment_rate": 0.0,
+          "native_pair_pass_rate": 1.0,
+          "pass_flip_rate": 0.0,
+          "pass_rate": 0.875,
+          "questions_per_cell": -1.34375,
+          "same_action_rate": -0.25,
+          "shuffle_pair_pass_rate": 1.0
+        },
+        "households": 8
+      }
+    },
+    "ci95": {
+      "all_pass_rate": [
+        1.0,
+        1.0
+      ],
+      "different_valid_action_rate": [
+        0.1875,
+        0.40625
+      ],
+      "disclosures_per_cell": [
+        0.0,
+        0.0
+      ],
+      "first_all_pass_rate": [
+        1.0,
+        1.0
+      ],
+      "fulfillment_rate": [
+        0.0,
+        0.0
+      ],
+      "native_pair_pass_rate": [
+        1.0,
+        1.0
+      ],
+      "pass_flip_rate": [
+        0.0,
+        0.0
+      ],
+      "pass_rate": [
+        0.9166666666666666,
+        0.9895833333333334
+      ],
+      "questions_per_cell": [
+        -2.015755208333333,
+        -1.6092447916666668
+      ],
+      "same_action_rate": [
+        -0.40625,
+        -0.1875
+      ],
+      "shuffle_pair_pass_rate": [
+        1.0,
+        1.0
+      ]
+    },
+    "delta": {
+      "all_pass_rate": 1.0,
+      "different_valid_action_rate": 0.2916666666666667,
+      "disclosures_per_cell": 0.0,
+      "first_all_pass_rate": 1.0,
+      "fulfillment_rate": 0.0,
+      "native_pair_pass_rate": 1.0,
+      "pass_flip_rate": 0.0,
+      "pass_rate": 0.9583333333333334,
+      "questions_per_cell": -1.8177083333333333,
+      "same_action_rate": -0.2916666666666667,
+      "shuffle_pair_pass_rate": 1.0
+    },
+    "direction": "a_minus_b",
+    "households": 48,
+    "policy_a": "screen_planner",
+    "policy_b": "eager"
+  }
+]

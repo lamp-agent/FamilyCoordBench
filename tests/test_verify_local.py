@@ -1,0 +1,115 @@
+"""Use temporary placeholders and fake verifier processes. No archive is opened."""
+import contextlib
+from io import StringIO
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import verify_local as local
+
+
+class VerifyLocalTests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name) / "project with spaces"
+        self.root.mkdir()
+        self.output = self.root.parent / "status.json"
+        for check in local.FORKS + local.EARLIER:
+            for name in check.required:
+                path = self.root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+        for obj, attr, value in ((local, "ROOT", self.root), (sys, "stdout", StringIO()),
+                                 (sys, "stderr", StringIO())):
+            editor = patch.object(obj, attr, value)
+            editor.start()
+            self.addCleanup(editor.stop)
+        launch = patch.object(local.subprocess, "run", return_value=subprocess.CompletedProcess(
+            [], 0, stdout=b"private fake answer", stderr=b"private fake error"))
+        self.launch = launch.start()
+        self.addCleanup(launch.stop)
+
+    def test_default_uses_the_four_read_only_commands_from_script_root(self):
+        self.assertEqual(local.main([]), 0)
+        expected = [
+            ["-m", "fcb.forks.audit", "--verify", "results/forks-design-audit.json"],
+            ["-m", "fcb.forks", "verify", "results/forks"],
+            ["-m", "fcb.forks", "verify", "results/forks-screen"],
+            ["-m", "fcb.forks.handoff", "results/forks", "--verify", "results/forks-handoff.json"],
+        ]
+        self.assertEqual([c.args[0] for c in self.launch.call_args_list],
+                         [[sys.executable, "-B", *args] for args in expected])
+        for call in self.launch.call_args_list:
+            self.assertEqual(call.kwargs["cwd"], self.root)
+            self.assertFalse(call.kwargs["shell"])
+            for key in ("stdin", "stdout", "stderr"):
+                self.assertEqual(call.kwargs[key], subprocess.DEVNULL)
+        self.assertFalse(self.output.exists())
+
+    def test_all_includes_only_offline_verifiers(self):
+        self.assertEqual(local.main(["--scope", "all", "--json", str(self.output)]), 0)
+        status = json.loads(self.output.read_bytes())
+        self.assertTrue(status["ok"])
+        names = [row["name"] for row in status["checks"]]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(set(names), {
+            "forks-design-audit", "forks", "forks-screen", "forks-handoff", "arena90",
+            "arena-alternatives", "relay90", "relay-cold", "relay-cross", "stream90",
+            "stream-qwen30", "stream-smol30", "dev90", "transfer90", "stress90", "model30",
+            "menu30",
+        })
+        for name, call in zip(names, self.launch.call_args_list, strict=True):
+            args = call.args[0][2:]
+            if name == "relay-cold":
+                self.assertEqual(args, ["-c", "from fcb.relay.coldcheck import verify\n"
+                                       "verify('results/relay-cold.json', 'results/relay90/evidence')"])
+            else:
+                self.assertEqual(args[0], "-m")
+                self.assertTrue({"verify", "--verify"}.intersection(args))
+                self.assertNotIn("--out", args)
+
+    def test_missing_input_is_a_failure_and_later_checks_still_run(self):
+        (self.root / "results/forks-screen/manifest.json").unlink()
+        self.assertEqual(local.main(["--json", str(self.output)]), 1)
+        status = json.loads(self.output.read_bytes())
+        self.assertFalse(status["ok"])
+        self.assertEqual([r["status"] for r in status["checks"]],
+                         ["passed", "passed", "missing", "passed"])
+        self.assertEqual(self.launch.call_count, 3)
+        self.assertIn("MISSING", sys.stdout.getvalue())
+
+    def test_failures_are_retained_without_commands_paths_or_child_text(self):
+        success = self.launch.return_value
+        self.launch.side_effect = [success, subprocess.CompletedProcess(
+            [], 7, stdout=b"private text", stderr=b"private error"),
+            OSError("private launch error"), success]
+        self.assertEqual(local.main(["--scope", "forks", "--json", str(self.output)]), 1)
+        text = self.output.read_text(encoding="utf-8")
+        payload = json.loads(text)
+        self.assertFalse(payload["ok"])
+        self.assertEqual([r["exit_code"] for r in payload["checks"]], [0, 7, None, 0])
+        self.assertEqual([r["status"] for r in payload["checks"]],
+                         ["passed", "failed", "failed", "passed"])
+        for row in payload["checks"]:
+            self.assertEqual(set(row), {"name", "status", "exit_code", "elapsed_seconds"})
+            self.assertGreaterEqual(row["elapsed_seconds"], 0)
+        for marker in ("private", self.root.name, "results/", "fcb.forks", "python.exe"):
+            self.assertNotIn(marker, text)
+        self.assertIn("FAILED", sys.stdout.getvalue())
+
+    def test_json_refuses_overwrite_before_launch(self):
+        self.output.write_text("existing", encoding="utf-8")
+        with self.assertRaises(SystemExit) as error:
+            local.main(["--json", str(self.output)])
+        self.assertEqual(error.exception.code, 2)
+        self.assertEqual(self.output.read_text(encoding="utf-8"), "existing")
+        self.launch.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

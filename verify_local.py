@@ -1,0 +1,116 @@
+"""Replay public FamilyCoordBench archives offline using the current Python interpreter."""
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+@dataclass(frozen=True)
+class Check:
+    name: str
+    args: tuple[str, ...]
+    required: tuple[str, ...]
+
+
+def _trial(module, name, *receipts):
+    folder = "results/" + name
+    return Check(name, ("-m", module, "verify", folder), (folder + "/manifest.json", *receipts))
+
+
+def _audit(module, name, source=None):
+    target = f"results/{name}.json"
+    prefix = ("-m", module)
+    required = (target,)
+    if source:
+        prefix += ("results/" + source,)
+        required += (f"results/{source}/manifest.json",)
+    return Check(name, (*prefix, "--verify", target), required)
+
+
+FORKS = (
+    _audit("fcb.forks.audit", "forks-design-audit"),
+    _trial("fcb.forks", "forks", "results/forks-context-receipt.json"),
+    _trial("fcb.forks", "forks-screen"),
+    _audit("fcb.forks.handoff", "forks-handoff", "forks"),
+)
+
+EARLIER = (
+    _trial("fcb.arena", "arena90", "results/arena-session-receipt.json"),
+    _audit("fcb.arena.alternatives", "arena-alternatives", "arena90"),
+    _trial("fcb.relay", "relay90"),
+    # The coldcheck module's CLI runs inference. Only its offline verifier is safe here.
+    Check("relay-cold", ("-c", "from fcb.relay.coldcheck import verify\n"
+                          "verify('results/relay-cold.json', 'results/relay90/evidence')"),
+          ("results/relay-cold.json", "results/relay90/manifest.json")),
+    *(_trial("fcb.live", name) for name in ("stream90", "stream-qwen30", "stream-smol30")),
+    *(_trial("fcb", name) for name in ("dev90", "transfer90", "stress90", "model30", "menu30")),
+    Check("relay-cross", ("-m", "fcb.relay.cross", "--verify", "results/relay-cross.json"),
+          ("results/relay-cross.json", "results/relay90/manifest.json")),
+)
+
+
+def run_check(check):
+    started = time.monotonic()
+    missing = [name for name in check.required if not (ROOT / name).is_file()]
+    code = None
+    if missing:
+        status = "missing"
+        detail = ", ".join(missing)
+    else:
+        try:
+            result = subprocess.run(
+                [sys.executable, "-B", *check.args], cwd=ROOT, shell=False,
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        except OSError:
+            status, detail = "failed", "could not start verifier"
+        else:
+            code = result.returncode
+            status = "passed" if code == 0 else "failed"
+            detail = "" if code == 0 else f"exit {code}"
+    seconds = round(time.monotonic() - started, 3)
+    print(f"{status.upper()} ({seconds:.3f}s)" + (f"  {detail}" if detail else ""), flush=True)
+    return dict(name=check.name, status=status, exit_code=code, elapsed_seconds=seconds)
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--scope", choices=("forks", "all"), default="forks",
+                     help="Forks only (default) or include earlier public studies")
+    cli.add_argument("--json", type=Path, metavar="FILE", help="write status to a new file")
+    args = cli.parse_args(argv)
+    if args.json and (args.json.exists() or not args.json.parent.is_dir()):
+        cli.error("--json requires a new file in an existing directory")
+
+    checks = FORKS if args.scope == "forks" else FORKS + EARLIER
+    rows = []
+    for index, check in enumerate(checks, 1):
+        print(f"[{index}/{len(checks)}] {check.name} ... ", end="", flush=True)
+        rows.append(run_check(check))
+
+    passed = sum(r["status"] == "passed" for r in rows)
+    missing = sum(r["status"] == "missing" for r in rows)
+    failed = len(checks) - passed - missing
+    ok = passed == len(checks)
+    print(f"{passed} passed, {failed} failed, {missing} missing.")
+    if args.json:
+        report = dict(scope=args.scope, ok=ok, checks=rows)
+        try:
+            with args.json.open("x", encoding="utf-8", newline="\n") as out:
+                json.dump(report, out, indent=2, allow_nan=False)
+                out.write("\n")
+        except OSError:
+            cli.error("could not create the new JSON file")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

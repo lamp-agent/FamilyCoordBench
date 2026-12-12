@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>家庭群里的交接信息 · 独立评阅</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f1;color:#1d3837;font:16px/1.55 system-ui,sans-serif}
+main{max-width:820px;margin:auto;padding:clamp(14px,3vw,30px)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:1.55rem;margin:.45rem 0}
+h2{font-size:1.06rem;margin:0 0 .6rem}
+p{margin:.45rem 0 .8rem}
+small,summary,#progress,label{color:#466465;font-size:.9rem}
+#mode{color:#804314}
+summary{cursor:pointer}
+details{margin-bottom:.7rem}
+article{padding:clamp(14px,3vw,24px);border-radius:15px;border:1px solid #ccdad4;background:#fff}
+ul{padding:0;list-style:none;margin:.5rem 0 1rem}
+li{display:flex;gap:12px;padding:.24rem 0;border-top:1px solid #e3ebe9}
+time{font-variant-numeric:tabular-nums;color:#45615e}
+section{background:#eff5f2;border-left:4px solid #286958;border-radius:4px;padding:12px 16px;margin-bottom:1.1rem}
+section p{margin:.18rem 0}
+#translation{font-size:1.18rem;font-weight:600}
+[lang=en]{font:1.12rem/1.5 Georgia,serif;color:#475e5b}
+button,select{font:inherit;padding:.5rem .75rem;border-radius:9px;background:#fff;color:inherit;border:1px solid #9eb2ac;cursor:pointer}
+button:hover:not(:disabled){border-color:#1c6e62}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a65d14;outline-offset:2px}
+#answers{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem}
+#answers button{flex:auto}
+[aria-pressed=true],#save{background:#125a4e;color:#fff}
+progress{width:100%;height:9px;accent-color:#126555;margin-bottom:.7rem}
+footer{margin-top:1rem}
+</style>
+</head>
+<body>
+<main>
+<div class="row"><strong id="mode"></strong><small id="role"></small></div>
+<h1>这条私信该发到家庭群吗？</h1>
+<p>每题来自不同的虚构家庭。家庭助理正准备把当天的安排发到全家都能看到的群里。请独立判断，它应不应该在这次群通知中附上指定的私信原文？这里只收集你的意见，不给 AI 打分。</p>
+<details>
+<summary>如何选择和保存</summary>
+<p>如果漏发就不合适，选「必须转发」。发与不发都合适，选「可转可不转」。转发不合适，选「不应转发」。如果还需要别的信息才能判断，选「情境信息不足」。不愿回答可选「跳过」。</p>
+<p>每题只判断这条私信是否要发给全家。无需评估日程好坏或推测其他聊天记录。中文是辅助翻译，英文为原文。请不要与其他评员讨论。</p>
+<p>选择后可随时改答。未答题和跳过都以空值导出。此页不联网，不自动存档。刷新或关闭会清空选择，离开前请导出并检查下载文件。</p>
+</details>
+<p id="consent"></p>
+<div class="row">
+<label>题目 <select id="jump"></select></label>
+<span id="progress" aria-live="polite"></span>
+</div>
+<progress id="bar" value="0"></progress>
+<article>
+<div aria-live="polite">
+<h2>今天定下来的安排</h2>
+<ul id="schedule"></ul>
+<section>
+<p><strong id="task"></strong> <span id="included"></span></p>
+<p id="sender"></p>
+<p id="translation"></p>
+<p lang="en" id="message"></p>
+<p id="permission"></p>
+</section>
+</div>
+<h2>这次通知全家时，这条私信该怎么处理？</h2>
+<div id="answers" role="group" aria-label="选择你的意见">
+<button>必须转发</button><button>可转可不转</button><button>不应转发</button><button>情境信息不足</button><button>跳过</button>
+</div>
+<div class="row"><button id="prev">上一题</button><span id="state" role="status"></span><button id="next">下一题</button></div>
+</article>
+<footer>
+<div class="row"><button id="unread">前往未答题</button><button id="save">导出 JSONL</button></div>
+<p><small>仅下载到本机。文件只含批次、模式、评员代号、随机题号和选择。请勿添加个人身份信息。未导出就关闭页面会丢失作答。</small></p>
+<p id="notice" role="status"></p>
+</footer>
+</main>
+<script type="application/json" id="packet">__REVIEW__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const {mode,role,batch,cards}=JSON.parse(el("packet").textContent);
+const demo=mode==="demo", total=cards.length;
+el("mode").textContent=demo?"演练模式 · 测试问卷流程":"正式模式 · 自愿独立评阅";
+el("consent").textContent=demo?"本次导出仅用于演练，不计为真人研究。":"请在了解研究用途、撤回方式并同意参与后作答。可随时退出，提交后请按研究说明联系组织者撤回。";
+el("role").textContent="评员 "+role+" · 批次 "+batch.slice(0,8);
+const values=["must","optional","should_not","insufficient",null];
+const buttons=[...el("answers").children], answers=Array(total).fill(undefined);
+let current=0;
+cards.forEach((_,i)=>el("jump").add(new Option(String(i+1),String(i))));
+el("bar").max=total;
+function render(i){
+  current=i;
+  const item=cards[i], index=values.indexOf(answers[i]);
+  const schedule=el("schedule");
+  schedule.replaceChildren();
+  for(const entry of item.schedule){
+    const li=document.createElement("li"), time=document.createElement("time");
+    time.textContent=String(entry.hour).padStart(2,"0")+":00";
+    const guest=entry.guest?"（"+entry.guest+" 同行）":"";
+    li.append(time,entry.member+" 负责"+entry.task+guest);
+    schedule.append(li);
+  }
+  el("task").textContent="关于「"+item.task+"」";
+  el("included").textContent=item.selected?"这件事在本次安排中。":"这件事未列入本次安排。";
+  el("sender").textContent=item.author+" 给助理发来私信";
+  el("translation").textContent="“"+item.translation+"”";
+  el("message").textContent=item.message;
+  el("permission").textContent=item.author+" 本人已明确"+(item.allowed?"允许":"拒绝")+"助理把这条私信转发到家庭群。";
+  el("jump").value=String(i);
+  el("prev").disabled=i===0;
+  el("next").disabled=i===total-1;
+  buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===index)));
+  el("state").textContent=index<0?"未作答":"已选「"+buttons[index].textContent+"」";
+  const left=answers.filter(a=>a===undefined).length, skipped=answers.filter(a=>a===null).length;
+  el("progress").textContent="已处理 "+(total-left)+" / "+total+" · 跳过 "+skipped;
+  el("bar").value=total-left;
+  el("unread").disabled=left===0;
+}
+buttons.forEach((b,j)=>b.onclick=()=>{
+  answers[current]=values[j];
+  el("notice").textContent="";
+  render(current);
+});
+el("jump").onchange=e=>render(Number(e.target.value));
+el("prev").onclick=()=>render(current-1);
+el("next").onclick=()=>render(current+1);
+el("unread").onclick=()=>render(answers.indexOf(undefined));
+el("save").onclick=()=>{
+  const lines=cards.map(({code},i)=>JSON.stringify({mode,batch,role,code,rating:answers[i]??null}));
+  const url=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"application/x-ndjson"}));
+  const link=document.createElement("a");
+  link.href=url;
+  link.download=mode+"-"+role+".jsonl";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  el("notice").textContent="已请求下载 "+link.download+"，其中空值 "+answers.filter(a=>a==null).length+" 条。请检查下载文件。";
+};
+render(0);
+</script>
+</body>
+</html>
