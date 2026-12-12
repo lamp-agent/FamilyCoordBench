@@ -1,0 +1,42 @@
+{
+  "add_bos": false,
+  "device": "cpu",
+  "llama_cpp": "0.3.19",
+  "metadata": {
+    "file": "inference2/smollm2-1.7b-instruct-q4_k_m.gguf",
+    "name": "SmolLM2-1.7B-Instruct",
+    "revision": "2d4a76a30b4af41ecd395c35725ac11688d4cfe4",
+    "sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33"
+  },
+  "model": "smol17",
+  "platform": "Windows",
+  "python": "3.12.10",
+  "seed": 42,
+  "spec": {
+    "balanced_tie": "no",
+    "bank_sha256": "89e1810a46b080a3656532e725f19c39de520a9967b6f30bb68438668c941f49",
+    "chat": "ChatML",
+    "context": 512,
+    "kind": [
+      "assignment",
+      "sharing",
+      "confirmation"
+    ],
+    "labels": [
+      "A",
+      "B"
+    ],
+    "max_decisions_per_prompt": 1,
+    "orders": [
+      "AB",
+      "BA"
+    ],
+    "prompt_sha256": "c4432874574d6606a32ad4a1813c729e8755fd330be41611ceea83b2c6efb637",
+    "protocol": "fcb-relay/0.5.0-draft.1",
+    "quantization": "Q4_K_M",
+    "tie": "A",
+    "trials": 288,
+    "unique_texts": 144
+  },
+  "threads": 4
+}

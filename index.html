@@ -77,16 +77,28 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 <main>
 <header>
   <strong>FamilyCoordBench</strong>
-  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.4</span>
+  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.5</span>
 </header>
 <section class="focus">
-  <span class="kind">联合日程实验　·　24 户合成家庭　/　90 天　/　9 种规则</span>
-  <h1>第 1 天的授权，到了第 85 天还记得吗？</h1>
-  <p>家里有三项任务，车辆和预算都有限。只改动一条早期授权，正确选择就从私下追问变成了直接提交。<br>
-  联合调度助手在 <strong>24/24</strong> 对情境中都选对了。只漏记这条授权，双侧都正确的家庭降至 <strong>0/24</strong>。</p>
-  <a href="results/stream90/report.html">查看第 85 天的决策和完整日程　→</a>
+  <span class="kind">英文许可判断　·　3 款模型　/　24 户合成家庭　/　90 天</span>
+  <h1>“发吧……算了，还是保密。”</h1>
+  <p>家人临时改口，助手还能把消息留在私聊里吗？<br>
+  同样的 144 句话，只交换同意与拒绝对应的字母，Qwen2.5 3B 就从答对 <strong>140</strong> 句降到 <strong>75</strong> 句。合并两次判断后，固定调度器通过了 <strong>65/192</strong> 条完整日程。</p>
+  <a href="results/relay90/report.html">逐句查看三款模型的判断与日程结果　→</a>
 </section>
 <nav aria-label="联合日程与模型实验">
+  <a class="entry" href="results/language-demo/A.html">
+    <span class="kind">许可复判 · 24 题演练</span>
+    <h3>换你来判断，家人同意了吗？</h3>
+    <p>先独立读一句英文答复。可以选同意、拒绝或意思不清，也可以跳过。答案仅在本地导出。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/stream90/report.html">
+    <span class="kind">联合日程 · 9 种规则</span>
+    <h3>第 1 天的授权，第 85 天还记得吗？</h3>
+    <p>只改动一条早期授权，正确做法就从私下追问变为直接提交。切换两条时间线查看当天的决定。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
   <a class="entry" href="docs/stream-results.zh-CN.md">
     <span class="kind">研究结果 · 联合日程</span>
     <h3>做完了事，还打扰了多少次？</h3>
@@ -188,6 +200,9 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 </div>
 <div class="links">
   <a href="README.zh-CN.md">中文指南</a>
+  <a href="docs/relay-results.zh-CN.md">许可实验报告</a>
+  <a href="docs/relay.md">复现许可实验</a>
+  <a href="results/relay90/comparisons.json">许可实验配对结果</a>
   <a href="docs/technical-report.zh-CN.md">逐周实验报告</a>
   <a href="docs/stream.md">联合日程协议</a>
   <a href="docs/stream-models.md">模型配置</a>

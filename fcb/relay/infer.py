@@ -61,9 +61,9 @@ def measure(llm, lib, token_ids, answer_ids, retain=0):
     return a, b
 
 
-def run(model_id, dest, threads=6):
-    if not 1 <= threads <= 32:
-        raise ValueError("expected between 1 and 32 CPU threads")
+def run(model_id, dest, threads=4):
+    if threads != 4:
+        raise ValueError("the frozen comparison uses four CPU threads")
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=False)
     trials = probes()
@@ -97,6 +97,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("model", choices=MODELS)
     cli.add_argument("--out", type=Path, required=True)
-    cli.add_argument("--threads", type=int, default=6)
+    cli.add_argument("--threads", type=int, choices=[4], default=4)
     args = cli.parse_args()
     run(args.model, args.out, args.threads)

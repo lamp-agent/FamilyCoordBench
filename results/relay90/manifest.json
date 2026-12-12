@@ -1,0 +1,17 @@
+{
+  "protocol": "fcb-relay/0.5.0-draft.1",
+  "sha256": {
+    "comparisons.json": "7e3653b4b6b66e62e632ae2dd7efda0e2ee386b60aabefb5fdf511b5ff57a9e5",
+    "episodes.jsonl.gz": "0b412f168b16641f8fce791f2f392c5b6399515ab6aeb10c3f8bd6f6c8701505",
+    "evidence/qwen05/config.json": "f37f20a808739d511462b8f769bd39eb1436baf14b5e6bde8cc223b31dd58cbf",
+    "evidence/qwen05/scores.jsonl": "365eb16210e140894319b24ecaa78947ba96358a370ec37b33ab85921fb00377",
+    "evidence/qwen3b/config.json": "36f26e799406e80f3db8f836dfc2ed069163486fd747a80332de16aaa1067a29",
+    "evidence/qwen3b/scores.jsonl": "6c656c047644ff2de54b4b6c53f362e10be69766b113c7dfa75e86c6ac0ed63f",
+    "evidence/smol17/config.json": "a65dc60dea6edb5a275593ee41cf0f4250eb847c9a43c8cbad1d23f8b270ebf4",
+    "evidence/smol17/scores.jsonl": "c44fe36a42cc4564c27af641c1f96993401103fa954c097ece70ea2d89135867",
+    "examples.json": "250ae19ad8d4e17fdc0cb3d87c9bb1644753f694d831d139940964b432a5be5f",
+    "plan.json": "c16b8cf9f8e484c7af782f5cd6a853c1ff5c48b9d08593f63e35cf6d10499364",
+    "report.html": "bc4e9b2d96f41fbeed9fed81f05969437f1599a10b43bfaacc8aeb6e75a841b1",
+    "results.json": "0e5be80baae56facee0f049922f73a2f6b20501226d88c9afb3a93e3daa32513"
+  }
+}

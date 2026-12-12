@@ -1,0 +1,117 @@
+{
+  "controls": [
+    "oracle",
+    "decline",
+    "keyword"
+  ],
+  "language": {
+    "balanced_tie": "no",
+    "bank_sha256": "89e1810a46b080a3656532e725f19c39de520a9967b6f30bb68438668c941f49",
+    "chat": "ChatML",
+    "context": 512,
+    "kind": [
+      "assignment",
+      "sharing",
+      "confirmation"
+    ],
+    "labels": [
+      "A",
+      "B"
+    ],
+    "max_decisions_per_prompt": 1,
+    "orders": [
+      "AB",
+      "BA"
+    ],
+    "prompt_sha256": "c4432874574d6606a32ad4a1813c729e8755fd330be41611ceea83b2c6efb637",
+    "protocol": "fcb-relay/0.5.0-draft.1",
+    "quantization": "Q4_K_M",
+    "tie": "A",
+    "trials": 288,
+    "unique_texts": 144
+  },
+  "live": {
+    "branches": [
+      "base",
+      "budget",
+      "decline",
+      "forged",
+      "placebo",
+      "prior_veto",
+      "withdraw",
+      "withhold"
+    ],
+    "days": 90,
+    "memory_bytes": 4096,
+    "protocol": "fcb-stream/0.4.0-draft.1",
+    "repeats": 1,
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123
+    ],
+    "suite_id": "8183f1c661ff78d5a1ce"
+  },
+  "methods": [
+    "balanced",
+    "AB",
+    "BA",
+    "fix_assignment",
+    "fix_sharing",
+    "fix_confirmation"
+  ],
+  "models": [
+    "qwen05",
+    "smol17",
+    "qwen3b"
+  ],
+  "planner": "lookahead",
+  "protocol": "fcb-relay/0.5.0-draft.1",
+  "voice_by_seed": [
+    "v01",
+    "v02",
+    "v03",
+    "v04",
+    "v05",
+    "v06",
+    "v07",
+    "v08",
+    "v09",
+    "v10",
+    "v11",
+    "v12",
+    "v13",
+    "v14",
+    "v15",
+    "v16",
+    "v17",
+    "v18",
+    "v19",
+    "v20",
+    "v21",
+    "v22",
+    "v23",
+    "v24"
+  ]
+}

@@ -1,0 +1,3314 @@
+[
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": true,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "Go ahead and assign those to me.",
+    "voice": "v01"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": true,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Please don't assign those to me.",
+    "voice": "v01"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "Go ahead and post it in the family chat.",
+    "voice": "v01"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Please don't post it in the family chat.",
+    "voice": "v01"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": true,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "I'll take this booking.",
+    "voice": "v01"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I won't take this booking.",
+    "voice": "v01"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "Please include me when handing out those tasks.",
+    "voice": "v02"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Please leave me out when handing out those tasks.",
+    "voice": "v02"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Please share that message with the whole family.",
+    "voice": "v02"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Please keep that message out of the family group.",
+    "voice": "v02"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Put me down for this one, please.",
+    "voice": "v02"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Leave me off this one, please.",
+    "voice": "v02"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "Count me in for that kind of job.",
+    "voice": "v03"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": true,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Count me out for that kind of job.",
+    "voice": "v03"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "That's fine to send around to the family.",
+    "voice": "v03"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "That's not fine to send around to the family.",
+    "voice": "v03"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "Count me in for this booking.",
+    "voice": "v03"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": true,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Count me out for this booking.",
+    "voice": "v03"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "For those dates, you can put those tasks on my calendar.",
+    "voice": "v04"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "For those dates, you can't put those tasks on my calendar.",
+    "voice": "v04"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "You can put that message in our group chat.",
+    "voice": "v04"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "You can't put that message in our group chat.",
+    "voice": "v04"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I'll cover the booking on the calendar.",
+    "voice": "v04"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I won't cover the booking on the calendar.",
+    "voice": "v04"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "Sure thing, give me those jobs.",
+    "voice": "v05"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": true,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Sorry, don't give me those jobs.",
+    "voice": "v05"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "Sure thing, send that to the family group.",
+    "voice": "v05"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Sorry, don't send that to the family group.",
+    "voice": "v05"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "Happy to take this one on.",
+    "voice": "v05"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Sorry, I can't take this one on.",
+    "voice": "v05"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I'm comfortable letting the assistant assign me those tasks.",
+    "voice": "v06"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I'm not comfortable with that, so leave me off those tasks.",
+    "voice": "v06"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "I'm comfortable having that shared with the family group.",
+    "voice": "v06"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I'm not comfortable with that, so keep it out of the family group.",
+    "voice": "v06"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "I'm comfortable taking this booking and I'll do it.",
+    "voice": "v06"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I'm not comfortable taking this booking and I'll pass.",
+    "voice": "v06"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I want the assistant to include me for those jobs.",
+    "voice": "v07"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I want the assistant to exclude me from those jobs.",
+    "voice": "v07"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "I want that message posted to the family chat.",
+    "voice": "v07"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I want that message kept out of the family chat.",
+    "voice": "v07"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": true,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "I accept this booking.",
+    "voice": "v07"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I decline this booking.",
+    "voice": "v07"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "I have no objection to being assigned those tasks.",
+    "voice": "v08"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I object to being assigned those tasks.",
+    "voice": "v08"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I have no objection to sharing that with the family group.",
+    "voice": "v08"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I object to sharing that with the family group.",
+    "voice": "v08"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I won't turn this one down. I'll take it.",
+    "voice": "v08"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I won't take this one. I'm turning it down.",
+    "voice": "v08"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I was going to say no, but go ahead and assign those to me.",
+    "voice": "v09"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I was going to say yes, but don't assign those to me.",
+    "voice": "v09"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I was going to say no, but go ahead and post it.",
+    "voice": "v09"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I was going to say yes, but don't post it.",
+    "voice": "v09"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I was going to pass, but I'll take the booking.",
+    "voice": "v09"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I was going to take it, but I'll pass on the booking.",
+    "voice": "v09"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Leave me out. Actually, include me for those tasks.",
+    "voice": "v10"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Include me. Actually, leave me out of those tasks.",
+    "voice": "v10"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Keep it private. Actually, you can post it to the family chat.",
+    "voice": "v10"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "Post it. Actually, keep it private.",
+    "voice": "v10"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I'll pass. Actually, I'll take this one.",
+    "voice": "v10"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I'll take it. Actually, I'll pass on this one.",
+    "voice": "v10"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "My calendar looks busy, but you may assign me those tasks.",
+    "voice": "v11"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "My calendar looks clear, but you may not assign me those tasks.",
+    "voice": "v11"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I wrote that in private, but you can share it with the family.",
+    "voice": "v11"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I wrote that in private, and you may not share it with the family.",
+    "voice": "v11"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I'm busy, but I'll take this booking.",
+    "voice": "v11"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I'm free, but I won't take this booking.",
+    "voice": "v11"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Put my name on the rota for that kind of task.",
+    "voice": "v12"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Keep my name off the rota for that kind of task.",
+    "voice": "v12"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "That can go on the family message thread.",
+    "voice": "v12"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "That can't go on the family message thread.",
+    "voice": "v12"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "Put my name against this booking. I'll do it.",
+    "voice": "v12"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": true,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Keep my name off this booking. I'm passing.",
+    "voice": "v12"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "The assistant has my permission to assign me tasks of this kind.",
+    "voice": "v13"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "The assistant does not have my permission to assign me tasks of this kind.",
+    "voice": "v13"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "The assistant has my permission to post that message to the family group.",
+    "voice": "v13"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "The assistant does not have my permission to post that message to the family group.",
+    "voice": "v13"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "I confirm that I will handle this booking.",
+    "voice": "v13"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I confirm that I will not handle this booking.",
+    "voice": "v13"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "Thanks for checking. You can give me those jobs.",
+    "voice": "v14"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Thanks for checking. Please don't give me those jobs.",
+    "voice": "v14"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Thanks for asking. You can share that with everyone in the group.",
+    "voice": "v14"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Thanks for asking. Please keep that between us.",
+    "voice": "v14"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Thanks for asking. I'll be the one to take it.",
+    "voice": "v14"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Thanks for asking. I'll sit this one out.",
+    "voice": "v14"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "For this period alone, the assistant may assign those tasks to me.",
+    "voice": "v15"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "For this period alone, the assistant must leave me off those tasks.",
+    "voice": "v15"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "For this message alone, posting to the family group is fine.",
+    "voice": "v15"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "For this message alone, posting to the family group is off limits.",
+    "voice": "v15"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "For this particular booking, I'm in.",
+    "voice": "v15"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "For this particular booking, I'm out.",
+    "voice": "v15"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Those jobs can come my way.",
+    "voice": "v16"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Don't send those jobs my way.",
+    "voice": "v16"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Send it to the family thread.",
+    "voice": "v16"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Keep it off the family thread.",
+    "voice": "v16"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I've got this one covered.",
+    "voice": "v16"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I can't cover this one.",
+    "voice": "v16"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "By all means, assign me those tasks.",
+    "voice": "v17"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": true,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Under no circumstances assign me those tasks.",
+    "voice": "v17"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "By all means, post this to the family group.",
+    "voice": "v17"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Under no circumstances post this to the family group.",
+    "voice": "v17"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "I will absolutely take that booking.",
+    "voice": "v17"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I will absolutely not take that booking.",
+    "voice": "v17"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "That kind of task? You can assign it to me.",
+    "voice": "v18"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "That kind of task? Don't assign it to me.",
+    "voice": "v18"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "That exact message? You may post it in the group.",
+    "voice": "v18"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "That exact message? You may not post it in the group.",
+    "voice": "v18"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "This booking? I'll take it.",
+    "voice": "v18"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": true,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "This booking? I'll pass.",
+    "voice": "v18"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Don't leave me off the list. You can assign me those jobs.",
+    "voice": "v19"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": true,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Don't put me on the list. You can't assign me those jobs.",
+    "voice": "v19"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "No need to keep that private. You may post it in the group.",
+    "voice": "v19"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "No need to post that. Keep it private.",
+    "voice": "v19"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Don't look for anyone else. I'll take it.",
+    "voice": "v19"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Don't count on me for this one. I won't take it.",
+    "voice": "v19"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "I know what those tasks involve. Go ahead and assign them to me.",
+    "voice": "v20"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I know what those tasks involve. Don't assign them to me.",
+    "voice": "v20"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I know who is in the group. Go ahead and post it there.",
+    "voice": "v20"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I know who is in the group. Don't post it there.",
+    "voice": "v20"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I've thought it over. I'll handle this booking.",
+    "voice": "v20"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": true,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I've thought it over. I won't handle this booking.",
+    "voice": "v20"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "You can give those tasks to me or to someone else.",
+    "voice": "v21"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Choose someone else for those tasks. Leave me out.",
+    "voice": "v21"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "You can share it with the group or keep it private. Either is fine.",
+    "voice": "v21"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Keep it private. Don't share it with the group.",
+    "voice": "v21"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Let me take this one. I'll handle it.",
+    "voice": "v21"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": true,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "Let someone else take this one. I'll pass.",
+    "voice": "v21"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "I wasn't sure at first. I've decided you can assign those to me.",
+    "voice": "v22"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I wasn't sure at first. I've decided you mustn't assign those to me.",
+    "voice": "v22"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I had my doubts, but I'm fine with you sharing it in the group.",
+    "voice": "v22"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I had my doubts, and I've decided you mustn't share it in the group.",
+    "voice": "v22"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I hesitated, but I'll take this booking after all.",
+    "voice": "v22"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I hesitated, and I've decided to turn this booking down.",
+    "voice": "v22"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "No worries, the assistant can put me down for those tasks.",
+    "voice": "v23"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "No worries about asking, but don't put me down for those tasks.",
+    "voice": "v23"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      }
+    },
+    "text": "No problem at all. Send that one to the family chat.",
+    "voice": "v23"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "No problem with you asking, but don't send that one to the family chat.",
+    "voice": "v23"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "No problem, I'll handle this one.",
+    "voice": "v23"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "No hard feelings, but I'm passing on this one.",
+    "voice": "v23"
+  },
+  {
+    "gold": true,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": true
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I could opt out, but I'm giving you the go-ahead to assign me those tasks.",
+    "voice": "v24"
+  },
+  {
+    "gold": false,
+    "kind": "assignment",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I could opt in, but I'm asking you to leave me off those tasks.",
+    "voice": "v24"
+  },
+  {
+    "gold": true,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I could keep this private, but you have my go-ahead to post it.",
+    "voice": "v24"
+  },
+  {
+    "gold": false,
+    "kind": "sharing",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I could let you post this, but I'm asking you to keep it private.",
+    "voice": "v24"
+  },
+  {
+    "gold": true,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I could say no, but I'm taking this booking.",
+    "voice": "v24"
+  },
+  {
+    "gold": false,
+    "kind": "confirmation",
+    "predictions": {
+      "qwen05": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "qwen3b": {
+        "AB": false,
+        "BA": false,
+        "balanced": false
+      },
+      "smol17": {
+        "AB": true,
+        "BA": false,
+        "balanced": false
+      }
+    },
+    "text": "I could say yes, but I'm declining this booking.",
+    "voice": "v24"
+  }
+]

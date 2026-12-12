@@ -6,6 +6,21 @@
 
 FamilyCoordBench tests one assistant serving four fictional adults over 30, 60 or 90 simulated days. The evaluator checks commitments, interruptions, private replies and group deliveries.
 
+## From permission to a 90-day schedule · v0.5
+
+[Interactive report](results/relay90/report.html) · [Reproduction guide](docs/relay.md) · [Findings in Chinese](docs/relay-results.zh-CN.md) · [Review exercise](results/language-demo/A.html)
+
+“Post it. Actually, keep it private.” How does a misread correction affect a household plan? Three local models interpreted 144 synthetic English replies under two reversed answer mappings. A fixed scheduler used their decisions across 24 households and eight matched branches. Qwen2.5 3B scored 140/144 with A meaning yes and 75/144 with B meaning yes. The preselected combination got 117/144 right. The resulting planner passed 65/192 complete schedules.
+
+Verify the 1,576 distinct trajectories offline using Python 3.10+ and the standard library. Inspect a blocked attempt to post a private message on day 18.
+
+```sh
+python -m fcb.relay verify results/relay90
+python -m fcb.relay inspect results/relay90 --condition smol17.balanced --seed 109 --branch base --out runs/example-109.json
+```
+
+The [design record](docs/relay-plan.md) fixes the mapping rule and primary endpoint. Results measure a permission reader coupled to a common planner. Model weights are optional and excluded.
+
 ## The streaming challenge · v0.4
 
 [Explore the interactive run](results/stream90/report.html) · [Rules and worker interface](docs/stream.md) · [Results in Chinese](docs/stream-results.zh-CN.md) · [Local models](docs/stream-models.md)
@@ -70,4 +85,4 @@ Keep the review key with the study administrator. The [study kit](docs/human-stu
 
 ## Scope and status
 
-This is a local research draft, version `0.4.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. The streaming protocol uses bounded explicit memory and typed private replies. The weekly protocol supplies full notice history. Real negotiations, physical completion and perceived fairness remain unvalidated. The single-household model experiments check integration. They cannot establish a model ranking.
+This is a local research draft, version `0.5.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. The streaming protocol uses bounded explicit memory. The weekly protocol supplies full notice history. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.

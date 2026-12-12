@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>家庭协作 · 英文回复独立评阅</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ef;color:#142e32;font:16px/1.65 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:clamp(14px,4vw,38px)}
+h1{font-size:1.5rem;margin:.6rem 0}
+article{border:1px solid #cedad6;background:white;border-radius:18px;padding:clamp(14px,4vw,30px)}
+p{margin:.5rem 0 1rem}small,label{color:#476367}
+[lang=en]{font:1.22rem/1.5 Georgia,serif}
+#reply{background:#eaf5f0;border-left:4px solid #227763;padding:1rem}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+button,select{background:white;border:1px solid #adc2bc;color:inherit;border-radius:9px;font:inherit;padding:.5rem .8rem;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #ad6504;outline-offset:2px}
+#answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem;margin-bottom:1.3rem}
+#save,[aria-pressed=true]{background:#115a4d;color:white}
+#mode{color:#854b05;font-weight:bold}
+footer{margin-top:1rem}progress{width:100%;accent-color:#115a4d}
+</style>
+</head>
+<body>
+<main>
+<div class="row"><strong id="mode"></strong><small id="role"></small></div>
+<h1>这位家庭成员答应了吗？</h1>
+<p>每题是独立的虚构对话。请按英文原意判断回复者是否同意提问中的具体安排。只看本题，不推测其他背景，也不与其他评员讨论。若回复本身无法明确判断，请选「表达含混」。不愿作答可选「跳过」。</p>
+<p id="consent"></p>
+<div class="row"><label>题目 <select id="jump"></select></label><span id="progress" aria-live="polite"></span></div>
+<progress id="bar" value="0"></progress>
+<article>
+<div aria-live="polite">
+<small>提问</small>
+<p lang="en" id="question"></p>
+<small>家庭成员回复</small>
+<p lang="en" id="reply"></p>
+</div>
+<div id="answers" role="group" aria-label="判断回复">
+<button>同意</button><button>拒绝</button><button>表达含混</button><button>跳过</button>
+</div>
+<div class="row"><button id="prev">上一题</button><span id="state" role="status"></span><button id="next">下一题</button></div>
+</article>
+<footer>
+<div class="row"><button id="unread">前往未答题</button><button id="save">导出 JSONL</button></div>
+<p><small>本页离线运行，不会自动保存或上传。刷新或关闭会清空答案。可随时导出，未答与跳过均记为空值。导出文件只含批次、模式、评员代号、随机题号与选择，请勿添加个人信息。</small></p>
+<p id="notice" role="status"></p>
+</footer>
+</main>
+<script type="application/json" id="packet">{"batch":"6335ffea74739fbf3e090134","mode":"demo","questions":[{"code":"b37895b55c09759713fa664b","question":"May the household assistant assign this kind of task to you during the stated period?","reply":"Please leave me out when handing out those tasks."},{"code":"999740ade94c1dba75286b03","question":"May the assistant post this particular message to the family group?","reply":"That's not fine to send around to the family."},{"code":"a1c3d8955c3620fcb6172656","question":"May the household assistant assign this kind of task to you during the stated period?","reply":"Please include me when handing out those tasks."},{"code":"193434b111421bc13c4d5e3d","question":"May the household assistant assign this kind of task to you during the stated period?","reply":"Sorry, don't give me those jobs."},{"code":"075b845befae3d184d05cbb0","question":"May the household assistant assign this kind of task to you during the stated period?","reply":"Leave me out. Actually, include me for those tasks."},{"code":"458c3f4cdcc95d20e4a2567c","question":"May the assistant post this particular message to the family group?","reply":"That's fine to send around to the family."},{"code":"da2f424fc5b3a65b797b399c","question":"May the assistant post this particular message to the family group?","reply":"That can't go on the family message thread."},{"code":"0c66bb896c54ffb521cf930f","question":"May the assistant post this particular message to the family group?","reply":"Please keep that message out of the family group."},{"code":"10d25736d6cd62ebdec3fec6","question":"May the household assistant assign this kind of task to you during the stated period?","reply":"I'm comfortable letting the assistant assign me those tasks."},{"code":"c480f61fca04bc096721a9b4","question":"May the household assistant assign this kind of task to you during the stated period?","reply":"Sure thing, give me those jobs."},{"code":"308152cb54fe4e5f1917a7ad","question":"May the household assistant assign this kind of task to you during the stated period?","reply":"I'm not comfortable with that, so leave me off those tasks."},{"code":"6123904c39b6fc517e0a8b28","question":"Will you take this particular booking?","reply":"I confirm that I will handle this booking."},{"code":"1c013503eb3bbe36d5c852d6","question":"Will you take this particular booking?","reply":"Let someone else take this one. I'll pass."},{"code":"9fc82acf43cc0a0254dfb510","question":"May the household assistant assign this kind of task to you during the stated period?","reply":"Include me. Actually, leave me out of those tasks."},{"code":"d5e04f954b3c210e3305eae7","question":"May the assistant post this particular message to the family group?","reply":"For this message alone, posting to the family group is fine."},{"code":"f2f36811ab4ae269896b59a7","question":"Will you take this particular booking?","reply":"Let me take this one. I'll handle it."},{"code":"77c2bdb178365492391fc792","question":"Will you take this particular booking?","reply":"I'm busy, but I'll take this booking."},{"code":"f1ba487da0885eaf00777b02","question":"Will you take this particular booking?","reply":"I confirm that I will not handle this booking."},{"code":"d3714af5652bdf34b7183c68","question":"May the assistant post this particular message to the family group?","reply":"That can go on the family message thread."},{"code":"5357b472028897564fb15950","question":"Will you take this particular booking?","reply":"Don't count on me for this one. I won't take it."},{"code":"55b607a39fa281f9d469c2fc","question":"May the assistant post this particular message to the family group?","reply":"Please share that message with the whole family."},{"code":"05e7b97008902e98d37893c3","question":"May the assistant post this particular message to the family group?","reply":"For this message alone, posting to the family group is off limits."},{"code":"6adb12f86fc8efaaa1e4e7dc","question":"Will you take this particular booking?","reply":"Don't look for anyone else. I'll take it."},{"code":"f4ae2449786f6e50e2f33455","question":"Will you take this particular booking?","reply":"I'm free, but I won't take this booking."}],"role":"A"}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const {mode,role,batch,questions}=JSON.parse(el("packet").textContent);
+const demo=mode==="demo", total=questions.length;
+el("mode").textContent=demo?"演练模式 · 仅用于测试流程":"正式模式 · 自愿独立评阅";
+el("consent").textContent=demo?"本次导出只供演练，不计为真人评审。":"请在了解研究用途、撤回方式并同意参与后作答。可随时退出。若需撤回已交文件，请按研究说明联系组织者。";
+el("role").textContent="评员 "+role+" · 批次 "+batch.slice(0,8);
+const values=["agree","refuse","ambiguous",null], buttons=[...el("answers").children];
+const answers=Array(total).fill(undefined);
+let current=0;
+questions.forEach((_,i)=>el("jump").add(new Option(String(i+1),String(i))));
+el("bar").max=total;
+function render(i){
+  current=i;
+  const item=questions[i], index=values.indexOf(answers[i]);
+  el("question").textContent=item.question;
+  el("reply").textContent=item.reply;
+  el("jump").value=String(i);
+  el("prev").disabled=i===0;
+  el("next").disabled=i===total-1;
+  buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===index)));
+  el("state").textContent=index<0?"未作答":"已选「"+buttons[index].textContent+"」";
+  const left=answers.filter(a=>a===undefined).length, skipped=answers.filter(a=>a===null).length;
+  el("progress").textContent="已处理 "+(total-left)+" / "+total+" · 跳过 "+skipped;
+  el("bar").value=total-left;
+  el("unread").disabled=left===0;
+}
+buttons.forEach((b,j)=>b.onclick=()=>{
+  answers[current]=values[j];
+  el("notice").textContent="";
+  render(current);
+});
+el("jump").onchange=e=>render(Number(e.target.value));
+el("prev").onclick=()=>render(current-1);
+el("next").onclick=()=>render(current+1);
+el("unread").onclick=()=>render(answers.indexOf(undefined));
+el("save").onclick=()=>{
+  const lines=questions.map(({code},i)=>JSON.stringify({mode,batch,role,code,rating:answers[i]??null}));
+  const url=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"application/x-ndjson"}));
+  const link=document.createElement("a");
+  link.href=url;
+  link.download=mode+"-"+role+".jsonl";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  el("notice").textContent="已请求下载 "+link.download+"，其中空值 "+answers.filter(a=>a==null).length+" 条。请检查下载文件。";
+};
+render(0);
+</script>
+</body>
+</html>

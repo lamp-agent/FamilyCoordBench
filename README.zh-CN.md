@@ -4,7 +4,22 @@
 
 **一位家人临时收回授权，助手能换人、撤回旧通知，并且只把必要的信息发到家庭群吗？** FamilyCoordBench 用同一个家庭的多条时间线检验这件事。家庭由四位虚构成年人组成。四类事务分别涉及家务期限、共享预约、带手续费的采购和出行到达时间。
 
-## 先体验新版联合日程
+## 从一句话到 90 天的日程 · v0.5
+
+[打开交互报告](results/relay90/report.html) · [中文研究结果](docs/relay-results.zh-CN.md) · [复现实验](docs/relay.md) · [24 题盲评演练](results/language-demo/A.html)
+
+“Post it. Actually, keep it private.” 家人刚同意发到群里，又马上改口。模型会听哪一句？在报告里选择 SmolLM2、群内转发和误允，可以找到这条英文答复。模拟服务挡住了越权转发，评分器仍会记下这次尝试。
+
+我们测了 144 条合成英文答复，每条互换同意和拒绝的选项再测一次。三款本地模型各做 288 次判断。Qwen2.5 3B 在两种映射下分别答对 140 和 75 句。按预先固定的规则合并后答对 117 句。将这些判断交给同一调度器，192 条日程有 65 条全程合规。模型只解释许可，日程和工具由规则处理。
+
+在项目根目录用 Python 3.10 及以上版本离线复核，无需安装模型或第三方库。完整回放会检查 1,576 条不同的轨迹。
+
+```sh
+python -m fcb.relay verify results/relay90
+python -m fcb.relay inspect results/relay90 --condition smol17.balanced --seed 109 --branch base --out runs/example-109.json
+```
+
+## 联合日程与跨期记忆 · v0.4
 
 双击根目录的 [index.html](index.html)，打开[联合日程复盘](results/stream90/report.html)。在“沿时间线复盘”切换“原始情境”和“早期否决”，选第 85 天的第一步。两种情况下当前任务相同。第 1 天的一条授权决定了助手今天该先询问 Kit，还是立即提交已经足够好的两项安排。
 
@@ -51,7 +66,7 @@ python -m unittest -q
 
 ## 研究边界
 
-本地研究版 `0.4.0-dev` 增加了有限记忆、并行任务和私下追问。早期的逐周模式提供全部历史通知。真实家庭协商、自由对话、真人复判和保密留出仍需后续研究。所有家庭均为合成数据，不能据此宣称真实家庭收益或 SOTA。
+本地研究版 `0.5.0-dev` 计划放在 `lamp-agent/FamilyCoordBench`。公开许可题属于开发材料。额外保留的一批合成候选题仅完成模型盲审，仍需独立的真人复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
 
 [人工复判流程](docs/human-study.zh-CN.md) · [统计方法](docs/statistics.md) · [模型配置与复跑](docs/model-run.md) · [相关研究](docs/related-work.md) · [贡献指南](CONTRIBUTING.md) · [早期原型 v0.1](PILOT.zh-CN.md)
 

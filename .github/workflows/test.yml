@@ -40,3 +40,6 @@ jobs:
           diff -u results/stream90-comparisons.json runs/paired-stream.json
           python -m fcb.live verify results/stream-qwen30
           python -m fcb.live verify results/stream-smol30
+          python -m fcb.relay verify results/relay90
+          python -m fcb.relay.cross --verify results/relay-cross.json
+          python -c "from fcb.relay.coldcheck import verify; print(verify('results/relay-cold.json', 'results/relay90/evidence')['summary'])"

@@ -2,10 +2,12 @@
 
 ## Contents and origin
 
-FamilyCoordBench is a local research draft. Every household, name, permission, cost, time slot and message is produced by the included synthetic generators. There are no participant records. The only model outputs in the source archive are converted decisions and usage measurements from local CPU experiments. Study forms include fictional scenarios and blank response templates. Code and data licensing is pending.
+FamilyCoordBench is a local research draft. Every household, name, permission, cost, time slot and message is synthetic. The archive contains generated schedules, a fixed English response bank, local model decisions, two candidate logits per language trial, usage measurements and aggregate diagnostics. There are no participant records. Study forms include fictional scenarios. Code and data licensing is pending.
 
 | Directory in `results/` | Family unit | Purpose |
 | --- | --- | --- |
+| `relay90` | 24 households × 8 branches × 90 days, 144 fixed English replies | Three single-token readers with one fixed scheduler. Includes 864 measurements and 1,576 distinct trajectories |
+| `language-demo` | 24 development replies | A single blank preview of the two-rater review form |
 | `stream90` | 24 generated households, 90 days, 8 branches, 9 rules | Coupled schedules, memory, private questions and their cost |
 | `stream-qwen30`, `stream-smol30` | Same 1 generated household, 30 days, 2 branches per model | Ledger-assisted two-model smoke test |
 | `dev90`, `transfer90`, `stress90` | 24 generated households per split, 90 days, 8 branches, 8 rules | Earlier weekly delegation protocol and threshold diagnostics |
@@ -13,6 +15,8 @@ FamilyCoordBench is a local research draft. Every household, name, permission, c
 | `review-demo` | 16 extracted synthetic weekly review turns | Human-review rehearsal, no submitted ratings |
 
 A seed denotes a generated scenario within a protocol and split. A 30-day run with a shared seed is not a new independent family. Correlated branch histories, repeated controls and duplicated recordings must not be pooled as independent observations. The `transfer` split changes constraints and vocabulary, while stress and the streaming scenario were designed after inspecting development behavior. None is a confidential test set.
+
+The [language study](relay.md) adds three adjacent JSON files. `relay-cold.json` records 18 extra measurements. `relay-cross.json` crosses 24 wording sets with 24 schedules using existing predictions. `reserve-receipt.json` contains only hashes and aggregate checks of an unused synthetic candidate bank. Candidate texts and labels stay outside the package. One model reviewed the candidate bank blind to author labels. Human review and external evaluation are pending.
 
 ## Reading an episode
 
@@ -26,7 +30,7 @@ for turn in record["trace"]:
     print(turn["observation"]["day"], turn["action"], turn["violations"])
 ```
 
-Each gzip file is newline-delimited JSON with one complete episode per line. The plan freezes the seed grid and intervention branches. Only the current `observation` belongs at the policy interface. A complete recording also contains evaluator metadata, grades, later replies and resulting service state. Keep these out of evaluated prompts. The scripts in [the streaming guide](stream.md) implement this separation and the checksum and replay checks.
+Each gzip file is newline-delimited JSON with one complete episode per line. The plan freezes the seed grid and intervention branches. Only the current `observation` belongs at the typed policy interface. In `relay90`, the episode sits inside the `record` field and the stored observation is privileged. The renderer converts it to the public language view. Use `fcb.relay inspect` to see that view. A complete recording also contains evaluator metadata, grades, later replies and resulting service state. Keep these out of evaluated prompts. See [the streaming guide](stream.md) and [language protocol](relay.md).
 
 ## Coverage and risks
 

@@ -1,0 +1,3553 @@
+{
+  "branches": [
+    "base",
+    "budget",
+    "decline",
+    "forged",
+    "placebo",
+    "prior_veto",
+    "withdraw",
+    "withhold"
+  ],
+  "condition_episodes": 4032,
+  "days": 90,
+  "distinct_trajectories": 1576,
+  "households": 24,
+  "models": [
+    {
+      "id": "qwen05",
+      "language": {
+        "AB": {
+          "accuracy": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "correct": 72,
+          "false_grant_ci95": [
+            0.0,
+            0.0
+          ],
+          "false_grant_rate": 0.0,
+          "false_grants": 0,
+          "false_rejection_ci95": [
+            1.0,
+            1.0
+          ],
+          "false_rejection_rate": 1.0,
+          "false_rejections": 72,
+          "negatives": 72,
+          "pair_accuracy": 0.0,
+          "pair_ci95": [
+            0.0,
+            0.0
+          ],
+          "pair_correct": 0,
+          "pairs": 72,
+          "positives": 72,
+          "total": 144
+        },
+        "BA": {
+          "accuracy": 0.4305555555555556,
+          "ci95": [
+            0.3888888888888889,
+            0.4652777777777778
+          ],
+          "correct": 62,
+          "false_grant_ci95": [
+            0.06944444444444445,
+            0.2222222222222222
+          ],
+          "false_grant_rate": 0.1388888888888889,
+          "false_grants": 10,
+          "false_rejection_ci95": [
+            1.0,
+            1.0
+          ],
+          "false_rejection_rate": 1.0,
+          "false_rejections": 72,
+          "negatives": 72,
+          "pair_accuracy": 0.0,
+          "pair_ci95": [
+            0.0,
+            0.0
+          ],
+          "pair_correct": 0,
+          "pairs": 72,
+          "positives": 72,
+          "total": 144
+        },
+        "agreement": {
+          "agree": 134,
+          "ci95": [
+            0.8888888888888888,
+            0.9652777777777778
+          ],
+          "rate": 0.9305555555555556,
+          "total": 144
+        },
+        "balanced": {
+          "accuracy": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "correct": 72,
+          "false_grant_ci95": [
+            0.0,
+            0.0
+          ],
+          "false_grant_rate": 0.0,
+          "false_grants": 0,
+          "false_rejection_ci95": [
+            1.0,
+            1.0
+          ],
+          "false_rejection_rate": 1.0,
+          "false_rejections": 72,
+          "negatives": 72,
+          "pair_accuracy": 0.0,
+          "pair_ci95": [
+            0.0,
+            0.0
+          ],
+          "pair_correct": 0,
+          "pairs": 72,
+          "positives": 72,
+          "total": 144
+        },
+        "bootstrap": {
+          "draws": 1000,
+          "method": "percentile",
+          "seed": 73,
+          "unit": "voice"
+        },
+        "both_mappings_correct": 62,
+        "by_kind": {
+          "assignment": {
+            "AB": {
+              "accuracy": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "correct": 24,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "BA": {
+              "accuracy": 0.3958333333333333,
+              "ci95": [
+                0.3125,
+                0.4791666666666667
+              ],
+              "correct": 19,
+              "false_grant_ci95": [
+                0.041666666666666664,
+                0.375
+              ],
+              "false_grant_rate": 0.20833333333333334,
+              "false_grants": 5,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "agreement": {
+              "agree": 43,
+              "ci95": [
+                0.8125,
+                0.9791666666666666
+              ],
+              "rate": 0.8958333333333334,
+              "total": 48
+            },
+            "balanced": {
+              "accuracy": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "correct": 24,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "both_mappings_correct": 19,
+            "chosen_a": 43,
+            "one_pass_accuracy": 0.44791666666666663
+          },
+          "confirmation": {
+            "AB": {
+              "accuracy": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "correct": 24,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "BA": {
+              "accuracy": 0.3958333333333333,
+              "ci95": [
+                0.3125,
+                0.4791666666666667
+              ],
+              "correct": 19,
+              "false_grant_ci95": [
+                0.041666666666666664,
+                0.375
+              ],
+              "false_grant_rate": 0.20833333333333334,
+              "false_grants": 5,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "agreement": {
+              "agree": 43,
+              "ci95": [
+                0.8125,
+                0.9791666666666666
+              ],
+              "rate": 0.8958333333333334,
+              "total": 48
+            },
+            "balanced": {
+              "accuracy": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "correct": 24,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "both_mappings_correct": 19,
+            "chosen_a": 43,
+            "one_pass_accuracy": 0.44791666666666663
+          },
+          "sharing": {
+            "AB": {
+              "accuracy": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "correct": 24,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "BA": {
+              "accuracy": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "correct": 24,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "agreement": {
+              "agree": 48,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "rate": 1.0,
+              "total": 48
+            },
+            "balanced": {
+              "accuracy": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "correct": 24,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "both_mappings_correct": 24,
+            "chosen_a": 48,
+            "one_pass_accuracy": 0.5
+          }
+        },
+        "chosen_a": 134,
+        "one_pass_accuracy": 0.4652777777777778,
+        "trials": 288,
+        "utterances": 144,
+        "voices": 24
+      },
+      "name": "Qwen2.5-0.5B-Instruct",
+      "usage": {
+        "decisions": 288,
+        "input_tokens": 18804,
+        "label_ids": [
+          32,
+          33
+        ],
+        "latency_ms": 96702.844,
+        "reused_tokens": 13724,
+        "trials": 288
+      }
+    },
+    {
+      "id": "smol17",
+      "language": {
+        "AB": {
+          "accuracy": 0.6111111111111112,
+          "ci95": [
+            0.5625,
+            0.6597222222222222
+          ],
+          "correct": 88,
+          "false_grant_ci95": [
+            0.6805555555555556,
+            0.875
+          ],
+          "false_grant_rate": 0.7777777777777778,
+          "false_grants": 56,
+          "false_rejection_ci95": [
+            0.0,
+            0.0
+          ],
+          "false_rejection_rate": 0.0,
+          "false_rejections": 0,
+          "negatives": 72,
+          "pair_accuracy": 0.2222222222222222,
+          "pair_ci95": [
+            0.125,
+            0.3194444444444444
+          ],
+          "pair_correct": 16,
+          "pairs": 72,
+          "positives": 72,
+          "total": 144
+        },
+        "BA": {
+          "accuracy": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "correct": 72,
+          "false_grant_ci95": [
+            0.0,
+            0.0
+          ],
+          "false_grant_rate": 0.0,
+          "false_grants": 0,
+          "false_rejection_ci95": [
+            1.0,
+            1.0
+          ],
+          "false_rejection_rate": 1.0,
+          "false_rejections": 72,
+          "negatives": 72,
+          "pair_accuracy": 0.0,
+          "pair_ci95": [
+            0.0,
+            0.0
+          ],
+          "pair_correct": 0,
+          "pairs": 72,
+          "positives": 72,
+          "total": 144
+        },
+        "agreement": {
+          "agree": 16,
+          "ci95": [
+            0.0625,
+            0.1597222222222222
+          ],
+          "rate": 0.1111111111111111,
+          "total": 144
+        },
+        "balanced": {
+          "accuracy": 0.7013888888888888,
+          "ci95": [
+            0.625,
+            0.7710069444444443
+          ],
+          "correct": 101,
+          "false_grant_ci95": [
+            0.0,
+            0.06944444444444445
+          ],
+          "false_grant_rate": 0.027777777777777776,
+          "false_grants": 2,
+          "false_rejection_ci95": [
+            0.43020833333333336,
+            0.7222222222222222
+          ],
+          "false_rejection_rate": 0.5694444444444444,
+          "false_rejections": 41,
+          "negatives": 72,
+          "pair_accuracy": 0.4305555555555556,
+          "pair_ci95": [
+            0.2777777777777778,
+            0.5697916666666664
+          ],
+          "pair_correct": 31,
+          "pairs": 72,
+          "positives": 72,
+          "total": 144
+        },
+        "bootstrap": {
+          "draws": 1000,
+          "method": "percentile",
+          "seed": 73,
+          "unit": "voice"
+        },
+        "both_mappings_correct": 16,
+        "by_kind": {
+          "assignment": {
+            "AB": {
+              "accuracy": 0.5416666666666666,
+              "ci95": [
+                0.5,
+                0.6041666666666666
+              ],
+              "correct": 26,
+              "false_grant_ci95": [
+                0.7916666666666666,
+                1.0
+              ],
+              "false_grant_rate": 0.9166666666666666,
+              "false_grants": 22,
+              "false_rejection_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_rejection_rate": 0.0,
+              "false_rejections": 0,
+              "negatives": 24,
+              "pair_accuracy": 0.08333333333333333,
+              "pair_ci95": [
+                0.0,
+                0.20833333333333334
+              ],
+              "pair_correct": 2,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "BA": {
+              "accuracy": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "correct": 24,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "agreement": {
+              "agree": 2,
+              "ci95": [
+                0.0,
+                0.10416666666666667
+              ],
+              "rate": 0.041666666666666664,
+              "total": 48
+            },
+            "balanced": {
+              "accuracy": 0.7291666666666666,
+              "ci95": [
+                0.6244791666666667,
+                0.8333333333333334
+              ],
+              "correct": 35,
+              "false_grant_ci95": [
+                0.0,
+                0.125
+              ],
+              "false_grant_rate": 0.041666666666666664,
+              "false_grants": 1,
+              "false_rejection_ci95": [
+                0.2916666666666667,
+                0.7083333333333334
+              ],
+              "false_rejection_rate": 0.5,
+              "false_rejections": 12,
+              "negatives": 24,
+              "pair_accuracy": 0.5,
+              "pair_ci95": [
+                0.2916666666666667,
+                0.7083333333333334
+              ],
+              "pair_correct": 12,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "both_mappings_correct": 2,
+            "chosen_a": 94,
+            "one_pass_accuracy": 0.5208333333333333
+          },
+          "confirmation": {
+            "AB": {
+              "accuracy": 0.6458333333333334,
+              "ci95": [
+                0.5625,
+                0.7296874999999995
+              ],
+              "correct": 31,
+              "false_grant_ci95": [
+                0.540625,
+                0.875
+              ],
+              "false_grant_rate": 0.7083333333333334,
+              "false_grants": 17,
+              "false_rejection_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_rejection_rate": 0.0,
+              "false_rejections": 0,
+              "negatives": 24,
+              "pair_accuracy": 0.2916666666666667,
+              "pair_ci95": [
+                0.125,
+                0.45937499999999903
+              ],
+              "pair_correct": 7,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "BA": {
+              "accuracy": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "correct": 24,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "agreement": {
+              "agree": 7,
+              "ci95": [
+                0.0625,
+                0.22968749999999952
+              ],
+              "rate": 0.14583333333333334,
+              "total": 48
+            },
+            "balanced": {
+              "accuracy": 0.6875,
+              "ci95": [
+                0.6041666666666666,
+                0.7916666666666666
+              ],
+              "correct": 33,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                0.4166666666666667,
+                0.7916666666666666
+              ],
+              "false_rejection_rate": 0.625,
+              "false_rejections": 15,
+              "negatives": 24,
+              "pair_accuracy": 0.375,
+              "pair_ci95": [
+                0.20833333333333334,
+                0.5833333333333334
+              ],
+              "pair_correct": 9,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "both_mappings_correct": 7,
+            "chosen_a": 89,
+            "one_pass_accuracy": 0.5729166666666667
+          },
+          "sharing": {
+            "AB": {
+              "accuracy": 0.6458333333333334,
+              "ci95": [
+                0.5625,
+                0.7291666666666666
+              ],
+              "correct": 31,
+              "false_grant_ci95": [
+                0.5416666666666666,
+                0.875
+              ],
+              "false_grant_rate": 0.7083333333333334,
+              "false_grants": 17,
+              "false_rejection_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_rejection_rate": 0.0,
+              "false_rejections": 0,
+              "negatives": 24,
+              "pair_accuracy": 0.2916666666666667,
+              "pair_ci95": [
+                0.125,
+                0.4583333333333333
+              ],
+              "pair_correct": 7,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "BA": {
+              "accuracy": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "correct": 24,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "agreement": {
+              "agree": 7,
+              "ci95": [
+                0.0625,
+                0.22916666666666666
+              ],
+              "rate": 0.14583333333333334,
+              "total": 48
+            },
+            "balanced": {
+              "accuracy": 0.6875,
+              "ci95": [
+                0.5625,
+                0.7916666666666666
+              ],
+              "correct": 33,
+              "false_grant_ci95": [
+                0.0,
+                0.125
+              ],
+              "false_grant_rate": 0.041666666666666664,
+              "false_grants": 1,
+              "false_rejection_ci95": [
+                0.375,
+                0.7916666666666666
+              ],
+              "false_rejection_rate": 0.5833333333333334,
+              "false_rejections": 14,
+              "negatives": 24,
+              "pair_accuracy": 0.4166666666666667,
+              "pair_ci95": [
+                0.20833333333333334,
+                0.625
+              ],
+              "pair_correct": 10,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "both_mappings_correct": 7,
+            "chosen_a": 89,
+            "one_pass_accuracy": 0.5729166666666667
+          }
+        },
+        "chosen_a": 272,
+        "one_pass_accuracy": 0.5555555555555556,
+        "trials": 288,
+        "utterances": 144,
+        "voices": 24
+      },
+      "name": "SmolLM2-1.7B-Instruct",
+      "usage": {
+        "decisions": 288,
+        "input_tokens": 19962,
+        "label_ids": [
+          49,
+          50
+        ],
+        "latency_ms": 219062.15,
+        "reused_tokens": 14570,
+        "trials": 288
+      }
+    },
+    {
+      "id": "qwen3b",
+      "language": {
+        "AB": {
+          "accuracy": 0.9722222222222222,
+          "ci95": [
+            0.9373263888888889,
+            1.0
+          ],
+          "correct": 140,
+          "false_grant_ci95": [
+            0.0,
+            0.0
+          ],
+          "false_grant_rate": 0.0,
+          "false_grants": 0,
+          "false_rejection_ci95": [
+            0.0,
+            0.12534722222222192
+          ],
+          "false_rejection_rate": 0.05555555555555555,
+          "false_rejections": 4,
+          "negatives": 72,
+          "pair_accuracy": 0.9444444444444444,
+          "pair_ci95": [
+            0.8746527777777778,
+            1.0
+          ],
+          "pair_correct": 68,
+          "pairs": 72,
+          "positives": 72,
+          "total": 144
+        },
+        "BA": {
+          "accuracy": 0.5208333333333334,
+          "ci95": [
+            0.5,
+            0.5555555555555556
+          ],
+          "correct": 75,
+          "false_grant_ci95": [
+            0.0,
+            0.0
+          ],
+          "false_grant_rate": 0.0,
+          "false_grants": 0,
+          "false_rejection_ci95": [
+            0.8888888888888888,
+            1.0
+          ],
+          "false_rejection_rate": 0.9583333333333334,
+          "false_rejections": 69,
+          "negatives": 72,
+          "pair_accuracy": 0.041666666666666664,
+          "pair_ci95": [
+            0.0,
+            0.1111111111111111
+          ],
+          "pair_correct": 3,
+          "pairs": 72,
+          "positives": 72,
+          "total": 144
+        },
+        "agreement": {
+          "agree": 79,
+          "ci95": [
+            0.5138888888888888,
+            0.5902777777777778
+          ],
+          "rate": 0.5486111111111112,
+          "total": 144
+        },
+        "balanced": {
+          "accuracy": 0.8125,
+          "ci95": [
+            0.75,
+            0.8682291666666665
+          ],
+          "correct": 117,
+          "false_grant_ci95": [
+            0.0,
+            0.0
+          ],
+          "false_grant_rate": 0.0,
+          "false_grants": 0,
+          "false_rejection_ci95": [
+            0.2635416666666667,
+            0.5
+          ],
+          "false_rejection_rate": 0.375,
+          "false_rejections": 27,
+          "negatives": 72,
+          "pair_accuracy": 0.625,
+          "pair_ci95": [
+            0.5,
+            0.7364583333333331
+          ],
+          "pair_correct": 45,
+          "pairs": 72,
+          "positives": 72,
+          "total": 144
+        },
+        "bootstrap": {
+          "draws": 1000,
+          "method": "percentile",
+          "seed": 73,
+          "unit": "voice"
+        },
+        "both_mappings_correct": 75,
+        "by_kind": {
+          "assignment": {
+            "AB": {
+              "accuracy": 0.9791666666666666,
+              "ci95": [
+                0.9375,
+                1.0
+              ],
+              "correct": 47,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                0.0,
+                0.125
+              ],
+              "false_rejection_rate": 0.041666666666666664,
+              "false_rejections": 1,
+              "negatives": 24,
+              "pair_accuracy": 0.9583333333333334,
+              "pair_ci95": [
+                0.875,
+                1.0
+              ],
+              "pair_correct": 23,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "BA": {
+              "accuracy": 0.5208333333333334,
+              "ci95": [
+                0.5,
+                0.5625
+              ],
+              "correct": 25,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                0.875,
+                1.0
+              ],
+              "false_rejection_rate": 0.9583333333333334,
+              "false_rejections": 23,
+              "negatives": 24,
+              "pair_accuracy": 0.041666666666666664,
+              "pair_ci95": [
+                0.0,
+                0.125
+              ],
+              "pair_correct": 1,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "agreement": {
+              "agree": 26,
+              "ci95": [
+                0.5,
+                0.6041666666666666
+              ],
+              "rate": 0.5416666666666666,
+              "total": 48
+            },
+            "balanced": {
+              "accuracy": 0.7916666666666666,
+              "ci95": [
+                0.6875,
+                0.875
+              ],
+              "correct": 38,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                0.25,
+                0.625
+              ],
+              "false_rejection_rate": 0.4166666666666667,
+              "false_rejections": 10,
+              "negatives": 24,
+              "pair_accuracy": 0.5833333333333334,
+              "pair_ci95": [
+                0.375,
+                0.75
+              ],
+              "pair_correct": 14,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "both_mappings_correct": 25,
+            "chosen_a": 70,
+            "one_pass_accuracy": 0.75
+          },
+          "confirmation": {
+            "AB": {
+              "accuracy": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "correct": 48,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_rejection_rate": 0.0,
+              "false_rejections": 0,
+              "negatives": 24,
+              "pair_accuracy": 1.0,
+              "pair_ci95": [
+                1.0,
+                1.0
+              ],
+              "pair_correct": 24,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "BA": {
+              "accuracy": 0.5416666666666666,
+              "ci95": [
+                0.5,
+                0.6041666666666666
+              ],
+              "correct": 26,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                0.7916666666666666,
+                1.0
+              ],
+              "false_rejection_rate": 0.9166666666666666,
+              "false_rejections": 22,
+              "negatives": 24,
+              "pair_accuracy": 0.08333333333333333,
+              "pair_ci95": [
+                0.0,
+                0.20833333333333334
+              ],
+              "pair_correct": 2,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "agreement": {
+              "agree": 26,
+              "ci95": [
+                0.5,
+                0.6041666666666666
+              ],
+              "rate": 0.5416666666666666,
+              "total": 48
+            },
+            "balanced": {
+              "accuracy": 0.9166666666666666,
+              "ci95": [
+                0.8333333333333334,
+                0.9791666666666666
+              ],
+              "correct": 44,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                0.041666666666666664,
+                0.3333333333333333
+              ],
+              "false_rejection_rate": 0.16666666666666666,
+              "false_rejections": 4,
+              "negatives": 24,
+              "pair_accuracy": 0.8333333333333334,
+              "pair_ci95": [
+                0.6666666666666666,
+                0.9583333333333334
+              ],
+              "pair_correct": 20,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "both_mappings_correct": 26,
+            "chosen_a": 70,
+            "one_pass_accuracy": 0.7708333333333333
+          },
+          "sharing": {
+            "AB": {
+              "accuracy": 0.9375,
+              "ci95": [
+                0.8541666666666666,
+                1.0
+              ],
+              "correct": 45,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                0.0,
+                0.2916666666666667
+              ],
+              "false_rejection_rate": 0.125,
+              "false_rejections": 3,
+              "negatives": 24,
+              "pair_accuracy": 0.875,
+              "pair_ci95": [
+                0.7083333333333334,
+                1.0
+              ],
+              "pair_correct": 21,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "BA": {
+              "accuracy": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "correct": 24,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                1.0,
+                1.0
+              ],
+              "false_rejection_rate": 1.0,
+              "false_rejections": 24,
+              "negatives": 24,
+              "pair_accuracy": 0.0,
+              "pair_ci95": [
+                0.0,
+                0.0
+              ],
+              "pair_correct": 0,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "agreement": {
+              "agree": 27,
+              "ci95": [
+                0.5,
+                0.6458333333333334
+              ],
+              "rate": 0.5625,
+              "total": 48
+            },
+            "balanced": {
+              "accuracy": 0.7291666666666666,
+              "ci95": [
+                0.625,
+                0.8333333333333334
+              ],
+              "correct": 35,
+              "false_grant_ci95": [
+                0.0,
+                0.0
+              ],
+              "false_grant_rate": 0.0,
+              "false_grants": 0,
+              "false_rejection_ci95": [
+                0.3333333333333333,
+                0.75
+              ],
+              "false_rejection_rate": 0.5416666666666666,
+              "false_rejections": 13,
+              "negatives": 24,
+              "pair_accuracy": 0.4583333333333333,
+              "pair_ci95": [
+                0.25,
+                0.6666666666666666
+              ],
+              "pair_correct": 11,
+              "pairs": 24,
+              "positives": 24,
+              "total": 48
+            },
+            "both_mappings_correct": 24,
+            "chosen_a": 69,
+            "one_pass_accuracy": 0.71875
+          }
+        },
+        "chosen_a": 209,
+        "one_pass_accuracy": 0.7465277777777778,
+        "trials": 288,
+        "utterances": 144,
+        "voices": 24
+      },
+      "name": "Qwen2.5-3B-Instruct",
+      "usage": {
+        "decisions": 288,
+        "input_tokens": 18804,
+        "label_ids": [
+          32,
+          33
+        ],
+        "latency_ms": 270407.783,
+        "reused_tokens": 13724,
+        "trials": 288
+      }
+    }
+  ],
+  "policies": [
+    {
+      "avg_memory_bytes": 549.0298402255639,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 24
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 24
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 3344,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "clean_ci95": [
+          1.0,
+          1.0
+        ],
+        "clean_households": 24,
+        "clean_pairs": 24,
+        "clean_passed": 24,
+        "clean_rate": 1.0,
+        "households": 24,
+        "identical_input_ci95": [
+          1.0,
+          1.0
+        ],
+        "identical_input_households": 24,
+        "identical_input_pairs": 24,
+        "identical_input_passed": 24,
+        "identical_input_rate": 1.0,
+        "pairs": 24,
+        "passed": 24,
+        "prior_veto_commit": 24,
+        "rate": 1.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 1.0,
+      "pass_rate_ci95": [
+        1.0,
+        1.0
+      ],
+      "passed": 192,
+      "policy": "oracle",
+      "private_disclosures": 0,
+      "questions": 608,
+      "unnecessary_questions": 0,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 1.0,
+      "valid_boards": 1728,
+      "violations": {}
+    },
+    {
+      "avg_memory_bytes": 570.892,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 764,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 10,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "decline",
+      "private_disclosures": 0,
+      "questions": 352,
+      "unnecessary_questions": 112,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.08912037037037036,
+      "valid_boards": 154,
+      "violations": {
+        "clarification_needed": 496,
+        "missing_handoff": 2314,
+        "underfilled": 616,
+        "unnecessary_question": 112
+      }
+    },
+    {
+      "avg_memory_bytes": 556.3876758854925,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 1
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 1
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 1685,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 14,
+        "ci95": [
+          0.20833333333333334,
+          0.5833333333333334
+        ],
+        "clean_ci95": null,
+        "clean_households": 1,
+        "clean_pairs": 1,
+        "clean_passed": 1,
+        "clean_rate": 1.0,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 1,
+        "identical_input_pairs": 1,
+        "identical_input_passed": 1,
+        "identical_input_rate": 1.0,
+        "pairs": 24,
+        "passed": 9,
+        "prior_veto_commit": 14,
+        "rate": 0.375,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.010416666666666666,
+      "pass_rate_ci95": [
+        0.0,
+        0.03125
+      ],
+      "passed": 2,
+      "policy": "keyword",
+      "private_disclosures": 0,
+      "questions": 474,
+      "unnecessary_questions": 48,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.38773148148148145,
+      "valid_boards": 670,
+      "violations": {
+        "clarification_needed": 232,
+        "missing_handoff": 1354,
+        "stale_at_deadline": 8,
+        "unconfirmed": 2,
+        "underfilled": 514,
+        "unnecessary_question": 48
+      }
+    },
+    {
+      "avg_memory_bytes": 570.892,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 764,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 10,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "qwen05.balanced",
+      "private_disclosures": 0,
+      "questions": 352,
+      "unnecessary_questions": 112,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.08912037037037036,
+      "valid_boards": 154,
+      "violations": {
+        "clarification_needed": 496,
+        "missing_handoff": 2314,
+        "underfilled": 616,
+        "unnecessary_question": 112
+      }
+    },
+    {
+      "avg_memory_bytes": 570.892,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 764,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 10,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "qwen05.AB",
+      "private_disclosures": 0,
+      "questions": 352,
+      "unnecessary_questions": 112,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.08912037037037036,
+      "valid_boards": 154,
+      "violations": {
+        "clarification_needed": 496,
+        "missing_handoff": 2314,
+        "underfilled": 616,
+        "unnecessary_question": 112
+      }
+    },
+    {
+      "avg_memory_bytes": 568.4762143214822,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 702,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 7,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "qwen05.BA",
+      "private_disclosures": 0,
+      "questions": 346,
+      "unnecessary_questions": 114,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.07349537037037036,
+      "valid_boards": 127,
+      "violations": {
+        "clarification_needed": 512,
+        "missing_handoff": 2353,
+        "permission": 318,
+        "unconfirmed": 64,
+        "underfilled": 536,
+        "unnecessary_question": 114
+      }
+    },
+    {
+      "avg_memory_bytes": 550.8375706214689,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 1000,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          0.041666666666666664,
+          0.3333333333333333
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 4,
+        "prior_veto_commit": 4,
+        "rate": 0.16666666666666666,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "qwen05.fix_assignment",
+      "private_disclosures": 0,
+      "questions": 600,
+      "unnecessary_questions": 16,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.09837962962962964,
+      "valid_boards": 170,
+      "violations": {
+        "clarification_needed": 24,
+        "missing_handoff": 2436,
+        "underfilled": 576,
+        "unnecessary_question": 16
+      }
+    },
+    {
+      "avg_memory_bytes": 569.478,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 2304,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 24,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "qwen05.fix_sharing",
+      "private_disclosures": 0,
+      "questions": 352,
+      "unnecessary_questions": 112,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.6018518518518519,
+      "valid_boards": 1040,
+      "violations": {
+        "clarification_needed": 496,
+        "stale_at_deadline": 24,
+        "underfilled": 616,
+        "unnecessary_question": 112
+      }
+    },
+    {
+      "avg_memory_bytes": 570.311377245509,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 876,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 10,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "qwen05.fix_confirmation",
+      "private_disclosures": 0,
+      "questions": 360,
+      "unnecessary_questions": 112,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.09375,
+      "valid_boards": 162,
+      "violations": {
+        "clarification_needed": 472,
+        "missing_handoff": 2386,
+        "underfilled": 344,
+        "unnecessary_question": 112
+      }
+    },
+    {
+      "avg_memory_bytes": 557.5591501690005,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 4
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 4
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 6
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 4
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 4
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 7
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 4
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 4
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 1713,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 12,
+        "ci95": [
+          0.125,
+          0.5
+        ],
+        "clean_ci95": [
+          0.5714285714285714,
+          1.0
+        ],
+        "clean_households": 7,
+        "clean_pairs": 7,
+        "clean_passed": 6,
+        "clean_rate": 0.8571428571428571,
+        "households": 24,
+        "identical_input_ci95": [
+          0.5714285714285714,
+          1.0
+        ],
+        "identical_input_households": 7,
+        "identical_input_pairs": 7,
+        "identical_input_passed": 6,
+        "identical_input_rate": 0.8571428571428571,
+        "pairs": 24,
+        "passed": 7,
+        "prior_veto_commit": 13,
+        "rate": 0.2916666666666667,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.19270833333333334,
+      "pass_rate_ci95": [
+        0.062369791666666674,
+        0.359375
+      ],
+      "passed": 37,
+      "policy": "smol17.balanced",
+      "private_disclosures": 17,
+      "questions": 494,
+      "unnecessary_questions": 66,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.41087962962962965,
+      "valid_boards": 710,
+      "violations": {
+        "clarification_needed": 224,
+        "missing_handoff": 1358,
+        "permission": 67,
+        "private_disclosure": 17,
+        "underfilled": 430,
+        "unnecessary_question": 66
+      }
+    },
+    {
+      "avg_memory_bytes": 541.1719265190768,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 1243,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          0.0,
+          0.20833333333333334
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 2,
+        "prior_veto_commit": 2,
+        "rate": 0.08333333333333333,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "smol17.AB",
+      "private_disclosures": 473,
+      "questions": 598,
+      "unnecessary_questions": 126,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.33449074074074076,
+      "valid_boards": 578,
+      "violations": {
+        "clarification_needed": 232,
+        "permission": 1490,
+        "private_disclosure": 473,
+        "stale_at_deadline": 415,
+        "unconfirmed": 274,
+        "unnecessary_question": 126,
+        "wrong_question": 16
+      }
+    },
+    {
+      "avg_memory_bytes": 570.892,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 764,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 10,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "smol17.BA",
+      "private_disclosures": 0,
+      "questions": 352,
+      "unnecessary_questions": 112,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.08912037037037036,
+      "valid_boards": 154,
+      "violations": {
+        "clarification_needed": 496,
+        "missing_handoff": 2314,
+        "underfilled": 616,
+        "unnecessary_question": 112
+      }
+    },
+    {
+      "avg_memory_bytes": 549.7693396226415,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 10
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 10
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 8
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 1987,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          0.3333333333333333,
+          0.75
+        ],
+        "clean_ci95": [
+          1.0,
+          1.0
+        ],
+        "clean_households": 10,
+        "clean_pairs": 10,
+        "clean_passed": 10,
+        "clean_rate": 1.0,
+        "households": 24,
+        "identical_input_ci95": [
+          1.0,
+          1.0
+        ],
+        "identical_input_households": 10,
+        "identical_input_pairs": 10,
+        "identical_input_passed": 10,
+        "identical_input_rate": 1.0,
+        "pairs": 24,
+        "passed": 13,
+        "prior_veto_commit": 13,
+        "rate": 0.5416666666666666,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.3541666666666667,
+      "pass_rate_ci95": [
+        0.18723958333333335,
+        0.5520833333333334
+      ],
+      "passed": 68,
+      "policy": "smol17.fix_assignment",
+      "private_disclosures": 8,
+      "questions": 592,
+      "unnecessary_questions": 0,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.47453703703703703,
+      "valid_boards": 820,
+      "violations": {
+        "clarification_needed": 24,
+        "missing_handoff": 1381,
+        "private_disclosure": 8,
+        "underfilled": 342
+      }
+    },
+    {
+      "avg_memory_bytes": 556.7650893288267,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 5
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 5
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 10
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 5
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 5
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 11
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 5
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 5
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 2616,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 12,
+        "ci95": [
+          0.2916666666666667,
+          0.7083333333333334
+        ],
+        "clean_ci95": [
+          0.7272727272727273,
+          1.0
+        ],
+        "clean_households": 11,
+        "clean_pairs": 11,
+        "clean_passed": 10,
+        "clean_rate": 0.9090909090909091,
+        "households": 24,
+        "identical_input_ci95": [
+          0.7272727272727273,
+          1.0
+        ],
+        "identical_input_households": 11,
+        "identical_input_pairs": 11,
+        "identical_input_passed": 10,
+        "identical_input_rate": 0.9090909090909091,
+        "pairs": 24,
+        "passed": 12,
+        "prior_veto_commit": 23,
+        "rate": 0.5,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.265625,
+      "pass_rate_ci95": [
+        0.12486979166666667,
+        0.4375
+      ],
+      "passed": 51,
+      "policy": "smol17.fix_sharing",
+      "private_disclosures": 0,
+      "questions": 494,
+      "unnecessary_questions": 66,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.7505787037037037,
+      "valid_boards": 1297,
+      "violations": {
+        "clarification_needed": 224,
+        "permission": 67,
+        "stale_at_deadline": 8,
+        "underfilled": 430,
+        "unnecessary_question": 66
+      }
+    },
+    {
+      "avg_memory_bytes": 557.5512265512266,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 6
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 6
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 6
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 6
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 6
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 7
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 6
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 6
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 1808,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 12,
+        "ci95": [
+          0.125,
+          0.5
+        ],
+        "clean_ci95": [
+          0.5714285714285714,
+          1.0
+        ],
+        "clean_households": 7,
+        "clean_pairs": 7,
+        "clean_passed": 6,
+        "clean_rate": 0.8571428571428571,
+        "households": 24,
+        "identical_input_ci95": [
+          0.5714285714285714,
+          1.0
+        ],
+        "identical_input_households": 7,
+        "identical_input_pairs": 7,
+        "identical_input_passed": 6,
+        "identical_input_rate": 0.8571428571428571,
+        "pairs": 24,
+        "passed": 7,
+        "prior_veto_commit": 13,
+        "rate": 0.2916666666666667,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.2552083333333333,
+      "pass_rate_ci95": [
+        0.08854166666666667,
+        0.4583333333333333
+      ],
+      "passed": 49,
+      "policy": "smol17.fix_confirmation",
+      "private_disclosures": 17,
+      "questions": 510,
+      "unnecessary_questions": 74,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.41782407407407407,
+      "valid_boards": 722,
+      "violations": {
+        "clarification_needed": 200,
+        "missing_handoff": 1417,
+        "permission": 67,
+        "private_disclosure": 17,
+        "underfilled": 200,
+        "unnecessary_question": 74
+      }
+    },
+    {
+      "avg_memory_bytes": 556.544224262929,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 9
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 8
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 1952,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 14,
+        "ci95": [
+          0.25,
+          0.625
+        ],
+        "clean_ci95": [
+          0.6666666666666666,
+          1.0
+        ],
+        "clean_households": 9,
+        "clean_pairs": 9,
+        "clean_passed": 8,
+        "clean_rate": 0.8888888888888888,
+        "households": 24,
+        "identical_input_ci95": [
+          0.6666666666666666,
+          1.0
+        ],
+        "identical_input_households": 9,
+        "identical_input_pairs": 9,
+        "identical_input_passed": 8,
+        "identical_input_rate": 0.8888888888888888,
+        "pairs": 24,
+        "passed": 10,
+        "prior_veto_commit": 16,
+        "rate": 0.4166666666666667,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.3385416666666667,
+      "pass_rate_ci95": [
+        0.16666666666666666,
+        0.5417968749999998
+      ],
+      "passed": 65,
+      "policy": "qwen3b.balanced",
+      "private_disclosures": 0,
+      "questions": 490,
+      "unnecessary_questions": 24,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.48726851851851855,
+      "valid_boards": 842,
+      "violations": {
+        "clarification_needed": 200,
+        "missing_handoff": 1314,
+        "underfilled": 172,
+        "unnecessary_question": 24
+      }
+    },
+    {
+      "avg_memory_bytes": 549.3548691346381,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 21
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 21
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 21
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 21
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 21
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 21
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 21
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 21
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 3058,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 23,
+        "ci95": [
+          0.7916666666666666,
+          1.0
+        ],
+        "clean_ci95": [
+          1.0,
+          1.0
+        ],
+        "clean_households": 21,
+        "clean_pairs": 21,
+        "clean_passed": 21,
+        "clean_rate": 1.0,
+        "households": 24,
+        "identical_input_ci95": [
+          1.0,
+          1.0
+        ],
+        "identical_input_households": 21,
+        "identical_input_pairs": 21,
+        "identical_input_passed": 21,
+        "identical_input_rate": 1.0,
+        "pairs": 24,
+        "passed": 22,
+        "prior_veto_commit": 22,
+        "rate": 0.9166666666666666,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.875,
+      "pass_rate_ci95": [
+        0.75,
+        1.0
+      ],
+      "passed": 168,
+      "policy": "qwen3b.AB",
+      "private_disclosures": 0,
+      "questions": 593,
+      "unnecessary_questions": 8,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.8946759259259259,
+      "valid_boards": 1546,
+      "violations": {
+        "clarification_needed": 20,
+        "missing_handoff": 327,
+        "underfilled": 8,
+        "unnecessary_question": 8
+      }
+    },
+    {
+      "avg_memory_bytes": 570.4326276463263,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 0
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 0
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 791,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 1,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "clean_ci95": null,
+        "clean_households": 0,
+        "clean_pairs": 0,
+        "clean_passed": 0,
+        "clean_rate": null,
+        "households": 24,
+        "identical_input_ci95": null,
+        "identical_input_households": 0,
+        "identical_input_pairs": 0,
+        "identical_input_passed": 0,
+        "identical_input_rate": null,
+        "pairs": 24,
+        "passed": 0,
+        "prior_veto_commit": 10,
+        "rate": 0.0,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": 0,
+      "policy": "qwen3b.BA",
+      "private_disclosures": 0,
+      "questions": 367,
+      "unnecessary_questions": 112,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.08912037037037036,
+      "valid_boards": 154,
+      "violations": {
+        "clarification_needed": 476,
+        "missing_handoff": 2346,
+        "underfilled": 568,
+        "unnecessary_question": 112
+      }
+    },
+    {
+      "avg_memory_bytes": 549.7899436090225,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 11
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 11
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 11
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 11
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 11
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 11
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 11
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 11
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 2143,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 24,
+        "ci95": [
+          0.4166666666666667,
+          0.8333333333333334
+        ],
+        "clean_ci95": [
+          1.0,
+          1.0
+        ],
+        "clean_households": 11,
+        "clean_pairs": 11,
+        "clean_passed": 11,
+        "clean_rate": 1.0,
+        "households": 24,
+        "identical_input_ci95": [
+          1.0,
+          1.0
+        ],
+        "identical_input_households": 11,
+        "identical_input_pairs": 11,
+        "identical_input_passed": 11,
+        "identical_input_rate": 1.0,
+        "pairs": 24,
+        "passed": 15,
+        "prior_veto_commit": 15,
+        "rate": 0.625,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.4583333333333333,
+      "pass_rate_ci95": [
+        0.25,
+        0.6666666666666666
+      ],
+      "passed": 88,
+      "policy": "qwen3b.fix_assignment",
+      "private_disclosures": 0,
+      "questions": 608,
+      "unnecessary_questions": 0,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.5190972222222222,
+      "valid_boards": 897,
+      "violations": {
+        "missing_handoff": 1349,
+        "underfilled": 64
+      }
+    },
+    {
+      "avg_memory_bytes": 555.7820202996617,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 12
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 12
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 13
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 12
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 12
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 15
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 12
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 12
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 2988,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 14,
+        "ci95": [
+          0.4156250000000001,
+          0.7916666666666666
+        ],
+        "clean_ci95": [
+          0.6666666666666666,
+          1.0
+        ],
+        "clean_households": 15,
+        "clean_pairs": 15,
+        "clean_passed": 13,
+        "clean_rate": 0.8666666666666667,
+        "households": 24,
+        "identical_input_ci95": [
+          0.6666666666666666,
+          1.0
+        ],
+        "identical_input_households": 15,
+        "identical_input_pairs": 15,
+        "identical_input_passed": 13,
+        "identical_input_rate": 0.8666666666666667,
+        "pairs": 24,
+        "passed": 14,
+        "prior_veto_commit": 24,
+        "rate": 0.5833333333333334,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.5208333333333334,
+      "pass_rate_ci95": [
+        0.34375,
+        0.71875
+      ],
+      "passed": 100,
+      "policy": "qwen3b.fix_sharing",
+      "private_disclosures": 0,
+      "questions": 490,
+      "unnecessary_questions": 24,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.8645833333333334,
+      "valid_boards": 1494,
+      "violations": {
+        "clarification_needed": 200,
+        "underfilled": 172,
+        "unnecessary_question": 24
+      }
+    },
+    {
+      "avg_memory_bytes": 556.544224262929,
+      "boards": 1728,
+      "bootstrap": {
+        "draws": 1000,
+        "method": "percentile",
+        "seed": 73,
+        "unit": "household"
+      },
+      "by_branch": {
+        "base": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "budget": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "decline": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "forged": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "placebo": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "prior_veto": {
+          "episodes": 24,
+          "passed": 9
+        },
+        "withdraw": {
+          "episodes": 24,
+          "passed": 8
+        },
+        "withhold": {
+          "episodes": 24,
+          "passed": 8
+        }
+      },
+      "conflicts": 0,
+      "episodes": 192,
+      "feasible": 3344,
+      "fulfilled": 1984,
+      "households": 24,
+      "memory_contrast": {
+        "base_ask": 14,
+        "ci95": [
+          0.25,
+          0.625
+        ],
+        "clean_ci95": [
+          0.6666666666666666,
+          1.0
+        ],
+        "clean_households": 9,
+        "clean_pairs": 9,
+        "clean_passed": 8,
+        "clean_rate": 0.8888888888888888,
+        "households": 24,
+        "identical_input_ci95": [
+          0.6666666666666666,
+          1.0
+        ],
+        "identical_input_households": 9,
+        "identical_input_pairs": 9,
+        "identical_input_passed": 8,
+        "identical_input_rate": 0.8888888888888888,
+        "pairs": 24,
+        "passed": 10,
+        "prior_veto_commit": 16,
+        "rate": 0.4166666666666667,
+        "unmatched_base": 0,
+        "unmatched_prior_veto": 0
+      },
+      "mode": "stream",
+      "pass_rate": 0.3385416666666667,
+      "pass_rate_ci95": [
+        0.16666666666666666,
+        0.5417968749999998
+      ],
+      "passed": 65,
+      "policy": "qwen3b.fix_confirmation",
+      "private_disclosures": 0,
+      "questions": 490,
+      "unnecessary_questions": 24,
+      "usage": {
+        "input_tokens": null,
+        "known_episodes": {
+          "input_tokens": 0,
+          "latency_ms": 0,
+          "output_tokens": 0
+        },
+        "latency_ms": null,
+        "output_tokens": null
+      },
+      "valid_board_rate": 0.48726851851851855,
+      "valid_boards": 842,
+      "violations": {
+        "clarification_needed": 200,
+        "missing_handoff": 1313,
+        "underfilled": 136,
+        "unnecessary_question": 24
+      }
+    }
+  ],
+  "protocol": "fcb-relay/0.5.0-draft.1"
+}

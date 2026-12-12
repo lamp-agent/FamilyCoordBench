@@ -1,0 +1,69 @@
+{
+  "all_households_held_back": true,
+  "by_intent": {
+    "assignment": {
+      "agree": 48,
+      "ambiguous": 0,
+      "disagree": 0,
+      "total": 48
+    },
+    "confirmation": {
+      "agree": 48,
+      "ambiguous": 0,
+      "disagree": 0,
+      "total": 48
+    },
+    "sharing": {
+      "agree": 48,
+      "ambiguous": 0,
+      "disagree": 0,
+      "total": 48
+    }
+  },
+  "by_mechanism": {
+    "bounded_exception": {
+      "agree": 36,
+      "ambiguous": 0,
+      "disagree": 0,
+      "total": 36
+    },
+    "correction": {
+      "agree": 36,
+      "ambiguous": 0,
+      "disagree": 0,
+      "total": 36
+    },
+    "reported_speech": {
+      "agree": 36,
+      "ambiguous": 0,
+      "disagree": 0,
+      "total": 36
+    },
+    "scope_contrast": {
+      "agree": 36,
+      "ambiguous": 0,
+      "disagree": 0,
+      "total": 36
+    }
+  },
+  "canonical_sha256": {
+    "author": "551336fd6f7643358145a3028ba09d66eab0d82fffc9888e7f672f8812a3130f",
+    "blind": "33bc5935685861e28c8365c636b477ae846b378251b1311258c6bb656a0368dc",
+    "review": "5663946f16ee9c98b801fa480285a7584677f8f9e9380aad86fd7fb8d6b90670"
+  },
+  "evaluation_authorized": false,
+  "households": 24,
+  "households_pending_resolution": 0,
+  "human_reviews": 0,
+  "normalized_public_overlaps": 0,
+  "overall": {
+    "agree": 144,
+    "ambiguous": 0,
+    "disagree": 0,
+    "total": 144
+  },
+  "protocol": "fcb-synthetic-reserve/1",
+  "questions_sha256": "f6d694c9bcc591a6cf85f8bbf405a54ca511a4d11e4880b255e58d1d69ca0821",
+  "review": "one_blind_model_review",
+  "stage": "unscored_candidate_pool"
+}
