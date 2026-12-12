@@ -77,16 +77,40 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 <main>
 <header>
   <strong>FamilyCoordBench</strong>
-  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.6</span>
+  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.7</span>
 </header>
 <section class="focus">
-  <span class="kind">闭环排程　·　24 户合成家庭　/　48 条日程　/　90 天</span>
-  <h1>两种安排都合适，助手该得几分？</h1>
-  <p>同一个家庭交给两个 AI 会话，各自决定分工、追问和群消息。前八轮有 <strong>21 对</strong>任务最终安排不同，双方都合规。<br>
-  合计完成 <strong>824 / 828</strong> 项可履约任务。要求两条日程都全程合规时，通过的是 <strong>15 / 24</strong> 户。</p>
-  <a href="results/arena90/report.html">对照两条日程，查看每次决定　→</a>
+  <span class="kind">单次日程复核　·　48 户合成家庭　/　6 类变化　/　192 次复核</span>
+  <h1>允许转发，就一定要发吗？</h1>
+  <p>“在喷泉旁碰面。” Ira 同意把这条私信发到家庭群。助手排对了四项任务，唯独漏了这条消息。<br>
+  按事先约定的完整交接规则，内部 AI 会话有 <strong>47 / 48</strong> 户四次都通过。把获准转发的私信改为可选，同一批动作就有 <strong>48 / 48</strong> 户通过。</p>
+  <a href="results/forks/report.html#family-527">查看家庭 527 的四次决定　→</a>
 </section>
 <nav aria-label="联合日程与模型实验">
+  <a class="entry" href="results/forks/report.html">
+    <span class="kind">配对实验 · 两个本地模型与内部 AI 会话</span>
+    <h3>只改一件事，助手会改对吗？</h3>
+    <p>更换发言人、预算或授权期限，再打乱选项顺序。对照每一步的原始输入、所选动作和合规备选。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/handoff-demo/A.html">
+    <span class="kind">私信转发 · 48 题试评</span>
+    <h3>换成你，会把这条消息发到群里吗？</h3>
+    <p>读一份家庭日程和一条私信，判断群里是否需要看到它。试评数据仅在本地导出，模型成绩保持不变。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/forks-screen/report.html">
+    <span class="kind">文本规则求解器 · 192 次复核</span>
+    <h3>只读屏幕上的英文，也能全做对吗？</h3>
+    <p>一个只使用 Python 标准库的程序完成了 666 项任务。查看它在什么情况下选择先问，再交付。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/arena90/report.html">
+    <span class="kind">闭环排程 · 24 户 × 两条 90 天日程</span>
+    <h3>两种安排都合适，助手该得几分？</h3>
+    <p>前八轮有 21 对任务最终安排不同，双方都合规。累计完成 824 / 828 项任务，15 / 24 户全程通过。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
   <a class="entry" href="results/arena-practice.html">
     <span class="kind">亲手试一轮 · 离线练习</span>
     <h3>这次需要私下追问吗？</h3>
@@ -212,6 +236,11 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 </div>
 <div class="links">
   <a href="README.zh-CN.md">中文指南</a>
+  <a href="docs/forks-results.zh-CN.md">复核研究报告</a>
+  <a href="docs/forks.md">复核协议</a>
+  <a href="docs/forks-worker.md">接入复核任务</a>
+  <a href="docs/handoff-study.zh-CN.md">私信试评说明</a>
+  <a href="docs/verify-local.zh-CN.md">一键复核说明</a>
   <a href="docs/arena-results.zh-CN.md">闭环实验结果</a>
   <a href="docs/arena.md">闭环协议</a>
   <a href="docs/arena-worker.md">接入新助手</a>
@@ -230,7 +259,7 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
   <a href="results/rank-audit.json">排名实验数据</a>
   <a href="demo.html">早期原型 v0.1</a>
 </div>
-<footer>所有家庭与事件均为合成数据。履约依据模拟服务中的状态变化判定。请保留完整项目目录，以便离线访问报告和数据。</footer>
+<footer>所有家庭与事件均为合成数据。代码和数据许可待定。不同实验的题目和工具权限各异，不宜据此给模型排名。请保留完整项目目录，以便离线访问报告和数据。</footer>
 </main>
 </body>
 </html>

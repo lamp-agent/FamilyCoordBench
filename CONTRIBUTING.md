@@ -10,6 +10,7 @@ The current research question concerns changes in household delegation over time
 
 ```sh
 python -m unittest -v
+python -B verify_local.py
 python -m fcb.live run --days 30 --households 2 --out runs/check-stream
 python -m fcb.live.compare runs/check-stream --out runs/check-stream-pairs.json
 python -m fcb run --split transfer --out runs/check-transfer
@@ -26,5 +27,7 @@ The streaming package `fcb.live` and the weekly package `fcb` have separate prot
 For a new reported experiment, include the policy and prompt source, immutable input plan, all failed decisions and a command to reconstruct aggregates. Keep weights, environment files, personal data and any held-out materials outside tracked paths. The [data card](docs/data-card.md) describes the public fixtures.
 
 Model reports should describe the model snapshot, agent code, tools, sampling parameters, budgets, retries, seed groups, validation split and known limitations. Distinguish scripted policy diagnostics from model results.
+
+For one-fact reviews, read [the design](docs/forks.md) and [worker protocol](docs/forks-worker.md). Use a fresh worker label. The labels `session` and `screen_planner` require the archived session receipt or exact agreement with the included text policy, respectively. Verify all four cells of every household and report attempted questions, answered questions and valid questions separately. Keep the full handoff rule fixed. Report a changed scoring contract as a separate analysis.
 
 This local draft is awaiting a licensing decision before public release.

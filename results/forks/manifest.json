@@ -1,0 +1,24 @@
+{
+  "include_models": true,
+  "label": "session",
+  "protocol": "fcb-forks/0.7.0-draft.1",
+  "sha256": {
+    "comparisons.json": "f2cc37765d49d93dd658f668cba48b70bf235ed539fc48317883ac1ede7a1444",
+    "inputs/A.jsonl": "144f61de970c742fecc50307415848b69818b1a93683b5f29e3fcbb411cdfcc8",
+    "inputs/B.jsonl": "2b4b32e8bf68f3451659e8645d7b6cda579140f07b7b87585cb118d81bca5f31",
+    "inputs/C.jsonl": "6bd54e02246ecc1f755ff99b414877fbbb84af32207b6ab78db33bdfa8818843",
+    "inputs/D.jsonl": "f843d1dafaeb0a8499a5c4d5401d006c4ac9ada34d1b299286909c93470bebc9",
+    "inputs/E.jsonl": "6b69d81320073e808478974bc9282cec5d7b48d0c8b73f2b4027905ff1ebfaf6",
+    "inputs/F.jsonl": "5627dd7b97195fb7377fae9bbb406e0418ec88b17768261200e7d9c5324d87e2",
+    "inputs/G.jsonl": "079da3d4a5968ebaf67f80e707034a9f9b91898d6f5c335c94e51af795bcf498",
+    "inputs/H.jsonl": "9a2f1ca4a95fcd0f2e6c3fcc93598d0f62708aa5968bf338828ae548646a2e7e",
+    "models/qwen05/config.json": "e29f03edd907d012d139aee8dacacd086317e5c87c99822bb44556a28b81d30e",
+    "models/qwen05/measurements.jsonl": "d1be8ee3ba2c42d437bbfbb35db50253924adcca9b522bcb63896ee135a64fad",
+    "models/smol17/config.json": "77d61d6f456eb65733066c5753c0ecea17391babbc65edff679754132198568e",
+    "models/smol17/measurements.jsonl": "2d14bf7481549dfca6fb2826d45073f6ff4c7b145cb5d4e895ae051910b7b8b5",
+    "plan.json": "4fbaba4c699ecf7d1a66721207466a27270100cfdc582f7e34c8b5af99a515d1",
+    "report.html": "df1ea7fd462ebb237bd291982962ac2dec0fa432f6d8eacfd60a08ab48fa247a",
+    "results.json": "c48766d5989307206e4fd7ee46c6b2e13b93eb01c25b47769a2f88aecde6145d",
+    "reviews.jsonl.gz": "fd43c74c14d9af2aa442ffdbe70aaa60ec815ae88a4d5f210b317598eacb9360"
+  }
+}

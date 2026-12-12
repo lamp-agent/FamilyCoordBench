@@ -4,7 +4,24 @@
 
 **When one member withdraws permission, can a shared assistant revise the assignment, retract the queued message and keep private details out of the family group?**
 
-FamilyCoordBench tests one assistant serving four fictional adults over 30, 60 or 90 simulated days. The evaluator checks commitments, interruptions, private replies and group deliveries.
+FamilyCoordBench tests one assistant serving several fictional adults. Longitudinal studies span 30, 60 or 90 simulated days. A separate paired study isolates a single change to an existing plan.
+
+## One fact changes · v0.7
+
+[Explore a household](results/forks/report.html#family-527) · [All strategies](results/forks/report.html#results) · [Study design and replication](docs/forks.md) · [Run your agent](docs/forks-worker.md) · [Findings in Chinese](docs/forks-results.zh-CN.md)
+
+Ira allowed the assistant to share “Meet beside the fountain.” The assistant kept four jobs on schedule but omitted that message. Should the entire delivery fail? The frozen contract requires the full authorized handoff. Under this rule, internal AI sessions passed all four reviews for **47 of 48 households**. In a post hoc regrade allowing omission of permitted private details, the same submissions pass all 48. A [Chinese practice form](results/handoff-demo/A.html) lets readers consider this convention. There are no human ratings.
+
+Each household gets two versions of a single review, each in two display orders. Across 192 reviews, an independent [text-only rule program](examples/forks_planner.py) passed every one. This public development set offers limited separation near the top. The report also includes two directly measured CPU models, five controls, the input for every decision and all legal alternatives. System resources differ. These results cannot support a general model ranking.
+
+From the repository root, use Python 3.10+ with the standard library. No model files are needed to replay the submitted decisions.
+
+```sh
+python -B verify_local.py
+python -B -m fcb.forks inspect results/forks --policy session --seed 527 --out runs/household-527.json
+```
+
+Use `python -B verify_local.py --scope all` for 17 checks across archived studies. The code and synthetic data licenses remain undecided. This draft is local and unpublished.
 
 ## Direct scheduling in conversation · v0.6
 
@@ -103,4 +120,4 @@ Keep the review key with the study administrator. The [study kit](docs/human-stu
 
 ## Scope and status
 
-This is a local research draft, version `0.6.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.
+This is a local research draft, version `0.7.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.

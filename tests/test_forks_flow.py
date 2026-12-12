@@ -108,6 +108,21 @@ class InteractionTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     suite._logs(path, {"policy": bad}, True)
 
+    def test_inspect_accepts_string_and_path(self):
+        from fcb.forks.__main__ import inspect
+        with TemporaryDirectory() as root:
+            folder = Path(root)
+            save(folder/"plan.json", {"label": "demo"})
+            rows = [dict(seed=500, arm=a, order=o, policy="demo") for a, o in protocol.CELLS]
+            suite._logs(folder/"reviews.jsonl.gz", {"demo": rows}, False)
+            with patch("fcb.forks.__main__.check_manifest"):
+                a = inspect(root, 500, "demo")
+                self.assertEqual(a, inspect(folder, 500, "demo"))
+                self.assertEqual(len(a["reviews"]), 4)
+                self.assertIn("position", a["reviews"]["native.base"])
+                with self.assertRaises(ValueError):
+                    inspect(root, 500, "missing")
+
 
 class HandoffTests(unittest.TestCase):
     def setUp(self):

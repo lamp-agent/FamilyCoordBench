@@ -14,6 +14,13 @@ python -m fcb.forks verify runs/screen-eval
 
 This exercises the complete text interface on a public development set. A process on the same host could read other files. Treat process separation as a convenience for evaluation, never as proof of isolation.
 
+An additional local check launched a fresh interpreter for each of the 231 decisions, with Python's isolated mode and site initialization disabled for the planner. All 192 review records matched the session-process run, including questions and revealed replies. Collection timestamps and transport timings are excluded from this comparison. This checks the included rule program only.
+
+```console
+python -S -B -m fcb.forks.worker --out runs/planner-cold --process decision --timeout 60 --worker python -I -S -B -u examples/forks_planner.py
+python -B -c "from fcb.forks.suite import submitted; a = submitted('runs/planner-cold','screen_planner')[0]; b = submitted('results/forks-screen/inputs','screen_planner')[0]; print(len(a), 'reviews'); raise SystemExit(a != b)"
+```
+
 ## Run a minimal worker
 
 Save the following as `example_worker.py` in your working directory. It returns an empty replacement plan for every review. This exercises the full collection path in 192 decisions and leaves every job unfilled.

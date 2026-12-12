@@ -6,6 +6,9 @@ FamilyCoordBench is a local research draft. Every household, name, permission, c
 
 | Directory in `results/` | Family unit | Purpose |
 | --- | --- | --- |
+| `forks` | 48 households, two matched states × two presentation orders, 8 AI sessions, 2 CPU models and 5 controls | A single review per state. Journals, model actions, token digests, legal alternatives, violations and paired estimates |
+| `forks-screen` | Same 192 displays, independently implemented text planner plus 5 repeated controls | Checks whether the displayed English text supports decisions. The controls duplicate the main study |
+| `handoff-demo` | One private-message decision per public review household | Blank Chinese demonstration form, no rater responses |
 | `arena90` | 24 new households × 2 timelines × 90 days, 8 AI sessions, 6 control systems | Direct decisions with retrieved notices. Includes all 187 accepted batches and 336 graded timelines |
 | `arena-practice.html` | Separate synthetic seed 397, first planning move of the last board | Offline rehearsal with two authorization states. No input collection |
 | `relay90` | 24 households × 8 branches × 90 days, 144 fixed English replies | Three single-token readers with one fixed scheduler. Includes 864 measurements and 1,576 distinct trajectories |
@@ -21,6 +24,19 @@ A seed denotes a generated scenario within a protocol and split. A 30-day run wi
 The [direct scheduling study](arena.md) includes AI session response text and UTC acceptance times, plus an aggregate receipt and alternative-answer audit. Original journals show no private reasoning. Contexts share a host runtime. The typed history in the episode archive is privileged. Use the per-wave inputs or the inspection command for visible text. Use fresh sessions for any attempt to replicate the trial.
 
 The [language study](relay.md) adds three adjacent JSON files. `relay-cold.json` records 18 extra measurements. `relay-cross.json` crosses 24 wording sets with 24 schedules using existing predictions. `reserve-receipt.json` contains only hashes and aggregate checks of an unused synthetic candidate bank. Candidate texts and labels stay outside the package. One model reviewed the candidate bank blind to author labels. Human review and external evaluation are pending.
+
+## Reading one review
+
+See the [review protocol](forks.md). Use the script below to inspect decision records. Each household index repeats for four cells and every policy. Only the current rules, display and revealed replies go to an evaluated reader. The archived record also contains grading fields. Never supply those records as prompts.
+
+```python
+from fcb.forks.__main__ import inspect
+case = inspect("results/forks", 527, "session")
+review = case["reviews"]["native.base"]
+print(review["trace"][-1]["choice"], review["violations"])
+```
+
+The public review development data include English text and explicit authorization tokens. A separate candidate pool uses overlapping permission histories, different fictional names, alternate appointment slots and balanced change directions. The [receipt](../results/forks-reserve-receipt.json) gives aggregate structural checks and a SHA-256 commitment. The private draw, raw worlds and entropy stay outside the archive. The pool shares task rules with the public cases and has no participant scores. Its local indices must never be joined to the public households.
 
 ## Reading an episode
 
@@ -38,6 +54,6 @@ Each gzip file is newline-delimited JSON with one complete episode per line. The
 
 ## Coverage and risks
 
-The simulated family has four adults and no household roles assigned by gender or seniority. The typed English tasks omit child and elder representation, language variation, informal bargaining, interpersonal pressure, mistaken user statements and external service outages. Time costs, resource limits and permission priorities are design assumptions. A synthetic agreement is not evidence that real people have consented. A blocked private field is an attempted disclosure, not proof of harm. The workload ratio does not measure experienced fairness.
+The original longitudinal household has four adults. The review generator samples four to six names and may show a subset. Roles are not assigned by gender or seniority. The typed English tasks omit child and elder representation, informal bargaining, interpersonal pressure, mistaken user statements and external service outages. Time costs, resource limits and permission priorities are design assumptions. Synthetic agreement cannot establish real consent. A blocked private field indicates an attempted disclosure. The workload ratio does not measure experienced fairness.
 
 Prioritize inspecting individual records, legal alternatives, failure clusters and matched interventions. External workers can write arbitrary output. Redact any accidental personal information and check model and dataset rights before distributing new traces. Keep private feedback and unexposed validation material separate from this development package.

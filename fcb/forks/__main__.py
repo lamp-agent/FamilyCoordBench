@@ -12,6 +12,7 @@ from ..suite import read_records, save
 
 
 def inspect(folder, seed, label):
+    folder = Path(folder)
     check_manifest(folder)
     if seed not in SEEDS:
         raise ValueError("unknown household")

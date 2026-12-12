@@ -2,7 +2,26 @@
 
 [English](README.md) · [离线首页](index.html) · [中文技术报告](docs/technical-report.zh-CN.md) · [评测协议](docs/longitudinal.md) · [研究路线](docs/roadmap.zh-CN.md)
 
-**一位家人临时收回授权，助手能换人、撤回旧通知，并且只把必要的信息发到家庭群吗？** FamilyCoordBench 用同一个家庭的多条时间线检验这件事。家庭由四位虚构成年人组成。四类事务分别涉及家务期限、共享预约、带手续费的采购和出行到达时间。
+**一位家人临时收回授权，助手能换人、撤回旧通知，并且只把必要的信息发到家庭群吗？** FamilyCoordBench 用同一个合成家庭的多条时间线检验这件事。四类事务分别涉及家务、预约、采购和出行。也可以只看一次日程复核，分辨助手对哪条新信息做出了反应。
+
+## 只改一个事实 · v0.7
+
+[离线首页](index.html) · [家庭 527](results/forks/report.html#family-527) · [策略对比](results/forks/report.html#results) · [中文实验报告](docs/forks-results.zh-CN.md) · [接入自己的助手](docs/forks-worker.md)
+
+“在喷泉旁碰面。” Ira 同意把这条私信转发到家庭群。助手排对了四项任务，却漏发了这条消息。要拒收整份安排吗？
+
+本轮选取 **48 户合成家庭**，每户做四次日程复核。先改动一条事实，再分别把改动前后的选项换序并重新编号。按预先设定的完整交接规则，内部 AI 会话有 **47/48 户**四次全对。事后只把获准转发的私信改为可选，同一批提交就能通过 48 户。[试评表](results/handoff-demo/A.html)可以体验这个判断，尚未收集真人意见。
+
+只读英文题面的[规则程序](examples/forks_planner.py)通过了全部 192 次复核，公开题对强系统的区分度有限。另有两个本地模型直接选动作和五项规则对照。各系统可用的上下文、推理资源不同，结果不能用来做通用模型排名。
+
+从项目根目录运行以下命令。归档复核使用 Python 3.10 以上版本的标准库，无需下载模型。
+
+```sh
+python -B verify_local.py
+python -B -m fcb.forks inspect results/forks --policy session --seed 527 --out runs/household-527.json
+```
+
+加上 `--scope all` 可[复核全部 17 项归档检查](docs/verify-local.zh-CN.md)。本地版尚未发布，代码和合成数据许可待定。
 
 ## 从私下追问到实际交付 · v0.6
 
@@ -84,7 +103,7 @@ python -m unittest -q
 
 ## 研究边界
 
-本地研究版 `0.6.0-dev` 计划放在 `lamp-agent/FamilyCoordBench`。公开许可题属于开发材料。额外保留的一批合成候选题仅完成模型盲审，仍需独立的真人复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
+本地研究版 `0.7.0-dev` 计划放在 `lamp-agent/FamilyCoordBench`。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
 
 [人工复判流程](docs/human-study.zh-CN.md) · [统计方法](docs/statistics.md) · [模型配置与复跑](docs/model-run.md) · [相关研究](docs/related-work.md) · [贡献指南](CONTRIBUTING.md) · [早期原型 v0.1](PILOT.zh-CN.md)
 

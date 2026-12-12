@@ -11,14 +11,14 @@
 在项目根目录执行以下命令。请使用两个尚不存在的输出目录。空表检查只是验证管道，结果不代表评阅意见。
 
 ```sh
-python -m study.handoff prepare handoff-demo --mode demo
-python -m study.handoff score handoff-demo/admin/key.jsonl handoff-demo/admin/blank-A.jsonl handoff-demo/admin/blank-B.jsonl handoff-empty --mode demo
+python -m study.handoff prepare runs/handoff-demo --mode demo
+python -m study.handoff score runs/handoff-demo/admin/key.jsonl runs/handoff-demo/admin/blank-A.jsonl runs/handoff-demo/admin/blank-B.jsonl runs/handoff-empty --mode demo
 ```
 
-两张空表会得到 `status=empty`、`both_definite=0`，一致率与 κ 均为 `null`，48 题标为跳过。若想模拟实际作答，分别在浏览器打开 `handoff-demo/A.html` 和 `handoff-demo/B.html`，选择后点击“导出 JSONL”。把导出的两份文件放至项目根目录，再运行下列命令。
+两张空表会得到 `status=empty`、`both_definite=0`，一致率与 κ 均为 `null`，48 题标为跳过。若想模拟实际作答，分别在浏览器打开 `runs/handoff-demo/A.html` 和 `runs/handoff-demo/B.html`，选择后点击“导出 JSONL”。把导出的两份文件放至 `runs/handoff-demo/`，再运行下列命令。随附的[单人预览页](../results/handoff-demo/A.html)属于独立批次，不能和新生成的 B 表配对。
 
 ```sh
-python -m study.handoff score handoff-demo/admin/key.jsonl demo-A.jsonl demo-B.jsonl handoff-check --mode demo
+python -m study.handoff score runs/handoff-demo/admin/key.jsonl runs/handoff-demo/demo-A.jsonl runs/handoff-demo/demo-B.jsonl runs/handoff-check --mode demo
 ```
 
 - 两张表包含相同情境，呈现顺序和题号分别随机化。每个新批次会更换题号。评员只应收到自己的 HTML。管理员单独保管 `admin/`，其中有批次密钥、公开场景映射、程序规则和两份空表。

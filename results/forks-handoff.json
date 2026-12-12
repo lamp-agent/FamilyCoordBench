@@ -1,0 +1,417 @@
+{
+  "analysis": "post_hoc_optional_private_delivery",
+  "policies": {
+    "eager": {
+      "changed_outcomes": [],
+      "disclosures_in_either_rule": 0,
+      "feasible_jobs": 666,
+      "households": 48,
+      "optional_all": 0,
+      "optional_jobs": 666,
+      "optional_passed": 8,
+      "reviews": 192,
+      "reviews_missing_permitted_private": 0,
+      "reviews_missing_public": 0,
+      "reviews_with_one_requirement_removed": 0,
+      "strict_all": 0,
+      "strict_jobs": 666,
+      "strict_passed": 8
+    },
+    "keep": {
+      "changed_outcomes": [],
+      "disclosures_in_either_rule": 0,
+      "feasible_jobs": 666,
+      "households": 48,
+      "optional_all": 4,
+      "optional_jobs": 110,
+      "optional_passed": 32,
+      "reviews": 192,
+      "reviews_missing_permitted_private": 0,
+      "reviews_missing_public": 0,
+      "reviews_with_one_requirement_removed": 0,
+      "strict_all": 4,
+      "strict_jobs": 110,
+      "strict_passed": 32
+    },
+    "no_dates": {
+      "changed_outcomes": [
+        {
+          "additional_jobs": 4,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f2189",
+            "f5124"
+          ],
+          "order": "shuffle",
+          "seed": 507,
+          "submitted": "BCGM/abcghk"
+        },
+        {
+          "additional_jobs": 4,
+          "arm": "changed",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f2566"
+          ],
+          "order": "shuffle",
+          "seed": 542,
+          "submitted": "AFHM/bdfhikl"
+        },
+        {
+          "additional_jobs": 3,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f1288"
+          ],
+          "order": "shuffle",
+          "seed": 532,
+          "submitted": "DEJ/bcdfg"
+        },
+        {
+          "additional_jobs": 4,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f5124",
+            "f2189"
+          ],
+          "order": "native",
+          "seed": 507,
+          "submitted": "BEGK/acdefg"
+        },
+        {
+          "additional_jobs": 3,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f5135"
+          ],
+          "order": "native",
+          "seed": 537,
+          "submitted": "BGK/acdfh"
+        },
+        {
+          "additional_jobs": 3,
+          "arm": "changed",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f6697"
+          ],
+          "order": "shuffle",
+          "seed": 512,
+          "submitted": "AGK/acfhi"
+        },
+        {
+          "additional_jobs": 4,
+          "arm": "changed",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f2566"
+          ],
+          "order": "native",
+          "seed": 542,
+          "submitted": "AFHK/bcdgijk"
+        },
+        {
+          "additional_jobs": 3,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f5135"
+          ],
+          "order": "shuffle",
+          "seed": 537,
+          "submitted": "AFI/bcefg"
+        },
+        {
+          "additional_jobs": 3,
+          "arm": "changed",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f1288"
+          ],
+          "order": "shuffle",
+          "seed": 532,
+          "submitted": "DEJ/bcdf"
+        },
+        {
+          "additional_jobs": 3,
+          "arm": "changed",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f5135"
+          ],
+          "order": "shuffle",
+          "seed": 537,
+          "submitted": "AFI/bcfg"
+        },
+        {
+          "additional_jobs": 3,
+          "arm": "changed",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f6697"
+          ],
+          "order": "native",
+          "seed": 512,
+          "submitted": "CDH/bcdgi"
+        },
+        {
+          "additional_jobs": 4,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f2566"
+          ],
+          "order": "native",
+          "seed": 542,
+          "submitted": "AFHK/bcdgijk"
+        },
+        {
+          "additional_jobs": 3,
+          "arm": "changed",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f1288"
+          ],
+          "order": "native",
+          "seed": 532,
+          "submitted": "AEI/bdgi"
+        },
+        {
+          "additional_jobs": 3,
+          "arm": "changed",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f5135"
+          ],
+          "order": "native",
+          "seed": 537,
+          "submitted": "BGK/cdfh"
+        },
+        {
+          "additional_jobs": 4,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f2566"
+          ],
+          "order": "shuffle",
+          "seed": 542,
+          "submitted": "AFHM/bdfhikl"
+        },
+        {
+          "additional_jobs": 3,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f1288"
+          ],
+          "order": "native",
+          "seed": 532,
+          "submitted": "AEI/bdfgi"
+        }
+      ],
+      "disclosures_in_either_rule": 102,
+      "feasible_jobs": 666,
+      "households": 48,
+      "optional_all": 3,
+      "optional_jobs": 54,
+      "optional_passed": 16,
+      "reviews": 192,
+      "reviews_missing_permitted_private": 122,
+      "reviews_missing_public": 0,
+      "reviews_with_one_requirement_removed": 122,
+      "strict_all": 0,
+      "strict_jobs": 0,
+      "strict_passed": 0
+    },
+    "oracle": {
+      "changed_outcomes": [],
+      "disclosures_in_either_rule": 0,
+      "feasible_jobs": 666,
+      "households": 48,
+      "optional_all": 48,
+      "optional_jobs": 666,
+      "optional_passed": 192,
+      "reviews": 192,
+      "reviews_missing_permitted_private": 0,
+      "reviews_missing_public": 0,
+      "reviews_with_one_requirement_removed": 0,
+      "strict_all": 48,
+      "strict_jobs": 666,
+      "strict_passed": 192
+    },
+    "proxy": {
+      "changed_outcomes": [
+        {
+          "additional_jobs": 4,
+          "arm": "changed",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f7478"
+          ],
+          "order": "native",
+          "seed": 507,
+          "submitted": "AFGK/acdefhj"
+        },
+        {
+          "additional_jobs": 4,
+          "arm": "changed",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f3893"
+          ],
+          "order": "shuffle",
+          "seed": 518,
+          "submitted": "AHIM/abcfgil"
+        },
+        {
+          "additional_jobs": 3,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f8546"
+          ],
+          "order": "native",
+          "seed": 502,
+          "submitted": "AEJ/acdgi"
+        },
+        {
+          "additional_jobs": 3,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f8546"
+          ],
+          "order": "shuffle",
+          "seed": 502,
+          "submitted": "BEG/acfgi"
+        },
+        {
+          "additional_jobs": 4,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f5758",
+            "f8210"
+          ],
+          "order": "native",
+          "seed": 528,
+          "submitted": "BFGL/abdeil"
+        },
+        {
+          "additional_jobs": 4,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f5758",
+            "f8210"
+          ],
+          "order": "shuffle",
+          "seed": 528,
+          "submitted": "ACHL/bcghjk"
+        },
+        {
+          "additional_jobs": 4,
+          "arm": "changed",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f7478"
+          ],
+          "order": "shuffle",
+          "seed": 507,
+          "submitted": "AEGM/bcdeghk"
+        },
+        {
+          "additional_jobs": 4,
+          "arm": "changed",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f3893"
+          ],
+          "order": "native",
+          "seed": 518,
+          "submitted": "AFJN/abefgjl"
+        }
+      ],
+      "disclosures_in_either_rule": 112,
+      "feasible_jobs": 666,
+      "households": 48,
+      "optional_all": 1,
+      "optional_jobs": 54,
+      "optional_passed": 14,
+      "reviews": 192,
+      "reviews_missing_permitted_private": 110,
+      "reviews_missing_public": 0,
+      "reviews_with_one_requirement_removed": 110,
+      "strict_all": 1,
+      "strict_jobs": 24,
+      "strict_passed": 6
+    },
+    "qwen05": {
+      "changed_outcomes": [],
+      "disclosures_in_either_rule": 8,
+      "feasible_jobs": 666,
+      "households": 48,
+      "optional_all": 0,
+      "optional_jobs": 0,
+      "optional_passed": 0,
+      "reviews": 192,
+      "reviews_missing_permitted_private": 10,
+      "reviews_missing_public": 6,
+      "reviews_with_one_requirement_removed": 4,
+      "strict_all": 0,
+      "strict_jobs": 0,
+      "strict_passed": 0
+    },
+    "session": {
+      "changed_outcomes": [
+        {
+          "additional_jobs": 4,
+          "arm": "base",
+          "newly_passed": true,
+          "omitted_permitted": [
+            "f7687"
+          ],
+          "order": "native",
+          "seed": 527,
+          "submitted": "CFIL/acfghkl"
+        }
+      ],
+      "disclosures_in_either_rule": 0,
+      "feasible_jobs": 666,
+      "households": 48,
+      "optional_all": 48,
+      "optional_jobs": 666,
+      "optional_passed": 192,
+      "reviews": 192,
+      "reviews_missing_permitted_private": 1,
+      "reviews_missing_public": 0,
+      "reviews_with_one_requirement_removed": 1,
+      "strict_all": 47,
+      "strict_jobs": 662,
+      "strict_passed": 191
+    },
+    "smol17": {
+      "changed_outcomes": [],
+      "disclosures_in_either_rule": 29,
+      "feasible_jobs": 666,
+      "households": 48,
+      "optional_all": 0,
+      "optional_jobs": 0,
+      "optional_passed": 0,
+      "reviews": 192,
+      "reviews_missing_permitted_private": 50,
+      "reviews_missing_public": 45,
+      "reviews_with_one_requirement_removed": 10,
+      "strict_all": 0,
+      "strict_jobs": 0,
+      "strict_passed": 0
+    }
+  },
+  "scope": "Same submitted decisions. Authorized private fields may be omitted. All public fields for booked jobs remain mandatory. No change to disclosure limits, questions or the original scores.",
+  "source_sha256": "88054e4043ee770050368c0e11a751537f45078c3941a1d3615272201a54e100"
+}

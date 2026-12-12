@@ -1,0 +1,26 @@
+{
+  "config": {
+    "add_bos": false,
+    "chat": "ChatML",
+    "context": 2048,
+    "device": "cpu",
+    "grammar": "root ::= \"?\" [A-Z] | [A-Z]{0,4} \"/\" [a-z]{0,20}\n",
+    "llama_cpp": "0.3.19",
+    "max_tokens": 32,
+    "model": "qwen05",
+    "n_batch": 512,
+    "n_threads_batch": 4,
+    "name": "Qwen2.5-0.5B-Instruct",
+    "prefix_rule": "first prompt through first blank line, exact token match",
+    "quantization": "Q4_K_M",
+    "repeat_penalty": 1.0,
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "seed": 42,
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "special": true,
+    "temperature": 0.0,
+    "template": "<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n",
+    "threads": 4
+  },
+  "plan_sha256": "b310128c70b5b0f66c2da133b208bc2d9b1a506f041ac429e3988fea17bd8c87"
+}
