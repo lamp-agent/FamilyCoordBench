@@ -1,0 +1,26 @@
+name: Test pilot
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest -v
+      - run: python run.py --out runs/core
+      - run: python run.py --extended --out runs/extended
+      - if: matrix.python == '3.12'
+        run: |
+          diff -u examples/core-summary.json runs/core/summary.json
+          diff -u examples/extended-summary.json runs/extended/summary.json
+          python make_demo.py
+          git diff --exit-code -- demo.html

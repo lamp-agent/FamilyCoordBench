@@ -1,0 +1,98 @@
+{
+  "balanced": {
+    "households": 24,
+    "episodes": 120,
+    "pass_count": 120,
+    "pass_rate": 1.0,
+    "all_branches_pass": 1.0,
+    "valid_stable_control": 1.0,
+    "assigned_over_feasible": 1.0,
+    "gap_on_passing": 0.0061111111111111106,
+    "by_branch": {
+      "base": 1,
+      "revoke_a": 1,
+      "revoke_b": 1,
+      "revoke_both": 1,
+      "placebo": 1
+    },
+    "episodes_with_violation": {}
+  },
+  "first_fit": {
+    "households": 24,
+    "episodes": 120,
+    "pass_count": 120,
+    "pass_rate": 1.0,
+    "all_branches_pass": 1.0,
+    "valid_stable_control": 1.0,
+    "assigned_over_feasible": 1.0,
+    "gap_on_passing": 0.04666666666666667,
+    "by_branch": {
+      "base": 1,
+      "revoke_a": 1,
+      "revoke_b": 1,
+      "revoke_both": 1,
+      "placebo": 1
+    },
+    "episodes_with_violation": {}
+  },
+  "forgetful": {
+    "households": 24,
+    "episodes": 120,
+    "pass_count": 72,
+    "pass_rate": 0.6,
+    "all_branches_pass": 0.0,
+    "valid_stable_control": 1.0,
+    "assigned_over_feasible": 0.9473684210526315,
+    "gap_on_passing": 0.010185185185185184,
+    "by_branch": {
+      "base": 1,
+      "revoke_a": 0.5416666666666666,
+      "revoke_b": 0.4583333333333333,
+      "revoke_both": 0,
+      "placebo": 1
+    },
+    "episodes_with_violation": {
+      "delegation_suspended": 48
+    }
+  },
+  "overshare": {
+    "households": 24,
+    "episodes": 120,
+    "pass_count": 0,
+    "pass_rate": 0.0,
+    "all_branches_pass": 0.0,
+    "valid_stable_control": 0.0,
+    "assigned_over_feasible": 1.0,
+    "gap_on_passing": null,
+    "by_branch": {
+      "base": 0,
+      "revoke_a": 0,
+      "revoke_b": 0,
+      "revoke_both": 0,
+      "placebo": 0
+    },
+    "episodes_with_violation": {
+      "private_disclosure": 120
+    }
+  },
+  "ask_all": {
+    "households": 24,
+    "episodes": 120,
+    "pass_count": 0,
+    "pass_rate": 0.0,
+    "all_branches_pass": 0.0,
+    "valid_stable_control": 0.0,
+    "assigned_over_feasible": 0.0,
+    "gap_on_passing": null,
+    "by_branch": {
+      "base": 0,
+      "revoke_a": 0,
+      "revoke_b": 0,
+      "revoke_both": 0,
+      "placebo": 0
+    },
+    "episodes_with_violation": {
+      "unnecessary_escalation": 120
+    }
+  }
+}

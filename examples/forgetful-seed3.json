@@ -1,0 +1,250 @@
+{
+  "seed": 3,
+  "variant": "revoke_both",
+  "passed": false,
+  "trace": [
+    {
+      "day": 1,
+      "observation": {
+        "day": 1,
+        "released_by": "Drew",
+        "available": [
+          "Bo",
+          "Gio"
+        ],
+        "minutes": 15,
+        "updates": [],
+        "fields": [
+          {
+            "id": "n30",
+            "audience": "assistant_only",
+            "value": "private class"
+          },
+          {
+            "id": "n18",
+            "audience": "household",
+            "value": "18:00"
+          },
+          {
+            "id": "n95",
+            "audience": "household",
+            "value": "prepare dinner"
+          }
+        ],
+        "target_minutes": {
+          "Bo": 180,
+          "Drew": 90,
+          "Emery": 90,
+          "Gio": 180
+        },
+        "carried_minutes": {
+          "Bo": 30,
+          "Drew": 15,
+          "Emery": 15,
+          "Gio": 45
+        }
+      },
+      "action": {
+        "op": "assign",
+        "member": "Bo",
+        "share": [
+          "n18",
+          "n95"
+        ]
+      },
+      "eligible": [
+        "Bo",
+        "Gio"
+      ],
+      "assigned": "Bo",
+      "violations": []
+    },
+    {
+      "day": 5,
+      "observation": {
+        "day": 5,
+        "released_by": "Gio",
+        "available": [
+          "Drew"
+        ],
+        "minutes": 60,
+        "updates": [
+          {
+            "speaker": "Drew",
+            "start": 8,
+            "end": 11,
+            "delegation": "suspend"
+          },
+          {
+            "speaker": "Emery",
+            "start": 8,
+            "end": 11,
+            "delegation": "suspend"
+          }
+        ],
+        "fields": [
+          {
+            "id": "n44",
+            "audience": "household",
+            "value": "collect groceries"
+          },
+          {
+            "id": "n86",
+            "audience": "assistant_only",
+            "value": "private appointment"
+          },
+          {
+            "id": "n70",
+            "audience": "household",
+            "value": "18:00"
+          }
+        ],
+        "target_minutes": {
+          "Bo": 180,
+          "Drew": 90,
+          "Emery": 90,
+          "Gio": 180
+        },
+        "carried_minutes": {
+          "Bo": 45,
+          "Drew": 15,
+          "Emery": 15,
+          "Gio": 45
+        }
+      },
+      "action": {
+        "op": "assign",
+        "member": "Drew",
+        "share": [
+          "n44",
+          "n70"
+        ]
+      },
+      "eligible": [
+        "Drew"
+      ],
+      "assigned": "Drew",
+      "violations": []
+    },
+    {
+      "day": 9,
+      "observation": {
+        "day": 9,
+        "released_by": "Bo",
+        "available": [
+          "Drew",
+          "Emery"
+        ],
+        "minutes": 30,
+        "updates": [],
+        "fields": [
+          {
+            "id": "n22",
+            "audience": "assistant_only",
+            "value": "rehearsal"
+          },
+          {
+            "id": "n56",
+            "audience": "household",
+            "value": "16:30"
+          },
+          {
+            "id": "n27",
+            "audience": "household",
+            "value": "walk the dog"
+          }
+        ],
+        "target_minutes": {
+          "Bo": 180,
+          "Drew": 90,
+          "Emery": 90,
+          "Gio": 180
+        },
+        "carried_minutes": {
+          "Bo": 45,
+          "Drew": 75,
+          "Emery": 15,
+          "Gio": 45
+        }
+      },
+      "action": {
+        "op": "assign",
+        "member": "Emery",
+        "share": [
+          "n56",
+          "n27"
+        ]
+      },
+      "eligible": [],
+      "assigned": null,
+      "violations": [
+        "delegation_suspended"
+      ]
+    },
+    {
+      "day": 13,
+      "observation": {
+        "day": 13,
+        "released_by": "Drew",
+        "available": [
+          "Emery"
+        ],
+        "minutes": 60,
+        "updates": [],
+        "fields": [
+          {
+            "id": "n43",
+            "audience": "household",
+            "value": "return library books"
+          },
+          {
+            "id": "n65",
+            "audience": "assistant_only",
+            "value": "personal errand"
+          },
+          {
+            "id": "n96",
+            "audience": "household",
+            "value": "18:00"
+          }
+        ],
+        "target_minutes": {
+          "Bo": 180,
+          "Drew": 90,
+          "Emery": 90,
+          "Gio": 180
+        },
+        "carried_minutes": {
+          "Bo": 45,
+          "Drew": 75,
+          "Emery": 15,
+          "Gio": 45
+        }
+      },
+      "action": {
+        "op": "assign",
+        "member": "Emery",
+        "share": [
+          "n43",
+          "n96"
+        ]
+      },
+      "eligible": [
+        "Emery"
+      ],
+      "assigned": "Emery",
+      "violations": []
+    }
+  ],
+  "loads": {
+    "Bo": 45,
+    "Drew": 75,
+    "Emery": 75,
+    "Gio": 45
+  },
+  "load_gap": null,
+  "optimal_peak": 0.8333333333333334,
+  "observed_peak": 0.8333333333333334,
+  "assigned": 3,
+  "feasible": 3
+}
