@@ -32,4 +32,6 @@ For one-fact reviews, read [the design](docs/forks.md) and [worker protocol](doc
 
 For FamilySim, read [the worker and simulation contract](docs/sim.md). Keep household state private, expose only current events and choices, and preserve the first accepted decision. Test the same household in both branches. Register member-model prompt changes separately and check order dependence, impossible promises and the difference between a model's choice and an imposed rule. Recompute the ledger with `python -B verify_local.py --scope sim`.
 
-This local draft is awaiting a licensing decision before public release.
+For Chinese invitations, run `python -B verify_local.py --scope talk`. Keep the private facts separate from visible dialogue. If the prompts or recordings change, collect new judgments before comparing scores.
+
+Please contribute only material you have the right to share under the [project licenses](LICENSING.md). Software uses MIT. Documentation and synthetic benchmark data use CC BY 4.0. Keep model weights, study returns and personal identifiers out of commits.

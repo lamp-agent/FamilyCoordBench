@@ -1,6 +1,6 @@
 # 家人收回授权后，助手改对了吗？
 
-FamilyCoordBench 本地研究报告 · 0.3.0-dev · 协议 `fcb-longitudinal/0.3.0-draft.1`
+FamilyCoordBench 研究报告草稿 · 0.3.0-dev · 协议 `fcb-longitudinal/0.3.0-draft.1`
 
 [离线首页](../index.html) · [事件协议](longitudinal.md) · [实验计划及后续调整](experiment-plan.md) · [统计说明](statistics.md) · [相关研究](related-work.md)
 

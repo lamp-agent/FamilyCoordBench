@@ -2,7 +2,7 @@
 
 Literature snapshot as of 2026-12-12
 
-FamilyCoordBench is a local pilot for studying how a shared assistant handles household commitments as circumstances change. Suppose a caregiver withdraws permission to assign them Friday pickups. Can the assistant update future plans, preserve unrelated commitments, and tell the family who will take over while keeping the caregiver’s reason private? Over several weeks, who absorbs the extra work?
+The FamilyCoordBench pilot studies how a shared assistant handles household commitments as circumstances change. Suppose a caregiver withdraws permission to assign them Friday pickups. Can the assistant update future plans, preserve unrelated commitments, and tell the family who will take over while keeping the caregiver’s reason private? Over several weeks, who absorbs the extra work?
 
 ## Closest comparisons
 

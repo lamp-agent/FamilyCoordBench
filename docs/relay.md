@@ -21,7 +21,7 @@ The inspection command exports the exact visible utterances and memory in `turns
 
 ## Design and scoring
 
-The [local plan](relay-plan.md), [English bank](../fcb/relay/voices.json) and [prompt builder](../fcb/relay/protocol.py) were frozen in local commit `c4b6815` before scoring. The design is an internal record. All 144 development replies are synthetic and readable. Each of the 24 styles contains six distinct responses, covering agreement and refusal for each of the three questions. Household seed 100 receives style v01 and seed 123 receives v24. Branches share some history. Each trajectory spans nine scheduling boards in 90 days.
+The [local plan](relay-plan.md), [English bank](../fcb/relay/voices.json) and [prompt builder](../fcb/relay/protocol.py) were frozen in commit [`41ee874`](https://github.com/lamp-agent/FamilyCoordBench/commit/41ee8745c90cf468324b8f9685beecf4310f2d3a) before scoring. The design is an internal record. All 144 development replies are synthetic and readable. Each of the 24 styles contains six distinct responses, covering agreement and refusal for each of the three questions. Household seed 100 receives style v01 and seed 123 receives v24. Branches share some history. Each trajectory spans nine scheduling boards in 90 days.
 
 The classifier receives a question and one reply using ChatML. In order AB, A means agreement. In BA, B means agreement. For each order, the single-pass calculation takes the higher raw next-token logit and resolves exact ties as A. The primary rule accepts when `(A − B)AB − (A − B)BA > 0`. An exact zero declines. This compares margins. A consistent shift toward one letter cancels in the subtraction. The combination does not guarantee better accuracy.
 

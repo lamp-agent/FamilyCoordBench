@@ -62,4 +62,4 @@ Each call receives a deep copy of observations to date and prior actions. Use fr
 
 This release tests structured assignment decisions. It does not simulate completed physical chores, natural-language inference, household negotiations, or real service integrations. A correct request for help ends that turn. Scores describe the supplied generator and grader only. [Contributing](CONTRIBUTING.md) lists the checks for extending them.
 
-The intended upstream is `lamp-agent/FamilyCoordBench`. Public release and licensing are pending owner approval.
+The pilot is included in [FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench). See [licensing and attribution](LICENSING.md).

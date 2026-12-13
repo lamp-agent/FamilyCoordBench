@@ -1,10 +1,16 @@
 # FamilyCoordBench
 
-[中文说明](README.zh-CN.md) · [Offline dashboard](index.html) · [Protocol](docs/longitudinal.md) · [Technical report in Chinese](docs/technical-report.zh-CN.md) · [Related work](docs/related-work.md)
+[中文说明](README.zh-CN.md) · [Licensing](LICENSING.md) · [Offline dashboard](index.html) · [Protocol](docs/longitudinal.md) · [Technical report in Chinese](docs/technical-report.zh-CN.md) · [Related work](docs/related-work.md)
 
 **When one member withdraws permission, can a shared assistant revise the assignment, retract the queued message and keep private details out of the family group?**
 
 FamilyCoordBench tests one assistant serving several fictional adults. Longitudinal studies span 30, 60 or 90 simulated days. A separate paired study isolates a single change to an existing plan.
+
+### Try it offline
+
+[Download the interactive Chinese demo](https://raw.githubusercontent.com/lamp-agent/FamilyCoordBench/main/docs/FamilyTalk.html) and open the saved HTML file in a browser. It includes 96 conversations and requires no installation or network access. For all studies, [download the repository](https://github.com/lamp-agent/FamilyCoordBench/archive/refs/heads/main.zip), extract it and open `index.html`. GitHub's file viewer shows the source of HTML reports.
+
+[![Two messages from a simulated family member and the assistant's three choices](docs/familytalk-preview.png)](https://raw.githubusercontent.com/lamp-agent/FamilyCoordBench/main/docs/FamilyTalk.html)
 
 ## When a family member changes their mind · v0.9
 
@@ -53,7 +59,7 @@ python -B verify_local.py
 python -B -m fcb.forks inspect results/forks --policy session --seed 527 --out runs/household-527.json
 ```
 
-Use `python -B verify_local.py --scope all` for 21 checks across archived studies. The code and synthetic data licenses remain undecided. This draft is local and unpublished.
+Use `python -B verify_local.py --scope all` for 21 checks across archived studies. For the first published version, the [commit history](docs/history.md) preserves the local study snapshots under a project identity.
 
 ## Direct scheduling in conversation · v0.6
 
@@ -152,4 +158,4 @@ Keep the review key with the study administrator. The [study kit](docs/human-stu
 
 ## Scope and status
 
-This is a local research draft, version `0.9.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.
+FamilyCoordBench `0.9.0-dev` is an open research draft. Code is licensed under [MIT](LICENSE). Synthetic data and documentation are licensed under [CC BY 4.0](LICENSE-DATA). See [licensing and attribution](LICENSING.md). All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.

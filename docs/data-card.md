@@ -2,7 +2,9 @@
 
 ## Contents and origin
 
-FamilyCoordBench is a local research draft. Every household, name, permission, cost, time slot and message is synthetic. The archive contains generated schedules, a fixed English response bank, local model decisions, two candidate logits per language trial, usage measurements and aggregate diagnostics. There are no participant records. Study forms include fictional scenarios. Code and data licensing is pending.
+[FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) is a public research draft. Every household, name, permission, cost, time slot and message is synthetic. The archive contains generated schedules, a fixed English response bank, local model decisions, two candidate logits per language trial, usage measurements and aggregate diagnostics. There are no participant records. Study forms include fictional scenarios.
+
+Copyright © FamilyCoordBench contributors. The project code is available under the [MIT License](../LICENSE). The project's published synthetic data and documentation are available under [CC BY 4.0](../LICENSE-DATA). See [Licensing](../LICENSING.md) for scope and attribution.
 
 | Directory in `results/` | Family unit | Purpose |
 | --- | --- | --- |

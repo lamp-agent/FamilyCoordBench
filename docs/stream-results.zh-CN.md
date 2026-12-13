@@ -1,6 +1,6 @@
 # 第 1 天的授权，到了第 85 天还记得吗？
 
-FamilyCoordBench 流式实验 · 0.4.0-dev · 本地研究稿
+FamilyCoordBench 流式实验 · 0.4.0-dev · 研究草稿
 
 [交互复盘](../results/stream90/report.html) · [逐项指标](../results/stream90/results.json) · [家庭配对区间](../results/stream90-comparisons.json) · [完整协议](stream.md) · [本地模型](stream-models.md)
 

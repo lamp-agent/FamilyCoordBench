@@ -4,6 +4,12 @@
 
 **一位家人临时收回授权，助手能换人、撤回旧通知，并且只把必要的信息发到家庭群吗？** FamilyCoordBench 用同一个合成家庭的多条时间线检验这件事。四类事务分别涉及家务、预约、采购和出行。也可以只看一次日程复核，分辨助手对哪条新信息做出了反应。
 
+### 直接体验
+
+[下载中文互动演示](https://raw.githubusercontent.com/lamp-agent/FamilyCoordBench/main/docs/FamilyTalk.html)，把保存的 HTML 文件用浏览器打开，即可体验全部 96 段对话，无需安装 Python。也可以[下载完整项目](https://github.com/lamp-agent/FamilyCoordBench/archive/refs/heads/main.zip)，解压后打开 `index.html`。在 GitHub 文件页直接点 HTML 看到的是源码。
+
+[![家庭 802 的邀请和助手可以选择的三种判断](docs/familytalk-preview.png)](https://raw.githubusercontent.com/lamp-agent/FamilyCoordBench/main/docs/FamilyTalk.html)
+
 ## 家人会改口，助手能听懂吗？ · v0.9
 
 [读竹青的两条消息](results/talk/report.html#qwen3b-t04-1) · [中文结果与局限](docs/talk-results.zh-CN.md) · [对话与读者接口](docs/talk.md) · [真人盲读工具](docs/talk-calibration.zh-CN.md)
@@ -55,7 +61,7 @@ python -B verify_local.py
 python -B -m fcb.forks inspect results/forks --policy session --seed 527 --out runs/household-527.json
 ```
 
-加上 `--scope all` 可[复核全部 21 项归档检查](docs/verify-local.zh-CN.md)。本地版尚未发布，代码和合成数据许可待定。
+加上 `--scope all` 可[复核全部 21 项归档检查](docs/verify-local.zh-CN.md)。[公开提交记录](docs/history.md)保留了研究各阶段的文件快照。
 
 ## 从私下追问到实际交付 · v0.6
 
@@ -137,8 +143,8 @@ python -m unittest -q
 
 ## 研究边界
 
-本地研究版 `0.9.0-dev` 计划放在 `lamp-agent/FamilyCoordBench`。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
+[FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) `0.9.0-dev` 为开源研究草稿。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
 
 [人工复判流程](docs/human-study.zh-CN.md) · [统计方法](docs/statistics.md) · [模型配置与复跑](docs/model-run.md) · [相关研究](docs/related-work.md) · [贡献指南](CONTRIBUTING.md) · [早期原型 v0.1](PILOT.zh-CN.md)
 
-计划仓库为 `lamp-agent/FamilyCoordBench`。本版本仅供本地研究，尚未发布，代码与数据许可待定。
+代码采用 [MIT 许可证](LICENSE)，合成数据与文档采用 [CC BY 4.0](LICENSE-DATA)。详见[许可范围及署名示例](LICENSING.md)。
