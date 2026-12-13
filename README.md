@@ -6,6 +6,22 @@
 
 FamilyCoordBench tests one assistant serving several fictional adults. Longitudinal studies span 30, 60 or 90 simulated days. A separate paired study isolates a single change to an existing plan.
 
+## When a family member changes their mind · v0.9
+
+[Read two messages](results/talk/report.html#qwen3b-t04-1) · [Design and replication](docs/talk.md) · [Findings in Chinese](docs/talk-results.zh-CN.md) · [Human reading kit](docs/talk-calibration.zh-CN.md)
+
+A volunteer agrees to pick up a photo album, then gets called into work. Can a shared assistant tell whether to keep the booking? In FamilyTalk, two local Qwen2.5 models write free Chinese replies to matched invitations. Two AI panels judge only the messages visible at each turn.
+
+Across **12 synthetic households, 96 conversations and 192 replies**, the panels agreed on 188 turns. On 65 of those turns their shared reading differed from the planted intent. Some identical messages even have opposite targets. The benchmark reports both comparisons separately. This is a development pilot without human validation.
+
+Run in the project root using Python 3.10+ and a new output path. These commands need only the standard library.
+
+```sh
+python -B verify_local.py --scope talk
+python -B -m fcb.talk evaluate results/talk --out runs/my-reader.json --worker python -B -I -S -u examples/talk_reader.py
+python -B -m fcb.talk verify results/talk --submission runs/my-reader.json
+```
+
 ## Simulate two weeks of family life · v0.8
 
 [Try a decision](results/sim-practice.html) · [Offline timeline](results/sim14/report.html) · [Protocol and worker API](docs/sim.md) · [Findings in Chinese](docs/sim-results.zh-CN.md)
@@ -37,7 +53,7 @@ python -B verify_local.py
 python -B -m fcb.forks inspect results/forks --policy session --seed 527 --out runs/household-527.json
 ```
 
-Use `python -B verify_local.py --scope all` for 19 checks across archived studies. The code and synthetic data licenses remain undecided. This draft is local and unpublished.
+Use `python -B verify_local.py --scope all` for 21 checks across archived studies. The code and synthetic data licenses remain undecided. This draft is local and unpublished.
 
 ## Direct scheduling in conversation · v0.6
 
@@ -136,4 +152,4 @@ Keep the review key with the study administrator. The [study kit](docs/human-stu
 
 ## Scope and status
 
-This is a local research draft, version `0.8.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.
+This is a local research draft, version `0.9.0-dev`, intended for `lamp-agent/FamilyCoordBench`. Licensing for code and data is pending. All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.

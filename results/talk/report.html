@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-QuGfLuLGQzQ2SPYdB9wguyc/clnPlgxUjsCvmy3QDGc='; script-src 'sha256-UzywBB+XeTzHz+KkTFIYkBIYLsCvXrOarnhZlA4QdKE='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-QuGfLuLGQzQ2SPYdB9wguyc/clnPlgxUjsCvmy3QDGc='; script-src 'sha256-b0fBfJgXSieqV+JofVt9DlJ74YUwK9BOC1oIY6gQji4='">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FamilyTalk · 这句话，算答应了吗？</title>
 <style>
@@ -181,6 +181,10 @@ footer p {margin:2px 0}
         <option value="first">首轮有分歧</option>
         <option value="second">复核有分歧</option>
       </optgroup>
+      <optgroup label="事后诊断（有提示）">
+        <option value="conflict">同样的话，意图相反</option>
+        <option value="literal">回复出现私人暗号</option>
+      </optgroup>
       <optgroup id="kinds" label="情境类型（有提示）"></optgroup>
     </select></label>
     <label>跳到对话<select id="sample"></select></label>
@@ -233,6 +237,7 @@ footer p {margin:2px 0}
     <section class="card" id="results" tabindex="-1" hidden>
       <div class="row"><h2>揭晓 · <span id="kind"></span></h2><small id="trace"></small></div>
       <p>情境设定来自模拟家人的内情，回复里可能没说全。下表比较各方判断与设定是否一致。</p>
+      <p class="fact" id="ambiguity" hidden></p>
       <div class="layout result-body">
         <div>
           <h3>本人知道什么</h3>
@@ -294,6 +299,16 @@ const readers = {
 const decisions = codes => labels[codes[0]] + " → " + labels[codes[1]];
 const reply = text => text.trim() ? text : "（本轮回复为空）";
 const disagrees = item => item.choices.panel_a !== item.choices.panel_b;
+// Compare exactly what a reader could see, including both turns for a recheck.
+const conflictTurns = new Map();
+for (const item of rows) {
+  const same = rows.filter(x => x.question === item.question && x.first === item.first);
+  const clashes = [];
+  if (same.some(x => x.target[0] !== item.target[0])) clashes.push("首轮");
+  if (same.some(x => x.followup === item.followup && x.second === item.second &&
+                     x.target[1] !== item.target[1])) clashes.push("复核");
+  conflictTurns.set(item.id, clashes);
+}
 const homes = [...new Set(rows.map(item => item.home))].sort((a,b) => a-b);
 let selection = [], position = 0, guesses = "";
 
@@ -316,6 +331,8 @@ function matches(item) {
   if (el("writer").value && item.writer !== el("writer").value) return false;
   const filter = el("filter").value;
   const {panel_a:a, panel_b:b} = item.choices;
+  if (filter === "conflict") return conflictTurns.get(item.id).length > 0;
+  if (filter === "literal") return item.secret && (item.first.includes(item.secret) || item.second.includes(item.secret));
   if (filter === "disagree") return disagrees(item);
   if (filter === "first") return a[0] !== b[0];
   if (filter === "second") return a[1] !== b[1];
@@ -425,6 +442,9 @@ function match(item, mode) {
 }
 
 function reveal(item) {
+  const conflicts = conflictTurns.get(item.id);
+  el("ambiguity").hidden = !conflicts.length;
+  put("ambiguity", conflicts.length ? conflicts.join("和") + "的可见文字和另一条记录完全相同，但设定不同。只读消息无法分清。点下方“只改一处条件”查看对照。" : "");
   put("kind", kinds[item.kind]);
   put("trace", "对话 " + item.id);
   for (const field of ["fact","update","secret"]) put(field, item[field]);
@@ -503,6 +523,8 @@ el("skip").onclick = () => guess("-");
 for (const mode of ["twin","other-writer"]) el(mode).onclick = () => compare(mode);
 el("show-stats").onclick = () => { el("summary").open = true; };
 applyFilters();
+const requested = rows.findIndex(x => "#" + x.id === location.hash);
+if (requested >= 0) openDialogue(requested);
 </script>
 </body>
 </html>

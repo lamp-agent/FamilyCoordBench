@@ -6,6 +6,7 @@ FamilyCoordBench is a local research draft. Every household, name, permission, c
 
 | Directory in `results/` | Family unit | Purpose |
 | --- | --- | --- |
+| `talk` | Same 12 household rosters as FamilySim, two paired invitations per home, two writers and two turns | 192 unfiltered Chinese replies, per-wave AI judgments, rule decisions and household-level intervals. The calendars here are separate scenarios. No human responses |
 | `sim14` | 12 four-adult households × 2 branches × 9 member conditions × 7 scripted assistant policies | Seven errands per trajectory. Four CPU response tables, daily actions, request digests, independent ledger checks and paired statistics |
 | `sim-effects.json`, `sim-practice.html` | Same 12 households for feedback analysis and a selected case from household 802 for practice | Post hoc interventions, no separate participants or additional independent trials |
 | `forks` | 48 households, two matched states × two presentation orders, 8 AI sessions, 2 CPU models and 5 controls | A single review per state. Journals, model actions, token digests, legal alternatives, violations and paired estimates |

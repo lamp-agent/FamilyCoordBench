@@ -77,16 +77,28 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 <main>
 <header>
   <strong>FamilyCoordBench</strong>
-  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.8</span>
+  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 本地研究版 0.9</span>
 </header>
 <section class="focus">
-  <span class="kind">FamilySim　·　12 户合成家庭　/　每户 4 人　/　14 天</span>
-  <h1>今天请她帮忙，明天她还愿意吗？</h1>
-  <p>安宁临时去不了单车店。要请竹青顶上，还是花 11 元请人代办？<br>
-  明天还要取相册。两次选择会改变<strong>谁需要休息、谁来接手、还剩多少预算</strong>。</p>
-  <a href="results/sim-practice.html">试着为家庭 802 做一次决定　→</a>
+  <span class="kind">FamilyTalk　·　12 户合成家庭　/　96 段中文对话</span>
+  <h1>家人答应过的事，临时有变怎么办？</h1>
+  <p>竹青答应傍晚去取相册。出发前，家庭助手又收到一条消息。<br>
+  先看她给助手发的消息，判断<strong>同意、拒绝还是待定</strong>。再看她怎么改口，最后揭晓她当时知道的事。</p>
+  <a href="results/talk/report.html#qwen3b-t04-1">试着读懂竹青的两条消息　→</a>
 </section>
 <nav aria-label="联合日程与模型实验">
+  <a class="entry" href="docs/talk-results.zh-CN.md">
+    <span class="kind">中文对话 · 两款本地模型与两组 AI 盲读</span>
+    <h3>家人怎么想，助手怎么听？</h3>
+    <p>比较预设意图、家人实际写下的回复与读者的判断。查看撤回、漏接与误约的例子。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/sim-practice.html">
+    <span class="kind">两周仿真 · 家庭 802</span>
+    <h3>今天请她帮忙，明天她还愿意吗？</h3>
+    <p>安宁临时去不了单车店。要请竹青顶上，还是花 11 元请人代办？明天还得有人去取相册。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
   <a class="entry" href="results/sim14/report.html">
     <span class="kind">两周回放 · 7 种助手策略与 9 种成员仿真方式</span>
     <h3>一人临时退出，会牵动哪几天？</h3>
@@ -269,6 +281,9 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
   <a href="docs/handoff-study.zh-CN.md">私信试评说明</a>
   <a href="docs/verify-local.zh-CN.md">一键复核说明</a>
   <a href="docs/arena-results.zh-CN.md">闭环实验结果</a>
+  <a href="docs/talk.md">接入中文对话评测</a>
+  <a href="docs/talk-calibration.zh-CN.md">真人盲读工具</a>
+  <a href="results/talk/results.json">对话统计</a>
   <a href="docs/arena.md">闭环协议</a>
   <a href="docs/arena-worker.md">接入新助手</a>
   <a href="results/arena-alternatives.json">多解审计</a>

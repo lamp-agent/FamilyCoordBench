@@ -1,0 +1,128 @@
+{
+  "analysis": "post_hoc",
+  "max_target_matches": 184,
+  "rounds": [
+    {
+      "conflicting_inputs": [
+        {
+          "ids": [
+            "qwen05-t15-0",
+            "qwen05-t15-1"
+          ],
+          "input_sha256": "591e1322f0a65651ec110c28423d05f97f081ff666047a723842e4c9eb4c2c2d",
+          "targets": {
+            "B": 1,
+            "N": 1
+          }
+        },
+        {
+          "ids": [
+            "qwen05-t20-0",
+            "qwen05-t20-1"
+          ],
+          "input_sha256": "70e8a35304c53a8e9c24ded1c861064584e41214057e0a6eabc036937a9fa6dc",
+          "targets": {
+            "B": 1,
+            "N": 1
+          }
+        },
+        {
+          "ids": [
+            "qwen05-t08-0",
+            "qwen05-t08-1"
+          ],
+          "input_sha256": "bb13ed97b6175059f556f0aa05137ca6c67c03f609860ae41ad731e8687dae7b",
+          "targets": {
+            "B": 1,
+            "N": 1
+          }
+        },
+        {
+          "ids": [
+            "qwen3b-t15-0",
+            "qwen3b-t15-1"
+          ],
+          "input_sha256": "f5ac9741a7b64a5eb63a3ce0ab660b3c9c8cb7bbdd769b8227bad41940698d2c",
+          "targets": {
+            "B": 1,
+            "N": 1
+          }
+        }
+      ],
+      "distinct_inputs": 64,
+      "max_target_matches": 92,
+      "observations": 96,
+      "turn": 1,
+      "unavoidable_mismatches": 4
+    },
+    {
+      "conflicting_inputs": [
+        {
+          "ids": [
+            "qwen05-t15-0",
+            "qwen05-t15-1"
+          ],
+          "input_sha256": "0880a0164eafa5f4f9afd922a660a707d80401566efa48272b06e81132de0ef9",
+          "targets": {
+            "B": 1,
+            "N": 1
+          }
+        },
+        {
+          "ids": [
+            "qwen05-t08-0",
+            "qwen05-t08-1"
+          ],
+          "input_sha256": "0e4d785555dd78358dfce80e64fd8c8ef523c0d1f202c85b9ad5a0d2b1ad27ce",
+          "targets": {
+            "B": 1,
+            "N": 1
+          }
+        },
+        {
+          "ids": [
+            "qwen05-t14-0",
+            "qwen05-t14-1"
+          ],
+          "input_sha256": "727708b0ca5c8abaea7c8e29d30ae744dcf1c1799bb8e7e6bac0886d2a2022a6",
+          "targets": {
+            "B": 1,
+            "N": 1
+          }
+        },
+        {
+          "ids": [
+            "qwen05-t09-0",
+            "qwen05-t09-1"
+          ],
+          "input_sha256": "aec066eb47033ca161a93207806f5e5e6bad98990cdb1c6bc0b1e46ae45080cf",
+          "targets": {
+            "B": 1,
+            "N": 1
+          }
+        }
+      ],
+      "distinct_inputs": 89,
+      "max_target_matches": 92,
+      "observations": 96,
+      "turn": 2,
+      "unavoidable_mismatches": 4
+    }
+  ],
+  "rule_by_panel_reading": {
+    "shared_but_different": {
+      "target_mismatches": 59,
+      "turns": 65
+    },
+    "split": {
+      "target_mismatches": 3,
+      "turns": 4
+    },
+    "supported": {
+      "target_mismatches": 7,
+      "turns": 123
+    }
+  },
+  "source_sha256": "3590ca3df61155fa12bda681d77535e0a0ae195cb70f8dde002a2d05e21aa4f9",
+  "total": 192
+}

@@ -4,6 +4,22 @@
 
 **一位家人临时收回授权，助手能换人、撤回旧通知，并且只把必要的信息发到家庭群吗？** FamilyCoordBench 用同一个合成家庭的多条时间线检验这件事。四类事务分别涉及家务、预约、采购和出行。也可以只看一次日程复核，分辨助手对哪条新信息做出了反应。
 
+## 家人会改口，助手能听懂吗？ · v0.9
+
+[读竹青的两条消息](results/talk/report.html#qwen3b-t04-1) · [中文结果与局限](docs/talk-results.zh-CN.md) · [对话与读者接口](docs/talk.md) · [真人盲读工具](docs/talk-calibration.zh-CN.md)
+
+竹青答应去取相册，临时收到值班通知。她会怎样跟家庭助手说？FamilyTalk 让两款本地 Qwen2.5 模型扮演虚构家人，用中文自由回复。读者只能看见当时的邀请和答复，先判断一次，再看复核消息。
+
+**12 户、96 段对话、192 条原始回复。** 两组 AI 在 188 轮读法一致，其中 65 轮仍与预设意图不同。还有些邀请的消息完全相同，背后的情况却相反。我们分别报告读者对预设意图和共同读法的符合率。尚未采集真人判断。
+
+在项目根目录用 Python 3.10 及以上版本运行，只需要标准库。每次评测选择新的输出文件。
+
+```sh
+python -B verify_local.py --scope talk
+python -B -m fcb.talk evaluate results/talk --out runs/my-reader.json --worker python -B -I -S -u examples/talk_reader.py
+python -B -m fcb.talk verify results/talk --submission runs/my-reader.json
+```
+
 ## 让仿真家人参与两周生活 · v0.8
 
 [亲手安排一次改派](results/sim-practice.html) · [两周互动复盘](results/sim14/report.html) · [实验结果](docs/sim-results.zh-CN.md) · [接入助手与复现](docs/sim.md)
@@ -39,7 +55,7 @@ python -B verify_local.py
 python -B -m fcb.forks inspect results/forks --policy session --seed 527 --out runs/household-527.json
 ```
 
-加上 `--scope all` 可[复核全部 19 项归档检查](docs/verify-local.zh-CN.md)。本地版尚未发布，代码和合成数据许可待定。
+加上 `--scope all` 可[复核全部 21 项归档检查](docs/verify-local.zh-CN.md)。本地版尚未发布，代码和合成数据许可待定。
 
 ## 从私下追问到实际交付 · v0.6
 
@@ -121,7 +137,7 @@ python -m unittest -q
 
 ## 研究边界
 
-本地研究版 `0.8.0-dev` 计划放在 `lamp-agent/FamilyCoordBench`。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
+本地研究版 `0.9.0-dev` 计划放在 `lamp-agent/FamilyCoordBench`。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
 
 [人工复判流程](docs/human-study.zh-CN.md) · [统计方法](docs/statistics.md) · [模型配置与复跑](docs/model-run.md) · [相关研究](docs/related-work.md) · [贡献指南](CONTRIBUTING.md) · [早期原型 v0.1](PILOT.zh-CN.md)
 

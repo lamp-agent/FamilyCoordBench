@@ -35,6 +35,7 @@ def _audit(module, name, source=None):
     return Check(name, (*prefix, "--verify", target), required)
 
 
+TALK = (_trial("fcb.talk", "talk"), _audit("fcb.talk.diagnose", "talk-diagnostics", "talk"))
 SIM = (_trial("fcb.sim", "sim14"), _audit("fcb.sim.effects", "sim-effects", "sim14"))
 
 FORKS = (
@@ -85,14 +86,14 @@ def run_check(check):
 
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--scope", choices=("forks", "sim", "all"), default="forks",
-                     help="Forks (default), FamilySim, or all recorded studies")
+    cli.add_argument("--scope", choices=("forks", "sim", "talk", "all"), default="forks",
+                     help="Forks (default), FamilySim, FamilyTalk or all recorded studies")
     cli.add_argument("--json", type=Path, metavar="FILE", help="write status to a new file")
     args = cli.parse_args(argv)
     if args.json and (args.json.exists() or not args.json.parent.is_dir()):
         cli.error("--json requires a new file in an existing directory")
 
-    checks = {"sim": SIM, "forks": FORKS, "all": SIM + FORKS + EARLIER}[args.scope]
+    checks = {"talk": TALK, "sim": SIM, "forks": FORKS, "all": TALK + SIM + FORKS + EARLIER}[args.scope]
     rows = []
     for index, check in enumerate(checks, 1):
         print(f"[{index}/{len(checks)}] {check.name} ... ", end="", flush=True)

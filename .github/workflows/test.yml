@@ -46,6 +46,10 @@ jobs:
           python -m fcb.arena.alternatives results/arena90 --verify results/arena-alternatives.json
           python -B verify_local.py --scope forks
           python -B verify_local.py --scope sim
+          python -B verify_local.py --scope talk
+          python -B -m fcb.talk evaluate results/talk --out runs/reader.json --worker python -B -I -S -u examples/talk_reader.py
+          python -B -m fcb.talk verify results/talk --submission runs/reader.json
+          python -B -c "import json,pathlib; assert json.load(open('runs/reader.json'))['journal'] == list(map(json.loads,pathlib.Path('results/talk/rule.jsonl').read_bytes().splitlines()))"
           python -B -m fcb.sim.practice results/sim14 --out runs/sim-practice.html
           diff -u results/sim-practice.html runs/sim-practice.html
           python -m fcb.arena.practice --out runs/arena-practice.html

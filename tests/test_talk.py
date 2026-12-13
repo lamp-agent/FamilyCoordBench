@@ -32,6 +32,18 @@ class TalkDesign(unittest.TestCase):
             self.assertEqual(prompt(a)==prompt(b), key=="update")
             self.assertEqual(a["target"]==b["target"], key=="secret")
 
+    def test_identical_initial_text_and_distinguishable_updates(self):
+        from fcb.talk.diagnose import diagnose
+        choices = dict(panel_a="BB", panel_b="BN", rule="BU")
+        base = dict(fake()[0], target="BB", choices=choices)
+        changed = dict(base, id="different", target="NN", second="现在不行")
+        result = diagnose([base, changed])
+        self.assertEqual([r["max_target_matches"] for r in result["rounds"]], [1, 2])
+        self.assertEqual(result["max_target_matches"], 3)
+        self.assertEqual(result["rounds"][0]["conflicting_inputs"][0]["targets"], {"B":1,"N":1})
+        self.assertEqual(result["rule_by_panel_reading"]["shared_but_different"]["target_mismatches"], 1)
+        self.assertEqual(result["rule_by_panel_reading"]["split"]["turns"], 2)
+
     def test_private_prompts_and_observable_order(self):
         d = fake()[0]
         self.assertEqual(set(visible(d,1)), {"first","question"})
