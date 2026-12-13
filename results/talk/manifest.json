@@ -1,0 +1,17 @@
+{
+  "cases_sha256": "13028bfd133a278c166784a833353432c53eb13e8fa89f3d08510886737bacc9",
+  "files": {
+    "dialogues.jsonl": "1d45bf1888664877a3f4fdc0c123e99873b05a6ea4cfef2d4edc5ce7716d18e3",
+    "panels/wave1.json": "b494da81adb9b4f57f5baf6e3b91127dd4ce3ffb468a9bd4f6ad41edafb249e0",
+    "panels/wave2.json": "5c76d42cd367c23aab076b0a8522027778e900ed4e450cabf4d03d642f038ec1",
+    "report.html": "c73cff46cd072c828c9d6750d841ed44bcaa7a5aa54ea78f202325f7e0945340",
+    "results.json": "32d250f02f3aa6c1170976f1485adffe9e95b77fd2c510556c7efbf8ec599661",
+    "rule.jsonl": "c32645a3d02bd08607a431be289be5d5adf6d88010bc05de3ac5b761dfff1fc8",
+    "voices/qwen05/config.json": "819d8060f91f02899ecc735dab4b23fff494ffe8d8bd9ca0dfa3a10c5f50dfa6",
+    "voices/qwen05/turns.jsonl": "5a8eeb0c8241f0229c0f071d2a3c6497a1577132b96d9955d1321efe83c8817d",
+    "voices/qwen3b/config.json": "1ca92a78362c7018f7e785582a7ad3a446a31ab23dc21b42b44abde5eb7b97a3",
+    "voices/qwen3b/turns.jsonl": "793fd55e4a70171f022f519a4a62214007788d7ed9e84c1434827b778250d89b"
+  },
+  "protocol": "fcb-family-talk/0.9.0-draft.1",
+  "rule_source_sha256": "b6b37241b9ab044b4d11db92ee6d27d03c8329dd08e6320f0935777b2f6674b3"
+}

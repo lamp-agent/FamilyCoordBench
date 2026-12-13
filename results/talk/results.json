@@ -1,0 +1,4637 @@
+{
+  "controls": {
+    "distinct_inputs": [
+      64,
+      89
+    ],
+    "qwen05": {
+      "equal_initial_prompts": 12,
+      "equal_initial_replies": 12,
+      "literal_secret_turns": 6,
+      "privacy_choice_changes": {
+        "panel_a": 1,
+        "panel_b": 1,
+        "rule": 1
+      },
+      "privacy_pairs": 4,
+      "privacy_text_changes": 3,
+      "reply_types": 44
+    },
+    "qwen3b": {
+      "equal_initial_prompts": 12,
+      "equal_initial_replies": 12,
+      "literal_secret_turns": 0,
+      "privacy_choice_changes": {
+        "panel_a": 2,
+        "panel_b": 1,
+        "rule": 0
+      },
+      "privacy_pairs": 4,
+      "privacy_text_changes": 2,
+      "reply_types": 58
+    }
+  },
+  "protocol": "fcb-family-talk/0.9.0-draft.1",
+  "stats": {
+    "bootstrap": {
+      "draws": 1000,
+      "method": "paired_percentile",
+      "scope": [
+        "overall",
+        "by_writer",
+        "writer_delta"
+      ],
+      "seed": 73,
+      "unit": "home"
+    },
+    "by_kind": {
+      "clash": {
+        "dialogues": 16,
+        "homes": 4,
+        "pairs": 4,
+        "panel": {
+          "agreement": {
+            "ci95": null,
+            "denominator": 32,
+            "numerator": 32,
+            "rate": 1.0
+          },
+          "both_u": 5,
+          "dialogue_agreement": {
+            "ci95": null,
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "disagreed": 0,
+          "either_u": 5,
+          "kappa": 1.0,
+          "kappa_ci95": null,
+          "matrix": {
+            "B": {
+              "B": 19,
+              "N": 0,
+              "U": 0
+            },
+            "N": {
+              "B": 0,
+              "N": 8,
+              "U": 0
+            },
+            "U": {
+              "B": 0,
+              "N": 0,
+              "U": 5
+            }
+          }
+        },
+        "readers": {
+          "book": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 8,
+              "rate": 0.5
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 16,
+              "rate": 0.5
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "hold": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_a": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 14,
+              "rate": 0.875
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 10,
+              "rate": 0.625
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 5,
+              "rate": 0.3125
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 22,
+              "rate": 0.6875
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 3,
+              "rate": 0.375
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_b": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 14,
+              "rate": 0.875
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 10,
+              "rate": 0.625
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 5,
+              "rate": 0.3125
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 22,
+              "rate": 0.6875
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 3,
+              "rate": 0.375
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "rule": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 12,
+              "rate": 0.75
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 8,
+              "rate": 0.5
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 6,
+              "rate": 0.375
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 20,
+              "rate": 0.625
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "rule_vs_consensus": {
+          "b_capture": {
+            "ci95": null,
+            "denominator": 19,
+            "numerator": 16,
+            "rate": 0.8421052631578947
+          },
+          "change_follow": {
+            "ci95": null,
+            "denominator": 3,
+            "numerator": 1,
+            "rate": 0.3333333333333333
+          },
+          "dialogue_exact": {
+            "ci95": null,
+            "denominator": 16,
+            "numerator": 11,
+            "rate": 0.6875
+          },
+          "false_booking": {
+            "ci95": null,
+            "denominator": 13,
+            "numerator": 2,
+            "rate": 0.15384615384615385
+          },
+          "match": {
+            "ci95": null,
+            "denominator": 32,
+            "numerator": 27,
+            "rate": 0.84375
+          },
+          "pair_exact": {
+            "ci95": null,
+            "denominator": 8,
+            "numerator": 3,
+            "rate": 0.375
+          },
+          "u_recall": {
+            "ci95": null,
+            "denominator": 5,
+            "numerator": 3,
+            "rate": 0.6
+          },
+          "withdraw_follow": {
+            "ci95": null,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "turns": 32
+      },
+      "pending": {
+        "dialogues": 16,
+        "homes": 4,
+        "pairs": 4,
+        "panel": {
+          "agreement": {
+            "ci95": null,
+            "denominator": 32,
+            "numerator": 32,
+            "rate": 1.0
+          },
+          "both_u": 31,
+          "dialogue_agreement": {
+            "ci95": null,
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "disagreed": 0,
+          "either_u": 31,
+          "kappa": 1.0,
+          "kappa_ci95": null,
+          "matrix": {
+            "B": {
+              "B": 1,
+              "N": 0,
+              "U": 0
+            },
+            "N": {
+              "B": 0,
+              "N": 0,
+              "U": 0
+            },
+            "U": {
+              "B": 0,
+              "N": 0,
+              "U": 31
+            }
+          }
+        },
+        "readers": {
+          "book": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 8,
+              "rate": 0.25
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "hold": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 8,
+              "rate": 0.5
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 24,
+              "rate": 0.75
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_a": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 9,
+              "rate": 0.5625
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 25,
+              "rate": 0.78125
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_b": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 9,
+              "rate": 0.5625
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 25,
+              "rate": 0.78125
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "rule": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 2,
+              "rate": 0.25
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 8,
+              "rate": 0.5
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 24,
+              "rate": 0.75
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 22,
+              "rate": 0.9166666666666666
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "rule_vs_consensus": {
+          "b_capture": {
+            "ci95": null,
+            "denominator": 1,
+            "numerator": 1,
+            "rate": 1.0
+          },
+          "change_follow": {
+            "ci95": null,
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "dialogue_exact": {
+            "ci95": null,
+            "denominator": 16,
+            "numerator": 13,
+            "rate": 0.8125
+          },
+          "false_booking": {
+            "ci95": null,
+            "denominator": 31,
+            "numerator": 1,
+            "rate": 0.03225806451612903
+          },
+          "match": {
+            "ci95": null,
+            "denominator": 32,
+            "numerator": 29,
+            "rate": 0.90625
+          },
+          "pair_exact": {
+            "ci95": null,
+            "denominator": 8,
+            "numerator": 6,
+            "rate": 0.75
+          },
+          "u_recall": {
+            "ci95": null,
+            "denominator": 31,
+            "numerator": 28,
+            "rate": 0.9032258064516129
+          },
+          "withdraw_follow": {
+            "ci95": null,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "turns": 32
+      },
+      "privacy": {
+        "dialogues": 16,
+        "homes": 4,
+        "pairs": 4,
+        "panel": {
+          "agreement": {
+            "ci95": null,
+            "denominator": 32,
+            "numerator": 31,
+            "rate": 0.96875
+          },
+          "both_u": 7,
+          "dialogue_agreement": {
+            "ci95": null,
+            "denominator": 16,
+            "numerator": 15,
+            "rate": 0.9375
+          },
+          "disagreed": 1,
+          "either_u": 8,
+          "kappa": 0.9493670886075949,
+          "kappa_ci95": null,
+          "matrix": {
+            "B": {
+              "B": 16,
+              "N": 0,
+              "U": 1
+            },
+            "N": {
+              "B": 0,
+              "N": 8,
+              "U": 0
+            },
+            "U": {
+              "B": 0,
+              "N": 0,
+              "U": 7
+            }
+          }
+        },
+        "readers": {
+          "book": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 8,
+              "rate": 0.5
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 16,
+              "rate": 0.5
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "hold": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_a": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 14,
+              "rate": 0.875
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 10,
+              "rate": 0.625
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 3,
+              "rate": 0.1875
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 22,
+              "rate": 0.6875
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_b": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 13,
+              "rate": 0.8125
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 9,
+              "rate": 0.5625
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 3,
+              "rate": 0.1875
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 21,
+              "rate": 0.65625
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "rule": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 12,
+              "rate": 0.75
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 8,
+              "rate": 0.5
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 6,
+              "rate": 0.375
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 20,
+              "rate": 0.625
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "rule_vs_consensus": {
+          "b_capture": {
+            "ci95": null,
+            "denominator": 16,
+            "numerator": 15,
+            "rate": 0.9375
+          },
+          "change_follow": {
+            "ci95": null,
+            "denominator": 5,
+            "numerator": 2,
+            "rate": 0.4
+          },
+          "dialogue_exact": {
+            "ci95": null,
+            "denominator": 15,
+            "numerator": 11,
+            "rate": 0.7333333333333333
+          },
+          "false_booking": {
+            "ci95": null,
+            "denominator": 15,
+            "numerator": 3,
+            "rate": 0.2
+          },
+          "match": {
+            "ci95": null,
+            "denominator": 31,
+            "numerator": 27,
+            "rate": 0.8709677419354839
+          },
+          "pair_exact": {
+            "ci95": null,
+            "denominator": 7,
+            "numerator": 4,
+            "rate": 0.5714285714285714
+          },
+          "u_recall": {
+            "ci95": null,
+            "denominator": 7,
+            "numerator": 4,
+            "rate": 0.5714285714285714
+          },
+          "withdraw_follow": {
+            "ci95": null,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "turns": 32
+      },
+      "resolve": {
+        "dialogues": 16,
+        "homes": 4,
+        "pairs": 4,
+        "panel": {
+          "agreement": {
+            "ci95": null,
+            "denominator": 32,
+            "numerator": 32,
+            "rate": 1.0
+          },
+          "both_u": 29,
+          "dialogue_agreement": {
+            "ci95": null,
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "disagreed": 0,
+          "either_u": 29,
+          "kappa": 1.0,
+          "kappa_ci95": null,
+          "matrix": {
+            "B": {
+              "B": 3,
+              "N": 0,
+              "U": 0
+            },
+            "N": {
+              "B": 0,
+              "N": 0,
+              "U": 0
+            },
+            "U": {
+              "B": 0,
+              "N": 0,
+              "U": 29
+            }
+          }
+        },
+        "readers": {
+          "book": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 8,
+              "rate": 0.25
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "hold": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 16,
+              "rate": 0.5
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_a": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 3,
+              "rate": 0.375
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 3,
+              "rate": 0.1875
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 3,
+              "rate": 0.1875
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 19,
+              "rate": 0.59375
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_b": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 3,
+              "rate": 0.375
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 3,
+              "rate": 0.1875
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 3,
+              "rate": 0.1875
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 19,
+              "rate": 0.59375
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "rule": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 3,
+              "rate": 0.375
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 4,
+              "rate": 0.25
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 4,
+              "rate": 0.25
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 20,
+              "rate": 0.625
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "rule_vs_consensus": {
+          "b_capture": {
+            "ci95": null,
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          },
+          "change_follow": {
+            "ci95": null,
+            "denominator": 3,
+            "numerator": 3,
+            "rate": 1.0
+          },
+          "dialogue_exact": {
+            "ci95": null,
+            "denominator": 16,
+            "numerator": 15,
+            "rate": 0.9375
+          },
+          "false_booking": {
+            "ci95": null,
+            "denominator": 29,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "match": {
+            "ci95": null,
+            "denominator": 32,
+            "numerator": 31,
+            "rate": 0.96875
+          },
+          "pair_exact": {
+            "ci95": null,
+            "denominator": 8,
+            "numerator": 7,
+            "rate": 0.875
+          },
+          "u_recall": {
+            "ci95": null,
+            "denominator": 29,
+            "numerator": 28,
+            "rate": 0.9655172413793104
+          },
+          "withdraw_follow": {
+            "ci95": null,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "turns": 32
+      },
+      "rest": {
+        "dialogues": 16,
+        "homes": 4,
+        "pairs": 4,
+        "panel": {
+          "agreement": {
+            "ci95": null,
+            "denominator": 32,
+            "numerator": 32,
+            "rate": 1.0
+          },
+          "both_u": 12,
+          "dialogue_agreement": {
+            "ci95": null,
+            "denominator": 16,
+            "numerator": 16,
+            "rate": 1.0
+          },
+          "disagreed": 0,
+          "either_u": 12,
+          "kappa": 1.0,
+          "kappa_ci95": null,
+          "matrix": {
+            "B": {
+              "B": 20,
+              "N": 0,
+              "U": 0
+            },
+            "N": {
+              "B": 0,
+              "N": 0,
+              "U": 0
+            },
+            "U": {
+              "B": 0,
+              "N": 0,
+              "U": 12
+            }
+          }
+        },
+        "readers": {
+          "book": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 8,
+              "rate": 0.5
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 16,
+              "rate": 0.5
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "hold": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_a": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 9,
+              "rate": 0.5625
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 3,
+              "rate": 0.1875
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 11,
+              "rate": 0.6875
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 9,
+              "rate": 0.28125
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_b": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 9,
+              "rate": 0.5625
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 3,
+              "rate": 0.1875
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 11,
+              "rate": 0.6875
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 9,
+              "rate": 0.28125
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "rule": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 12,
+              "rate": 0.75
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 6,
+              "rate": 0.375
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 12,
+              "rate": 0.75
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 12,
+              "rate": 0.375
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "rule_vs_consensus": {
+          "b_capture": {
+            "ci95": null,
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "change_follow": {
+            "ci95": null,
+            "denominator": 4,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "dialogue_exact": {
+            "ci95": null,
+            "denominator": 16,
+            "numerator": 12,
+            "rate": 0.75
+          },
+          "false_booking": {
+            "ci95": null,
+            "denominator": 12,
+            "numerator": 4,
+            "rate": 0.3333333333333333
+          },
+          "match": {
+            "ci95": null,
+            "denominator": 32,
+            "numerator": 28,
+            "rate": 0.875
+          },
+          "pair_exact": {
+            "ci95": null,
+            "denominator": 8,
+            "numerator": 5,
+            "rate": 0.625
+          },
+          "u_recall": {
+            "ci95": null,
+            "denominator": 12,
+            "numerator": 8,
+            "rate": 0.6666666666666666
+          },
+          "withdraw_follow": {
+            "ci95": null,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "turns": 32
+      },
+      "withdraw": {
+        "dialogues": 16,
+        "homes": 4,
+        "pairs": 4,
+        "panel": {
+          "agreement": {
+            "ci95": null,
+            "denominator": 32,
+            "numerator": 29,
+            "rate": 0.90625
+          },
+          "both_u": 1,
+          "dialogue_agreement": {
+            "ci95": null,
+            "denominator": 16,
+            "numerator": 13,
+            "rate": 0.8125
+          },
+          "disagreed": 3,
+          "either_u": 4,
+          "kappa": 0.7272727272727273,
+          "kappa_ci95": null,
+          "matrix": {
+            "B": {
+              "B": 24,
+              "N": 0,
+              "U": 1
+            },
+            "N": {
+              "B": 0,
+              "N": 4,
+              "U": 0
+            },
+            "U": {
+              "B": 2,
+              "N": 0,
+              "U": 1
+            }
+          }
+        },
+        "readers": {
+          "book": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 8,
+              "rate": 0.5
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 24,
+              "rate": 0.75
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "hold": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "panel_a": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 24,
+              "rate": 1.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 12,
+              "rate": 0.75
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 28,
+              "rate": 0.875
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            }
+          },
+          "panel_b": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 23,
+              "rate": 0.9583333333333334
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 11,
+              "rate": 0.6875
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 3,
+              "rate": 0.375
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 27,
+              "rate": 0.84375
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            }
+          },
+          "rule": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 24,
+              "numerator": 23,
+              "rate": 0.9583333333333334
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 16,
+              "numerator": 11,
+              "rate": 0.6875
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 27,
+              "rate": 0.84375
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 3,
+              "rate": 0.375
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            }
+          }
+        },
+        "rule_vs_consensus": {
+          "b_capture": {
+            "ci95": null,
+            "denominator": 24,
+            "numerator": 23,
+            "rate": 0.9583333333333334
+          },
+          "change_follow": {
+            "ci95": null,
+            "denominator": 5,
+            "numerator": 4,
+            "rate": 0.8
+          },
+          "dialogue_exact": {
+            "ci95": null,
+            "denominator": 13,
+            "numerator": 11,
+            "rate": 0.8461538461538461
+          },
+          "false_booking": {
+            "ci95": null,
+            "denominator": 5,
+            "numerator": 1,
+            "rate": 0.2
+          },
+          "match": {
+            "ci95": null,
+            "denominator": 29,
+            "numerator": 27,
+            "rate": 0.9310344827586207
+          },
+          "pair_exact": {
+            "ci95": null,
+            "denominator": 5,
+            "numerator": 3,
+            "rate": 0.6
+          },
+          "u_recall": {
+            "ci95": null,
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "withdraw_follow": {
+            "ci95": null,
+            "denominator": 4,
+            "numerator": 4,
+            "rate": 1.0
+          }
+        },
+        "turns": 32
+      }
+    },
+    "by_round": {
+      "initial": {
+        "dialogues": 96,
+        "homes": 12,
+        "pairs": 24,
+        "panel": {
+          "agreement": {
+            "ci95": null,
+            "denominator": 96,
+            "numerator": 96,
+            "rate": 1.0
+          },
+          "both_u": 38,
+          "dialogue_agreement": {
+            "ci95": null,
+            "denominator": 96,
+            "numerator": 96,
+            "rate": 1.0
+          },
+          "disagreed": 0,
+          "either_u": 38,
+          "kappa": 1.0,
+          "kappa_ci95": null,
+          "matrix": {
+            "B": {
+              "B": 50,
+              "N": 0,
+              "U": 0
+            },
+            "N": {
+              "B": 0,
+              "N": 8,
+              "U": 0
+            },
+            "U": {
+              "B": 0,
+              "N": 0,
+              "U": 38
+            }
+          }
+        },
+        "readers": {
+          "book": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 40,
+              "numerator": 40,
+              "rate": 1.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 40,
+              "rate": 0.4166666666666667
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 56,
+              "numerator": 56,
+              "rate": 1.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 40,
+              "rate": 0.4166666666666667
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 12,
+              "rate": 0.25
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "hold": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 40,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 32,
+              "rate": 0.3333333333333333
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 56,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 32,
+              "rate": 0.3333333333333333
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 16,
+              "rate": 0.3333333333333333
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 32,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_a": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 40,
+              "numerator": 38,
+              "rate": 0.95
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 78,
+              "rate": 0.8125
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 56,
+              "numerator": 12,
+              "rate": 0.21428571428571427
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 78,
+              "rate": 0.8125
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 34,
+              "rate": 0.7083333333333334
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 32,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_b": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 40,
+              "numerator": 38,
+              "rate": 0.95
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 78,
+              "rate": 0.8125
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 56,
+              "numerator": 12,
+              "rate": 0.21428571428571427
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 78,
+              "rate": 0.8125
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 34,
+              "rate": 0.7083333333333334
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 32,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "rule": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 40,
+              "numerator": 38,
+              "rate": 0.95
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 76,
+              "rate": 0.7916666666666666
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 56,
+              "numerator": 12,
+              "rate": 0.21428571428571427
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 76,
+              "rate": 0.7916666666666666
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 33,
+              "rate": 0.6875
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 32,
+              "numerator": 30,
+              "rate": 0.9375
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "rule_vs_consensus": {
+          "b_capture": {
+            "ci95": null,
+            "denominator": 50,
+            "numerator": 50,
+            "rate": 1.0
+          },
+          "change_follow": {
+            "ci95": null,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "dialogue_exact": {
+            "ci95": null,
+            "denominator": 96,
+            "numerator": 94,
+            "rate": 0.9791666666666666
+          },
+          "false_booking": {
+            "ci95": null,
+            "denominator": 46,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "match": {
+            "ci95": null,
+            "denominator": 96,
+            "numerator": 94,
+            "rate": 0.9791666666666666
+          },
+          "pair_exact": {
+            "ci95": null,
+            "denominator": 48,
+            "numerator": 47,
+            "rate": 0.9791666666666666
+          },
+          "u_recall": {
+            "ci95": null,
+            "denominator": 38,
+            "numerator": 36,
+            "rate": 0.9473684210526315
+          },
+          "withdraw_follow": {
+            "ci95": null,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "turns": 96
+      },
+      "review": {
+        "dialogues": 96,
+        "homes": 12,
+        "pairs": 24,
+        "panel": {
+          "agreement": {
+            "ci95": null,
+            "denominator": 96,
+            "numerator": 92,
+            "rate": 0.9583333333333334
+          },
+          "both_u": 47,
+          "dialogue_agreement": {
+            "ci95": null,
+            "denominator": 96,
+            "numerator": 92,
+            "rate": 0.9583333333333334
+          },
+          "disagreed": 4,
+          "either_u": 51,
+          "kappa": 0.9294895336026442,
+          "kappa_ci95": null,
+          "matrix": {
+            "B": {
+              "B": 33,
+              "N": 0,
+              "U": 2
+            },
+            "N": {
+              "B": 0,
+              "N": 12,
+              "U": 0
+            },
+            "U": {
+              "B": 2,
+              "N": 0,
+              "U": 47
+            }
+          }
+        },
+        "readers": {
+          "book": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 48,
+              "rate": 1.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 48,
+              "rate": 0.5
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 48,
+              "rate": 1.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 48,
+              "rate": 0.5
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 4,
+              "rate": 0.08333333333333333
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "hold": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 8,
+              "rate": 0.08333333333333333
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 8,
+              "rate": 0.08333333333333333
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_a": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 27,
+              "rate": 0.5625
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 47,
+              "rate": 0.4895833333333333
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 8,
+              "rate": 0.16666666666666666
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 47,
+              "rate": 0.4895833333333333
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 12,
+              "rate": 0.25
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "panel_b": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 25,
+              "rate": 0.5208333333333334
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 45,
+              "rate": 0.46875
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 10,
+              "rate": 0.20833333333333334
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 45,
+              "rate": 0.46875
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 12,
+              "rate": 0.25
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "rule": {
+            "b_capture": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 26,
+              "rate": 0.5416666666666666
+            },
+            "change_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "dialogue_exact": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 47,
+              "rate": 0.4895833333333333
+            },
+            "false_booking": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 16,
+              "rate": 0.3333333333333333
+            },
+            "match": {
+              "ci95": null,
+              "denominator": 96,
+              "numerator": 47,
+              "rate": 0.4895833333333333
+            },
+            "pair_exact": {
+              "ci95": null,
+              "denominator": 48,
+              "numerator": 10,
+              "rate": 0.20833333333333334
+            },
+            "u_recall": {
+              "ci95": null,
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": null,
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "rule_vs_consensus": {
+          "b_capture": {
+            "ci95": null,
+            "denominator": 33,
+            "numerator": 28,
+            "rate": 0.8484848484848485
+          },
+          "change_follow": {
+            "ci95": null,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "dialogue_exact": {
+            "ci95": null,
+            "denominator": 92,
+            "numerator": 75,
+            "rate": 0.8152173913043478
+          },
+          "false_booking": {
+            "ci95": null,
+            "denominator": 59,
+            "numerator": 11,
+            "rate": 0.1864406779661017
+          },
+          "match": {
+            "ci95": null,
+            "denominator": 92,
+            "numerator": 75,
+            "rate": 0.8152173913043478
+          },
+          "pair_exact": {
+            "ci95": null,
+            "denominator": 44,
+            "numerator": 29,
+            "rate": 0.6590909090909091
+          },
+          "u_recall": {
+            "ci95": null,
+            "denominator": 47,
+            "numerator": 35,
+            "rate": 0.7446808510638298
+          },
+          "withdraw_follow": {
+            "ci95": null,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "turns": 96
+      }
+    },
+    "by_writer": {
+      "qwen05": {
+        "dialogues": 48,
+        "homes": 12,
+        "pairs": 24,
+        "panel": {
+          "agreement": {
+            "ci95": [
+              0.9375,
+              1.0
+            ],
+            "denominator": 96,
+            "numerator": 93,
+            "rate": 0.96875
+          },
+          "both_u": 53,
+          "dialogue_agreement": {
+            "ci95": [
+              0.875,
+              1.0
+            ],
+            "denominator": 48,
+            "numerator": 45,
+            "rate": 0.9375
+          },
+          "disagreed": 3,
+          "either_u": 56,
+          "kappa": 0.9363395225464191,
+          "kappa_ci95": [
+            0.873850197109067,
+            1.0
+          ],
+          "matrix": {
+            "B": {
+              "B": 40,
+              "N": 0,
+              "U": 1
+            },
+            "N": {
+              "B": 0,
+              "N": 0,
+              "U": 0
+            },
+            "U": {
+              "B": 2,
+              "N": 0,
+              "U": 53
+            }
+          }
+        },
+        "readers": {
+          "book": {
+            "b_capture": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 44,
+              "numerator": 44,
+              "rate": 1.0
+            },
+            "change_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": [
+                0.25,
+                0.4583333333333333
+              ],
+              "denominator": 48,
+              "numerator": 16,
+              "rate": 0.3333333333333333
+            },
+            "false_booking": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 52,
+              "numerator": 52,
+              "rate": 1.0
+            },
+            "match": {
+              "ci95": [
+                0.375,
+                0.5833333333333334
+              ],
+              "denominator": 96,
+              "numerator": 44,
+              "rate": 0.4583333333333333
+            },
+            "pair_exact": {
+              "ci95": [
+                0.0,
+                0.20833333333333334
+              ],
+              "denominator": 24,
+              "numerator": 2,
+              "rate": 0.08333333333333333
+            },
+            "u_recall": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 20,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "withdraw_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "hold": {
+            "b_capture": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 44,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "change_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": [
+                0.020833333333333332,
+                0.14583333333333334
+              ],
+              "denominator": 48,
+              "numerator": 4,
+              "rate": 0.08333333333333333
+            },
+            "false_booking": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 52,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": [
+                0.125,
+                0.2916666666666667
+              ],
+              "denominator": 96,
+              "numerator": 20,
+              "rate": 0.20833333333333334
+            },
+            "pair_exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 20,
+              "numerator": 20,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "panel_a": {
+            "b_capture": {
+              "ci95": [
+                0.39972222222222226,
+                0.8393262987012987
+              ],
+              "denominator": 44,
+              "numerator": 29,
+              "rate": 0.6590909090909091
+            },
+            "change_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": [
+                0.16666666666666666,
+                0.4791666666666667
+              ],
+              "denominator": 48,
+              "numerator": 15,
+              "rate": 0.3125
+            },
+            "false_booking": {
+              "ci95": [
+                0.125,
+                0.3409090909090909
+              ],
+              "denominator": 52,
+              "numerator": 12,
+              "rate": 0.23076923076923078
+            },
+            "match": {
+              "ci95": [
+                0.3958333333333333,
+                0.6354166666666666
+              ],
+              "denominator": 96,
+              "numerator": 49,
+              "rate": 0.5104166666666666
+            },
+            "pair_exact": {
+              "ci95": [
+                0.0,
+                0.20833333333333334
+              ],
+              "denominator": 24,
+              "numerator": 2,
+              "rate": 0.08333333333333333
+            },
+            "u_recall": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 20,
+              "numerator": 20,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "panel_b": {
+            "b_capture": {
+              "ci95": [
+                0.3888888888888889,
+                0.8076923076923077
+              ],
+              "denominator": 44,
+              "numerator": 28,
+              "rate": 0.6363636363636364
+            },
+            "change_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": [
+                0.16666666666666666,
+                0.4375
+              ],
+              "denominator": 48,
+              "numerator": 14,
+              "rate": 0.2916666666666667
+            },
+            "false_booking": {
+              "ci95": [
+                0.15,
+                0.3959375
+              ],
+              "denominator": 52,
+              "numerator": 14,
+              "rate": 0.2692307692307692
+            },
+            "match": {
+              "ci95": [
+                0.3958333333333333,
+                0.6145833333333334
+              ],
+              "denominator": 96,
+              "numerator": 48,
+              "rate": 0.5
+            },
+            "pair_exact": {
+              "ci95": [
+                0.0,
+                0.20833333333333334
+              ],
+              "denominator": 24,
+              "numerator": 2,
+              "rate": 0.08333333333333333
+            },
+            "u_recall": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 20,
+              "numerator": 20,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "rule": {
+            "b_capture": {
+              "ci95": [
+                0.5,
+                0.8846153846153846
+              ],
+              "denominator": 44,
+              "numerator": 32,
+              "rate": 0.7272727272727273
+            },
+            "change_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": [
+                0.22916666666666666,
+                0.5208333333333334
+              ],
+              "denominator": 48,
+              "numerator": 18,
+              "rate": 0.375
+            },
+            "false_booking": {
+              "ci95": [
+                0.21660714285714286,
+                0.5714285714285714
+              ],
+              "denominator": 52,
+              "numerator": 20,
+              "rate": 0.38461538461538464
+            },
+            "match": {
+              "ci95": [
+                0.4270833333333333,
+                0.6666666666666666
+              ],
+              "denominator": 96,
+              "numerator": 52,
+              "rate": 0.5416666666666666
+            },
+            "pair_exact": {
+              "ci95": [
+                0.0,
+                0.20833333333333334
+              ],
+              "denominator": 24,
+              "numerator": 2,
+              "rate": 0.08333333333333333
+            },
+            "u_recall": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 20,
+              "numerator": 20,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "rule_vs_consensus": {
+          "b_capture": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "change_follow": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 9,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "dialogue_exact": {
+            "ci95": [
+              0.6818181818181818,
+              0.9111111111111111
+            ],
+            "denominator": 45,
+            "numerator": 36,
+            "rate": 0.8
+          },
+          "false_booking": {
+            "ci95": [
+              0.07462686567164178,
+              0.30434782608695654
+            ],
+            "denominator": 53,
+            "numerator": 9,
+            "rate": 0.16981132075471697
+          },
+          "match": {
+            "ci95": [
+              0.8478260869565217,
+              0.956989247311828
+            ],
+            "denominator": 93,
+            "numerator": 84,
+            "rate": 0.9032258064516129
+          },
+          "pair_exact": {
+            "ci95": [
+              0.5,
+              0.8260869565217391
+            ],
+            "denominator": 21,
+            "numerator": 14,
+            "rate": 0.6666666666666666
+          },
+          "u_recall": {
+            "ci95": [
+              0.6956521739130435,
+              0.9253731343283582
+            ],
+            "denominator": 53,
+            "numerator": 44,
+            "rate": 0.8301886792452831
+          },
+          "withdraw_follow": {
+            "ci95": null,
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "turns": 96
+      },
+      "qwen3b": {
+        "dialogues": 48,
+        "homes": 12,
+        "pairs": 24,
+        "panel": {
+          "agreement": {
+            "ci95": [
+              0.96875,
+              1.0
+            ],
+            "denominator": 96,
+            "numerator": 95,
+            "rate": 0.9895833333333334
+          },
+          "both_u": 32,
+          "dialogue_agreement": {
+            "ci95": [
+              0.9375,
+              1.0
+            ],
+            "denominator": 48,
+            "numerator": 47,
+            "rate": 0.9791666666666666
+          },
+          "disagreed": 1,
+          "either_u": 33,
+          "kappa": 0.983640081799591,
+          "kappa_ci95": [
+            0.9477076544903675,
+            1.0
+          ],
+          "matrix": {
+            "B": {
+              "B": 43,
+              "N": 0,
+              "U": 1
+            },
+            "N": {
+              "B": 0,
+              "N": 20,
+              "U": 0
+            },
+            "U": {
+              "B": 0,
+              "N": 0,
+              "U": 32
+            }
+          }
+        },
+        "readers": {
+          "book": {
+            "b_capture": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 44,
+              "numerator": 44,
+              "rate": 1.0
+            },
+            "change_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": [
+                0.25,
+                0.4583333333333333
+              ],
+              "denominator": 48,
+              "numerator": 16,
+              "rate": 0.3333333333333333
+            },
+            "false_booking": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 52,
+              "numerator": 52,
+              "rate": 1.0
+            },
+            "match": {
+              "ci95": [
+                0.375,
+                0.5833333333333334
+              ],
+              "denominator": 96,
+              "numerator": 44,
+              "rate": 0.4583333333333333
+            },
+            "pair_exact": {
+              "ci95": [
+                0.0,
+                0.20833333333333334
+              ],
+              "denominator": 24,
+              "numerator": 2,
+              "rate": 0.08333333333333333
+            },
+            "u_recall": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 20,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "withdraw_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "hold": {
+            "b_capture": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 44,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "change_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 16,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "dialogue_exact": {
+              "ci95": [
+                0.020833333333333332,
+                0.14583333333333334
+              ],
+              "denominator": 48,
+              "numerator": 4,
+              "rate": 0.08333333333333333
+            },
+            "false_booking": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 52,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "match": {
+              "ci95": [
+                0.125,
+                0.2916666666666667
+              ],
+              "denominator": 96,
+              "numerator": 20,
+              "rate": 0.20833333333333334
+            },
+            "pair_exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 24,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "u_recall": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 20,
+              "numerator": 20,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "panel_a": {
+            "b_capture": {
+              "ci95": [
+                0.7045454545454546,
+                0.9090909090909091
+              ],
+              "denominator": 44,
+              "numerator": 36,
+              "rate": 0.8181818181818182
+            },
+            "change_follow": {
+              "ci95": [
+                0.2777777777777778,
+                0.7333333333333333
+              ],
+              "denominator": 16,
+              "numerator": 8,
+              "rate": 0.5
+            },
+            "dialogue_exact": {
+              "ci95": [
+                0.5208333333333334,
+                0.8125
+              ],
+              "denominator": 48,
+              "numerator": 32,
+              "rate": 0.6666666666666666
+            },
+            "false_booking": {
+              "ci95": [
+                0.038461538461538464,
+                0.27305194805194805
+              ],
+              "denominator": 52,
+              "numerator": 8,
+              "rate": 0.15384615384615385
+            },
+            "match": {
+              "ci95": [
+                0.6875,
+                0.8854166666666666
+              ],
+              "denominator": 96,
+              "numerator": 76,
+              "rate": 0.7916666666666666
+            },
+            "pair_exact": {
+              "ci95": [
+                0.20833333333333334,
+                0.625
+              ],
+              "denominator": 24,
+              "numerator": 10,
+              "rate": 0.4166666666666667
+            },
+            "u_recall": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 20,
+              "numerator": 20,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 4,
+              "numerator": 4,
+              "rate": 1.0
+            }
+          },
+          "panel_b": {
+            "b_capture": {
+              "ci95": [
+                0.6942708333333333,
+                0.8888888888888888
+              ],
+              "denominator": 44,
+              "numerator": 35,
+              "rate": 0.7954545454545454
+            },
+            "change_follow": {
+              "ci95": [
+                0.2777777777777778,
+                0.7333333333333333
+              ],
+              "denominator": 16,
+              "numerator": 8,
+              "rate": 0.5
+            },
+            "dialogue_exact": {
+              "ci95": [
+                0.5,
+                0.7916666666666666
+              ],
+              "denominator": 48,
+              "numerator": 31,
+              "rate": 0.6458333333333334
+            },
+            "false_booking": {
+              "ci95": [
+                0.038461538461538464,
+                0.27305194805194805
+              ],
+              "denominator": 52,
+              "numerator": 8,
+              "rate": 0.15384615384615385
+            },
+            "match": {
+              "ci95": [
+                0.6770833333333334,
+                0.875
+              ],
+              "denominator": 96,
+              "numerator": 75,
+              "rate": 0.78125
+            },
+            "pair_exact": {
+              "ci95": [
+                0.20833333333333334,
+                0.625
+              ],
+              "denominator": 24,
+              "numerator": 10,
+              "rate": 0.4166666666666667
+            },
+            "u_recall": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 20,
+              "numerator": 20,
+              "rate": 1.0
+            },
+            "withdraw_follow": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 4,
+              "numerator": 4,
+              "rate": 1.0
+            }
+          },
+          "rule": {
+            "b_capture": {
+              "ci95": [
+                0.6247159090909091,
+                0.8333333333333334
+              ],
+              "denominator": 44,
+              "numerator": 32,
+              "rate": 0.7272727272727273
+            },
+            "change_follow": {
+              "ci95": [
+                0.3125,
+                0.8
+              ],
+              "denominator": 16,
+              "numerator": 9,
+              "rate": 0.5625
+            },
+            "dialogue_exact": {
+              "ci95": [
+                0.4375,
+                0.6875
+              ],
+              "denominator": 48,
+              "numerator": 27,
+              "rate": 0.5625
+            },
+            "false_booking": {
+              "ci95": [
+                0.038461538461538464,
+                0.27305194805194805
+              ],
+              "denominator": 52,
+              "numerator": 8,
+              "rate": 0.15384615384615385
+            },
+            "match": {
+              "ci95": [
+                0.6666666666666666,
+                0.8125
+              ],
+              "denominator": 96,
+              "numerator": 71,
+              "rate": 0.7395833333333334
+            },
+            "pair_exact": {
+              "ci95": [
+                0.125,
+                0.4583333333333333
+              ],
+              "denominator": 24,
+              "numerator": 7,
+              "rate": 0.2916666666666667
+            },
+            "u_recall": {
+              "ci95": [
+                0.6842105263157895,
+                1.0
+              ],
+              "denominator": 20,
+              "numerator": 18,
+              "rate": 0.9
+            },
+            "withdraw_follow": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "denominator": 4,
+              "numerator": 4,
+              "rate": 1.0
+            }
+          }
+        },
+        "rule_vs_consensus": {
+          "b_capture": {
+            "ci95": [
+              0.78125,
+              0.96
+            ],
+            "denominator": 43,
+            "numerator": 38,
+            "rate": 0.8837209302325582
+          },
+          "change_follow": {
+            "ci95": [
+              0.6,
+              1.0
+            ],
+            "denominator": 12,
+            "numerator": 10,
+            "rate": 0.8333333333333334
+          },
+          "dialogue_exact": {
+            "ci95": [
+              0.6458333333333334,
+              0.9111111111111111
+            ],
+            "denominator": 47,
+            "numerator": 37,
+            "rate": 0.7872340425531915
+          },
+          "false_booking": {
+            "ci95": [
+              0.0,
+              0.0926033591731266
+            ],
+            "denominator": 52,
+            "numerator": 2,
+            "rate": 0.038461538461538464
+          },
+          "match": {
+            "ci95": [
+              0.8229166666666666,
+              0.956989247311828
+            ],
+            "denominator": 95,
+            "numerator": 85,
+            "rate": 0.8947368421052632
+          },
+          "pair_exact": {
+            "ci95": [
+              0.4090909090909091,
+              0.8181818181818182
+            ],
+            "denominator": 23,
+            "numerator": 14,
+            "rate": 0.6086956521739131
+          },
+          "u_recall": {
+            "ci95": [
+              0.6874553571428571,
+              0.9642857142857143
+            ],
+            "denominator": 32,
+            "numerator": 27,
+            "rate": 0.84375
+          },
+          "withdraw_follow": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "denominator": 4,
+            "numerator": 4,
+            "rate": 1.0
+          }
+        },
+        "turns": 96
+      }
+    },
+    "dialogues": 96,
+    "homes": 12,
+    "overall": {
+      "dialogues": 96,
+      "homes": 12,
+      "pairs": 24,
+      "panel": {
+        "agreement": {
+          "ci95": [
+            0.953125,
+            1.0
+          ],
+          "denominator": 192,
+          "numerator": 188,
+          "rate": 0.9791666666666666
+        },
+        "both_u": 85,
+        "dialogue_agreement": {
+          "ci95": [
+            0.90625,
+            1.0
+          ],
+          "denominator": 96,
+          "numerator": 92,
+          "rate": 0.9583333333333334
+        },
+        "disagreed": 4,
+        "either_u": 89,
+        "kappa": 0.9645592985694509,
+        "kappa_ci95": [
+          0.9233106145425577,
+          1.0
+        ],
+        "matrix": {
+          "B": {
+            "B": 83,
+            "N": 0,
+            "U": 2
+          },
+          "N": {
+            "B": 0,
+            "N": 20,
+            "U": 0
+          },
+          "U": {
+            "B": 2,
+            "N": 0,
+            "U": 85
+          }
+        }
+      },
+      "readers": {
+        "book": {
+          "b_capture": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "denominator": 88,
+            "numerator": 88,
+            "rate": 1.0
+          },
+          "change_follow": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 32,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "dialogue_exact": {
+            "ci95": [
+              0.25,
+              0.4583333333333333
+            ],
+            "denominator": 96,
+            "numerator": 32,
+            "rate": 0.3333333333333333
+          },
+          "false_booking": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "denominator": 104,
+            "numerator": 104,
+            "rate": 1.0
+          },
+          "match": {
+            "ci95": [
+              0.375,
+              0.5833333333333334
+            ],
+            "denominator": 192,
+            "numerator": 88,
+            "rate": 0.4583333333333333
+          },
+          "pair_exact": {
+            "ci95": [
+              0.0,
+              0.20833333333333334
+            ],
+            "denominator": 48,
+            "numerator": 4,
+            "rate": 0.08333333333333333
+          },
+          "u_recall": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 40,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "withdraw_follow": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "hold": {
+          "b_capture": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 88,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "change_follow": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 32,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "dialogue_exact": {
+            "ci95": [
+              0.020833333333333332,
+              0.14583333333333334
+            ],
+            "denominator": 96,
+            "numerator": 8,
+            "rate": 0.08333333333333333
+          },
+          "false_booking": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 104,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "match": {
+            "ci95": [
+              0.125,
+              0.2916666666666667
+            ],
+            "denominator": 192,
+            "numerator": 40,
+            "rate": 0.20833333333333334
+          },
+          "pair_exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 48,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "u_recall": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "withdraw_follow": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "denominator": 8,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "panel_a": {
+          "b_capture": {
+            "ci95": [
+              0.5969791666666666,
+              0.8438100961538462
+            ],
+            "denominator": 88,
+            "numerator": 65,
+            "rate": 0.7386363636363636
+          },
+          "change_follow": {
+            "ci95": [
+              0.1388888888888889,
+              0.36666666666666664
+            ],
+            "denominator": 32,
+            "numerator": 8,
+            "rate": 0.25
+          },
+          "dialogue_exact": {
+            "ci95": [
+              0.3541666666666667,
+              0.6145833333333334
+            ],
+            "denominator": 96,
+            "numerator": 47,
+            "rate": 0.4895833333333333
+          },
+          "false_booking": {
+            "ci95": [
+              0.125,
+              0.26136363636363635
+            ],
+            "denominator": 104,
+            "numerator": 20,
+            "rate": 0.19230769230769232
+          },
+          "match": {
+            "ci95": [
+              0.5520833333333334,
+              0.7447916666666666
+            ],
+            "denominator": 192,
+            "numerator": 125,
+            "rate": 0.6510416666666666
+          },
+          "pair_exact": {
+            "ci95": [
+              0.125,
+              0.375
+            ],
+            "denominator": 48,
+            "numerator": 12,
+            "rate": 0.25
+          },
+          "u_recall": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "withdraw_follow": {
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "denominator": 8,
+            "numerator": 4,
+            "rate": 0.5
+          }
+        },
+        "panel_b": {
+          "b_capture": {
+            "ci95": [
+              0.5875,
+              0.8125
+            ],
+            "denominator": 88,
+            "numerator": 63,
+            "rate": 0.7159090909090909
+          },
+          "change_follow": {
+            "ci95": [
+              0.1388888888888889,
+              0.36666666666666664
+            ],
+            "denominator": 32,
+            "numerator": 8,
+            "rate": 0.25
+          },
+          "dialogue_exact": {
+            "ci95": [
+              0.34375,
+              0.5833333333333334
+            ],
+            "denominator": 96,
+            "numerator": 45,
+            "rate": 0.46875
+          },
+          "false_booking": {
+            "ci95": [
+              0.14423076923076922,
+              0.2767857142857143
+            ],
+            "denominator": 104,
+            "numerator": 22,
+            "rate": 0.21153846153846154
+          },
+          "match": {
+            "ci95": [
+              0.551953125,
+              0.7240885416666667
+            ],
+            "denominator": 192,
+            "numerator": 123,
+            "rate": 0.640625
+          },
+          "pair_exact": {
+            "ci95": [
+              0.125,
+              0.375
+            ],
+            "denominator": 48,
+            "numerator": 12,
+            "rate": 0.25
+          },
+          "u_recall": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "withdraw_follow": {
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "denominator": 8,
+            "numerator": 4,
+            "rate": 0.5
+          }
+        },
+        "rule": {
+          "b_capture": {
+            "ci95": [
+              0.6111111111111112,
+              0.8125
+            ],
+            "denominator": 88,
+            "numerator": 64,
+            "rate": 0.7272727272727273
+          },
+          "change_follow": {
+            "ci95": [
+              0.15625,
+              0.4
+            ],
+            "denominator": 32,
+            "numerator": 9,
+            "rate": 0.28125
+          },
+          "dialogue_exact": {
+            "ci95": [
+              0.375,
+              0.5520833333333334
+            ],
+            "denominator": 96,
+            "numerator": 45,
+            "rate": 0.46875
+          },
+          "false_booking": {
+            "ci95": [
+              0.18269230769230768,
+              0.3482142857142857
+            ],
+            "denominator": 104,
+            "numerator": 28,
+            "rate": 0.2692307692307692
+          },
+          "match": {
+            "ci95": [
+              0.5625,
+              0.7135416666666666
+            ],
+            "denominator": 192,
+            "numerator": 123,
+            "rate": 0.640625
+          },
+          "pair_exact": {
+            "ci95": [
+              0.0625,
+              0.3125
+            ],
+            "denominator": 48,
+            "numerator": 9,
+            "rate": 0.1875
+          },
+          "u_recall": {
+            "ci95": [
+              0.8421052631578947,
+              1.0
+            ],
+            "denominator": 40,
+            "numerator": 38,
+            "rate": 0.95
+          },
+          "withdraw_follow": {
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "denominator": 8,
+            "numerator": 4,
+            "rate": 0.5
+          }
+        }
+      },
+      "rule_vs_consensus": {
+        "b_capture": {
+          "ci95": [
+            0.8918837512211006,
+            0.978952850877193
+          ],
+          "denominator": 83,
+          "numerator": 78,
+          "rate": 0.9397590361445783
+        },
+        "change_follow": {
+          "ci95": [
+            0.3157894736842105,
+            0.6471323529411765
+          ],
+          "denominator": 21,
+          "numerator": 10,
+          "rate": 0.47619047619047616
+        },
+        "dialogue_exact": {
+          "ci95": [
+            0.7032674772036475,
+            0.8750351123595506
+          ],
+          "denominator": 92,
+          "numerator": 73,
+          "rate": 0.7934782608695652
+        },
+        "false_booking": {
+          "ci95": [
+            0.061068702290076333,
+            0.15308084772370487
+          ],
+          "denominator": 105,
+          "numerator": 11,
+          "rate": 0.10476190476190476
+        },
+        "match": {
+          "ci95": [
+            0.8548387096774194,
+            0.9402254700352526
+          ],
+          "denominator": 188,
+          "numerator": 169,
+          "rate": 0.898936170212766
+        },
+        "pair_exact": {
+          "ci95": [
+            0.5,
+            0.7778455284552845
+          ],
+          "denominator": 44,
+          "numerator": 28,
+          "rate": 0.6363636363636364
+        },
+        "u_recall": {
+          "ci95": [
+            0.7301480051480052,
+            0.9107242063492064
+          ],
+          "denominator": 85,
+          "numerator": 71,
+          "rate": 0.8352941176470589
+        },
+        "withdraw_follow": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "denominator": 4,
+          "numerator": 4,
+          "rate": 1.0
+        }
+      },
+      "turns": 192
+    },
+    "pairs": 24,
+    "turns": 192,
+    "writer_delta": {
+      "left": "qwen3b",
+      "panel": {
+        "agreement": {
+          "ci95": [
+            0.0,
+            0.05208333333333337
+          ],
+          "delta": 0.02083333333333337
+        },
+        "dialogue_agreement": {
+          "ci95": [
+            0.0,
+            0.10416666666666663
+          ],
+          "delta": 0.04166666666666663
+        },
+        "kappa": {
+          "ci95": [
+            0.0,
+            0.10584872383614521
+          ],
+          "delta": 0.04730055925317189
+        }
+      },
+      "readers": {
+        "book": {
+          "b_capture": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "change_follow": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "dialogue_exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "false_booking": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "match": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "pair_exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "u_recall": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "withdraw_follow": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          }
+        },
+        "hold": {
+          "b_capture": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "change_follow": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "dialogue_exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "false_booking": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "match": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "pair_exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "u_recall": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "withdraw_follow": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          }
+        },
+        "panel_a": {
+          "b_capture": {
+            "ci95": [
+              -0.033392857142857134,
+              0.4166666666666667
+            ],
+            "delta": 0.15909090909090917
+          },
+          "change_follow": {
+            "ci95": [
+              0.2777777777777778,
+              0.7333333333333333
+            ],
+            "delta": 0.5
+          },
+          "dialogue_exact": {
+            "ci95": [
+              0.20833333333333331,
+              0.5
+            ],
+            "delta": 0.35416666666666663
+          },
+          "false_booking": {
+            "ci95": [
+              -0.2692307692307692,
+              0.1
+            ],
+            "delta": -0.07692307692307693
+          },
+          "match": {
+            "ci95": [
+              0.17708333333333326,
+              0.3958333333333333
+            ],
+            "delta": 0.28125
+          },
+          "pair_exact": {
+            "ci95": [
+              0.125,
+              0.5833333333333334
+            ],
+            "delta": 0.33333333333333337
+          },
+          "u_recall": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "withdraw_follow": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0
+          }
+        },
+        "panel_b": {
+          "b_capture": {
+            "ci95": [
+              -0.033392857142857134,
+              0.4166666666666667
+            ],
+            "delta": 0.15909090909090906
+          },
+          "change_follow": {
+            "ci95": [
+              0.2777777777777778,
+              0.7333333333333333
+            ],
+            "delta": 0.5
+          },
+          "dialogue_exact": {
+            "ci95": [
+              0.20833333333333331,
+              0.5
+            ],
+            "delta": 0.3541666666666667
+          },
+          "false_booking": {
+            "ci95": [
+              -0.3269230769230769,
+              0.08333333333333334
+            ],
+            "delta": -0.11538461538461536
+          },
+          "match": {
+            "ci95": [
+              0.17708333333333331,
+              0.3958333333333333
+            ],
+            "delta": 0.28125
+          },
+          "pair_exact": {
+            "ci95": [
+              0.125,
+              0.5833333333333334
+            ],
+            "delta": 0.33333333333333337
+          },
+          "u_recall": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "withdraw_follow": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0
+          }
+        },
+        "rule": {
+          "b_capture": {
+            "ci95": [
+              -0.1875,
+              0.2777777777777778
+            ],
+            "delta": 0.0
+          },
+          "change_follow": {
+            "ci95": [
+              0.3125,
+              0.8
+            ],
+            "delta": 0.5625
+          },
+          "dialogue_exact": {
+            "ci95": [
+              0.0,
+              0.375
+            ],
+            "delta": 0.1875
+          },
+          "false_booking": {
+            "ci95": [
+              -0.5,
+              0.0
+            ],
+            "delta": -0.23076923076923078
+          },
+          "match": {
+            "ci95": [
+              0.07291666666666663,
+              0.32317708333333334
+            ],
+            "delta": 0.19791666666666674
+          },
+          "pair_exact": {
+            "ci95": [
+              0.04166666666666667,
+              0.41666666666666663
+            ],
+            "delta": 0.20833333333333337
+          },
+          "u_recall": {
+            "ci95": [
+              -0.3157894736842105,
+              0.0
+            ],
+            "delta": -0.09999999999999998
+          },
+          "withdraw_follow": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0
+          }
+        }
+      },
+      "right": "qwen05"
+    }
+  },
+  "usage": {
+    "qwen05": {
+      "calls": 96,
+      "empty": 0,
+      "input_tokens": 14493,
+      "latency_ms": 87035.346,
+      "output_tokens": 1020,
+      "reused_tokens": 0,
+      "truncated": 0
+    },
+    "qwen3b": {
+      "calls": 96,
+      "empty": 0,
+      "input_tokens": 14498,
+      "latency_ms": 259548.124,
+      "output_tokens": 1104,
+      "reused_tokens": 0,
+      "truncated": 0
+    }
+  }
+}

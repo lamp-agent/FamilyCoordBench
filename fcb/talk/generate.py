@@ -105,8 +105,31 @@ def _generate(llm, case, turn, text):
     return row
 
 
-def run(model, destination):
-    """Write the accepted prefix immediately. Never replace or resume an earlier trial."""
+def _prefix(folder, grid, llm):
+    """Recover whole flushed records only from a process lost before config creation."""
+    folder = Path(folder)
+    if (folder / "config.json").exists():
+        raise ValueError("cannot continue a completed or failed run")
+    data = (folder / "turns.jsonl").read_bytes()
+    lines = data.split(b"\n")
+    if lines[-1] or not 1 < len(lines) < 2*len(grid)+1:
+        raise ValueError("expected a nonempty, incomplete prefix with whole lines")
+    rows = []
+    for i, line in enumerate(lines[:-1]):
+        case, turn = grid[i//2], 1+i%2
+        text = prompt(case, rows[-1]["raw"] if turn == 2 else None)
+        row = json.loads(line)
+        _validate(row, case, turn, text)
+        ids = _tokens(llm, text)
+        if (_line(row) != line+b"\n" or row["input_tokens"] != len(ids)
+                or row["tokens_sha256"] != fingerprint(ids)):
+            raise ValueError("prefix tokenization or record mismatch")
+        rows.append(row)
+    return rows
+
+
+def run(model, destination, *, prefix=None):
+    """Write to a fresh path. Never overwrite or regenerate any recorded response."""
     grid = _grid(model)
     config = _config(model, grid)
     folder = Path(destination)
@@ -119,11 +142,14 @@ def run(model, destination):
             with closing(llm):
                 config.update(python=platform.python_version(), platform=platform.system(),
                               llama_cpp=lib.__version__)
+                prior = _prefix(prefix, grid, llm) if prefix is not None else []
+                if prior:
+                    print(f"{model} verified prefix: {len(prior)} turns", flush=True)
                 for case in grid:
                     previous = None
                     for turn in (1, 2):
                         text = prompt(case, previous)
-                        row = _generate(llm, case, turn, text)
+                        row = prior[count] if count < len(prior) else _generate(llm, case, turn, text)
                         data = _line(row)
                         out.write(data)
                         out.flush()
@@ -196,15 +222,16 @@ def main(argv=None):
     mode.add_argument("--out", type=Path, help="new directory for one model")
     mode.add_argument("--verify", type=Path, help="existing model directory")
     cli.add_argument("--retokenize", action="store_true", help="verify input IDs with the local GGUF")
+    cli.add_argument("--prefix", type=Path, help="prefix from a lost process using the same model and settings")
     args = cli.parse_args(argv)
     if args.out:
         if not args.model or args.verify_model or args.retokenize:
             cli.error("use MODEL --out NEW_DIRECTORY for generation")
-    elif not args.verify_model or args.model:
+    elif not args.verify_model or args.model or args.prefix:
         cli.error("use --verify DIRECTORY --model MODEL for verification")
     try:
         if args.out:
-            run(args.model, args.out)
+            run(args.model, args.out, prefix=args.prefix)
         else:
             _, usage = load(args.verify, args.verify_model, retokenize=args.retokenize)
             print(encode(usage))

@@ -156,6 +156,28 @@ class TalkGenerateTests(unittest.TestCase):
             generate.run("qwen05", self.out)
         self.backend.assert_called_once()
 
+    def test_lost_process_retains_odd_prefix_without_repeating_a_reply(self):
+        self.produce()
+        prefix = self.out.parent / "prefix"
+        prefix.mkdir()
+        first_three = b"".join(self.turns.read_bytes().splitlines(keepends=True)[:3])
+        (prefix / "turns.jsonl").write_bytes(first_three)
+        new = self.out.parent / "resumed"
+        model = _Fake()
+        self.backend.return_value = model, self.lib
+        with redirect_stdout(StringIO()):
+            generate.run("qwen3b", new, prefix=prefix)
+        self.assertEqual(len(model.inputs), 93)
+        self.assertEqual(model.inputs[0], _prompt(self.grid[1], _RAW))
+        self.assertTrue((new / "turns.jsonl").read_bytes().startswith(first_three))
+        generate.load(new, "qwen3b")
+        with self.assertRaises(ValueError):
+            generate._prefix(new, self.grid, model)
+        for damaged in (first_three[:-1], b"", first_three.replace(b"case-0", b"case-1")):
+            (prefix / "turns.jsonl").write_bytes(damaged)
+            with self.assertRaises(ValueError):
+                generate._prefix(prefix, self.grid, model)
+
     def test_overflow_aborts_without_silently_truncating_input(self):
         with patch.object(generate, "prompt", return_value="x"*465):
             with self.assertRaisesRegex(ValueError, "reply budget"):
