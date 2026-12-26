@@ -16,6 +16,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest -v
+      - run: python -B verify_local.py --scope handoff
+      - run: python -B -m fcb.sim.handoff run --out runs/handoff-worker --label example --worker python -B -I -S -u examples/handoff_assistant.py
+      - run: python -B -m fcb.sim.handoff verify runs/handoff-worker
       - run: python -m fcb run --split transfer --days 30 --households 2 --out runs/smoke
       - run: python -m fcb contrasts runs/smoke --out runs/smoke-pairs.json
       - run: python -m fcb.live run --out runs/flow --households 2 --days 30

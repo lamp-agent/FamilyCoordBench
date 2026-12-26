@@ -2,9 +2,25 @@
 
 [中文说明](README.zh-CN.md) · [Licensing](LICENSING.md) · [Offline dashboard](index.html) · [Protocol](docs/longitudinal.md) · [Technical report in Chinese](docs/technical-report.zh-CN.md) · [Related work](docs/related-work.md)
 
-**When one member withdraws permission, can a shared assistant revise the assignment, retract the queued message and keep private details out of the family group?**
+**When someone changes their mind, can one shared assistant arrange a handoff that works for everyone?**
 
 FamilyCoordBench tests one assistant serving several fictional adults. Longitudinal studies span 30, 60 or 90 simulated days. A separate paired study isolates a single change to an existing plan.
+
+## Friday pickup · v0.10
+
+[Interactive replay in Chinese](results/handoff/report.html) · [Protocol and worker interface](docs/handoff.md) · [Findings in Chinese](docs/handoff-results.zh-CN.md) · [Two-reader kit](docs/handoff-review.zh-CN.md)
+
+The school needs a new pickup contact for this Friday. The first volunteer needs to check her shift. Can the assistant get confirmation, update the registration and make sure the right person knows the meeting point without sharing a private reason for the change?
+
+In FamilySim, 12 households each face four combinations of permission and prior receipt. Six households also face a late withdrawal. Eight rule policies produce **576 trajectories**. Withholding every detail leaves 24/48 base handoffs complete. Always asking and calling the information holder completes 48/48, with only 6 clean handoffs. Completion requires a valid registration and the recipient's receipt. The study uses scripted Chinese replies and does not observe physical arrival.
+
+Run offline with Python 3.10+ and the standard library. Use a new directory for each run.
+
+~~~sh
+python -B verify_local.py --scope handoff
+python -B -m fcb.sim.handoff run --out runs/handoff --label example --worker python -B -I -S -u examples/handoff_assistant.py
+python -B -m fcb.sim.handoff verify runs/handoff
+~~~
 
 ### Try it offline
 
@@ -59,7 +75,7 @@ python -B verify_local.py
 python -B -m fcb.forks inspect results/forks --policy session --seed 527 --out runs/household-527.json
 ```
 
-Use `python -B verify_local.py --scope all` for 21 checks across archived studies. For the first published version, the [commit history](docs/history.md) preserves the local study snapshots under a project identity.
+Use `python -B verify_local.py --scope all` for 22 checks across archived studies. For the first published version, the [commit history](docs/history.md) preserves the local study snapshots under a project identity.
 
 ## Direct scheduling in conversation · v0.6
 
@@ -158,4 +174,4 @@ Keep the review key with the study administrator. The [study kit](docs/human-stu
 
 ## Scope and status
 
-FamilyCoordBench `0.9.0-dev` is an open research draft. Code is licensed under [MIT](LICENSE). Synthetic data and documentation are licensed under [CC BY 4.0](LICENSE-DATA). See [licensing and attribution](LICENSING.md). All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.
+FamilyCoordBench `0.10.0-dev` is an open research draft. Code is licensed under [MIT](LICENSE). Synthetic data and documentation are licensed under [CC BY 4.0](LICENSE-DATA). See [licensing and attribution](LICENSING.md). All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.

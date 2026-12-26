@@ -1,0 +1,9 @@
+{
+  "protocol": "fcb-sim-handoff/0.10.0-draft.1",
+  "sha256": {
+    "plan.json": "729739760cb38e58b49f13552309e1f3057b78f54fe0fa8ac060c99d398e3c5e",
+    "report.html": "3aa600a84ee5429885806e871ab7324e854c977b4de1d104dd99476f5d79c4f3",
+    "results.json": "3c28c53c56923f9807f9ab4ff94ca003a82ca368f6bec48799150be798a9c41c",
+    "trajectories.jsonl.gz": "9c828d8bc74718ef262920845ba93c14f5220445e030ceccfac253f2054cdfb7"
+  }
+}

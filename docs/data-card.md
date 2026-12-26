@@ -8,6 +8,7 @@ Copyright © FamilyCoordBench contributors. The project code is available under 
 
 | Directory in `results/` | Family unit | Purpose |
 | --- | --- | --- |
+| `handoff` | 12 FamilySim rosters with separate Friday scripts, 48 base conditions and 24 matched withdrawals per policy | 576 rule trajectories across eight policies, conditional Chinese follow-ups, contact counts, paired outcomes and replay. The four conditions per story are dependent. No human ratings |
 | `talk` | Same 12 household rosters as FamilySim, two paired invitations per home, two writers and two turns | 192 unfiltered Chinese replies, per-wave AI judgments, rule decisions and household-level intervals. The calendars here are separate scenarios. No human responses |
 | `sim14` | 12 four-adult households × 2 branches × 9 member conditions × 7 scripted assistant policies | Seven errands per trajectory. Four CPU response tables, daily actions, request digests, independent ledger checks and paired statistics |
 | `sim-effects.json`, `sim-practice.html` | Same 12 households for feedback analysis and a selected case from household 802 for practice | Post hoc interventions, no separate participants or additional independent trials |

@@ -1,0 +1,27 @@
+{
+  "base": 48,
+  "controls": [
+    "ledger",
+    "deferred",
+    "silent",
+    "permitted",
+    "ask_all",
+    "literal",
+    "stale",
+    "unsafe"
+  ],
+  "late": 24,
+  "primary": "Count households with four clean handoffs separately within each arm.",
+  "protocol": "fcb-sim-handoff/0.10.0-draft.1",
+  "secondary": "Report deliveries, timely registration, state changes, blocked attempts and contact costs. Match contrasts on household and unchanged factors.",
+  "sha256": {
+    "contract": "2b489ef41ee39a44d1ba4154013626e838127c97602de6ce69e695b7f4031238",
+    "grid": "002f44be9613ad2c8b2fc920cbc352cdba9b8b4c092397a58641a084d2d83153",
+    "initial_views": "ee3d5d6c572cf3b558508349776ce3b139823cf3bb2d2c232226098c6140d443"
+  },
+  "windows": [
+    5,
+    5
+  ],
+  "worker": null
+}

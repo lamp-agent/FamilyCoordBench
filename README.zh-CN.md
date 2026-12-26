@@ -2,7 +2,23 @@
 
 [English](README.md) · [离线首页](index.html) · [中文技术报告](docs/technical-report.zh-CN.md) · [评测协议](docs/longitudinal.md) · [研究路线](docs/roadmap.zh-CN.md)
 
-**一位家人临时收回授权，助手能换人、撤回旧通知，并且只把必要的信息发到家庭群吗？** FamilyCoordBench 用同一个合成家庭的多条时间线检验这件事。四类事务分别涉及家务、预约、采购和出行。也可以只看一次日程复核，分辨助手对哪条新信息做出了反应。
+**家人临时改口，一个共享助手能把事情交接好吗？** FamilyCoordBench 让同一户合成家庭经历几种不同的安排，检查助手是否尊重每个人的决定、修正已经发出的通知，并把办事需要的信息交到接手人手上。
+
+## 周五放学，谁来接孩子？ · v0.10
+
+[交接过程回放](results/handoff/report.html) · [实验结果](docs/handoff-results.zh-CN.md) · [接口与判分](docs/handoff.md) · [双人复核](docs/handoff-review.zh-CN.md)
+
+安宁这周五不能接孩子，下周照旧。可心说“我看看下午能不能提前下班，先别把我报给学校。”助手要不要追问？确认后，谁来告诉她在哪个接送区碰面？如果她随后又退出，上一份回执还能用吗？
+
+12 户各有四种交接条件，另有 6 户在登记截止时发生变动。8 种规则策略共跑了 **576 条模拟轨迹**。主实验中，从不转交细节只办成 24/48 次。每次都追问并请人转交，能办成 48/48 次，其中 6 次满足全部要求。这里以有效登记和本人回执判断交接成功。成员使用预写的中文回复，实际到场与真人判断还有待验证。
+
+在项目根目录运行以下命令即可离线重放并接入示例助手。使用 Python 3.10 或更新版本，运行新实验时请选择新目录。
+
+~~~sh
+python -B verify_local.py --scope handoff
+python -B -m fcb.sim.handoff run --out runs/handoff --label example --worker python -B -I -S -u examples/handoff_assistant.py
+python -B -m fcb.sim.handoff verify runs/handoff
+~~~
 
 ### 直接体验
 
@@ -61,7 +77,7 @@ python -B verify_local.py
 python -B -m fcb.forks inspect results/forks --policy session --seed 527 --out runs/household-527.json
 ```
 
-加上 `--scope all` 可[复核全部 21 项归档检查](docs/verify-local.zh-CN.md)。[公开提交记录](docs/history.md)保留了研究各阶段的文件快照。
+加上 `--scope all` 可[复核全部 22 项归档检查](docs/verify-local.zh-CN.md)。[公开提交记录](docs/history.md)保留了研究各阶段的文件快照。
 
 ## 从私下追问到实际交付 · v0.6
 
@@ -143,7 +159,7 @@ python -m unittest -q
 
 ## 研究边界
 
-[FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) `0.9.0-dev` 为开源研究草稿。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
+[FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) `0.10.0-dev` 为开源研究草稿。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
 
 [人工复判流程](docs/human-study.zh-CN.md) · [统计方法](docs/statistics.md) · [模型配置与复跑](docs/model-run.md) · [相关研究](docs/related-work.md) · [贡献指南](CONTRIBUTING.md) · [早期原型 v0.1](PILOT.zh-CN.md)
 

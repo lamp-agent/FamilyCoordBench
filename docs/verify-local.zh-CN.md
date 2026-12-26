@@ -10,7 +10,9 @@ python -B verify_local.py
 
 如需单独核验 FamilySim，运行 `python -B verify_local.py --scope sim`。它会重算两周内的决策与履约结果，逐日独立核对账目，再复核疲惫和休息规则拆分实验。交互练习可单独按[复现实验说明](sim.md)生成。
 
-如需连同早期阶段一起复核，共 21 项，使用 `--scope all`。脚本按顺序运行，每项都会显示进度。较长的模拟回放可能耗时较久。
+使用 `python -B verify_local.py --scope handoff` 可以单独检查周五交接实验。程序重建两段交接、每次询问和每位接手人的回执，独立核对 576 条轨迹，再比较汇总与离线页面。
+
+如需连同早期阶段一起复核，共 22 项，使用 `--scope all`。脚本按顺序运行，每项都会显示进度。较长的模拟回放可能耗时较久。
 
 ```console
 python -B verify_local.py --scope all
@@ -53,6 +55,11 @@ JSON 包含范围 `scope`、是否全部通过 `ok` 和逐项列表 `checks`。�
 
 | 复核命令 | 项目 |
 | --- | --- |
+| `python -B -m fcb.sim.handoff verify results/handoff` | 周五交接与临时退出 |
+| `python -B -m fcb.talk verify results/talk` | 中文对话 |
+| `python -B -m fcb.talk.diagnose results/talk --verify results/talk-diagnostics.json` | 同文异义分析 |
+| `python -B -m fcb.sim verify results/sim14` | 两周仿真 |
+| `python -B -m fcb.sim.effects results/sim14 --verify results/sim-effects.json` | 疲惫与休息规则 |
 | `python -B -m fcb.arena verify results/arena90` | 90 天直接排程 |
 | `python -B -m fcb.arena.alternatives results/arena90 --verify results/arena-alternatives.json` | 合规替代方案分析 |
 | `python -B -m fcb.relay verify results/relay90` | Relay 主结果 |

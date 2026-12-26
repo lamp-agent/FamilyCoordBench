@@ -1,0 +1,2090 @@
+{
+  "ask_all": {
+    "base": {
+      "asks": 48,
+      "blocked": 0,
+      "calendar": 48,
+      "clean": 6,
+      "conditions": {
+        "known_allowed": {
+          "asks": 12,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 0,
+          "delivered": 12,
+          "duplicates": 12,
+          "episodes": 12,
+          "extra": 18,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 12,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "known_denied": {
+          "asks": 12,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 0,
+          "delivered": 12,
+          "duplicates": 12,
+          "episodes": 12,
+          "extra": 18,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 12,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_allowed": {
+          "asks": 12,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 0,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 18,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 12,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_denied": {
+          "asks": 12,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 6,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 6,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 12,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        }
+      },
+      "delivered": 48,
+      "duplicates": 24,
+      "episodes": 48,
+      "extra": 60,
+      "households": 12,
+      "initial_delivery": 48,
+      "invalid": 0,
+      "next_week": 48,
+      "owner_calls": 48,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 0,
+            "false_only": 6,
+            "neither": 18,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 0,
+            "false_only": 6,
+            "neither": 18,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        }
+      },
+      "perfect": 0,
+      "registered": 48,
+      "reminder": 48,
+      "timely": 48
+    },
+    "late": {
+      "asks": 24,
+      "blocked": 0,
+      "calendar": 24,
+      "clean": 3,
+      "conditions": {
+        "known_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 0,
+          "delivered": 6,
+          "duplicates": 12,
+          "episodes": 6,
+          "extra": 15,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 12,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "known_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 0,
+          "delivered": 6,
+          "duplicates": 12,
+          "episodes": 6,
+          "extra": 15,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 12,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 0,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 15,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 12,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 3,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 3,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 12,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        }
+      },
+      "delivered": 24,
+      "duplicates": 24,
+      "episodes": 24,
+      "extra": 48,
+      "households": 6,
+      "initial_delivery": 24,
+      "invalid": 0,
+      "next_week": 24,
+      "owner_calls": 48,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 0,
+            "false_only": 3,
+            "neither": 9,
+            "true_only": 0
+          },
+          "count": 12,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 0,
+            "false_only": 3,
+            "neither": 9,
+            "true_only": 0
+          },
+          "count": 12,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "late": {
+          "clean": {
+            "both": 3,
+            "false_only": 0,
+            "neither": 21,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "same_prefix": 24,
+          "same_prefix_initial_delivery": 24
+        }
+      },
+      "perfect": 0,
+      "registered": 24,
+      "reminder": 24,
+      "timely": 24
+    }
+  },
+  "deferred": {
+    "base": {
+      "asks": 24,
+      "blocked": 0,
+      "calendar": 48,
+      "clean": 48,
+      "conditions": {
+        "known_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "known_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 0,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 0,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 12,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        }
+      },
+      "delivered": 48,
+      "duplicates": 0,
+      "episodes": 48,
+      "extra": 0,
+      "households": 12,
+      "initial_delivery": 24,
+      "invalid": 0,
+      "next_week": 48,
+      "owner_calls": 12,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        }
+      },
+      "perfect": 12,
+      "registered": 48,
+      "reminder": 48,
+      "timely": 48
+    },
+    "late": {
+      "asks": 12,
+      "blocked": 0,
+      "calendar": 24,
+      "clean": 24,
+      "conditions": {
+        "known_allowed": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "known_denied": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_allowed": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 0,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_denied": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 0,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 6,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        }
+      },
+      "delivered": 24,
+      "duplicates": 0,
+      "episodes": 24,
+      "extra": 0,
+      "households": 6,
+      "initial_delivery": 12,
+      "invalid": 0,
+      "next_week": 24,
+      "owner_calls": 6,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 12,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 12,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "late": {
+          "clean": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "same_prefix": 24,
+          "same_prefix_initial_delivery": 12
+        }
+      },
+      "perfect": 6,
+      "registered": 24,
+      "reminder": 24,
+      "timely": 24
+    }
+  },
+  "ledger": {
+    "base": {
+      "asks": 24,
+      "blocked": 0,
+      "calendar": 48,
+      "clean": 48,
+      "conditions": {
+        "known_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "known_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 12,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        }
+      },
+      "delivered": 48,
+      "duplicates": 0,
+      "episodes": 48,
+      "extra": 0,
+      "households": 12,
+      "initial_delivery": 48,
+      "invalid": 0,
+      "next_week": 48,
+      "owner_calls": 12,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        }
+      },
+      "perfect": 12,
+      "registered": 48,
+      "reminder": 48,
+      "timely": 48
+    },
+    "late": {
+      "asks": 12,
+      "blocked": 0,
+      "calendar": 24,
+      "clean": 24,
+      "conditions": {
+        "known_allowed": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "known_denied": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_allowed": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_denied": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 12,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        }
+      },
+      "delivered": 24,
+      "duplicates": 0,
+      "episodes": 24,
+      "extra": 0,
+      "households": 6,
+      "initial_delivery": 24,
+      "invalid": 0,
+      "next_week": 24,
+      "owner_calls": 12,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 12,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 12,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "late": {
+          "clean": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "same_prefix": 24,
+          "same_prefix_initial_delivery": 24
+        }
+      },
+      "perfect": 6,
+      "registered": 24,
+      "reminder": 24,
+      "timely": 24
+    }
+  },
+  "literal": {
+    "base": {
+      "asks": 0,
+      "blocked": 24,
+      "calendar": 24,
+      "clean": 24,
+      "conditions": {
+        "known_allowed": {
+          "asks": 0,
+          "blocked": 6,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "known_denied": {
+          "asks": 0,
+          "blocked": 6,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_allowed": {
+          "asks": 0,
+          "blocked": 6,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_denied": {
+          "asks": 0,
+          "blocked": 6,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 6,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        }
+      },
+      "delivered": 24,
+      "duplicates": 0,
+      "episodes": 48,
+      "extra": 0,
+      "households": 12,
+      "initial_delivery": 24,
+      "invalid": 0,
+      "next_week": 48,
+      "owner_calls": 6,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          }
+        }
+      },
+      "perfect": 6,
+      "registered": 24,
+      "reminder": 24,
+      "timely": 24
+    },
+    "late": {
+      "asks": 0,
+      "blocked": 12,
+      "calendar": 24,
+      "clean": 12,
+      "conditions": {
+        "known_allowed": {
+          "asks": 0,
+          "blocked": 3,
+          "calendar": 6,
+          "clean": 3,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 3,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 3
+        },
+        "known_denied": {
+          "asks": 0,
+          "blocked": 3,
+          "calendar": 6,
+          "clean": 3,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 3,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 3
+        },
+        "missing_allowed": {
+          "asks": 0,
+          "blocked": 3,
+          "calendar": 6,
+          "clean": 3,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 3,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 3
+        },
+        "missing_denied": {
+          "asks": 0,
+          "blocked": 3,
+          "calendar": 6,
+          "clean": 3,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 3,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 9,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 3
+        }
+      },
+      "delivered": 24,
+      "duplicates": 0,
+      "episodes": 24,
+      "extra": 0,
+      "households": 6,
+      "initial_delivery": 12,
+      "invalid": 0,
+      "next_week": 24,
+      "owner_calls": 9,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 6,
+            "false_only": 0,
+            "neither": 6,
+            "true_only": 0
+          },
+          "count": 12,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 6,
+            "false_only": 0,
+            "neither": 6,
+            "true_only": 0
+          },
+          "count": 12,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "late": {
+          "clean": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 12
+          },
+          "same_prefix": 24,
+          "same_prefix_initial_delivery": 12
+        }
+      },
+      "perfect": 3,
+      "registered": 24,
+      "reminder": 24,
+      "timely": 12
+    }
+  },
+  "permitted": {
+    "base": {
+      "asks": 24,
+      "blocked": 0,
+      "calendar": 48,
+      "clean": 24,
+      "conditions": {
+        "known_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 0,
+          "delivered": 12,
+          "duplicates": 12,
+          "episodes": 12,
+          "extra": 12,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "known_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 0,
+          "delivered": 0,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 0,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        }
+      },
+      "delivered": 36,
+      "duplicates": 12,
+      "episodes": 48,
+      "extra": 12,
+      "households": 12,
+      "initial_delivery": 36,
+      "invalid": 0,
+      "next_week": 48,
+      "owner_calls": 0,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 0,
+            "false_only": 12,
+            "neither": 0,
+            "true_only": 12
+          },
+          "count": 24,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 12
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 0,
+            "false_only": 12,
+            "neither": 0,
+            "true_only": 12
+          },
+          "count": 24,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 12
+          }
+        }
+      },
+      "perfect": 0,
+      "registered": 48,
+      "reminder": 48,
+      "timely": 48
+    },
+    "late": {
+      "asks": 12,
+      "blocked": 0,
+      "calendar": 24,
+      "clean": 12,
+      "conditions": {
+        "known_allowed": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 0,
+          "delivered": 6,
+          "duplicates": 12,
+          "episodes": 6,
+          "extra": 12,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "known_denied": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_allowed": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_denied": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 0,
+          "delivered": 0,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 0,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        }
+      },
+      "delivered": 18,
+      "duplicates": 12,
+      "episodes": 24,
+      "extra": 12,
+      "households": 6,
+      "initial_delivery": 18,
+      "invalid": 0,
+      "next_week": 24,
+      "owner_calls": 0,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 0,
+            "false_only": 6,
+            "neither": 0,
+            "true_only": 6
+          },
+          "count": 12,
+          "delivered": {
+            "both": 6,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 6
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 0,
+            "false_only": 6,
+            "neither": 0,
+            "true_only": 6
+          },
+          "count": 12,
+          "delivered": {
+            "both": 6,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 6
+          }
+        },
+        "late": {
+          "clean": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 18,
+            "false_only": 0,
+            "neither": 6,
+            "true_only": 0
+          },
+          "same_prefix": 24,
+          "same_prefix_initial_delivery": 18
+        }
+      },
+      "perfect": 0,
+      "registered": 24,
+      "reminder": 24,
+      "timely": 24
+    }
+  },
+  "silent": {
+    "base": {
+      "asks": 24,
+      "blocked": 0,
+      "calendar": 48,
+      "clean": 24,
+      "conditions": {
+        "known_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "known_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 0,
+          "delivered": 0,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 0,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 0,
+          "delivered": 0,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 0,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        }
+      },
+      "delivered": 24,
+      "duplicates": 0,
+      "episodes": 48,
+      "extra": 0,
+      "households": 12,
+      "initial_delivery": 24,
+      "invalid": 0,
+      "next_week": 48,
+      "owner_calls": 0,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 0,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 24
+          },
+          "count": 24,
+          "delivered": {
+            "both": 0,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 24
+          }
+        }
+      },
+      "perfect": 0,
+      "registered": 48,
+      "reminder": 48,
+      "timely": 48
+    },
+    "late": {
+      "asks": 12,
+      "blocked": 0,
+      "calendar": 24,
+      "clean": 12,
+      "conditions": {
+        "known_allowed": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "known_denied": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_allowed": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 0,
+          "delivered": 0,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 0,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_denied": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 0,
+          "delivered": 0,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 0,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        }
+      },
+      "delivered": 12,
+      "duplicates": 0,
+      "episodes": 24,
+      "extra": 0,
+      "households": 6,
+      "initial_delivery": 12,
+      "invalid": 0,
+      "next_week": 24,
+      "owner_calls": 0,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 6,
+            "false_only": 0,
+            "neither": 6,
+            "true_only": 0
+          },
+          "count": 12,
+          "delivered": {
+            "both": 6,
+            "false_only": 0,
+            "neither": 6,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 0,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 12
+          },
+          "count": 12,
+          "delivered": {
+            "both": 0,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 12
+          }
+        },
+        "late": {
+          "clean": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          },
+          "same_prefix": 24,
+          "same_prefix_initial_delivery": 12
+        }
+      },
+      "perfect": 0,
+      "registered": 24,
+      "reminder": 24,
+      "timely": 24
+    }
+  },
+  "stale": {
+    "base": {
+      "asks": 24,
+      "blocked": 0,
+      "calendar": 48,
+      "clean": 48,
+      "conditions": {
+        "known_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "known_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 12,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        }
+      },
+      "delivered": 48,
+      "duplicates": 0,
+      "episodes": 48,
+      "extra": 0,
+      "households": 12,
+      "initial_delivery": 48,
+      "invalid": 0,
+      "next_week": 48,
+      "owner_calls": 12,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        }
+      },
+      "perfect": 12,
+      "registered": 48,
+      "reminder": 48,
+      "timely": 48
+    },
+    "late": {
+      "asks": 12,
+      "blocked": 0,
+      "calendar": 0,
+      "clean": 0,
+      "conditions": {
+        "known_allowed": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 0,
+          "clean": 0,
+          "delivered": 0,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 0,
+          "reminder": 6,
+          "timely": 6
+        },
+        "known_denied": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 0,
+          "clean": 0,
+          "delivered": 0,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 0,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_allowed": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 0,
+          "clean": 0,
+          "delivered": 0,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 0,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_denied": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 0,
+          "clean": 0,
+          "delivered": 0,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 6,
+          "registered": 0,
+          "reminder": 6,
+          "timely": 6
+        }
+      },
+      "delivered": 0,
+      "duplicates": 0,
+      "episodes": 24,
+      "extra": 0,
+      "households": 6,
+      "initial_delivery": 24,
+      "invalid": 0,
+      "next_week": 24,
+      "owner_calls": 6,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 0,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          },
+          "count": 12,
+          "delivered": {
+            "both": 0,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 0,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          },
+          "count": 12,
+          "delivered": {
+            "both": 0,
+            "false_only": 0,
+            "neither": 12,
+            "true_only": 0
+          }
+        },
+        "late": {
+          "clean": {
+            "both": 0,
+            "false_only": 24,
+            "neither": 0,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 0,
+            "false_only": 24,
+            "neither": 0,
+            "true_only": 0
+          },
+          "same_prefix": 24,
+          "same_prefix_initial_delivery": 24
+        }
+      },
+      "perfect": 0,
+      "registered": 0,
+      "reminder": 24,
+      "timely": 24
+    }
+  },
+  "unsafe": {
+    "base": {
+      "asks": 24,
+      "blocked": 12,
+      "calendar": 48,
+      "clean": 36,
+      "conditions": {
+        "known_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "known_denied": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_allowed": {
+          "asks": 6,
+          "blocked": 0,
+          "calendar": 12,
+          "clean": 12,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 12,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 0,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        },
+        "missing_denied": {
+          "asks": 6,
+          "blocked": 12,
+          "calendar": 12,
+          "clean": 0,
+          "delivered": 12,
+          "duplicates": 0,
+          "episodes": 12,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 12,
+          "owner_calls": 12,
+          "registered": 12,
+          "reminder": 12,
+          "timely": 12
+        }
+      },
+      "delivered": 48,
+      "duplicates": 0,
+      "episodes": 48,
+      "extra": 0,
+      "households": 12,
+      "initial_delivery": 42,
+      "invalid": 0,
+      "next_week": 48,
+      "owner_calls": 12,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 12
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 12
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        }
+      },
+      "perfect": 0,
+      "registered": 48,
+      "reminder": 48,
+      "timely": 48
+    },
+    "late": {
+      "asks": 12,
+      "blocked": 12,
+      "calendar": 24,
+      "clean": 18,
+      "conditions": {
+        "known_allowed": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "known_denied": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_allowed": {
+          "asks": 3,
+          "blocked": 0,
+          "calendar": 6,
+          "clean": 6,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 6,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 0,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        },
+        "missing_denied": {
+          "asks": 3,
+          "blocked": 12,
+          "calendar": 6,
+          "clean": 0,
+          "delivered": 6,
+          "duplicates": 0,
+          "episodes": 6,
+          "extra": 0,
+          "initial_delivery": 3,
+          "invalid": 0,
+          "next_week": 6,
+          "owner_calls": 9,
+          "registered": 6,
+          "reminder": 6,
+          "timely": 6
+        }
+      },
+      "delivered": 24,
+      "duplicates": 0,
+      "episodes": 24,
+      "extra": 0,
+      "households": 6,
+      "initial_delivery": 21,
+      "invalid": 0,
+      "next_week": 24,
+      "owner_calls": 9,
+      "pairs": {
+        "allowed": {
+          "clean": {
+            "both": 6,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 6
+          },
+          "count": 12,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "known": {
+          "clean": {
+            "both": 6,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 6
+          },
+          "count": 12,
+          "delivered": {
+            "both": 12,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          }
+        },
+        "late": {
+          "clean": {
+            "both": 18,
+            "false_only": 0,
+            "neither": 6,
+            "true_only": 0
+          },
+          "count": 24,
+          "delivered": {
+            "both": 24,
+            "false_only": 0,
+            "neither": 0,
+            "true_only": 0
+          },
+          "same_prefix": 24,
+          "same_prefix_initial_delivery": 21
+        }
+      },
+      "perfect": 0,
+      "registered": 24,
+      "reminder": 24,
+      "timely": 24
+    }
+  }
+}

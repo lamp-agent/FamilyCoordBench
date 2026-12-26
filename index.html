@@ -77,16 +77,28 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
 <main>
 <header>
   <strong>FamilyCoordBench</strong>
-  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 开源研究版 0.9</span>
+  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 研究版 0.10</span>
 </header>
 <section class="focus">
-  <span class="kind">FamilyTalk　·　12 户合成家庭　/　96 段中文对话</span>
-  <h1>家人答应过的事，临时有变怎么办？</h1>
-  <p>竹青答应傍晚去取相册。出发前，家庭助手又收到一条消息。<br>
-  先看她给助手发的消息，判断<strong>同意、拒绝还是待定</strong>。再看她怎么改口，最后揭晓她当时知道的事。</p>
-  <a href="results/talk/report.html#qwen3b-t04-1">试着读懂竹青的两条消息　→</a>
+  <span class="kind">FamilySim　·　12 户合成家庭　/　8 种助手策略</span>
+  <h1>周五放学，谁来接孩子？</h1>
+  <p>可心要先确认能不能提前下班。等她答应、学校登记也改好了，助手还得确认她知道去哪里碰面。<br>
+  切换<strong>转发许可</strong>和<strong>接手人的回执</strong>，看看助手该怎么做。如果可心又临时退出呢？</p>
+  <a href="results/handoff/report.html">回看交接过程　→</a>
 </section>
 <nav aria-label="联合日程与模型实验">
+  <a class="entry" href="results/handoff/report.html#summary">
+    <span class="kind">交接时机 · 48 个主实验条件与 24 个临时退出条件</span>
+    <h3>什么时候发，家人能少操一点心？</h3>
+    <p>看看立即交接和复核后再交接，分别要请信息持有人亲自转交多少次。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="entry" href="results/talk/report.html#qwen3b-t04-1">
+    <span class="kind">FamilyTalk · 96 段中文对话</span>
+    <h3>竹青答应去取相册，后来改口了吗？</h3>
+    <p>读她发给助手的两条消息，判断同意、拒绝还是待定。再看她当时知道的事。</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
   <a class="entry" href="docs/talk-results.zh-CN.md">
     <span class="kind">中文对话 · 两款本地模型与两组 AI 盲读</span>
     <h3>家人怎么想，助手怎么听？</h3>
@@ -283,6 +295,10 @@ footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
   <a href="docs/arena-results.zh-CN.md">闭环实验结果</a>
   <a href="docs/talk.md">接入中文对话评测</a>
   <a href="docs/talk-calibration.zh-CN.md">真人盲读工具</a>
+  <a href="docs/handoff-results.zh-CN.md">交接研究结果</a>
+  <a href="docs/handoff.md">交接协议与助手接入</a>
+  <a href="docs/handoff-review.zh-CN.md">双人复核</a>
+  <a href="results/handoff/results.json">交接统计</a>
   <a href="results/talk/results.json">对话统计</a>
   <a href="docs/arena.md">闭环协议</a>
   <a href="docs/arena-worker.md">接入新助手</a>
