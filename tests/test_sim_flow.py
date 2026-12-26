@@ -80,6 +80,16 @@ class Simulation(unittest.TestCase):
         self.assertEqual(semantic.votes(no,802,0,True), (True,True,True))
         self.assertEqual(voices.audit({"qwen05":no})["qwen05"]["order_flips"],168)
 
+    def test_paired_margins_keep_small_advantages_and_decline_ties(self):
+        # The two individual margins can both round to magnitude 8.
+        for delta in (2**-51, 0., -2**-51):
+            for mode, ba in (("qwen05.hybrid", (8., delta)), ("qwen05.words", (delta, 8.))):
+                with self.subTest(mode=mode, delta=delta):
+                    table = controlled((8., 0.), ba)
+                    scores = {mode if mode.endswith(".words") else "qwen05": table}
+                    self.assertIs(voices.reply(mode, scores, 802, 0, False,
+                                               {"rest": False}, {"busy": False}), delta > 0)
+
     def test_duplicate_ba_tie_is_a_decline(self):
         scores = controlled((1.,0.),(0.,1.))
         seen = set()
