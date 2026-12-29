@@ -133,6 +133,8 @@ def _exchange(proc, payload, result):
 class StdioPolicy(_Policy):
     """Run one local worker per instance. Calls to the same instance must be serial."""
 
+    _accept_usage_envelope = True
+
     def __init__(self, command: list[str], timeout: float = 60):
         super().__init__(timeout)
         if (not isinstance(command, list) or not command
@@ -174,7 +176,7 @@ class StdioPolicy(_Policy):
             if isinstance(reply, _Failure):
                 raise reply
             obj = _decode(reply)
-            if "usage" in obj and "action" in obj:
+            if self._accept_usage_envelope and "usage" in obj and "action" in obj:
                 if set(obj) != {"usage", "action"} or not isinstance(obj["usage"], dict):
                     raise _Failure("invalid_envelope")
                 self._tokens(obj["usage"])

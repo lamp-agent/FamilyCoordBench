@@ -3,6 +3,7 @@ from collections import Counter
 from contextlib import redirect_stdout
 from io import StringIO
 import json
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -58,9 +59,17 @@ class TalkDesign(unittest.TestCase):
         self.assertEqual(text.count("<|im_end|>"), 4)
         self.assertIn("bad", text)
 
+    def test_worker_requires_a_top_level_choice_in_each_wave(self):
+        program = """import json, sys
+for line in sys.stdin.buffer:
+    print('{"action":{"choice":"N"},"usage":{}}' if 'followup' in json.loads(line) else '{"choice":"B"}', flush=True)
+"""
+        with self.assertRaisesRegex(ValueError, "invalid worker reply at request 2"):
+            suite.worker(fake()[:1], [sys.executable, "-B", "-c", program], 10)
+
     def test_strict_worker_contract_and_journal(self):
         rows = fake()
-        with patch("fcb.talk.suite.StdioPolicy") as launch:
+        with patch("fcb.talk.suite._ChoiceReader") as launch:
             respond = launch.return_value.__enter__.return_value
             respond.return_value = {"choice":"U"}
             trace = suite.worker(rows, ["mock"], 1)
