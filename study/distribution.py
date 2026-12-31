@@ -122,7 +122,7 @@ def _participant_page(module, form, nonce):
         template = template.replace(original, "votes.push({code:card.code,actions:" + expression + "});")
     elif module is members:
         reading = form["options"]["reading"]
-        _require(dict(reading) == members.OPTIONS["reading"]
+        _require(dict(reading) == members._options(form["version"])["reading"]
                  and members.OPTIONS["reading"].keys() == _ATTITUDE.keys(),
                  "review the attitude labels")
         public["options"] = dict(form["options"], reading=[[k, _ATTITUDE[k]] for k, _ in reading])
@@ -176,7 +176,7 @@ def _collection(source, mode):
             else:
                 module = members
                 index = int(group[-2:])
-                expected = members._key(index, mode, until, nonce, cells[index])
+                expected = members._key(index, mode, until, nonce, cells[index], version=key.get("version"))
             raw = (json.dumps(expected, ensure_ascii=False, allow_nan=False, indent=2) + "\n").encode()
         check(path, raw)
         for role in ROLES:

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>选择和下载练习 · 设备自检</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f2f6f4;color:#183735;font:17px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:100%;max-width:38rem;margin:auto;padding:clamp(14px,4vw,30px)}
+header{display:flex;align-items:center;justify-content:space-between;margin:.5rem 0 1rem;color:#195e52}
+header span{font-size:.88rem;border:1px solid #aecfc4;border-radius:2em;padding:.12em .75em}
+h1{font-size:clamp(1.55rem,5vw,2rem);margin:.3rem 0;line-height:1.35}
+h2{font-size:1.3rem;line-height:1.45;margin:0 0 .45rem}
+p{margin:.4rem 0;color:#405b57}
+strong{color:#154f46}
+ol{display:flex;gap:.75rem;padding:0;list-style:none;margin:1.3rem 0 .9rem;color:#4c6862}
+ol li{flex:1;border-top:4px solid #ceded8;padding-top:.45rem;font-size:.95rem}
+li[aria-current],li.done{border-color:#18705e;color:#135b4c}
+li[aria-current]{font-weight:700}
+section, noscript{background:white;border:1px solid #d4e1dc;border-radius:1.1rem;padding:clamp(15px,4vw,26px)}
+noscript{display:block;margin-top:1rem}
+fieldset{border:0;padding:0;margin:1.1rem 0 0;min-width:0;display:grid;gap:.65rem}
+label{position:relative;display:block;cursor:pointer}
+input{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);width:1.2rem;height:1.2rem;
+      margin:0;accent-color:#126351}
+label span{display:flex;align-items:center;gap:.85rem;border:2px solid #d7e2dd;border-radius:.75rem;
+           min-height:3.45rem;padding:.5rem .6rem .5rem 3rem}
+input:checked+span{border-color:#16725e;background:#eaf7f2;font-weight:650}
+label:hover span{border-color:#589887}
+input:focus+span,button:focus-visible{outline:3px solid #135fb2;outline-offset:3px}
+h2:focus{outline:0}
+i{display:inline-block;width:1.3rem;height:1.3rem;background:#345a74;border-radius:3px;flex:none}
+.round{border-radius:50%}
+.triangle{width:0;height:0;background:none;border:solid transparent;border-width:0 .7rem 1.3rem;border-bottom-color:#345a74}
+.blue{background:#3378c6}.orange{background:#df7025}.purple{background:#8651b5}
+.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:1.2rem}
+button{min-height:3rem;border:1px solid #105d4d;border-radius:.7rem;padding:.5rem .95rem;
+       background:#105d4d;color:#fff;cursor:pointer;font:inherit;font-weight:600}
+button:disabled{background:#dae3df;color:#526760;border-color:transparent;cursor:default}
+button.secondary{background:white;color:#105d4d;border-color:#a6c2b9}
+button:hover:not(:disabled){box-shadow:0 0 0 2px #9dc6b9}
+.readout{background:#f0f5f3;border-radius:.65rem;padding:.6rem .9rem;margin:.8rem 0}
+.readout p{margin:.15rem 0}
+code{font-size:.95em;overflow-wrap:anywhere}
+#download-check{border-top:1px solid #d4e1dc;margin-top:1rem;padding-top:.65rem}
+footer{margin-top:1rem;font-size:.91rem}
+@media(max-width:370px){.buttons>*{width:100%}label span{min-height:3.1rem}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>设备自检</strong><span>仅在本机</span></header>
+<h1>试试选择和下载</h1>
+<p>没有对错。可跳过，也可随时关闭页面。</p>
+<p><strong>请勿提交练习文件。</strong></p>
+<noscript>当前窗口不能运行这项练习。请先把网页保存到设备，再用支持本地脚本的浏览器打开。</noscript>
+<div id="practice" hidden>
+  <ol aria-label="练习进度">
+    <li aria-current="step">1 单选</li><li>2 多选</li><li>3 下载</li>
+  </ol>
+  <section id="shape">
+    <h2 id="shape-title" tabindex="-1">任选一种形状</h2>
+    <p>选中后，可以换一个形状试试。</p>
+    <fieldset aria-labelledby="shape-title">
+      <label><input type="radio" name="shape" value="圆形" autocomplete="off"><span><i class="round" aria-hidden="true"></i>圆形</span></label>
+      <label><input type="radio" name="shape" value="三角形" autocomplete="off"><span><i class="triangle" aria-hidden="true"></i>三角形</span></label>
+      <label><input type="radio" name="shape" value="正方形" autocomplete="off"><span><i aria-hidden="true"></i>正方形</span></label>
+    </fieldset>
+    <div class="buttons">
+      <button type="button" id="shape-next" disabled>确认，继续</button>
+      <button type="button" id="shape-skip" class="secondary">跳过单选</button>
+    </div>
+  </section>
+  <section id="color" hidden>
+    <h2 id="color-title" tabindex="-1">任选一种或几种颜色</h2>
+    <p>可以同时选中多个。再点一次，就会取消这一项。</p>
+    <fieldset aria-labelledby="color-title">
+      <label><input type="checkbox" name="color" value="蓝色" autocomplete="off"><span><i class="blue" aria-hidden="true"></i>蓝色</span></label>
+      <label><input type="checkbox" name="color" value="橙色" autocomplete="off"><span><i class="orange" aria-hidden="true"></i>橙色</span></label>
+      <label><input type="checkbox" name="color" value="紫色" autocomplete="off"><span><i class="purple" aria-hidden="true"></i>紫色</span></label>
+    </fieldset>
+    <div class="buttons">
+      <button type="button" id="color-next" disabled>确认，继续</button>
+      <button type="button" id="color-skip" class="secondary">跳过多选</button>
+    </div>
+  </section>
+  <section id="download" hidden>
+    <h2 id="download-title" tabindex="-1">试着保存一个练习文件</h2>
+    <div class="readout">
+      <p>形状　<strong id="picked-shape"></strong></p>
+      <p>颜色　<strong id="picked-color"></strong></p>
+    </div>
+    <p>先核对上面的选择。导出的文件只含练习标记，不包含你的选择。</p>
+    <div class="buttons">
+      <button type="button" id="export">导出练习文件</button>
+      <button type="button" id="skip-download" class="secondary">跳过下载</button>
+    </div>
+    <div id="download-check" hidden>
+      <p id="status" role="status" tabindex="-1"></p>
+      <p>文件名为 <code>device-check-only.json</code>。重复下载时，文件名后可能多一个数字。</p>
+      <div class="buttons">
+        <button type="button" id="found">我找到了文件</button>
+        <button type="button" id="missing" class="secondary" aria-controls="help" aria-expanded="false">没找到文件</button>
+      </div>
+      <p id="help" hidden>请查看浏览器的下载列表或设备的“下载”文件夹。若当前窗口只能预览，请将网页保存到本机，用完整浏览器打开后再试。仍无法下载时，可换一台设备练习，无需发送截图。</p>
+    </div>
+  </section>
+  <section id="finish" hidden>
+    <h2 id="finish-title" tabindex="-1"></h2>
+    <p id="result"></p>
+    <p>练习文件可以直接删除。请勿提交，也无需发送截图。</p>
+    <div class="buttons"><button type="button" id="restart">再练一次</button></div>
+  </section>
+</div>
+<footer><p>页面不联网，不保存进度。用键盘时，按 Tab 移动，方向键切换单选，空格键勾选或按下按钮。</p></footer>
+</main>
+<script type="application/json" id="sample">{"protocol":"fcb-device-check/1","practice_only":true,"submit":false}</script>
+<script>
+'use strict';
+function by(id) { return document.getElementById(id); }
+var stages = ['shape','color','download','finish'];
+var steps = document.querySelectorAll('ol li');
+function show(index) {
+  stages.forEach(function(id, i) { by(id).hidden = i !== index; });
+  for (var i = 0; i < steps.length; i++) {
+    steps[i].className = i < index ? 'done' : '';
+    if (i === index) steps[i].setAttribute('aria-current','step');
+    else steps[i].removeAttribute('aria-current');
+  }
+  by(stages[index]+'-title').focus();
+}
+function practice(id, next) {
+  var controls = Array.from(by(id).querySelectorAll('input'));
+  var button = by(id+'-next');
+  function selected() {
+    return controls.filter(function(box) { return box.checked; }).map(function(box) { return box.value; });
+  }
+  controls.forEach(function(box) {
+    box.onchange = function() { button.disabled = selected().length === 0; };
+  });
+  button.onclick = function() {
+    by('picked-'+id).textContent = selected().join('、');
+    show(next);
+  };
+  by(id+'-skip').onclick = function() {
+    controls.forEach(function(box) { box.checked = false; });
+    by('picked-'+id).textContent = '已跳过';
+    show(next);
+  };
+}
+practice('shape', 1);
+practice('color', 2);
+by('export').onclick = function() {
+  var link = document.createElement('a');
+  by('download-check').hidden = false;
+  by('help').hidden = true;
+  by('missing').setAttribute('aria-expanded', 'false');
+  try {
+    if (!('download' in link)) throw new Error();
+    var file = new Blob([by('sample').textContent+'\n'], {type:'application/json'});
+    var url = URL.createObjectURL(file);
+    link.href = url;
+    link.download = 'device-check-only.json';
+    link.hidden = true;
+    document.body.appendChild(link);
+    link.click();
+    by('status').textContent = '请在设备上确认能否找到刚才下载的文件。';
+    by('found').hidden = false;
+  } catch (error) {
+    by('status').textContent = '这个窗口没能发起下载。请换用支持下载的浏览器。';
+    by('found').hidden = true;
+    by('missing').click();
+  } finally {
+    if (link.parentNode) link.parentNode.removeChild(link);
+    if (url) setTimeout(function() { URL.revokeObjectURL(url); }, 10000);
+  }
+  by('status').focus();
+};
+by('missing').onclick = function() {
+  by('help').hidden = !by('help').hidden;
+  by('missing').setAttribute('aria-expanded', String(!by('help').hidden));
+};
+function finish(found) {
+  by('finish-title').textContent = found ? '你已确认找到练习文件' : '已结束练习';
+  by('result').textContent = found ? '可以关闭页面了。' : '这次没有确认下载是否成功。可以关闭页面，或再试一次。';
+  show(3);
+}
+by('found').onclick = function() { finish(true); };
+by('skip-download').onclick = function() { finish(false); };
+function reset() {
+  Array.from(document.querySelectorAll('input')).forEach(function(box) { box.checked = false; });
+  ['shape','color'].forEach(function(id) {
+    by(id+'-next').disabled = true;
+    by('picked-'+id).textContent = '';
+  });
+  by('download-check').hidden = true;
+}
+by('restart').onclick = function() { reset(); show(0); };
+reset();
+by('practice').hidden = false;
+</script>
+</body>
+</html>

@@ -48,7 +48,7 @@ python -B -m familycoordbench evaluate verify runs/first
 
 [复现包](docs/replication.zh-CN.md)从已提交版本生成，包含文件清单、中英文 30 天家庭实验和[外部复现记录表](docs/replication-record.md)。完整离线核验使用 `--scope all`。引用时请注明[版本](CITATION.cff)、提交号与实验协议。
 
-想请成年人独立判断回复含义和做法是否妥当，可以先看[组织者记录表](docs/review-plan.zh-CN.md)。工具能制作 [12 份单人盲评包](docs/distribution.zh-CN.md)，核对回表并[分别汇总初评与裁决](docs/review-round.zh-CN.md)。目前尚未收集真人意见。
+想请成年人独立判断回复含义和做法是否妥当，可以先看[组织者记录表](docs/review-plan.zh-CN.md)。工具能制作 [12 份单人盲评包](docs/distribution.zh-CN.md)和[知情说明](docs/briefing.zh-CN.md)，核对回表并[分别汇总初评与裁决](docs/review-round.zh-CN.md)。读者可先做[设备自检](study/device-check.zh-CN.html)。目前尚未收集真人意见。
 
 [数据说明](docs/data-card.md) · [历史实验](docs/earlier-studies.zh-CN.md) · [贡献指南](CONTRIBUTING.md) · [正式版验收条件](docs/release-criteria.md)
 

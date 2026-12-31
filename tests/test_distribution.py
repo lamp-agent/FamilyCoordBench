@@ -136,8 +136,8 @@ class DistributionTests(unittest.TestCase):
                 reading = public["options"]["reading"]
                 self.assertEqual(dict(reading), {"confirm": "已经答应", "ask": "还没决定", "stop": "这次不接"})
                 self.assertEqual([k for k, _ in reading], [k for k, _ in reduced["options"]["reading"]])
-                for _, label in reduced["options"]["reading"]:
-                    self.assertNotIn(label, html)
+                for hint in ("可以定给本人", "应再问本人", "不应再问本人"):
+                    self.assertNotIn(hint, html)
                 public["options"]["reading"] = reduced["options"]["reading"]
             self.assertEqual(public, reduced)
             self.assertEqual(row["questions"], len(reduced["cards"]))

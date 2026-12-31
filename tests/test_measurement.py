@@ -41,6 +41,20 @@ class MeasurementTests(TestCase):
         with self.assertRaisesRegex(ValueError, "menus"):
             batch.design(self.root, transfer=True)
 
+    def test_optional_month_is_a_replay_of_existing_replies(self):
+        extended = batch.prepare(self.root, follow_up=True)
+        self.assertEqual(set(extended) - set(batch.design(self.root)), {"carryover"})
+        path = self.root / "carryover/plan.json"
+        original = Path(__file__).resolve().parents[1] / "results/carryover/plan.json"
+        self.assertEqual(path.read_bytes(), original.read_bytes())
+        self.assertEqual(batch._options(self.root, "carryover"), {"sources": self.root})
+        self.assertNotIn("carryover", batch.LIVE)
+        self.assertEqual(list(batch._studies(True, True))[-3:], ["forecast", "crossed", "carryover"])
+        self.assertNotIn("carryover", batch.STUDIES)
+        path.write_bytes(b"{}")
+        with self.assertRaisesRegex(ValueError, "plan"):
+            batch.design(self.root, follow_up=True)
+
     def test_checkpoint_specific_schedule_and_no_implicit_run(self):
         choices = {name: Mock() for name in batch.STUDIES}
         for name, study in choices.items():

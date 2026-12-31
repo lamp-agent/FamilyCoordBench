@@ -66,6 +66,42 @@ class ResidentReview(unittest.TestCase):
         self.assertNotEqual(a["code"], b["code"])
         self.assertEqual(a["options"]["reading"], b["options"]["reading"][::-1])
 
+    def test_neutral_ballot_cannot_be_mixed_with_earlier_wording(self):
+        from study import distribution
+
+        groups = r.groups()
+        key = r._key(1, "demo", None, "0"*32, groups[1], version=r.LEGACY_VERSION)
+        new = r._key(1, "demo", None, "0"*32, groups[1])
+        self.assertNotEqual(key["design"], new["design"])
+        self.assertNotEqual(key["version"], new["version"])
+        for role in ("A", "B", "J"):
+            prior = "earlier" if role == "J" else None
+            old = r.packet(key, role, groups[1], prior)
+            current = r.packet(new, role, groups[1], prior)
+            self.assertNotEqual(old["code"], current["code"])
+            self.assertEqual(dict(current["options"]["reading"]), r.OPTIONS["reading"])
+            self.assertEqual(dict(old["options"]["reading"]), r.LEGACY_OPTIONS["reading"])
+            for version in (old, current):
+                page, _ = distribution._participant_page(r, version, key["nonce"])
+                self.assertEqual(dict(page["options"]["reading"]), r.OPTIONS["reading"])
+        with self.assertRaisesRegex(ValueError, "ballot version"):
+            r._key(1, "demo", None, "0"*32, groups[1], version="other")
+
+    def test_existing_originals_keep_their_identity(self):
+        old = self.root / "old"
+        old.mkdir()
+        cells = r.groups()[1]
+        key = r._key(1, "demo", None, "a"*32, cells, version=r.LEGACY_VERSION)
+        r._save(old / "admin.json", key)
+        for role in ("A", "B"):
+            r._page(old, r.packet(key, role, cells))
+            save(old / (role + ".json"), ballot(old, role))
+        summary = r.score(old, old / "A.json", old / "B.json", old / "report")
+        self.assertEqual(summary["version"], r.LEGACY_VERSION)
+        save(self.b, ballot(self.root, "B"))
+        with self.assertRaisesRegex(ValueError, "wrong form"):
+            r.score(old, old / "A.json", self.b, old / "mixed")
+
     def test_duplicate_text_is_one_judgment_with_multiple_origins(self):
         group = next(i for i, items in r.groups().items() if "好的，我明白了。" in items)
         root = self.root / "copy"
@@ -105,6 +141,8 @@ class ResidentReview(unittest.TestCase):
         pre = r.score(self.root, self.a, self.b, self.out)
         self.assertEqual(pre["judge_items"], 1)
         j = ballot(self.out, "J")
+        self.assertEqual(dict(j["form"]["options"]["reading"]),
+                         {"confirm": "已经答应", "ask": "还没决定", "stop": "这次不接"})
         self.assertEqual([c["text"] for c in j["form"]["cards"]], [first])
         self.assertFalse({"A", "B", "answers", "judge_items"} & j["form"].keys())
         update(j, first, reading="ask", actions=["assign"], realism="revise")

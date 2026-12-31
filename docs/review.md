@@ -12,6 +12,10 @@ Would a volunteer hear “I understand” as consent? When two replies disagree,
 
 Each pair uses different orders. In total there are 12 initial readers and 162 question presentations. This is a small calibration round. It has no population sampling frame. The same household or message can occur in related conditions. A single score pooling these studies would have no common interpretation.
 
+The rehearsal and the study contain the same questions. Reserve the demonstration packets for staff who will neither rate nor adjudicate the material. Prospective readers can [check their device](../study/device-check.zh-CN.html) with an unrelated shapes and colors exercise. The exercise file contains no selections. It cannot enter the response inbox.
+
+For a live study, prepare a separate [participant information sheet](briefing.zh-CN.md) with the actual organizer, contact and data handling details, compensation, expected time, return and withdrawal instructions. The script checks those dates against the verified envelopes. Give each reader the applicable notice and a single ZIP. The reply file contains an opaque code, the questionnaire, the consent marker and the choices. Store contact details separately as the return channel may identify a participant.
+
 ## Rehearse the handoff
 
 Use a source checkout with Python 3.10 or later. Start with the demonstration mode. Record the printed digest independently and replace `DIGEST` below.

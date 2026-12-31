@@ -24,18 +24,22 @@ STUDIES = {
 LIVE = ("instructions", "intentions", "recovery", "contacts")
 
 
-def _studies(transfer):
-    if not transfer:
-        return STUDIES
-    from . import crossed, forecast
-    return dict(STUDIES, forecast=forecast, crossed=crossed)
+def _studies(transfer, follow_up=False):
+    studies = dict(STUDIES)
+    if transfer:
+        from . import crossed, forecast
+        studies.update(forecast=forecast, crossed=crossed)
+    if follow_up:
+        from . import carryover
+        studies["carryover"] = carryover
+    return studies
 
 
-def design(root, *, pilot=False, transfer=False):
+def design(root, *, pilot=False, transfer=False, follow_up=False):
     """No model calls. Compare complete plans, rerun controls and optionally check pilot rows."""
     root = Path(root)
     fingerprints = {}
-    for name, module in _studies(transfer).items():
+    for name, module in _studies(transfer, follow_up).items():
         expected = module.plan()
         check(root / name / "plan.json", json_bytes(expected))
         if name == "forecast":
@@ -49,21 +53,21 @@ def design(root, *, pilot=False, transfer=False):
     return fingerprints
 
 
-def prepare(root, *, transfer=False):
+def prepare(root, *, transfer=False, follow_up=False):
     root = Path(root)
     root.mkdir(parents=True)
-    for name, module in _studies(transfer).items():
+    for name, module in _studies(transfer, follow_up).items():
         module.prepare(root / name)
-    return design(root, transfer=transfer)
+    return design(root, transfer=transfer, follow_up=follow_up)
 
 
-def collect(root, model, *, transfer=False):
+def collect(root, model, *, transfer=False, follow_up=False):
     """A single checkpoint, one model in memory at a time. No model downloads."""
     root = Path(root)
     if model not in GGUF:
         raise ValueError("unknown model")
-    design(root, transfer=transfer)
-    for name, module in _studies(transfer).items():
+    design(root, transfer=transfer, follow_up=follow_up)
+    for name, module in _studies(transfer, follow_up).items():
         if name not in LIVE and name != "forecast":
             continue
         path = root / name
@@ -76,7 +80,7 @@ def collect(root, model, *, transfer=False):
 
 
 def _options(root, name):
-    if name in ("pipeline", "crossed"):
+    if name in ("pipeline", "crossed", "carryover"):
         return {"sources": root}
     if name == "reader-effects":
         return {"archive": root / "pipeline", "sources": root}
@@ -85,7 +89,8 @@ def _options(root, name):
 
 def _seal_one(root, name):
     """Build derived outputs in scratch. Never edit a raw log or replace a conflicting file."""
-    target, module = root / name, _studies(name in ("forecast", "crossed"))[name]
+    target = root / name
+    module = _studies(name in ("forecast", "crossed"), name == "carryover")[name]
     kwargs = _options(root, name)
     if not (target / "manifest.json").exists():
         with TemporaryDirectory(prefix="fcb-seal-") as tmp:
@@ -117,10 +122,10 @@ def _seal_one(root, name):
     module.finalize(target, verify=True, **kwargs)
 
 
-def finish(root, *, verify, transfer=False):
+def finish(root, *, verify, transfer=False, follow_up=False):
     root = Path(root)
-    design(root, transfer=transfer)
-    for name, module in _studies(transfer).items():
+    design(root, transfer=transfer, follow_up=follow_up)
+    for name, module in _studies(transfer, follow_up).items():
         if verify:
             module.finalize(root / name, verify=True, **_options(root, name))
         else:
@@ -136,20 +141,23 @@ def main(argv=None):
         cmd.add_argument("root", type=Path)
         cmd.add_argument("--transfer", action="store_true",
                          help="also include the forecast and crossed transfer studies")
+        cmd.add_argument("--follow-up", action="store_true",
+                         help="also replay 30 days using first-week reply choices without extra inference")
         if command == "verify":
             cmd.add_argument("--pilot", action="store_true", help="also verify original file-bound rows")
         if command == "run":
             cmd.add_argument("model", choices=GGUF)
     args = parser.parse_args(argv)
+    options = dict(transfer=args.transfer, follow_up=args.follow_up)
     try:
         if args.command == "prepare":
-            print(prepare(args.root, transfer=args.transfer))
+            print(prepare(args.root, **options))
         elif args.command == "verify":
-            print(design(args.root, pilot=args.pilot, transfer=args.transfer))
+            print(design(args.root, pilot=args.pilot, **options))
         elif args.command == "run":
-            collect(args.root, args.model, transfer=args.transfer)
+            collect(args.root, args.model, **options)
         else:
-            finish(args.root, verify=args.command == "replay", transfer=args.transfer)
+            finish(args.root, verify=args.command == "replay", **options)
     except (OSError, ValueError, KeyError, TypeError, EOFError, RuntimeError, zlib.error) as error:
         parser.error(str(error))
 

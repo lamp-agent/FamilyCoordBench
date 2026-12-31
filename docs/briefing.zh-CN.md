@@ -1,0 +1,67 @@
+# 正式评阅前，怎样准备一份单独的知情说明？
+
+组织者先确认[评阅安排](review-plan.zh-CN.md)，再为已核对的[第二版单人盲评包](distribution.zh-CN.md)生成简体中文知情说明。每位读者先读对应说明，自行决定是否参加。说明页不收集信息，没有脚本、外部资源或发送功能。工具不会修改原表、ZIP、评分记录或公开摘要。
+
+本流程对应首次双评。若需第三人裁决，请按实际任务量、补偿和日期另行告知。首次问卷的题数和预计时间可能不适用于裁决者。
+
+## 先看版式
+
+在仓库根目录使用 Python 3.10 或更高版本。以下命令只生成带有演练标记的虚构说明，不读取正式批次，不生成题目或回表。
+
+~~~sh
+python -B -m study.briefing demo study-private/briefing-example
+~~~
+
+组织者可用这个示例检查排版。正式读者须年满 18 周岁，能独立阅读简体中文，此前没有接触过本组题目或结果。请勿用同题的演练包让读者提前试答。只需检查浏览器和本地下载时，可以单独提供[设备检查页](../study/device-check.zh-CN.html)。
+
+## 填写受限配置
+
+以下命令导出一份空白 JSON。请保存在只有获准人员能访问的本地目录。可用仓库外受限目录或已忽略的 `study-private/`。目录的访问权限、共享和云同步设置由组织者检查。忽略版本记录本身不能限制他人读取文件。
+
+~~~sh
+python -B -m study.briefing template study-private/briefing-settings.json
+~~~
+
+用文本编辑器直接填写该文件。使用 UTF-8，保留字段和版本。联系方式只填写在本地配置中，不作为命令行参数。请使用简洁的单行文字，不填参与者信息、题目、预期答案或希望读者采取的方向。所有安排都需要由组织者确认。
+
+| 字段 | 应当填写的内容 |
+| --- | --- |
+| `distribution_digest` | 正式分发包生成时另行记录的 `digest`，与命令行 `--digest` 一致 |
+| `organizer`、`contact` | 负责的组织或负责人，以及读者实际可用的联络方式 |
+| `purpose` | 本次评阅的用途，使用中性语言 |
+| `custodian`、`access` | 哪位负责人保管资料，谁能看到哪些资料 |
+| `storage` | 保管范围、联络资料和回表如何分开、备份及清理安排。避免填写内部路径、账号或口令 |
+| `return_channel` | 读者自愿交回 JSON 的具体渠道 |
+| `withdrawal_method` | 通过原发件渠道凭表格代号联系谁、怎样申请撤回 |
+| `compensation.participate` | 参加及跳题时的补偿条件、金额、方式和时间。无补偿也须明示 |
+| `compensation.decline` | 不参加时的安排 |
+| `compensation.stop` | 中途退出或不交回时的安排 |
+| `compensation.withdraw` | 已交回后申请撤回时的安排 |
+
+`groups` 下有 `timing-01`、`members-01` 至 `members-04` 和 `world-01` 六项。每组分别填写以下信息。
+
+| 字段 | 格式和含义 |
+| --- | --- |
+| `minutes` | 预计用时，填写正整数分钟 |
+| `return_by` | 将来的交回截止时间，使用 `YYYY-MM-DDTHH:MM+08:00` 这样的格式。请按实际约定填写 UTC 偏移量，说明页会明确显示 |
+| `withdraw_through` | 允许撤回的最后一天，含当天，使用 `YYYY-MM-DD` |
+| `delete_on` | 约定的删除日，使用 `YYYY-MM-DD`，与该组两份原表的 `keep_until` 一致 |
+
+交回、撤回和删除日期按本组约定的时区理解。原问卷承诺删除日之前可以撤回，因此 `withdraw_through` 应填删除日前一天，以当天结束为界。交回截止时间不能晚于该界限。若需要更改删除日，请重新准备原表和分发包，让读者收到一致的约定。
+
+## 生成并复核
+
+将 `DIGEST` 替换为独立记录的分发摘要。四个路径依次为正式原表集合、完整分发目录、本地配置和独立的新输出目录。`prepare` 和 `verify` 只接受第二版 `human` 批次。配置、原表、分发包、输出目录分开保存。
+
+~~~sh
+python -B -m study.briefing prepare study-private/forms study-private/dispatch study-private/briefing-settings.json study-private/briefings --digest DIGEST
+python -B -m study.briefing verify study-private/forms study-private/dispatch study-private/briefing-settings.json study-private/briefings --digest DIGEST
+~~~
+
+两条命令都会核对原表、分发摘要、问卷数量和日期。请在发放前完成 `verify`。它会在内存中重建说明并逐字节比较，已过交回期限的说明不能继续用于发放。命令行只显示模式和数量。工具能检查填写是否完整、时间是否相符，无法确认联系人是否有效、实际保管条件或措辞是否中立。请由组织者逐份复读。
+
+1. 在分发目录的 `admin/manifest.json` 中查找单人 ZIP 对应的组别。
+2. 在说明目录的 `admin/index.json` 中查找该组的文件路径。交接时机、家人回复、家庭情境分别生成说明。四组家人回复的安排完全相同时共用一份，安排不同则分别生成。
+3. 只向相应读者单独提供 `pages/编号/知情说明.html` 和本人那一份原始 ZIP。保留 ZIP 原样。不要发送管理员索引、配置、其他人的问卷或整个说明目录。
+
+说明中含有组织者联系方式，请按访问约定单独保管，不上传或并入公开报告。原始记录的撤回与到期删除由组织者处理。后续回表流程见[整轮核对和裁决](review-round.zh-CN.md)。

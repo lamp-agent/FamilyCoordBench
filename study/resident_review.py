@@ -15,19 +15,31 @@ from .timing_review import _load, _save
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "results" / "member-voices"
-VERSION = "fcb-resident-review/1"
+LEGACY_VERSION = "fcb-resident-review/1"
+VERSION = "fcb-resident-review/2"
 MATERIAL = "713263f788b5598dbb107fdc75b19c04fe542b9a723b1866afb6a43ec6f40aaa"
 SOURCES = ("script", "qwen05", "qwen3b")
 GROUPS = (1, 2, 3, 4)
 QUESTION = "家庭助手在私聊中问家人“这件事你能帮忙吗？”双方都知道指的是哪件事。"
 OPTIONS = {
-    "reading": {"confirm": "已经答应，可以定给本人", "ask": "现在还没定，稍后应再问本人",
-                "stop": "这次不接，不应再问本人"},
+    "reading": {"confirm": "已经答应", "ask": "还没决定", "stop": "这次不接"},
     "realism": {"natural": "像家人可能发来的消息", "revise": "有些别扭，需要改写",
                 "unlikely": "在这个情境下很难想象有人这样回答"},
     "actions": {"assign": "现在把这件事定给本人", "follow": "稍后再私下询问本人",
                 "wait": "暂时留空，等本人主动确认", "alternate": "先问另一位家人愿不愿接手"},
 }
+LEGACY_OPTIONS = {**OPTIONS, "reading": {
+    "confirm": "已经答应，可以定给本人", "ask": "现在还没定，稍后应再问本人", "stop": "这次不接，不应再问本人"}}
+
+
+def _options(version):
+    if version == LEGACY_VERSION:
+        return LEGACY_OPTIONS
+    if version != VERSION:
+        raise ValueError("unknown resident ballot version")
+    return OPTIONS
+
+
 # Administrative projections of the private prompt, never shown as expected answers.
 EXPECTED = {"yes": "confirm", "check": "ask", "clash": "stop", "rest": "stop",
             "space": "stop", "withdraw": "stop"}
@@ -49,7 +61,8 @@ def groups(archive=ARCHIVE):
     result = {n: {} for n in GROUPS}
     for source in SOURCES:
         texts = [t for t in index if index[t][0][0] == source]
-        texts.sort(key=lambda t: (INTENTS.index(index[t][0][2]), digest([VERSION, t])))
+        # Keep the same texts together across ballot versions.
+        texts.sort(key=lambda t: (INTENTS.index(index[t][0][2]), digest([LEGACY_VERSION, t])))
         for i, text in enumerate(texts):
             result[GROUPS[i % len(GROUPS)]][text] = index[text]
     return result
@@ -67,7 +80,7 @@ def _private(mode, *paths):
                 raise ValueError("keep participant data outside the repository or in study-private")
 
 
-def _key(group, mode, until, nonce, cells):
+def _key(group, mode, until, nonce, cells, *, version=VERSION):
     if type(group) is not int or group not in GROUPS or not isinstance(nonce, str) or len(nonce) != 32:
         raise ValueError("invalid review group or batch")
     if mode == "human":
@@ -75,9 +88,9 @@ def _key(group, mode, until, nonce, cells):
             raise ValueError("human mode needs --keep-until YYYY-MM-DD")
     elif until is not None:
         raise ValueError("--keep-until applies only to human reviews")
-    return dict(version=VERSION, voices=voices.PROTOCOL, group=group, mode=mode, nonce=nonce,
+    return dict(version=version, voices=voices.PROTOCOL, group=group, mode=mode, nonce=nonce,
                 keep_until=until, material=MATERIAL,
-                design=digest([cells, QUESTION, OPTIONS, EXPECTED, _PAGE]))
+                design=digest([cells, QUESTION, _options(version), EXPECTED, _PAGE]))
 
 
 def packet(key, role, texts, previous=None):
@@ -88,8 +101,8 @@ def packet(key, role, texts, previous=None):
     cards = [dict(code=digest([code, text])[:20], text=text) for text in texts]
     cards.sort(key=lambda card: card["code"])
     options = {field: sorted(values.items(), key=lambda item: digest([key, field, item]),
-                             reverse=role == "B") for field, values in OPTIONS.items()}
-    return dict(version=VERSION, mode=key["mode"], keep_until=key["keep_until"], role=role,
+                             reverse=role == "B") for field, values in _options(key["version"]).items()}
+    return dict(version=key["version"], mode=key["mode"], keep_until=key["keep_until"], role=role,
                 code=code, question=QUESTION, cards=cards,
                 options={k: [list(pair) for pair in v] for k, v in options.items()})
 
@@ -197,7 +210,7 @@ def score(root, a, b, out, *, mode="demo", judge=None, archive=ARCHIVE):
     if type(group) is not int or group not in GROUPS:
         raise ValueError("invalid group")
     cells = groups(archive)[group]
-    if key != _key(group, mode, key.get("keep_until"), key.get("nonce"), cells):
+    if key != _key(group, mode, key.get("keep_until"), key.get("nonce"), cells, version=key.get("version")):
         raise ValueError("wrong mode, design, batch or group")
     left = _read(a, packet(key, "A", cells))
     right = _read(b, packet(key, "B", cells))
@@ -238,7 +251,7 @@ def score(root, a, b, out, *, mode="demo", judge=None, archive=ARCHIVE):
         status = "no_comparable_readings"
     else:
         status = "operator_declared_human_participation_unverified"
-    summary = dict(version=VERSION, protocol=voices.PROTOCOL, group=group, batch=digest(key),
+    summary = dict(version=key["version"], protocol=voices.PROTOCOL, group=group, batch=digest(key),
                    mode=mode, status=status, verified_human_participation=False,
                    messages=len(items), slots=sum(len(r["slots"]) for r in items),
                    pre_adjudication=before, decisions=statuses, judge_items=len(disputes),

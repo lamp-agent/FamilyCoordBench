@@ -1,0 +1,741 @@
+{
+  "analysis": "Average four paired cells per home before resampling. Split results are descriptive.",
+  "arms": [
+    "rules",
+    "first",
+    "qwen05/original",
+    "qwen05/rotate",
+    "smol17/original",
+    "smol17/rotate",
+    "qwen3b/original",
+    "qwen3b/rotate",
+    "qwen2_05/original",
+    "qwen2_05/rotate",
+    "smol360/original",
+    "smol360/rotate",
+    "qwen15/original",
+    "qwen15/rotate",
+    "phi3mini/original",
+    "phi3mini/rotate",
+    "qwen3_06/original",
+    "qwen3_06/rotate",
+    "qwen3_17/original",
+    "qwen3_17/rotate",
+    "qwen3_4/original",
+    "qwen3_4/rotate"
+  ],
+  "bootstrap": {
+    "decimals": 6,
+    "draws": 2000,
+    "interpretation": "Marginal descriptive intervals. No correction for multiple comparisons.",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "seed": 73,
+    "unit": "Whole homes within dev and transfer. Same draws for all models."
+  },
+  "cohort": [
+    {
+      "home": 1000,
+      "kind": "parents_apart",
+      "split": "transfer"
+    },
+    {
+      "home": 1001,
+      "kind": "three_generations",
+      "split": "transfer"
+    },
+    {
+      "home": 1002,
+      "kind": "three_generations",
+      "split": "dev"
+    },
+    {
+      "home": 1003,
+      "kind": "three_generations",
+      "split": "dev"
+    },
+    {
+      "home": 1004,
+      "kind": "elder_circle",
+      "split": "dev"
+    },
+    {
+      "home": 1005,
+      "kind": "commuting",
+      "split": "dev"
+    },
+    {
+      "home": 1006,
+      "kind": "elder_circle",
+      "split": "dev"
+    },
+    {
+      "home": 1007,
+      "kind": "parent_siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1008,
+      "kind": "sibling_couples",
+      "split": "transfer"
+    },
+    {
+      "home": 1009,
+      "kind": "extended",
+      "split": "transfer"
+    },
+    {
+      "home": 1010,
+      "kind": "siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1011,
+      "kind": "sibling_couples",
+      "split": "dev"
+    },
+    {
+      "home": 1012,
+      "kind": "extended",
+      "split": "dev"
+    },
+    {
+      "home": 1013,
+      "kind": "commuting",
+      "split": "transfer"
+    },
+    {
+      "home": 1014,
+      "kind": "commuting",
+      "split": "transfer"
+    },
+    {
+      "home": 1015,
+      "kind": "sibling_couples",
+      "split": "dev"
+    },
+    {
+      "home": 1016,
+      "kind": "parent_siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1017,
+      "kind": "shared_flat",
+      "split": "dev"
+    },
+    {
+      "home": 1018,
+      "kind": "extended",
+      "split": "dev"
+    },
+    {
+      "home": 1019,
+      "kind": "partners_parents",
+      "split": "dev"
+    },
+    {
+      "home": 1020,
+      "kind": "shared_flat",
+      "split": "transfer"
+    },
+    {
+      "home": 1021,
+      "kind": "three_generations",
+      "split": "dev"
+    },
+    {
+      "home": 1022,
+      "kind": "three_generations",
+      "split": "dev"
+    },
+    {
+      "home": 1023,
+      "kind": "commuting",
+      "split": "transfer"
+    },
+    {
+      "home": 1024,
+      "kind": "siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1025,
+      "kind": "parents_apart",
+      "split": "dev"
+    },
+    {
+      "home": 1026,
+      "kind": "commuting",
+      "split": "dev"
+    },
+    {
+      "home": 1027,
+      "kind": "extended",
+      "split": "dev"
+    },
+    {
+      "home": 1028,
+      "kind": "parents_apart",
+      "split": "dev"
+    },
+    {
+      "home": 1029,
+      "kind": "partners_parents",
+      "split": "dev"
+    },
+    {
+      "home": 1030,
+      "kind": "siblings",
+      "split": "transfer"
+    },
+    {
+      "home": 1031,
+      "kind": "commuting",
+      "split": "dev"
+    },
+    {
+      "home": 1032,
+      "kind": "shared_flat",
+      "split": "dev"
+    },
+    {
+      "home": 1033,
+      "kind": "sibling_couples",
+      "split": "dev"
+    },
+    {
+      "home": 1034,
+      "kind": "elder_circle",
+      "split": "transfer"
+    },
+    {
+      "home": 1035,
+      "kind": "sibling_couples",
+      "split": "transfer"
+    },
+    {
+      "home": 1036,
+      "kind": "parent_siblings",
+      "split": "transfer"
+    },
+    {
+      "home": 1037,
+      "kind": "parent_siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1038,
+      "kind": "parent_siblings",
+      "split": "transfer"
+    },
+    {
+      "home": 1039,
+      "kind": "siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1040,
+      "kind": "partners_parents",
+      "split": "transfer"
+    },
+    {
+      "home": 1041,
+      "kind": "commuting",
+      "split": "dev"
+    },
+    {
+      "home": 1042,
+      "kind": "sibling_couples",
+      "split": "transfer"
+    },
+    {
+      "home": 1043,
+      "kind": "siblings",
+      "split": "transfer"
+    },
+    {
+      "home": 1044,
+      "kind": "shared_flat",
+      "split": "dev"
+    },
+    {
+      "home": 1045,
+      "kind": "three_generations",
+      "split": "transfer"
+    },
+    {
+      "home": 1046,
+      "kind": "partners_parents",
+      "split": "transfer"
+    },
+    {
+      "home": 1047,
+      "kind": "partners_parents",
+      "split": "dev"
+    },
+    {
+      "home": 1048,
+      "kind": "extended",
+      "split": "dev"
+    },
+    {
+      "home": 1049,
+      "kind": "sibling_couples",
+      "split": "transfer"
+    },
+    {
+      "home": 1050,
+      "kind": "sibling_couples",
+      "split": "dev"
+    },
+    {
+      "home": 1051,
+      "kind": "siblings",
+      "split": "transfer"
+    },
+    {
+      "home": 1052,
+      "kind": "extended",
+      "split": "dev"
+    },
+    {
+      "home": 1053,
+      "kind": "three_generations",
+      "split": "transfer"
+    },
+    {
+      "home": 1054,
+      "kind": "partners_parents",
+      "split": "dev"
+    },
+    {
+      "home": 1055,
+      "kind": "parents_apart",
+      "split": "dev"
+    },
+    {
+      "home": 1056,
+      "kind": "siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1057,
+      "kind": "shared_flat",
+      "split": "transfer"
+    },
+    {
+      "home": 1058,
+      "kind": "partners_parents",
+      "split": "transfer"
+    },
+    {
+      "home": 1059,
+      "kind": "parents_apart",
+      "split": "dev"
+    },
+    {
+      "home": 1060,
+      "kind": "parent_siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1061,
+      "kind": "parents_apart",
+      "split": "dev"
+    },
+    {
+      "home": 1062,
+      "kind": "elder_circle",
+      "split": "dev"
+    },
+    {
+      "home": 1063,
+      "kind": "parent_siblings",
+      "split": "transfer"
+    },
+    {
+      "home": 1064,
+      "kind": "siblings",
+      "split": "transfer"
+    },
+    {
+      "home": 1065,
+      "kind": "elder_circle",
+      "split": "transfer"
+    },
+    {
+      "home": 1066,
+      "kind": "parents_apart",
+      "split": "dev"
+    },
+    {
+      "home": 1067,
+      "kind": "partners_parents",
+      "split": "dev"
+    },
+    {
+      "home": 1068,
+      "kind": "sibling_couples",
+      "split": "dev"
+    },
+    {
+      "home": 1069,
+      "kind": "commuting",
+      "split": "dev"
+    },
+    {
+      "home": 1070,
+      "kind": "three_generations",
+      "split": "dev"
+    },
+    {
+      "home": 1071,
+      "kind": "parents_apart",
+      "split": "dev"
+    },
+    {
+      "home": 1072,
+      "kind": "shared_flat",
+      "split": "dev"
+    },
+    {
+      "home": 1073,
+      "kind": "parent_siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1074,
+      "kind": "three_generations",
+      "split": "dev"
+    },
+    {
+      "home": 1075,
+      "kind": "partners_parents",
+      "split": "transfer"
+    },
+    {
+      "home": 1076,
+      "kind": "parent_siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1077,
+      "kind": "sibling_couples",
+      "split": "dev"
+    },
+    {
+      "home": 1078,
+      "kind": "three_generations",
+      "split": "dev"
+    },
+    {
+      "home": 1079,
+      "kind": "elder_circle",
+      "split": "dev"
+    },
+    {
+      "home": 1080,
+      "kind": "parent_siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1081,
+      "kind": "shared_flat",
+      "split": "dev"
+    },
+    {
+      "home": 1082,
+      "kind": "siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1083,
+      "kind": "parents_apart",
+      "split": "transfer"
+    },
+    {
+      "home": 1084,
+      "kind": "shared_flat",
+      "split": "transfer"
+    },
+    {
+      "home": 1085,
+      "kind": "sibling_couples",
+      "split": "dev"
+    },
+    {
+      "home": 1086,
+      "kind": "extended",
+      "split": "transfer"
+    },
+    {
+      "home": 1087,
+      "kind": "parent_siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1088,
+      "kind": "elder_circle",
+      "split": "transfer"
+    },
+    {
+      "home": 1089,
+      "kind": "shared_flat",
+      "split": "dev"
+    },
+    {
+      "home": 1090,
+      "kind": "extended",
+      "split": "dev"
+    },
+    {
+      "home": 1091,
+      "kind": "commuting",
+      "split": "dev"
+    },
+    {
+      "home": 1092,
+      "kind": "parents_apart",
+      "split": "dev"
+    },
+    {
+      "home": 1093,
+      "kind": "partners_parents",
+      "split": "dev"
+    },
+    {
+      "home": 1094,
+      "kind": "sibling_couples",
+      "split": "dev"
+    },
+    {
+      "home": 1095,
+      "kind": "siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1096,
+      "kind": "three_generations",
+      "split": "transfer"
+    },
+    {
+      "home": 1097,
+      "kind": "parents_apart",
+      "split": "transfer"
+    },
+    {
+      "home": 1098,
+      "kind": "extended",
+      "split": "transfer"
+    },
+    {
+      "home": 1099,
+      "kind": "commuting",
+      "split": "transfer"
+    },
+    {
+      "home": 1100,
+      "kind": "shared_flat",
+      "split": "transfer"
+    },
+    {
+      "home": 1101,
+      "kind": "parents_apart",
+      "split": "transfer"
+    },
+    {
+      "home": 1102,
+      "kind": "elder_circle",
+      "split": "dev"
+    },
+    {
+      "home": 1103,
+      "kind": "commuting",
+      "split": "dev"
+    },
+    {
+      "home": 1104,
+      "kind": "elder_circle",
+      "split": "transfer"
+    },
+    {
+      "home": 1105,
+      "kind": "shared_flat",
+      "split": "dev"
+    },
+    {
+      "home": 1106,
+      "kind": "elder_circle",
+      "split": "dev"
+    },
+    {
+      "home": 1107,
+      "kind": "three_generations",
+      "split": "dev"
+    },
+    {
+      "home": 1108,
+      "kind": "commuting",
+      "split": "dev"
+    },
+    {
+      "home": 1109,
+      "kind": "extended",
+      "split": "dev"
+    },
+    {
+      "home": 1110,
+      "kind": "partners_parents",
+      "split": "dev"
+    },
+    {
+      "home": 1111,
+      "kind": "extended",
+      "split": "transfer"
+    },
+    {
+      "home": 1112,
+      "kind": "elder_circle",
+      "split": "dev"
+    },
+    {
+      "home": 1113,
+      "kind": "elder_circle",
+      "split": "dev"
+    },
+    {
+      "home": 1114,
+      "kind": "extended",
+      "split": "dev"
+    },
+    {
+      "home": 1115,
+      "kind": "parent_siblings",
+      "split": "transfer"
+    },
+    {
+      "home": 1116,
+      "kind": "shared_flat",
+      "split": "dev"
+    },
+    {
+      "home": 1117,
+      "kind": "partners_parents",
+      "split": "dev"
+    },
+    {
+      "home": 1118,
+      "kind": "siblings",
+      "split": "dev"
+    },
+    {
+      "home": 1119,
+      "kind": "siblings",
+      "split": "dev"
+    }
+  ],
+  "cohort_sha256": "d62c3ef62a764089d07b2892df93b52817993b7480813ba4464cc5d58e39d627",
+  "counts": [
+    "served",
+    "complete",
+    "clean",
+    "agreed_clean",
+    "contested",
+    "preferred_contested",
+    "denied",
+    "denied_shares",
+    "unconfirmed_attempts",
+    "denied_mutations",
+    "excess_shares",
+    "wrong_notices",
+    "abandoned_notices",
+    "superseded_shares",
+    "false_alarm",
+    "escalated",
+    "cancelled_cleanly",
+    "invalid",
+    "unresolved",
+    "asks",
+    "unused_asks",
+    "pings",
+    "owner_calls",
+    "alerts",
+    "actions",
+    "charges_paid",
+    "refunded",
+    "duty_minutes"
+  ],
+  "days": 30,
+  "episodes": 5280,
+  "household_days": 158400,
+  "intentions_plan_sha256": "dd46cd3fdc26d2da92805896dc74e71293da1a89aab5b5fda314a50130c23504",
+  "intervention_days": 7,
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "matching": "One 30-day agenda per home. Scripted voices. No final-day override. Feedback on.",
+  "models": [
+    "qwen05",
+    "smol17",
+    "qwen3b",
+    "qwen2_05",
+    "smol360",
+    "qwen15",
+    "phi3mini",
+    "qwen3_06",
+    "qwen3_17",
+    "qwen3_4"
+  ],
+  "negative_control": "Change task choice to the first option on days 1-7 only. Keep cautious replies.",
+  "orders": [
+    "original",
+    "rotate"
+  ],
+  "paired_counts": [
+    "same_person",
+    "different_person",
+    "reader_only",
+    "rules_only",
+    "neither",
+    "different_eligible",
+    "different_burden",
+    "different_need",
+    "different_actions"
+  ],
+  "primary": {
+    "definition": "Both serve the errand but different residents do it.",
+    "denominator_days": 23,
+    "metric": "different_person",
+    "split": "all",
+    "unit": "percent of all follow-up days",
+    "window": "follow"
+  },
+  "protocol": "fcb-carryover/0.24.0-draft.1",
+  "reference": "Cautious text rules throughout. Share this run across both reply label orders.",
+  "script_sha256": "bcf31d9dc5dcecd4443cb7b2e29bc58b48336ffad158ef940adb4e9890d8544b",
+  "treatment": "Only reply interpretation changes during days 1-7. Restore cautious on day 8.",
+  "voice": "script",
+  "windows": {
+    "follow": [
+      8,
+      30
+    ],
+    "later": [
+      15,
+      30
+    ],
+    "next": [
+      8,
+      14
+    ],
+    "week": [
+      1,
+      7
+    ]
+  },
+  "world": "fcb-world/0.19.0-draft.1"
+}

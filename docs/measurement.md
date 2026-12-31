@@ -12,6 +12,8 @@ Suppose an assistant gets a booking timeout. Did it check the ledger, repeat the
 | [Recovery](../results/recovery/plan.json) | The model controls a six-action menu after a missing receipt | 20 homes. Finish cleanly both when the write succeeded and when it failed, by menu order |
 | [Contacts](../results/contacts/plan.json) | The model asks two people in sequence. An exact allocator books among confirmed offers | The same 20 homes. Points lost to the best policy with the same contact budget |
 
+The [30-day follow-up](carryover.md) changes only the first week's reply reader. From day 8, everyone follows the same rules. Compare later assignments and workloads in all 120 households using the existing reply decisions.
+
 The [paired analysis plan](../results/reader-effects/plan.json) fixes 20 main comparisons of the two readers on controlled scripted replies. The unit is a household needing service. Languages and orders are repeated conditions. Other speech banks and changes of order test sensitivity. The two generated banks include messages of uncertain interpretation. See the [reply study](model-interpretation.md), [household design](pipeline.md), [paired analysis](reader-effects.md) and [tool studies](closed-loop.md).
 
 ## What the controls show
