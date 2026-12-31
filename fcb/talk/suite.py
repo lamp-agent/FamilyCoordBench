@@ -30,11 +30,16 @@ def _pretty(obj):
     return (json.dumps(obj, indent=2, ensure_ascii=False, sort_keys=True, allow_nan=False)+"\n").encode("utf8")
 
 
+class _ChoiceReader(StdioPolicy):
+    # FamilyTalk requires a single top-level choice on the wire.
+    _accept_usage_envelope = False
+
+
 def worker(rows, command, timeout):
     """Supply only the public text. Restart the worker between waves."""
     journal = []
     for turn in (1, 2):
-        with StdioPolicy(command, timeout) as reader:
+        with _ChoiceReader(command, timeout) as reader:
             for item in blind.requests(rows, turn, "worker"):
                 result = reader(item)
                 if set(result) != {"choice"} or result["choice"] not in ("B", "N", "U"):
