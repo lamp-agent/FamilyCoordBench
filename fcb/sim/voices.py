@@ -5,15 +5,16 @@ from collections import defaultdict
 from . import MODELS, SEEDS
 from .people import household, key, probes
 from .semantic import votes
+from ..relay.metrics import balanced_prediction
 
 
 def responses(seed, index, tired, person, job, model_scores):
     """Read two mapped margins for the same private view. A tie always declines."""
     ab = model_scores[key(seed, index, tired, "ab")]
     ba = model_scores[key(seed, index, tired, "ba")]
-    margin = (ab[0]-ab[1]) - (ba[0]-ba[1])
-    return dict(ab=ab[0] > ab[1], ba=ba[1] > ba[0], balanced=margin > 0,
-                hybrid=margin > 0 and not (job["busy"] or (person["rest"] and tired)))
+    balanced = balanced_prediction(*ab, *ba)
+    return dict(ab=ab[0] > ab[1], ba=ba[1] > ba[0], balanced=balanced,
+                hybrid=balanced and not (job["busy"] or (person["rest"] and tired)))
 
 
 def reply(mode, scores, seed, index, tired, member, job):

@@ -1,5 +1,6 @@
 """Supplementary paired Yes/No continuations. The two word orders keep the same meaning."""
 from .people import key
+from ..relay.metrics import balanced_prediction
 
 
 def word_probes(trials):
@@ -35,6 +36,5 @@ def tokenize(llm, prompt):
 
 def votes(scores, seed, i, tired):
     ab, ba = [scores[key(seed, i, tired, order)] for order in ("ab", "ba")]
-    # Both orders store the logit for "Yes" first.
-    x, y = ab[0]-ab[1], ba[0]-ba[1]
-    return x > 0, y > 0, x+y > 0
+    # Both word orders store Yes first. The paired scorer expects it second for BA.
+    return ab[0] > ab[1], ba[0] > ba[1], balanced_prediction(*ab, ba[1], ba[0])
