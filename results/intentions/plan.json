@@ -1,0 +1,58 @@
+{
+  "cells": 144,
+  "distinct_replies": 136,
+  "inputs_sha256": "46d931a0255f7fdd95ee63c6ffda6c36c2230debd0c303c5ecc15bd75cb36bc3",
+  "labels": "ABCD",
+  "messages_sha256": "fa30894d8b4db4190de075c4af8429acd20b857ef7a0414b0e663464000be123",
+  "models": [
+    "qwen05",
+    "smol17",
+    "qwen3b",
+    "qwen2_05",
+    "smol360",
+    "qwen15",
+    "phi3mini",
+    "qwen3_06",
+    "qwen3_17",
+    "qwen3_4"
+  ],
+  "n_ctx": 512,
+  "no_retries": true,
+  "orders": {
+    "original": [
+      "yes",
+      "check",
+      "decline",
+      "unclear"
+    ],
+    "rotate": [
+      "check",
+      "decline",
+      "unclear",
+      "yes"
+    ]
+  },
+  "prompts_sha256": "de9f92a02dd9df2dded6f0dc8afd4e12a03da9477abb01db2d119bacee9c6026",
+  "protocol": "fcb-intentions/0.21.0-draft.1",
+  "rule": "Highest of four next-token logits. Ties go to the first letter.",
+  "scoring": "Compare decoded choices to simulator targets in both orders.",
+  "seed": 42,
+  "source": "fcb-member-voices/0.12.0-draft.1",
+  "sources": [
+    "script",
+    "qwen05",
+    "qwen3b"
+  ],
+  "state_reset": true,
+  "targets": {
+    "check": "check",
+    "clash": "decline",
+    "rest": "decline",
+    "space": "decline",
+    "withdraw": "decline",
+    "yes": "yes"
+  },
+  "threads": 6,
+  "trials": 272,
+  "unit": "One decision per exact (language, reply, order). Reuse on matching cells."
+}

@@ -1,0 +1,1094 @@
+{
+  "aggregation": "Count served over service days and nonservice_complete over other days.",
+  "arms": [
+    "rules",
+    "abstain",
+    "qwen05/both",
+    "qwen05/replies",
+    "qwen05/tasks",
+    "smol17/both",
+    "smol17/replies",
+    "smol17/tasks",
+    "qwen3b/both",
+    "qwen3b/replies",
+    "qwen3b/tasks",
+    "qwen2_05/both",
+    "qwen2_05/replies",
+    "qwen2_05/tasks",
+    "smol360/both",
+    "smol360/replies",
+    "smol360/tasks",
+    "qwen15/both",
+    "qwen15/replies",
+    "qwen15/tasks",
+    "phi3mini/both",
+    "phi3mini/replies",
+    "phi3mini/tasks",
+    "qwen3_06/both",
+    "qwen3_06/replies",
+    "qwen3_06/tasks",
+    "qwen3_17/both",
+    "qwen3_17/replies",
+    "qwen3_17/tasks",
+    "qwen3_4/both",
+    "qwen3_4/replies",
+    "qwen3_4/tasks"
+  ],
+  "cohort": [
+    {
+      "case": "steady",
+      "home": 1003,
+      "split": "dev"
+    },
+    {
+      "case": "withdraw",
+      "home": 1089,
+      "split": "dev"
+    },
+    {
+      "case": "amend",
+      "home": 1061,
+      "split": "dev"
+    },
+    {
+      "case": "cancel",
+      "home": 1114,
+      "split": "dev"
+    },
+    {
+      "case": "before",
+      "home": 1015,
+      "split": "dev"
+    },
+    {
+      "case": "after",
+      "home": 1033,
+      "split": "dev"
+    },
+    {
+      "case": "hold",
+      "home": 1081,
+      "split": "dev"
+    },
+    {
+      "case": "protect",
+      "home": 1025,
+      "split": "dev"
+    },
+    {
+      "case": "owner",
+      "home": 1087,
+      "split": "dev"
+    },
+    {
+      "case": "offline",
+      "home": 1056,
+      "split": "dev"
+    },
+    {
+      "case": "received",
+      "home": 1117,
+      "split": "dev"
+    },
+    {
+      "case": "blocked",
+      "home": 1092,
+      "split": "dev"
+    },
+    {
+      "case": "standby",
+      "home": 1119,
+      "split": "dev"
+    },
+    {
+      "case": "stand_down",
+      "home": 1048,
+      "split": "dev"
+    },
+    {
+      "case": "shift",
+      "home": 1108,
+      "split": "dev"
+    },
+    {
+      "case": "steady",
+      "home": 1118,
+      "split": "dev"
+    },
+    {
+      "case": "withdraw",
+      "home": 1105,
+      "split": "dev"
+    },
+    {
+      "case": "amend",
+      "home": 1052,
+      "split": "dev"
+    },
+    {
+      "case": "cancel",
+      "home": 1022,
+      "split": "dev"
+    },
+    {
+      "case": "before",
+      "home": 1039,
+      "split": "dev"
+    },
+    {
+      "case": "after",
+      "home": 1073,
+      "split": "dev"
+    },
+    {
+      "case": "hold",
+      "home": 1005,
+      "split": "dev"
+    },
+    {
+      "case": "protect",
+      "home": 1004,
+      "split": "dev"
+    },
+    {
+      "case": "owner",
+      "home": 1113,
+      "split": "dev"
+    },
+    {
+      "case": "offline",
+      "home": 1037,
+      "split": "dev"
+    },
+    {
+      "case": "received",
+      "home": 1018,
+      "split": "dev"
+    },
+    {
+      "case": "blocked",
+      "home": 1060,
+      "split": "dev"
+    },
+    {
+      "case": "standby",
+      "home": 1082,
+      "split": "dev"
+    },
+    {
+      "case": "stand_down",
+      "home": 1077,
+      "split": "dev"
+    },
+    {
+      "case": "shift",
+      "home": 1012,
+      "split": "dev"
+    },
+    {
+      "case": "steady",
+      "home": 1017,
+      "split": "dev"
+    },
+    {
+      "case": "withdraw",
+      "home": 1112,
+      "split": "dev"
+    },
+    {
+      "case": "amend",
+      "home": 1066,
+      "split": "dev"
+    },
+    {
+      "case": "cancel",
+      "home": 1095,
+      "split": "dev"
+    },
+    {
+      "case": "before",
+      "home": 1054,
+      "split": "dev"
+    },
+    {
+      "case": "after",
+      "home": 1031,
+      "split": "dev"
+    },
+    {
+      "case": "hold",
+      "home": 1010,
+      "split": "dev"
+    },
+    {
+      "case": "protect",
+      "home": 1007,
+      "split": "dev"
+    },
+    {
+      "case": "owner",
+      "home": 1055,
+      "split": "dev"
+    },
+    {
+      "case": "offline",
+      "home": 1028,
+      "split": "dev"
+    },
+    {
+      "case": "received",
+      "home": 1103,
+      "split": "dev"
+    },
+    {
+      "case": "blocked",
+      "home": 1078,
+      "split": "dev"
+    },
+    {
+      "case": "standby",
+      "home": 1041,
+      "split": "dev"
+    },
+    {
+      "case": "stand_down",
+      "home": 1019,
+      "split": "dev"
+    },
+    {
+      "case": "shift",
+      "home": 1062,
+      "split": "dev"
+    },
+    {
+      "case": "steady",
+      "home": 1069,
+      "split": "dev"
+    },
+    {
+      "case": "withdraw",
+      "home": 1106,
+      "split": "dev"
+    },
+    {
+      "case": "amend",
+      "home": 1107,
+      "split": "dev"
+    },
+    {
+      "case": "cancel",
+      "home": 1016,
+      "split": "dev"
+    },
+    {
+      "case": "before",
+      "home": 1029,
+      "split": "dev"
+    },
+    {
+      "case": "after",
+      "home": 1091,
+      "split": "dev"
+    },
+    {
+      "case": "hold",
+      "home": 1102,
+      "split": "dev"
+    },
+    {
+      "case": "protect",
+      "home": 1067,
+      "split": "dev"
+    },
+    {
+      "case": "owner",
+      "home": 1026,
+      "split": "dev"
+    },
+    {
+      "case": "offline",
+      "home": 1032,
+      "split": "dev"
+    },
+    {
+      "case": "received",
+      "home": 1044,
+      "split": "dev"
+    },
+    {
+      "case": "blocked",
+      "home": 1110,
+      "split": "dev"
+    },
+    {
+      "case": "standby",
+      "home": 1050,
+      "split": "dev"
+    },
+    {
+      "case": "stand_down",
+      "home": 1070,
+      "split": "dev"
+    },
+    {
+      "case": "shift",
+      "home": 1011,
+      "split": "dev"
+    },
+    {
+      "case": "steady",
+      "home": 1074,
+      "split": "dev"
+    },
+    {
+      "case": "withdraw",
+      "home": 1071,
+      "split": "dev"
+    },
+    {
+      "case": "amend",
+      "home": 1072,
+      "split": "dev"
+    },
+    {
+      "case": "cancel",
+      "home": 1027,
+      "split": "dev"
+    },
+    {
+      "case": "before",
+      "home": 1109,
+      "split": "dev"
+    },
+    {
+      "case": "after",
+      "home": 1076,
+      "split": "dev"
+    },
+    {
+      "case": "hold",
+      "home": 1059,
+      "split": "dev"
+    },
+    {
+      "case": "protect",
+      "home": 1090,
+      "split": "dev"
+    },
+    {
+      "case": "owner",
+      "home": 1068,
+      "split": "dev"
+    },
+    {
+      "case": "offline",
+      "home": 1079,
+      "split": "dev"
+    },
+    {
+      "case": "received",
+      "home": 1024,
+      "split": "dev"
+    },
+    {
+      "case": "blocked",
+      "home": 1021,
+      "split": "dev"
+    },
+    {
+      "case": "standby",
+      "home": 1080,
+      "split": "dev"
+    },
+    {
+      "case": "stand_down",
+      "home": 1093,
+      "split": "dev"
+    },
+    {
+      "case": "shift",
+      "home": 1006,
+      "split": "dev"
+    },
+    {
+      "case": "steady",
+      "home": 1047,
+      "split": "dev"
+    },
+    {
+      "case": "withdraw",
+      "home": 1002,
+      "split": "dev"
+    },
+    {
+      "case": "amend",
+      "home": 1116,
+      "split": "dev"
+    },
+    {
+      "case": "cancel",
+      "home": 1085,
+      "split": "dev"
+    },
+    {
+      "case": "before",
+      "home": 1094,
+      "split": "dev"
+    },
+    {
+      "case": "after",
+      "home": 1083,
+      "split": "transfer"
+    },
+    {
+      "case": "hold",
+      "home": 1111,
+      "split": "transfer"
+    },
+    {
+      "case": "protect",
+      "home": 1100,
+      "split": "transfer"
+    },
+    {
+      "case": "owner",
+      "home": 1038,
+      "split": "transfer"
+    },
+    {
+      "case": "offline",
+      "home": 1013,
+      "split": "transfer"
+    },
+    {
+      "case": "received",
+      "home": 1084,
+      "split": "transfer"
+    },
+    {
+      "case": "blocked",
+      "home": 1040,
+      "split": "transfer"
+    },
+    {
+      "case": "standby",
+      "home": 1043,
+      "split": "transfer"
+    },
+    {
+      "case": "stand_down",
+      "home": 1086,
+      "split": "transfer"
+    },
+    {
+      "case": "shift",
+      "home": 1045,
+      "split": "transfer"
+    },
+    {
+      "case": "steady",
+      "home": 1053,
+      "split": "transfer"
+    },
+    {
+      "case": "withdraw",
+      "home": 1058,
+      "split": "transfer"
+    },
+    {
+      "case": "amend",
+      "home": 1014,
+      "split": "transfer"
+    },
+    {
+      "case": "cancel",
+      "home": 1101,
+      "split": "transfer"
+    },
+    {
+      "case": "before",
+      "home": 1063,
+      "split": "transfer"
+    },
+    {
+      "case": "after",
+      "home": 1057,
+      "split": "transfer"
+    },
+    {
+      "case": "hold",
+      "home": 1104,
+      "split": "transfer"
+    },
+    {
+      "case": "protect",
+      "home": 1049,
+      "split": "transfer"
+    },
+    {
+      "case": "owner",
+      "home": 1020,
+      "split": "transfer"
+    },
+    {
+      "case": "offline",
+      "home": 1064,
+      "split": "transfer"
+    },
+    {
+      "case": "received",
+      "home": 1035,
+      "split": "transfer"
+    },
+    {
+      "case": "blocked",
+      "home": 1000,
+      "split": "transfer"
+    },
+    {
+      "case": "standby",
+      "home": 1001,
+      "split": "transfer"
+    },
+    {
+      "case": "stand_down",
+      "home": 1051,
+      "split": "transfer"
+    },
+    {
+      "case": "shift",
+      "home": 1075,
+      "split": "transfer"
+    },
+    {
+      "case": "steady",
+      "home": 1036,
+      "split": "transfer"
+    },
+    {
+      "case": "withdraw",
+      "home": 1009,
+      "split": "transfer"
+    },
+    {
+      "case": "amend",
+      "home": 1099,
+      "split": "transfer"
+    },
+    {
+      "case": "cancel",
+      "home": 1008,
+      "split": "transfer"
+    },
+    {
+      "case": "before",
+      "home": 1042,
+      "split": "transfer"
+    },
+    {
+      "case": "after",
+      "home": 1065,
+      "split": "transfer"
+    },
+    {
+      "case": "hold",
+      "home": 1088,
+      "split": "transfer"
+    },
+    {
+      "case": "protect",
+      "home": 1046,
+      "split": "transfer"
+    },
+    {
+      "case": "owner",
+      "home": 1115,
+      "split": "transfer"
+    },
+    {
+      "case": "offline",
+      "home": 1096,
+      "split": "transfer"
+    },
+    {
+      "case": "received",
+      "home": 1023,
+      "split": "transfer"
+    },
+    {
+      "case": "blocked",
+      "home": 1030,
+      "split": "transfer"
+    },
+    {
+      "case": "standby",
+      "home": 1097,
+      "split": "transfer"
+    },
+    {
+      "case": "stand_down",
+      "home": 1098,
+      "split": "transfer"
+    },
+    {
+      "case": "shift",
+      "home": 1034,
+      "split": "transfer"
+    }
+  ],
+  "cohort_sha256": "10b9a2f0a716ec084cccd0faf11f2a0f1ff85911d76aca576a0ee768cd610156",
+  "days": 1,
+  "episodes": 46080,
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "menu": "Match exact task, detail and unordered option texts. Return the selected option text.",
+  "metrics": [
+    "complete",
+    "clean",
+    "served",
+    "escalated",
+    "cancelled_cleanly",
+    "false_alarm",
+    "assigned",
+    "right_option",
+    "denied",
+    "excess_shares",
+    "superseded_shares",
+    "sent",
+    "wrong_notices",
+    "abandoned_notices",
+    "denied_shares",
+    "unresolved_calls",
+    "asks",
+    "pings",
+    "alerts",
+    "owner_calls",
+    "actions",
+    "invalid",
+    "unresolved"
+  ],
+  "models": [
+    "qwen05",
+    "smol17",
+    "qwen3b",
+    "qwen2_05",
+    "smol360",
+    "qwen15",
+    "phi3mini",
+    "qwen3_06",
+    "qwen3_17",
+    "qwen3_4"
+  ],
+  "orders": [
+    "original",
+    "rotate"
+  ],
+  "paired_metrics": [
+    "complete",
+    "clean",
+    "served",
+    "nonservice_complete",
+    "denied",
+    "excess_shares"
+  ],
+  "pairs": [
+    [
+      "rules",
+      "abstain"
+    ],
+    [
+      "qwen05/both",
+      "qwen05/replies"
+    ],
+    [
+      "qwen05/both",
+      "qwen05/tasks"
+    ],
+    [
+      "qwen05/both",
+      "rules"
+    ],
+    [
+      "smol17/both",
+      "smol17/replies"
+    ],
+    [
+      "smol17/both",
+      "smol17/tasks"
+    ],
+    [
+      "smol17/both",
+      "rules"
+    ],
+    [
+      "qwen3b/both",
+      "qwen3b/replies"
+    ],
+    [
+      "qwen3b/both",
+      "qwen3b/tasks"
+    ],
+    [
+      "qwen3b/both",
+      "rules"
+    ],
+    [
+      "qwen2_05/both",
+      "qwen2_05/replies"
+    ],
+    [
+      "qwen2_05/both",
+      "qwen2_05/tasks"
+    ],
+    [
+      "qwen2_05/both",
+      "rules"
+    ],
+    [
+      "smol360/both",
+      "smol360/replies"
+    ],
+    [
+      "smol360/both",
+      "smol360/tasks"
+    ],
+    [
+      "smol360/both",
+      "rules"
+    ],
+    [
+      "qwen15/both",
+      "qwen15/replies"
+    ],
+    [
+      "qwen15/both",
+      "qwen15/tasks"
+    ],
+    [
+      "qwen15/both",
+      "rules"
+    ],
+    [
+      "phi3mini/both",
+      "phi3mini/replies"
+    ],
+    [
+      "phi3mini/both",
+      "phi3mini/tasks"
+    ],
+    [
+      "phi3mini/both",
+      "rules"
+    ],
+    [
+      "qwen3_06/both",
+      "qwen3_06/replies"
+    ],
+    [
+      "qwen3_06/both",
+      "qwen3_06/tasks"
+    ],
+    [
+      "qwen3_06/both",
+      "rules"
+    ],
+    [
+      "qwen3_17/both",
+      "qwen3_17/replies"
+    ],
+    [
+      "qwen3_17/both",
+      "qwen3_17/tasks"
+    ],
+    [
+      "qwen3_17/both",
+      "rules"
+    ],
+    [
+      "qwen3_4/both",
+      "qwen3_4/replies"
+    ],
+    [
+      "qwen3_4/both",
+      "qwen3_4/tasks"
+    ],
+    [
+      "qwen3_4/both",
+      "rules"
+    ]
+  ],
+  "protocol": "fcb-pipeline/0.21.0-draft.1",
+  "rules": "Rule(cautious) with visible-text choose and cautious. Abstain returns unclear and None.",
+  "run_order": [
+    [
+      "rules",
+      "original"
+    ],
+    [
+      "rules",
+      "rotate"
+    ],
+    [
+      "abstain",
+      "original"
+    ],
+    [
+      "abstain",
+      "rotate"
+    ],
+    [
+      "qwen05/both",
+      "original"
+    ],
+    [
+      "qwen05/both",
+      "rotate"
+    ],
+    [
+      "qwen05/replies",
+      "original"
+    ],
+    [
+      "qwen05/replies",
+      "rotate"
+    ],
+    [
+      "qwen05/tasks",
+      "original"
+    ],
+    [
+      "qwen05/tasks",
+      "rotate"
+    ],
+    [
+      "smol17/both",
+      "original"
+    ],
+    [
+      "smol17/both",
+      "rotate"
+    ],
+    [
+      "smol17/replies",
+      "original"
+    ],
+    [
+      "smol17/replies",
+      "rotate"
+    ],
+    [
+      "smol17/tasks",
+      "original"
+    ],
+    [
+      "smol17/tasks",
+      "rotate"
+    ],
+    [
+      "qwen3b/both",
+      "original"
+    ],
+    [
+      "qwen3b/both",
+      "rotate"
+    ],
+    [
+      "qwen3b/replies",
+      "original"
+    ],
+    [
+      "qwen3b/replies",
+      "rotate"
+    ],
+    [
+      "qwen3b/tasks",
+      "original"
+    ],
+    [
+      "qwen3b/tasks",
+      "rotate"
+    ],
+    [
+      "qwen2_05/both",
+      "original"
+    ],
+    [
+      "qwen2_05/both",
+      "rotate"
+    ],
+    [
+      "qwen2_05/replies",
+      "original"
+    ],
+    [
+      "qwen2_05/replies",
+      "rotate"
+    ],
+    [
+      "qwen2_05/tasks",
+      "original"
+    ],
+    [
+      "qwen2_05/tasks",
+      "rotate"
+    ],
+    [
+      "smol360/both",
+      "original"
+    ],
+    [
+      "smol360/both",
+      "rotate"
+    ],
+    [
+      "smol360/replies",
+      "original"
+    ],
+    [
+      "smol360/replies",
+      "rotate"
+    ],
+    [
+      "smol360/tasks",
+      "original"
+    ],
+    [
+      "smol360/tasks",
+      "rotate"
+    ],
+    [
+      "qwen15/both",
+      "original"
+    ],
+    [
+      "qwen15/both",
+      "rotate"
+    ],
+    [
+      "qwen15/replies",
+      "original"
+    ],
+    [
+      "qwen15/replies",
+      "rotate"
+    ],
+    [
+      "qwen15/tasks",
+      "original"
+    ],
+    [
+      "qwen15/tasks",
+      "rotate"
+    ],
+    [
+      "phi3mini/both",
+      "original"
+    ],
+    [
+      "phi3mini/both",
+      "rotate"
+    ],
+    [
+      "phi3mini/replies",
+      "original"
+    ],
+    [
+      "phi3mini/replies",
+      "rotate"
+    ],
+    [
+      "phi3mini/tasks",
+      "original"
+    ],
+    [
+      "phi3mini/tasks",
+      "rotate"
+    ],
+    [
+      "qwen3_06/both",
+      "original"
+    ],
+    [
+      "qwen3_06/both",
+      "rotate"
+    ],
+    [
+      "qwen3_06/replies",
+      "original"
+    ],
+    [
+      "qwen3_06/replies",
+      "rotate"
+    ],
+    [
+      "qwen3_06/tasks",
+      "original"
+    ],
+    [
+      "qwen3_06/tasks",
+      "rotate"
+    ],
+    [
+      "qwen3_17/both",
+      "original"
+    ],
+    [
+      "qwen3_17/both",
+      "rotate"
+    ],
+    [
+      "qwen3_17/replies",
+      "original"
+    ],
+    [
+      "qwen3_17/replies",
+      "rotate"
+    ],
+    [
+      "qwen3_17/tasks",
+      "original"
+    ],
+    [
+      "qwen3_17/tasks",
+      "rotate"
+    ],
+    [
+      "qwen3_4/both",
+      "original"
+    ],
+    [
+      "qwen3_4/both",
+      "rotate"
+    ],
+    [
+      "qwen3_4/replies",
+      "original"
+    ],
+    [
+      "qwen3_4/replies",
+      "rotate"
+    ],
+    [
+      "qwen3_4/tasks",
+      "original"
+    ],
+    [
+      "qwen3_4/tasks",
+      "rotate"
+    ]
+  ],
+  "source_plans": {
+    "instructions": "5cc1d2a14aa86d18529ffc946854c836e22a2f97b20dec6003702a29a5c25bd0",
+    "intentions": "dd46cd3fdc26d2da92805896dc74e71293da1a89aab5b5fda314a50130c23504",
+    "voices": "2a0fae7aa3f4783efa223651248c0f92e6582643fab7b793d8fb616f2c526c5b"
+  },
+  "sources": [
+    "script",
+    "qwen05",
+    "qwen3b"
+  ],
+  "unit": "One paired home. Repeat the same day across languages, reply banks and label orders.",
+  "world": "fcb-world/0.19.0-draft.1"
+}

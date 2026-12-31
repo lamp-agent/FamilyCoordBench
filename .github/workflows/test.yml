@@ -18,6 +18,7 @@ jobs:
       - run: python -B tools/check_wheel.py --wheelhouse runs/build-deps
       - run: python -B verify_local.py --scope joint
       - run: python -B verify_local.py --scope cohort
+      - run: python -B verify_local.py --scope design
       - run: python -B -m familycoordbench joint run --out runs/joint-demo --label example --worker python -I -B -S -u examples/joint_assistant.py
       - run: python -B -m familycoordbench joint verify runs/joint-demo
   study:

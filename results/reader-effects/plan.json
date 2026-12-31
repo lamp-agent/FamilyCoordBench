@@ -1,0 +1,323 @@
+{
+  "bootstrap": {
+    "decimals": 6,
+    "draws": 2000,
+    "interpretation": "Descriptive marginal intervals without multiplicity adjustment.",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "procedure": "Sorted IDs. Random.choices per split. Shared draws for all contrasts.",
+    "seed": 73,
+    "unit": "Resample whole homes within each split at its original size."
+  },
+  "comparisons_sha256": "a38d1b2fee437874fa44371e84e9200cf582dedbcf4265b56e47d5e6d782d0b7",
+  "direction": "Sign of each home difference after matching all its cells, retaining ties.",
+  "effect": "Left minus right, percentage points. Average paired cells equally within home.",
+  "eligibility": "need == service, regardless of which readers were reached",
+  "endpoint": "served",
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "orders": [
+    "original",
+    "rotate"
+  ],
+  "pipeline": "fcb-pipeline/0.21.0-draft.1",
+  "pipeline_plan_sha256": "09da0cab1450992813146bc94382e31056c714df08e0429a6c0221b09a74d92e",
+  "primary": [
+    {
+      "change": "replies",
+      "left": {
+        "arm": "qwen05/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen05/tasks",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "tasks",
+      "left": {
+        "arm": "qwen05/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen05/replies",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "replies",
+      "left": {
+        "arm": "smol17/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "smol17/tasks",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "tasks",
+      "left": {
+        "arm": "smol17/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "smol17/replies",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "replies",
+      "left": {
+        "arm": "qwen3b/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen3b/tasks",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "tasks",
+      "left": {
+        "arm": "qwen3b/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen3b/replies",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "replies",
+      "left": {
+        "arm": "qwen2_05/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen2_05/tasks",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "tasks",
+      "left": {
+        "arm": "qwen2_05/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen2_05/replies",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "replies",
+      "left": {
+        "arm": "smol360/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "smol360/tasks",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "tasks",
+      "left": {
+        "arm": "smol360/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "smol360/replies",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "replies",
+      "left": {
+        "arm": "qwen15/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen15/tasks",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "tasks",
+      "left": {
+        "arm": "qwen15/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen15/replies",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "replies",
+      "left": {
+        "arm": "phi3mini/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "phi3mini/tasks",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "tasks",
+      "left": {
+        "arm": "phi3mini/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "phi3mini/replies",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "replies",
+      "left": {
+        "arm": "qwen3_06/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen3_06/tasks",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "tasks",
+      "left": {
+        "arm": "qwen3_06/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen3_06/replies",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "replies",
+      "left": {
+        "arm": "qwen3_17/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen3_17/tasks",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "tasks",
+      "left": {
+        "arm": "qwen3_17/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen3_17/replies",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "replies",
+      "left": {
+        "arm": "qwen3_4/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen3_4/tasks",
+        "order": "both",
+        "source": "script"
+      }
+    },
+    {
+      "change": "tasks",
+      "left": {
+        "arm": "qwen3_4/both",
+        "order": "both",
+        "source": "script"
+      },
+      "primary": true,
+      "right": {
+        "arm": "qwen3_4/replies",
+        "order": "both",
+        "source": "script"
+      }
+    }
+  ],
+  "primary_split": "all",
+  "protocol": "fcb-reader-effects/0.21.0-draft.1",
+  "sensitivity": [
+    "qwen05",
+    "qwen3b"
+  ],
+  "source": "script",
+  "strata": [
+    "dev",
+    "transfer"
+  ],
+  "supplement": 919
+}

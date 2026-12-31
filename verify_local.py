@@ -65,6 +65,13 @@ JOINT = (
           ("-m", "familycoordbench.joint.practice", "--verify", "results/try-joint.html"),
           ("results/try-joint.html",)),
 )
+DESIGN = (
+    Check("model-inputs",
+          ("-m", "familycoordbench.experiments.measurement", "verify", "results", "--pilot"),
+          ("results/instruction-pilot/binding.json", "results/recovery/controls.jsonl.gz",
+           *(f"results/{name}/plan.json" for name in
+             ("instructions", "intentions", "recovery", "contacts", "pipeline", "reader-effects")))),
+)
 COHORT = (
     Check("cohort-comparison",
           ("-m", "familycoordbench.evaluate", "compare", "results/cohort-cautious",
@@ -122,7 +129,7 @@ def run_check(check):
 
 def scopes():
     studies = {"world": WORLD, "studies": STUDIES, "joint": JOINT, "cohort": COHORT,
-               "members": MEMBERS, "timing": TIMING,
+               "members": MEMBERS, "timing": TIMING, "design": DESIGN,
                "handoff": HANDOFF, "talk": TALK, "sim": SIM, "forks": FORKS}
     studies["all"] = sum(studies.values(), ()) + EARLIER
     return studies

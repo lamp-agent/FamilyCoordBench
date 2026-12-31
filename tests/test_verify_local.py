@@ -1,5 +1,4 @@
 """Use temporary placeholders and fake verifier processes. No archive is opened."""
-import contextlib
 from io import StringIO
 import json
 from pathlib import Path
@@ -91,7 +90,7 @@ class VerifyLocalTests(unittest.TestCase):
             "world", "world-en", "interpretation",
             "world-matched", "world-history", "world-language", "world-horizon",
             "wording-sensitivity", "households-report",
-            "joint", "joint-practice", "cohort-comparison",
+            "joint", "joint-practice", "cohort-comparison", "model-inputs",
         })
         for name, call in zip(names, self.launch.call_args_list, strict=True):
             args = call.args[0][2:]
