@@ -56,7 +56,7 @@ class SyntheticArchives(unittest.TestCase):
             stack.enter_context(patch.object(reader, "GGUF", (MODEL,)))
         stack.enter_context(patch.object(runtime, "_load_gguf", side_effect=AssertionError("unexpected model")))
 
-    def readers(self):
+    def readers(self, *, drift_only=False):
         for parent in (self.left, self.right):
             right = parent == self.right
             for name in r.DEFAULT:
@@ -74,6 +74,9 @@ class SyntheticArchives(unittest.TestCase):
                 with (folder / MODEL / "responses.jsonl").open("xb") as stream:
                     for i, trial in enumerate(trials):
                         output = decision(trial["prompt"], study.LABELS, changed=right and i == 0)
+                        if drift_only and right and i == 0:
+                            output["raw"] = output["choice"] = "A"
+                            output["logits"].update(A=2.0, B=0.0)
                         stream.write(encode(dict(binding, key=trial["key"], record=output)) + b"\n")
                 study.finalize(folder, verify=False)
 
@@ -108,6 +111,23 @@ class SyntheticArchives(unittest.TestCase):
         path.write_bytes(path.read_bytes()[:-1])
         with self.assertRaises(ValueError):
             r.compare(self.left, self.right)
+
+    def test_cli_exposes_token_and_numeric_drift_even_when_choices_match(self):
+        self.readers(drift_only=True)
+        report = self.tmp / "comparison.json"
+        for option in ("--out", "--verify"):
+            out = StringIO()
+            with redirect_stdout(out):
+                r.main([str(self.left), str(self.right), option, str(report)])
+            self.assertIn("0 changed choices", out.getvalue())
+            self.assertIn("tokenization_changed=2", out.getvalue())
+            self.assertIn("label_ids_changed=2", out.getvalue())
+            self.assertIn("logits_changed=2", out.getvalue())
+            self.assertIn("max_abs_logit_change=0.5", out.getvalue())
+        out = StringIO()
+        with redirect_stdout(out):
+            r.main([str(self.left), str(self.right)])
+        self.assertEqual(json.loads(out.getvalue()), json.loads(report.read_bytes()))
 
     def tools(self, study, *, mismatch=None):
         """Tiny dynamic study stubs. The source replay API must be called on each side."""

@@ -15,6 +15,8 @@ python -B -m familycoordbench.analysis.replicates results runs/measurement --stu
 
 Repeat the same selection with `--verify` to recompute a saved report. Without either output option the command prints JSON. `--out` requires a new filename. The inputs are the parent directories containing the selected studies. A missing study, failed replay, changed plan, different checkpoint, template, runtime version or inference budget stops the comparison. Python and platform differences appear under each model’s `environment`.
 
+With `--out` or `--verify`, the terminal summary includes tokenization, label ID and logit changes even when every winning letter agrees. The maximum score difference appears as `n/a` when the runs have no common calls.
+
 ## Read coverage first
 
 A different action after a booking timeout can lead to a retry menu on only one side. Matching by line number would then pair unrelated decisions. Check `left_only` and `right_only` before interpreting agreement on shared prompts.
@@ -32,6 +34,8 @@ Within each study and checkpoint, the tool matches the exact system and user mes
 
 Check tokenization before interpreting score differences. Exact numeric comparisons use the recorded scores without a tolerance. A score can change while the winning letter stays the same. Elapsed time includes local load and excludes model startup.
 
+To connect a [tokenization receipt](tokenization.md) to a specific run, compare its `manifest_sha256` with the study’s `left_manifest_sha256` or `right_manifest_sha256`. Match `model_sha256` to the checkpoint and `selected_sha256["plan.json"]` to `plan_sha256`. These file digests identify which sealed inputs were checked.
+
 Two copies of the same archive can match perfectly. `identical_manifest` flags matching study manifests. Establishing that a different team performed fresh inference requires separate evidence about who ran it, how it was run and which archives were produced.
 
 ## 中文速查
@@ -39,3 +43,5 @@ Two copies of the same archive can match perfectly. `identical_manifest` flags m
 按[重新测量说明](measurement.zh-CN.md)生成新目录并封存，再用上面的命令比较。默认只比较指令选择和成员回复判读。指定 `--study` 后只比较列出的实验。工具会在两侧重放所选实验，不会启动模型。
 
 先核对两侧独有的调用数，再看共有调用中有多少次分词、候选词元、分数或选择不同。动作分叉可能让后续菜单无法配对。总成本包含两侧各自的全部调用。即使所有选择都相同，独立复现仍需另行提供执行记录和来源。
+
+使用 `--out` 或 `--verify` 时，终端也会列出分词、候选词元和分数差异。拿到分词核验回执后，可以把 `manifest_sha256` 与对应实验的左右两份清单摘要逐一核对。

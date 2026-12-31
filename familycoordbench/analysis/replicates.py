@@ -164,6 +164,10 @@ def main(argv=None):
         t = report["totals"]
         print(t["common"], "common,", t["left_only"], "left only,", t["right_only"], "right only,",
               t["choice_changed"], "changed choices among common calls")
+        gap = t["max_abs_logit_change"]
+        print(f"tokenization_changed={t['tokenization_changed']}",
+              f"label_ids_changed={t['label_ids_changed']}", f"logits_changed={t['logits_changed']}",
+              f"max_abs_logit_change={gap if gap is not None else 'n/a'}")
     except (ValueError, OSError, TypeError, KeyError, IndexError, RuntimeError, EOFError, zlib.error) as exc:
         parser.error(str(exc))
 

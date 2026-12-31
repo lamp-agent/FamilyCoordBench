@@ -50,6 +50,7 @@ class TokenCheck:
         if meta["backend"] != "gguf" or meta["version"] != version:
             raise ValueError("use the recorded llama-cpp-python version")
         self.vocab = vocab
+        self.model_sha256 = meta["sha256"]
         self.template = meta["template"]
         self.bos = self.template == "phi3" and str(
             vocab.metadata.get("tokenizer.ggml.add_bos_token", "true")).lower() == "true"
@@ -147,12 +148,14 @@ def _menus(folder, model, study, vocab, version):
 
 def check_study(folder, model, study, vocab, version, *, complete=False):
     readers = study in (instructions, intentions)
-    sealed = (folder / "manifest.json").is_file()
+    seal = folder / "manifest.json"
+    sealed = seal.is_file()
+    log = "responses.jsonl" if readers else "decisions.jsonl"
+    names = ["plan.json", f"{model}/metadata.json", f"{model}/{log}"]
+    expected = manifest(folder, study.PROTOCOL, names)
     if sealed:
-        saved = json.loads((folder / "manifest.json").read_bytes())
-        log = "responses.jsonl" if readers else "decisions.jsonl"
-        names = ["plan.json", f"{model}/metadata.json", f"{model}/{log}"]
-        expected = manifest(folder, study.PROTOCOL, names)
+        raw = seal.read_bytes()
+        saved = json.loads(raw)
         if saved["protocol"] != study.PROTOCOL or any(
                 saved["sha256"][key] != value for key, value in expected["sha256"].items()):
             raise ValueError("selected files differ from their manifest")
@@ -160,7 +163,13 @@ def check_study(folder, model, study, vocab, version, *, complete=False):
     audit, finished = inspect(folder, model, study, vocab, version)
     if not audit.count or ((sealed or complete) and not finished):
         raise ValueError("empty or incomplete decision log")
+    if seal.is_file() != sealed or manifest(folder, study.PROTOCOL, names) != expected:
+        raise ValueError("study changed during tokenization check")
+    if sealed:
+        check(seal, raw)
     return dict(records=audit.count, input_tokens=audit.total, complete=finished, sealed=sealed,
+                model_sha256=audit.model_sha256, selected_sha256=expected["sha256"],
+                manifest_sha256=sha256(raw).hexdigest() if sealed else None,
                 template=audit.template, template_sha256=audit.template_sha256, add_bos=audit.bos,
                 llama_cpp=version, label_ids={s: sorted(ids) for s, ids in audit.label_ids.items()})
 

@@ -1,7 +1,7 @@
 """Disposable synthetic fixtures only. No existing study files or participant returns."""
 from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from io import StringIO
 import json
 from pathlib import Path
@@ -14,6 +14,10 @@ from study import briefing, distribution
 
 def _snapshot(directory):
     return {p.relative_to(directory): p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+
+
+def _local_deadline(day):
+    return datetime.combine(day, time(18, 15)).astimezone().isoformat(timespec="minutes")
 
 
 class BriefingTests(unittest.TestCase):
@@ -49,7 +53,7 @@ class BriefingTests(unittest.TestCase):
             participate="本例无报酬", decline="不参加不发放", stop="退出不发放", withdraw="撤回不追索")
         for group in self.settings["groups"]:
             self.settings["groups"][group] = dict(
-                minutes=12, return_by=f"{self.deletion - timedelta(days=10)}T18:15+08:00",
+                minutes=12, return_by=_local_deadline(self.deletion - timedelta(days=10)),
                 withdraw_through=str(self.deletion - timedelta(days=1)), delete_on=str(self.deletion))
 
     def fill(self):
@@ -91,7 +95,8 @@ class BriefingTests(unittest.TestCase):
             self.assertIn("&lt;script&gt;never()&lt;/script&gt;", html)
             for needed in ("年满 18 周岁", "独立阅读简体中文", "未接触过本组题目或结果", "独立完成",
                            "请勿用同题的演练版试填", "设备检查页", "表格代号", "跳过", "随时关闭",
-                           "UTC+08:00", "18:15", str(self.deletion), self.settings["contact"],
+                           "UTC" + self.settings["groups"]["timing-01"]["return_by"][-6:],
+                           "18:15", "管理时区", str(self.deletion), self.settings["contact"],
                            *self.settings["compensation"].values()):
                 self.assertIn(needed, html)
             for word in ("<script", "href=", "src=", "<form", "mailto:", "FamilyCoordBench",
@@ -134,12 +139,66 @@ class BriefingTests(unittest.TestCase):
         reject(lambda c: c.update(purpose="两行\n文字"))
         reject(lambda c: c["groups"].pop("members-01"))
         for attrs in (dict(minutes=False), dict(minutes=0), dict(minutes=2.5),
-                      dict(return_by="2000-01-01T12:00+08:00"), dict(return_by=f"{self.deletion}T12:00+08:00"),
+                      dict(return_by=_local_deadline(date(2000, 1, 1))),
+                      dict(return_by=_local_deadline(self.deletion)),
                       dict(return_by=f"{self.deletion - timedelta(days=2)}T12:00"),
                       dict(withdraw_through=str(self.deletion - timedelta(days=2))),
                       dict(withdraw_through=str(self.deletion)),
                       dict(delete_on=str(self.deletion + timedelta(days=1)))):
             reject(lambda c: c["groups"]["world-01"].update(attrs))
+
+    def test_management_clock_requires_its_own_offset_and_an_open_window(self):
+        for hours in (0, 8):
+            zone = timezone(timedelta(hours=hours))
+
+            def local(value):
+                return value.replace(tzinfo=zone) if value.tzinfo is None else value.astimezone(zone)
+
+            with self.subTest(hours=hours), patch.object(briefing, "_local", side_effect=local):
+                row = self.settings["groups"]["timing-01"]
+                final_minute = datetime.combine(self.deletion, time.min, zone) - timedelta(minutes=1)
+                row["return_by"] = final_minute.isoformat(timespec="minutes")
+                briefing._schedule("timing-01", row, str(self.deletion), self.now)
+                with self.assertRaisesRegex(ValueError, "当前时间"):
+                    briefing._schedule("timing-01", row, str(self.deletion), final_minute)
+                row["return_by"] = (final_minute + timedelta(minutes=1)).isoformat(timespec="minutes")
+                with self.assertRaisesRegex(ValueError, "删除日之前"):
+                    briefing._schedule("timing-01", row, str(self.deletion), self.now)
+                # This appears to be the last day, but the host has already started deletion.
+                row["return_by"] = f"{self.deletion - timedelta(days=1)}T23:59-01:00"
+                with self.assertRaisesRegex(ValueError, "管理机"):
+                    briefing._schedule("timing-01", row, str(self.deletion), self.now)
+                # Even a wrong offset that keeps the same date must be rejected.
+                row["return_by"] = f"{self.deletion - timedelta(days=2)}T10:00+01:00"
+                with self.assertRaisesRegex(ValueError, "管理机"):
+                    briefing._schedule("timing-01", row, str(self.deletion), self.now)
+
+    def test_daylight_change_uses_each_deadlines_offset_and_rejects_a_skipped_hour(self):
+        # A synthetic civil clock jumps from 01:59 to 03:00. No host timezone changes.
+        before, after = timezone(timedelta(hours=-5)), timezone(timedelta(hours=-4))
+        transition = datetime(2030, 3, 10, 7, tzinfo=timezone.utc)
+
+        def local(value):
+            if value.tzinfo is None:
+                return value.replace(tzinfo=after if value.date() > transition.date() else before)
+            return value.astimezone(before if value < transition else after)
+
+        now = datetime(2030, 3, 1, tzinfo=timezone.utc)
+        row = self.settings["groups"]["world-01"]
+        row.update(return_by="2030-03-09T18:15-05:00", withdraw_through="2030-03-11", delete_on="2030-03-12")
+        with patch.object(briefing, "_local", side_effect=local):
+            briefing._schedule("world-01", row, row["delete_on"], now)
+            page = briefing._page(self.settings, "world-01", "human").decode()
+            self.assertIn("2030-03-09 18:15（UTC-05:00）", page)
+            self.assertIn("2030-03-09 23:15 UTC", page)
+            self.assertIn("结束时为 UTC-04:00", page)
+            self.assertIn("2030-03-12 04:00 UTC", page)
+            row["return_by"] = "2030-03-11T18:15-04:00"
+            briefing._schedule("world-01", row, row["delete_on"], now)
+            for wrong in ("2030-03-11T18:15-05:00", "2030-03-10T02:30-05:00", "2030-03-10T02:30-04:00"):
+                row["return_by"] = wrong
+                with self.assertRaisesRegex(ValueError, "管理机"):
+                    briefing._schedule("world-01", row, row["delete_on"], now)
 
     def test_dispatch_binding_mode_and_redacted_errors(self):
         self.fill()

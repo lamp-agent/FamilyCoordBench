@@ -37,6 +37,16 @@ By default, the tool checks available logs for the selected model. An unsealed r
 
 Each model produces one JSON line. For each study, `records` counts saved inferences. When a study reuses a decision across simulated outcomes, its input tokens count once. The report lists the token IDs observed for each letter, the template and its source digest, the BOS setting, the library version and the total input tokens.
 
+Keep this JSON line with the measurement. Three fields identify the checked files using SHA-256 of the exact file bytes.
+
+| Field | What to match |
+| --- | --- |
+| `model_sha256` | The verified local GGUF file |
+| `selected_sha256` | A digest for each of `plan.json`, the selected checkpoint’s `metadata.json` and its `responses.jsonl` or `decisions.jsonl` |
+| `manifest_sha256` | The study’s `manifest.json` file, or `null` before sealing |
+
+The tool checks the selected files again after inspecting the tokens. If the files or seal change during the check, stop the writer and rerun the audit. For a sealed run, use the manifest digest to match this receipt to the corresponding side of a [measurement comparison](replicates.md).
+
 The audit verifies the plan and model binding, checks the ordered role messages and rendered UTF-8 bytes, and compares the token count, token-sequence digest and candidate IDs. Each candidate must preserve every prefix token and add a distinct final token. The declared template digest follows the [runtime](local-inference.md), including its representation of a missing template as JSON null. The rendered prompt follows the benchmark's explicit template.
 
 `sealed` indicates that the study has a manifest. In that case the tool also checks the selected model's metadata, decision log and study plan against the manifest. Use [measurement replay](measurement.md) for the complete archive and derived outcomes. Rechecking numerical logits requires a fresh inference run. A mismatch stops the audit and leaves the original records available for inspection.

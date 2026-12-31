@@ -55,7 +55,7 @@ The screen checks household IDs, unordered rosters including public name aliases
 
 Exit 1 means the private report identifies overlaps by input row, field and reference. Exit 2 indicates invalid input or an I/O problem. Freezing repeats the screen and stops on any match. Review false positives and change the task design if needed. The index excludes other repository text, unrelated experiments, external publications and other administrators' private rounds. Manually check those sources, translations, paraphrases, mixed-language options, renamed families and reused reasoning patterns. A clear screen and a private label alone cannot establish novelty.
 
-Before freezing, use separate reviewers to solve each item independently, first with the brief alone and then with its instruction. Check that the public brief leaves the decision open and that exactly one option follows from the detail. Review the household identities, reasoning mechanisms, publication history and overlap against previous rounds. Resolve disagreements before collecting any submissions.
+Before freezing, ask two readers to solve each item independently, first with the brief alone and then with its instruction. The optional [two-stage review](holdout-review.md) prepares shuffled pages, collects the plausible choices and flags disagreements or items with multiple answers. Check that the public brief leaves the decision open and that exactly one option follows from the detail. Review the household identities, reasoning mechanisms, publication history and overlap against previous rounds. Resolve disagreements before collecting any submissions.
 
 ## 2. Freeze the material before evaluation
 

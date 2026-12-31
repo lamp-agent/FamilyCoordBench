@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
+from familycoordbench.analysis.replicates import compare
 from familycoordbench.experiments import contacts, forecast, instructions, intentions, recovery, runtime
 from familycoordbench.records import digest, encode, manifest, store
 from tools import check_tokenization as checker
@@ -69,13 +70,14 @@ class TokenizationTests(unittest.TestCase):
         st.enter_context(patch.object(contacts, "specs", return_value=[(1031, contacts.VALUES[0], "original")]))
         st.enter_context(patch.object(forecast, "seeds", return_value=[1000]))
 
-    def record(self, name, model="qwen05"):
+    def record(self, name, model="qwen05", *, platform="fixture"):
         study = checker.STUDIES[name]
         folder = self.root / name
         if not folder.exists():
             study.prepare(folder)
         readers = study in (instructions, intentions)
         recorder = Recorder(model, study.SETTINGS if readers else study.CONFIG)
+        recorder.metadata["platform"] = platform
         with patch.object(study, "open_runtime", return_value=nullcontext(recorder)), redirect_stdout(StringIO()):
             study.collect(folder, model)
         return folder / model / ("responses.jsonl" if readers else "decisions.jsonl")
@@ -91,6 +93,9 @@ class TokenizationTests(unittest.TestCase):
         for name, p in paths.items():
             self.assertTrue(report[name]["complete"])
             self.assertFalse(report[name]["sealed"])
+            self.assertIsNone(report[name]["manifest_sha256"])
+            self.assertEqual(report[name]["selected_sha256"]["qwen05/" + p.name],
+                             sha256(before[name]).hexdigest())
             self.assertEqual(report[name]["records"], len(before[name].splitlines()))
             self.assertEqual(p.read_bytes(), before[name])
         self.assertEqual(report["contacts"]["records"], 3)
@@ -102,6 +107,43 @@ class TokenizationTests(unittest.TestCase):
         self.assertEqual(self.lib.Llama.call_args.kwargs["n_gpu_layers"], 0)
         self.ensure.assert_called_once_with(runtime.LOCAL, "qwen05", download=False)
         self.vocab.close.assert_called_once()
+
+    def test_fresh_seals_link_each_token_receipt_to_its_comparison(self):
+        self.stack.enter_context(patch.object(intentions, "GGUF", ("qwen05",)))
+        roots = {"left": self.root / "left run", "right": self.root / "right run"}
+        receipts = {}
+        for side, root in roots.items():
+            self.root = root
+            path = self.record("intentions", platform=side)
+            folder = root / "intentions"
+            intentions.finalize(folder, verify=False)
+            receipt = checker.verify(root, "qwen05", complete=True)["intentions"]
+            self.assertTrue(receipt["sealed"])
+            files = [folder / "plan.json", path.parent / "metadata.json", path]
+            self.assertEqual(receipt["selected_sha256"], {
+                p.relative_to(folder).as_posix(): sha256(p.read_bytes()).hexdigest() for p in files})
+            receipts[side] = receipt
+        pair = compare(roots["left"], roots["right"], studies=["intentions"])["studies"]["intentions"]
+        self.assertFalse(pair["identical_manifest"])
+        self.assertTrue(pair["models"]["qwen05"]["environment_changed"])
+        self.assertTrue(pair["totals"]["full_choice_match"])
+        for side, receipt in receipts.items():
+            self.assertEqual(receipt["manifest_sha256"], pair[side + "_manifest_sha256"])
+            self.assertEqual(receipt["selected_sha256"]["plan.json"], pair["plan_sha256"])
+            self.assertEqual(receipt["model_sha256"], pair["models"]["qwen05"]["model_sha256"])
+
+    def test_changed_unsealed_log_does_not_get_a_stale_receipt(self):
+        path = self.record("instructions")
+        inspect = checker._readers
+
+        def concurrent_change(*args):
+            result = inspect(*args)
+            path.write_bytes(path.read_bytes().replace(b'"latency_ms":1.0', b'"latency_ms":2.0'))
+            return result
+
+        with patch.object(checker, "_readers", side_effect=concurrent_change), self.assertRaisesRegex(
+                ValueError, "changed during tokenization"):
+            checker.verify(self.root, "qwen05")
 
     def test_reader_and_adaptive_prefixes_are_identified_without_repair(self):
         for name in ("instructions", "contacts", "recovery", "forecast"):

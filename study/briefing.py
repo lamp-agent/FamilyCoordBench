@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from html import escape
 import os
 from pathlib import Path
@@ -70,6 +70,25 @@ def _text(value, field):
              f"请填写 {field}，使用单行文字，不要保留占位符。")
 
 
+def _local(value):
+    # Resolve the OS rule at the requested instant, not today's fixed offset.
+    # A naive value denotes wall time on the same machine that runs date.today().
+    return value.astimezone()
+
+
+def _withdrawal_end(deletion):
+    """Find the first instant of the administrator's deletion date."""
+    midnight = datetime.combine(deletion, time.min)
+    # A clock change can repeat or skip midnight. Check both interpretations
+    # against the actual local dates on either side of the boundary.
+    for fold in (0, 1):
+        cutoff = _local(midnight.replace(fold=fold)).astimezone(timezone.utc)
+        previous = _local(cutoff - timedelta(seconds=1))
+        if previous.date() == deletion - timedelta(days=1) and _local(cutoff).date() == deletion:
+            return cutoff, previous
+    raise BriefingError("无法核对管理机当地的撤回和删除日期交界，请检查管理时区。")
+
+
 def _schedule(name, row, delete_on, now):
     _require(type(row["minutes"]) is int and row["minutes"] > 0,
              f"请填写 {name} 的预计用时，单位为分钟。")
@@ -85,7 +104,12 @@ def _schedule(name, row, delete_on, now):
     _require(deletion.isoformat() == delete_on, f"{name} 的删除日与分发包不一致。")
     # The original form promises withdrawal throughout the period before deletion.
     _require(deletion - last == timedelta(days=1), f"{name} 的撤回期限须覆盖删除日前的完整一天。")
-    _require(now < due and due.date() <= last, f"{name} 的交回截止时间须在当前时间之后、删除日之前。")
+    local_due = _local(due)
+    _require(local_due.isoformat(timespec="minutes") == row["return_by"],
+             f"{name} 的截止时间或 UTC 偏移量与管理机在该时刻的当地时间不符。")
+    cutoff, _ = _withdrawal_end(deletion)
+    _require(now < due < cutoff and local_due.date() <= last,
+             f"{name} 的交回截止时间须在当前时间之后、管理机当地删除日之前。")
 
 
 def _validate(config, digest, collection, now):
@@ -121,6 +145,8 @@ def _page(config, group, mode):
     schedule = config["groups"][group]
     due = datetime.fromisoformat(schedule["return_by"])
     zone = "UTC" + schedule["return_by"][-6:]
+    cutoff, previous = _withdrawal_end(date.fromisoformat(schedule["delete_on"]))
+    final_zone = "UTC" + previous.isoformat()[-6:]
     payment = "".join(f"<dt>{label}</dt><dd>{escape(config['compensation'][field])}</dd>"
                       for field, label in _PAY.items())
     heading = ("本地演练 · 安排均为虚构，请勿发放或交回" if mode == "demo"
@@ -158,7 +184,9 @@ dt{{font-weight:650}}dd{{margin:0 0 .65rem}}dd:last-child{{margin:0}}
 <h2>怎样交回？</h2>
 <p>问卷在本机离线打开，不会自动上传。关闭页面会清空未导出的选择。
 如愿意交回，请保留表格代号，导出并只交回问卷生成的 JSON 文件。</p>
+<p>日期以组织者的管理时区为准。身处异地时，可用下方各自对应的 UTC 时间换算为你所在地的时间。</p>
 <aside><strong>交回截止时间</strong>　{due:%Y-%m-%d %H:%M}（{zone}）<br>
+对应 {due.astimezone(timezone.utc):%Y-%m-%d %H:%M} UTC<br>
 <strong>交回渠道</strong>　{details['return_channel']}</aside>
 <h2>谁能看到资料？</h2>
 <p>交回的文件包含合成题目、表格和题目代号、同意记录与选择。问卷不要求填写姓名和联系方式。
@@ -167,8 +195,8 @@ dt{{font-weight:650}}dd{{margin:0 0 .65rem}}dd:last-child{{margin:0}}
 <dt>可访问的人员及范围</dt><dd>{details['access']}</dd>
 <dt>保管安排</dt><dd>{details['storage']}</dd></dl>
 <h2>交回后如何撤回？</h2>
-<p>截至 <strong>{schedule['withdraw_through']}</strong> 当天结束（{zone}），
-你仍可通过原发件渠道凭表格代号申请撤回。具体办法如下。</p>
+<p>截至 <strong>{schedule['withdraw_through']}</strong> 当天结束（结束时为 {final_zone}），
+你仍可通过原发件渠道凭表格代号申请撤回。请在 {cutoff:%Y-%m-%d %H:%M} UTC 之前提出申请。</p>
 <aside>{details['withdrawal_method']}</aside>
 <p>撤回后，组织者将移除相关记录并停用受影响的统计。原始资料、可关联记录及备份约定于
 <strong>{schedule['delete_on']}</strong> 删除。请自行留存本说明及代号。</p>
@@ -256,10 +284,11 @@ def demo(out):
                   storage="本示例不收集问卷", return_channel="请勿交回文件",
                   withdrawal_method="演练专用，不收集申请，也没有真实回表。")
     config["compensation"] = dict.fromkeys(_PAY, "虚构示例，无实际补偿")
-    day = datetime.now(timezone.utc).date() + timedelta(days=7)
+    day = date.today() + timedelta(days=7)
+    due = _local(datetime.combine(day, time(17))).isoformat(timespec="minutes")
     for group in distribution.GROUPS:
         minutes = {"timing": 10, "members": 15, "world": 12}[group.split("-")[0]]
-        config["groups"][group] = dict(minutes=minutes, return_by=f"{day}T17:00+08:00",
+        config["groups"][group] = dict(minutes=minutes, return_by=due,
                                       withdraw_through=str(day + timedelta(days=6)),
                                       delete_on=str(day + timedelta(days=7)))
     files, result = _documents(config, "demo")

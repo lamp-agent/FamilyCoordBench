@@ -1,4 +1,6 @@
 """Exercise the new-run path using small stand-ins and the archived designs."""
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -73,6 +75,37 @@ class MeasurementTests(TestCase):
             choices["pipeline"].collect.assert_not_called()
             for name in batch.LIVE[1:]:
                 choices[name].collect.assert_called_with(self.root / name, "qwen05")
+
+    def test_cli_reports_existing_skipped_plans_without_changing_scope(self):
+        def invoke(command, *options):
+            out, err = StringIO(), StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                batch.main([command, str(self.root), *options])
+            return out.getvalue(), err.getvalue()
+
+        with (patch.object(batch, "design", return_value={"core": 1}) as design,
+              patch.object(batch, "finish") as finish, patch.object(batch, "collect") as collect):
+            self.assertEqual(invoke("verify"), ("{'core': 1}\n", ""))
+            for name in ("forecast", "crossed", "carryover"):
+                (self.root / name).mkdir(parents=True)
+                store(self.root / name / "plan.json", {})
+            out, notice = invoke("verify")
+            self.assertEqual(out, "{'core': 1}\n")
+            self.assertIn("forecast, crossed (--transfer)", notice)
+            self.assertIn("carryover (--follow-up)", notice)
+            design.assert_called_with(self.root, pilot=False, transfer=False, follow_up=False)
+            self.assertEqual(invoke("seal", "--transfer")[1].strip(),
+                             "Skipping existing plans carryover (--follow-up)")
+            finish.assert_called_with(self.root, verify=False, transfer=True, follow_up=False)
+            self.assertEqual(invoke("replay", "--follow-up")[1].strip(),
+                             "Skipping existing plans forecast, crossed (--transfer)")
+            finish.assert_called_with(self.root, verify=True, transfer=False, follow_up=True)
+            self.assertEqual(invoke("replay", "--transfer", "--follow-up")[1], "")
+            self.assertEqual(invoke("run", "qwen05")[1].strip(),
+                             "Skipping existing plans forecast (--transfer)")
+            collect.assert_called_with(self.root, "qwen05", transfer=False, follow_up=False)
+            self.assertEqual(invoke("run", "qwen05", "--transfer")[1], "")
+            self.assertEqual(invoke("run", "smol17")[1], "")
 
     def test_derived_outputs_stay_separate_and_incomplete_seal_can_resume(self):
         directory = self.root / "pipeline"

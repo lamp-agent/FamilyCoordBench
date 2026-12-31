@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import shutil
+import sys
 from tempfile import TemporaryDirectory
 import zlib
 
@@ -133,6 +134,26 @@ def finish(root, *, verify, transfer=False, follow_up=False):
         print(name, "verified", flush=True)
 
 
+def _warn_skipped_plans(args):
+    """Keep the requested scope, including deliberate checks of a subset."""
+    if args.command == "prepare":
+        return
+    skipped = []
+    if not args.transfer:
+        candidates = ("forecast", "crossed")
+        if args.command == "run":
+            from .forecast import MODELS
+            candidates = ("forecast",) if args.model in MODELS else ()
+        names = [name for name in candidates if (args.root / name / "plan.json").is_file()]
+        if names:
+            skipped.append(", ".join(names) + " (--transfer)")
+    if (args.command != "run" and not args.follow_up
+            and (args.root / "carryover" / "plan.json").is_file()):
+        skipped.append("carryover (--follow-up)")
+    if skipped:
+        print("Skipping existing plans", ", ".join(skipped), file=sys.stderr)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -150,6 +171,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     options = dict(transfer=args.transfer, follow_up=args.follow_up)
     try:
+        _warn_skipped_plans(args)
         if args.command == "prepare":
             print(prepare(args.root, **options))
         elif args.command == "verify":
