@@ -1,0 +1,36 @@
+{
+  "features": [
+    "AVX",
+    "AVX2",
+    "BMI2",
+    "F16C",
+    "FMA",
+    "LLAMAFILE",
+    "OPENMP",
+    "REPACK",
+    "SSE3",
+    "SSSE3"
+  ],
+  "machine": "x86_64",
+  "native_sha256": {
+    "ggml": "24a3099a25909abf93d03c40b707a03fd6f21c4e15e4dd618d6ba4037cd24204",
+    "ggml-base": "adaf087312937f502106f65a4d780a9565e3e8e17d079e00e8ac225cabaf8fb4",
+    "ggml-cpu": "f1ed18604e55cb980a018988c5de2d7254c5f50b411dea0d03157f75cc34fa50",
+    "llama": "aedb659ccd1c8bbd7f420d20c4fc9a9c861e7592133818c22addbf30ca638d2e"
+  },
+  "packages": {
+    "diskcache": "5.6.3",
+    "jinja2": "3.1.6",
+    "llama-cpp-python": "0.3.19",
+    "markupsafe": "3.0.4",
+    "numpy": "2.4.6",
+    "typing-extensions": "4.16.0"
+  },
+  "platform": "Linux",
+  "protocol": "fcb-cpu-stack/1",
+  "python": "3.12.16",
+  "thread_limits": {
+    "OMP_NUM_THREADS": 6,
+    "OPENBLAS_NUM_THREADS": 1
+  }
+}

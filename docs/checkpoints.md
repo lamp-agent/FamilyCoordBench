@@ -2,6 +2,8 @@
 
 To replay saved decisions, use the [offline instructions](installation.md). To repeat model inference, choose the alias in the study's metadata and use the same model bytes, prompt template and runtime settings. Each model has its own license on the publisher's repository. The benchmark distribution excludes model weights.
 
+For the five checkpoint studies, the [CPU environment guide](cpu-repeat.md) provides a pinned Linux recipe and a container runner. It also lists the Windows package used for the comparison.
+
 ## Inspect and verify offline
 
 To check the tokenizer, template, prompt length and candidate letter IDs against the actual files, use the [vocabulary check](tokenization.md). It reads the recorded decisions without generating new ones.

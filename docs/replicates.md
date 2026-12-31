@@ -1,5 +1,7 @@
 # Comparing two measurements
 
+[CPU comparison plan](cpu-repeat.md) · [中文](cpu-repeat.zh-CN.md)
+
 After a [fresh measurement](measurement.md), compare the two sealed directories. Start with the same repository revision and the same checkpoint files. The [comparison tool](../familycoordbench/analysis/replicates.py) uses Python 3.10+ and the standard library. It runs each selected study’s offline verifier on both sides. It never loads model weights or contacts a service.
 
 ~~~sh
