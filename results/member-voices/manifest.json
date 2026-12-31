@@ -1,0 +1,11 @@
+{
+  "protocol": "fcb-member-voices/0.12.0-draft.1",
+  "sha256": {
+    "plan.json": "9db7bf2f0a3e574eb1c34d7da2cf939da04e1753b30908b0dc23a7a544d00760",
+    "qwen05/metadata.json": "f95fb369dc1fe1c5630468bd89f4c6b86c1744821d4b39b9dad4d71bcc57b363",
+    "qwen05/utterances.jsonl": "a2985d9094e0b80a38ee4f84f0a98a68a98dafa5ae26c004092481a6c11dedfc",
+    "qwen3b/metadata.json": "037f62b4245b3bf2d863a78c871d55ab9ad1dbf568f558b8a9f6d60d932747cb",
+    "qwen3b/utterances.jsonl": "c2daef30f3d4c6d76839daa5d1e3dabca7fd9747d109451b6cc26e3b8f25fd22",
+    "results.json": "37bb215474b75c3af5fa94fe1c8631e33d51eb37802a5e501fe487d7929508dd"
+  }
+}

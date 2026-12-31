@@ -1,0 +1,8 @@
+{
+  "protocol": "fcb-cooperation/0.12.0-draft.1",
+  "sha256": {
+    "members.jsonl.gz": "f7cb5d1830e73a9a4c6a9a6c0626d83183820c1d6d23b16c116dc295ae58e851",
+    "plan.json": "00e65a5f09347625bbbaede85038828fafc46a94ff8764e01bf89ba8b1be1906",
+    "results.json": "4ffcc0964ac12e926f4155c844975414ee46d367730c1ab9dfbb8a348ecd041e"
+  }
+}

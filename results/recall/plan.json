@@ -1,0 +1,27 @@
+{
+  "common_suffix_min": 6,
+  "factors": [
+    "speaker",
+    "source",
+    "week",
+    "expiry",
+    "revision",
+    "receipt",
+    "assignee",
+    "deletion",
+    "sequence"
+  ],
+  "households": 120,
+  "last_contrast_day": 9,
+  "pairs": 1080,
+  "policies": [
+    "today",
+    "tail2",
+    "last",
+    "scoped"
+  ],
+  "primary": "Both actions clean within a household and history contrast",
+  "protocol": "fcb-household-recall/0.13.0-draft.2",
+  "stimulus_sha256": "33d225f97c7f0999af4a2ec22a1a05e1767f03100b738f9407b05489c1623da0",
+  "tail2_records": 2
+}

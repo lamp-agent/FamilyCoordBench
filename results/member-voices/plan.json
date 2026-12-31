@@ -1,0 +1,17 @@
+{
+  "count": 48,
+  "max_tokens": 48,
+  "n_ctx": 512,
+  "prompts_sha256": "904335bab71b8b201d99ca5bcec149b2455560d580c160a2e562fb0d8adc72d4",
+  "protocol": "fcb-member-voices/0.12.0-draft.1",
+  "purpose": "Unfiltered alternative wording for a scripted private decision",
+  "scoring": "descriptive only, no human or independent semantic labels",
+  "seed": 42,
+  "temperature": 0.0,
+  "threads": 4,
+  "unit": "one utterance per language, communication style and intent",
+  "writers": [
+    "qwen05",
+    "qwen3b"
+  ]
+}

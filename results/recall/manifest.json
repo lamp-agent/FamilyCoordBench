@@ -1,0 +1,8 @@
+{
+  "protocol": "fcb-household-recall/0.13.0-draft.2",
+  "sha256": {
+    "decisions.jsonl.gz": "a9d625dc118d2208a1479d5e14f920baa717c8dfd2f92e9d55ce1b6074839757",
+    "plan.json": "f8d14deabd283d141a47cffbb1f59e9fc78dbe8f408df49433ecaa77f9d14782",
+    "results.json": "e8d28e6e6218bf6c00c1f2a958357d3e15217425e4edb34f5d384a62651f947b"
+  }
+}

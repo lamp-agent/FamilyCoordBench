@@ -38,6 +38,11 @@ def _audit(module, name, source=None):
 TALK = (_trial("fcb.talk", "talk"), _audit("fcb.talk.diagnose", "talk-diagnostics", "talk"))
 HANDOFF = (_trial("fcb.sim.handoff", "handoff"),)
 TIMING = (_trial("familycoordbench.timing", "timing"),)
+MEMBERS = (
+    _trial("familycoordbench.households.cooperation", "cooperation"),
+    _trial("familycoordbench.experiments.voices", "member-voices"),
+    _trial("familycoordbench.households.recall", "recall"),
+)
 SIM = (_trial("fcb.sim", "sim14"), _audit("fcb.sim.effects", "sim-effects", "sim14"))
 
 FORKS = (
@@ -88,7 +93,8 @@ def run_check(check):
 
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
-    scopes = {"timing": TIMING, "handoff": HANDOFF, "talk": TALK, "sim": SIM, "forks": FORKS}
+    scopes = {"members": MEMBERS, "timing": TIMING, "handoff": HANDOFF, "talk": TALK,
+              "sim": SIM, "forks": FORKS}
     scopes["all"] = sum(scopes.values(), ()) + EARLIER
     cli.add_argument("--scope", choices=tuple(scopes), default="forks",
                      help="choose an archived study or all studies (default: forks)")

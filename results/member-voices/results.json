@@ -1,0 +1,18 @@
+{
+  "qwen05": {
+    "count": 48,
+    "empty": 0,
+    "exact_script": 0,
+    "input_tokens": 3638,
+    "output_tokens": 961,
+    "truncated": 5
+  },
+  "qwen3b": {
+    "count": 48,
+    "empty": 0,
+    "exact_script": 0,
+    "input_tokens": 3638,
+    "output_tokens": 670,
+    "truncated": 0
+  }
+}

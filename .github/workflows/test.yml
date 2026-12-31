@@ -7,7 +7,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        os: [windows-latest, macos-15-intel, ubuntu-latest]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -17,6 +17,8 @@ jobs:
           python-version: "3.12"
       - run: python -B -m unittest discover -s tests -p "test_timing*.py"
       - run: python -B verify_local.py --scope timing
+      - run: python -B -m unittest discover -s tests -p "test_homes*.py"
+      - run: python -B verify_local.py --scope members
   check:
     runs-on: ubuntu-latest
     strategy:

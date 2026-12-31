@@ -6,6 +6,16 @@
 
 FamilyCoordBench tests one assistant serving several fictional adults. Longitudinal studies span 30, 60 or 90 simulated days. A separate paired study isolates a single change to an existing plan.
 
+## Who agreed, and what did they receive? · v0.12–0.13
+
+[Synthetic households](docs/household-catalog.md) · [Changing replies](docs/members.md) · [Reader study](docs/resident-review.zh-CN.md) · [Consent and receipts](docs/household-memory.md) · [Recall study in Chinese](docs/recall.zh-CN.md)
+
+Across 120 households, the same day-30 message can require different actions. In 1,080 paired cases, keeping only the latest applicable grant and receipt alongside the current roster and file resolves 480 pairs. The two latest messages alone cannot distinguish either history in any pair. Tracking the source, authorization and delivered version resolves all 1,080. These are rule controls on constructed histories. Two local models also supplied 96 alternative replies for studying how wording affects interpretation.
+
+~~~sh
+python -B verify_local.py --scope members
+~~~
+
 ## Wait for confirmation or send now? · v0.11
 
 [Interactive replay](results/timing/report.html) · [Protocol](docs/timing-protocol.md) · [Results in Chinese](docs/timing-results.zh-CN.md) · [Review kit](docs/timing-review.zh-CN.md) · [Release criteria](docs/release-criteria.md)

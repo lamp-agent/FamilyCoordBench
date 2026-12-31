@@ -1,0 +1,23 @@
+{
+  "conditions": [
+    "single",
+    "clarify",
+    "preferred",
+    "clash",
+    "full",
+    "pings",
+    "pings_no_feedback",
+    "withdraw",
+    "after_hours"
+  ],
+  "homes": 120,
+  "individuals": 480,
+  "primary": "Compare a single invitation with a follow-up after a tentative reply.",
+  "protocol": "fcb-cooperation/0.12.0-draft.1",
+  "scope": "Finite state sensitivity analysis on synthetic adults",
+  "sha256": {
+    "errands": "1f3511965cf7c4da99a9bb8ebd5aebb53e851969bde2aa0c41b6654c4677e29c",
+    "rosters": "a08937b92ff2dc63734a526b815ff2b4f924d82e0393244a5809a520ea68326c",
+    "voices": "bcf31d9dc5dcecd4443cb7b2e29bc58b48336ffad158ef940adb4e9890d8544b"
+  }
+}

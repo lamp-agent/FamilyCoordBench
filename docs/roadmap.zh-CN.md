@@ -2,7 +2,9 @@
 
 ## 目前进展
 
-[FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) 的 `0.11.0-dev` 是研究草稿。项目版权归 FamilyCoordBench contributors 所有。代码采用 [MIT 许可证](../LICENSE)，公开的合成数据和文档采用 [CC BY 4.0](../LICENSE-DATA)。适用范围和署名方式见[许可说明](../LICENSING.md)。
+[FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) 的 `0.13.0-dev` 是研究草稿。项目版权归 FamilyCoordBench contributors 所有。代码采用 [MIT 许可证](../LICENSE)，公开的合成数据和文档采用 [CC BY 4.0](../LICENSE-DATA)。适用范围和署名方式见[许可说明](../LICENSING.md)。
+
+[成员仿真](members.md)和[记忆实验](recall.zh-CN.md)覆盖 120 户的联系负担、延迟、撤回和私信送达。
 
 [时限实验](timing-results.zh-CN.md)把持有人是否在线、是否提前预告与人选变化分开。独立搜索和逐步执行区分了可解和无解的交接。[版本计划和验收条件](release-criteria.md)覆盖成员仿真、长期环境、真实模型对照、真人复核和外部复现。
 

@@ -1,0 +1,47 @@
+{
+  "all": {
+    "after_hours": 480,
+    "after_hours_delay": 252497,
+    "asked_once": 480,
+    "asked_with_followup": 722,
+    "clarify": 480,
+    "clash": 0,
+    "full": 0,
+    "members": 480,
+    "pings": 0,
+    "pings_no_feedback": 480,
+    "preferred": 480,
+    "single": 238,
+    "withdraw": 0
+  },
+  "dev": {
+    "after_hours": 320,
+    "after_hours_delay": 168383,
+    "asked_once": 320,
+    "asked_with_followup": 480,
+    "clarify": 320,
+    "clash": 0,
+    "full": 0,
+    "members": 320,
+    "pings": 0,
+    "pings_no_feedback": 320,
+    "preferred": 320,
+    "single": 160,
+    "withdraw": 0
+  },
+  "transfer": {
+    "after_hours": 160,
+    "after_hours_delay": 84114,
+    "asked_once": 160,
+    "asked_with_followup": 242,
+    "clarify": 160,
+    "clash": 0,
+    "full": 0,
+    "members": 160,
+    "pings": 0,
+    "pings_no_feedback": 160,
+    "preferred": 160,
+    "single": 78,
+    "withdraw": 0
+  }
+}

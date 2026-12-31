@@ -4,6 +4,16 @@
 
 **家人临时改口，一个共享助手能把事情交接好吗？** FamilyCoordBench 让同一户合成家庭经历几种不同的安排，检查助手是否尊重每个人的决定、修正已经发出的通知，并把办事需要的信息交到接手人手上。
 
+## 谁答应了，谁拿到了新指令？ · v0.12–0.13
+
+[家庭与任务](docs/household-catalog.md) · [成员仿真](docs/members.md) · [私信复核材料](docs/resident-review.zh-CN.md) · [授权与回执](docs/household-memory.md) · [跨天记忆实验](docs/recall.zh-CN.md)
+
+第 30 天，助手看见完全相同的请求。先前的私信可能已经撤回，接手人也可能只收到旧版指令。120 户的 1,080 对任务中，每对末尾至少六条记录完全相同。保留当前名单、文件和最近一条相关授权与回执的规则通过 480 对，核对来源、授权与送达版本的规则通过 1,080 对。两款本地模型另生成了 96 条成员回复，用于检验表达变化。
+
+~~~sh
+python -B verify_local.py --scope members
+~~~
+
 ## 复核后再发，家人还在线吗？ · v0.11
 
 [逐分钟互动回放](results/timing/report.html) · [实验结果](docs/timing-results.zh-CN.md) · [评测协议](docs/timing-protocol.md) · [双人盲评](docs/timing-review.zh-CN.md) · [版本验收条件](docs/release-criteria.md)
