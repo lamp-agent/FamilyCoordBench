@@ -48,6 +48,8 @@ Use [the evaluation guide](docs/submissions.md) for complete cohorts, costs and 
 
 ## Research material
 
+The [reproduction kit](docs/replication.md) exports one committed revision. It includes a file manifest, a command to rebuild both 30-day household matches offline, and a [record for external teams](docs/replication-record.md). For a full archive check use `--scope all`. Cite the [version](CITATION.cff), commit and experiment protocol when reporting results.
+
 The [independent review kit](docs/review.md) prepares twelve separate Chinese questionnaires. It covers handoff timing, what a reply means, and which actions an adult reader would accept. The kit includes a rehearsal and separate adjudication of disagreements. Human judgments are pending.
 
 [Data card](docs/data-card.md) · [Earlier studies](docs/earlier-studies.md) · [Contributing](CONTRIBUTING.md) · [Version history](docs/history.md) · [Release criteria](docs/release-criteria.md)

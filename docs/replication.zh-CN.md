@@ -1,0 +1,50 @@
+# 从一份干净的副本复现家庭协调实验
+
+[English](replication.md) · [外部团队记录表](replication-record.md) · [正式版验收条件](release-criteria.md)
+
+收到复现包后，先向提供方核对 **完整提交号和 ZIP 文件的 SHA-256**。两者应来自单独保存的记录。把 ZIP 解压到新目录，在有 `REPRODUCTION.json` 的 `FamilyCoordBench` 文件夹里打开终端。使用 Python 3.10 或更高版本，只需要标准库。
+
+## 先重建两次 30 天的家庭生活
+
+~~~sh
+python -B -m study.replication run --scope world --out runs/first.json
+~~~
+
+程序先核对分发文件，再重放中英文归档与回复判读。最后从第 1000 户的初始条件出发，按四条规则各跑 30 天，两种语言分别核对配置、轨迹、网页、得分和 17 个计数。全程不用网络、Git、模型或真实账户。结果保存在本机，不会自动发送。
+
+- `differences` 为空表示本次记录的各项都吻合。请同时核对 `versions` 中的提交号和 `scopes`。回执中的 `package_sha256` 是包内清单的摘要，与 ZIP 文件的摘要用途不同。
+- `archive` 条目指出哪个实验重放失败。`package` 表示文件与清单不符，序号从按路径排序的第一项开始。请保留原件，另解压一份检查。
+- `en.trace` 不同而 `en.decoded_trace` 一致时，先查压缩环境。如果某项服务计数也不同，先核对配置和解压后的交接记录。差异都应保留。
+- 退出码 0 表示所选核对全部一致，1 表示发现差异，2 表示无法进行这次核对。每次重跑请另选输出路径。
+
+## 要验收完整研究结果
+
+~~~sh
+python -B -m study.replication run --scope all --progress --out runs/full.json
+~~~
+
+`all` 会按当前版本列出的全部离线实验逐项重放，耗时比 `world` 长。无论选什么范围，只有上面两组 30 天实验会在回执里并列展示从头生成和已发布的结果。两份回执应使用相同提交、相同范围。
+
+~~~sh
+python -B -m study.replication compare runs/full.json runs/other-team.json
+~~~
+
+`first`、`second` 表示各自相对参考记录的差异，`between` 表示两次执行之间的差异。两份都在同一步失败，仍然算有差异。按[记录表](replication-record.md)另外登记团队独立性、软件环境、尝试次数和差异处理。公开署名请先征得同意。
+
+**模型实测分三层。** 离线重放可检查已有选择与后果。有指定模型文件时，可用[分词核验](tokenization.md)检查输入。要取得新模型分数，请按[测量步骤](measurement.zh-CN.md)另开新目录重新推理。报告时说明完成了哪一层。
+
+两次测量都封存后，按[实测对比说明](replicates.md)逐条比较相同提示和菜单。助手前一步选了不同工具，可能使后一步根本不再出现，程序会分别统计只在一边发生的调用。下列命令默认比较读委托和读回复两项。
+
+~~~sh
+python -B -m familycoordbench.analysis.replicates results runs/measurement --out runs/comparison.json
+~~~
+
+## 自己制作分发包
+
+在本地 Git 仓库根目录运行以下命令。脚本只读取已提交的版本，默认取当前 `HEAD`，输出文件必须尚不存在。
+
+~~~sh
+python -B tools/reproduction.py --out dist/FamilyCoordBench-reproduction.zip
+~~~
+
+需要特定版本时，加上 `--commit` 和完整的 40 位提交号。请保存命令打印的提交号、版本、文件数和压缩包摘要。发送时可以把文件名加上提交号前 12 位。GitHub 自带的源码下载不含这份清单。模型权重、参与者资料、私下出题和本地运行目录不随包分发。

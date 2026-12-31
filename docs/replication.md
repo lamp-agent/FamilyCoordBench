@@ -1,0 +1,71 @@
+# Reproduce the household matches offline
+
+[中文](replication.zh-CN.md) · [External reproduction record](replication-record.md)
+
+Can a fresh copy of the benchmark produce the published Chinese and English matches? The [local receipt tool](../study/replication.py) checks the distributed files, replays selected archives, and runs the two matches again from their starting conditions. It works with Python 3.10 or later and the standard library. The runs need no Git checkout, network connection, model, account or API key.
+
+## Run on a clean copy
+
+1. Obtain the reproduction ZIP for the revision you intend to check, or build it from a local commit as described below. Confirm the full commit and ZIP checksum against a separate trusted record before running the code. An archive and a manifest received together can both be replaced.
+2. Extract the ZIP into an empty directory. Open a terminal in the extracted `FamilyCoordBench/` folder containing `REPRODUCTION.json` and `verify_local.py`. The ordinary GitHub source snapshot lacks the reproduction manifest.
+3. Run the following command. Use a new output filename for each attempt.
+
+~~~sh
+python -B -m study.replication run --scope world --out runs/receipt.json
+~~~
+
+The tool creates the output directory if needed. Keep the receipt locally and review it before deciding whether to share it. No step sends it anywhere. The file omits operator names, contact details, machine identifiers, filesystem paths, timings, process output and interaction transcripts.
+
+| Scope | Archives replayed by [verify_local.py](../verify_local.py) |
+| --- | --- |
+| `world` (default) | Chinese and English household matches plus interpretation |
+| `members` | Cooperation, member voices and recall |
+| `all` | Every offline check listed by this release, including earlier studies |
+
+Every scope also rebuilds **both matches** in a temporary directory. Each starts from household 1000, runs for 30 simulated days and uses the four built-in rules `agreement`, `reactive`, `immediate` and `no_repair`. The runner uses fixed commands. A manifest or receipt cannot specify a worker or a command. The archive checks replay existing evidence. Only the two household matches are generated from scratch.
+
+## Read a receipt
+
+`REPRODUCTION.json` has protocol `fcb-reproduction/1`, the full 40-character Git commit and a `sha256` map of repository-relative filenames to file digests. It covers the distributed files other than itself. Paths use forward slashes. The receipt records the SHA-256 of the manifest bytes as `package_sha256`. This differs in meaning from a digest of the ZIP.
+
+Each receipt includes file counts, archive check outcomes and two sets of observations per language. `published` comes from [world](../results/world/) or [world-en](../results/world-en/). `rebuilt` comes from a fresh run. The comparison covers the configuration, compressed trace, score file, HTML report and match manifest. It also checks the decompressed trace and 17 integer metrics per rule, including completed days, clean days with agreement, owner calls, excess shares and incorrect notifications.
+
+| What appears in `diagnosis` | What to check |
+| --- | --- |
+| `package` | Each number is a one-based position in the sorted list of manifest filenames. Compare the expected and observed file digests. A changed Python file prevents execution. Extract a clean copy. |
+| `archive.<name>` | Rerun `python -B verify_local.py --scope world` with the original scope to localize a replay failure. |
+| `en.trace` alone or alongside `en.manifest` | If `en.decoded_trace` agrees, the recorded events match. Check gzip implementation differences. The byte mismatch still counts. |
+| `zh.agreement.served` | Compare the two service counts and then the configuration and decoded trace to locate where behavior diverged. |
+| A missing or failed run | Check the interpreter, temporary storage and file permissions. A missing observation is recorded as `null`. |
+
+For paired values within a receipt, the reference comes first and the local observation second. A mismatch leaves a receipt and returns exit code 1. Exit code 0 means all recorded checks agree. Exit code 2 indicates an invalid input or output request, such as a missing manifest or an existing output file.
+
+## Compare two receipts
+
+Use the same release and scope when comparing runs. A reviewer with both local files can run
+
+~~~sh
+python -B -m study.replication compare runs/first.json runs/second.json
+~~~
+
+The comparison reads the two records and checks their structure and diagnoses. It prints versions, scopes, differences and questions for human review. It runs no experiments. `first` and `second` report discrepancies against the published archives, even if both runs failed identically. `between` lists differences across the two records. Empty forms, missing observations presented as successes and inconsistent diagnoses cannot yield a clean comparison.
+
+**Agreement only describes the recorded computations.** Anyone can copy a receipt or construct a file containing plausible values. A reviewer must separately establish the release used, who conducted each run, whether the teams worked independently and whether they permit attribution. A local run or a second copy of its receipt cannot establish external replication.
+
+## Build a distribution from a local commit
+
+Use the root of a Git checkout. The exporter defaults to `HEAD`. To select a different local revision, append `--commit` and its full 40-character commit ID. Choose a new output filename. The build machine needs Git and Python. A recipient only needs Python.
+
+~~~sh
+python -B tools/reproduction.py --out dist/FamilyCoordBench-reproduction.zip
+~~~
+
+The exporter reads committed files from Git. It excludes local working changes, Git history, model weights, participant forms from private rounds and untracked experiments. The ZIP includes the simulator, public data, docs, source, offline pages and `REPRODUCTION.json`. Keep the printed version, commit, file count and ZIP digest with the distribution record. A convenient filename ends with the first twelve characters of the commit.
+
+For a full audit, use the following command on the extracted copy. The optional progress display goes to standard error. It leaves timing details out of the receipt.
+
+~~~sh
+python -B -m study.replication run --scope all --progress --out runs/full.json
+~~~
+
+To remeasure a checkpoint, follow the [measurement guide](measurement.md) in a separate directory. [Checking input tokens](tokenization.md) and running inference require the local model files. Neither operation is part of the default receipt. Once both runs are sealed, [compare the decisions](replicates.md). Tool choices can lead to different later menus, so compare shared prompts and report calls reached in just one run separately.

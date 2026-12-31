@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the exact version of FamilyCoordBench and include the protocol and commit in your methods."
+title: FamilyCoordBench
+type: software
+authors:
+  - name: FamilyCoordBench contributors
+version: "0.24.0.dev1"
+repository-code: "https://github.com/lamp-agent/FamilyCoordBench"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "A reproducible evaluation of one assistant coordinating consent, household responsibilities, shared resources and private instructions across multiple services."
+keywords:
+  - household coordination
+  - agent evaluation
+  - simulation

@@ -22,6 +22,8 @@ FamilyCoordBench evaluates one assistant sharing responsibilities across people 
 
 ## Required before 1.0
 
+Use the [evidence guide](evidence.md) to locate the current artifacts, reproduce each check and identify what still needs independent review.
+
 1. Reproduce the public experiment from a clean checkout on multiple operating systems. Replay must check decisions, side effects and scores. Include failures and the cost of each policy.
 2. Establish meaningful differences on fresh scenarios. Check simple text shortcuts, ordering effects and simulator-dependent reversals. Report uncertainty at household level. Exclude ambiguous or unverified cases from comparative claims.
 3. Separate impossible service, recoverable failures, attempted violations and actual disclosures. Show that decision makers cannot observe future interventions or concealed intent.

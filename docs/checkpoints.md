@@ -4,6 +4,8 @@ To replay saved decisions, use the [offline instructions](installation.md). To r
 
 ## Inspect and verify offline
 
+To check the tokenizer, template, prompt length and candidate letter IDs against the actual files, use the [vocabulary check](tokenization.md). It reads the recorded decisions without generating new ones.
+
 Run the following commands from a checkout with Python 3.10 or newer. The first prints the full public catalog as JSON, including the upstream repository, immutable revision, original filename, local relative path, byte count, SHA-256 and template. The second verifies two files already on disk.
 
 ~~~sh

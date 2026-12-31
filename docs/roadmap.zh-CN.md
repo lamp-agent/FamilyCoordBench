@@ -2,6 +2,8 @@
 
 ## 目前进展
 
+[复现包](replication.zh-CN.md)从指定提交导出，解压后可以离线核账、重建两组 30 天家庭生活并比较回执。外部团队还应填写[实验记录](replication-record.md)，保留每次尝试和差异。
+
 [取件实验](contingency.zh-CN.md)和[迁移检查](transfer.zh-CN.md)比较助手办成事的概率与家庭约定。模型对照的[测量方案](measurement.zh-CN.md)区分文字判断、工具操作与环境重放。[真人评阅指南](review-plan.zh-CN.md)说明如何分别收取盲评、处理分歧和撤回。独立参与者的判断、独立出题和外部复现仍待收集。
 
 [并发分工实验](joint.zh-CN.md)让三项委托争用时间、费用和共用物品。[接入指南](submissions.zh-CN.md)说明如何通过独立进程运行整组助手评测，并离线核算成功与失败。

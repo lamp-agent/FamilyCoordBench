@@ -4,6 +4,8 @@ Use Python 3.10 or newer with `venv` and `ensurepip`. The benchmark and its rule
 
 ## Prepare the build dependency once
 
+For a complete offline package including the published studies and their verification tools, follow the [reproduction guide](replication.md). The wheel below installs the simulator and command-line interfaces.
+
 On a connected machine, run this command from the checkout. Copy the checkout and the resulting wheelhouse to the offline machine. The wheelhouse is under `runs/`, which Git ignores, so transfer it separately when using a Git archive.
 
 ~~~sh
