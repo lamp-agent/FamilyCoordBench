@@ -30,6 +30,17 @@ class MeasurementTests(TestCase):
             with self.assertRaisesRegex(ValueError, "plan"):
                 batch.design(self.root)
 
+    def test_transfer_explicit_and_checks_every_displayed_menu(self):
+        frozen = batch.prepare(self.root, transfer=True)
+        self.assertEqual(set(frozen) - set(batch.design(self.root)), {"forecast", "crossed"})
+        reference = Path(__file__).resolve().parents[1] / "results"
+        for relative in ("forecast/menus.jsonl", "forecast/plan.json", "crossed/plan.json"):
+            self.assertEqual((self.root / relative).read_bytes(), (reference / relative).read_bytes())
+        menu = self.root / "forecast/menus.jsonl"
+        menu.write_bytes(menu.read_bytes()[:-1])
+        with self.assertRaisesRegex(ValueError, "menus"):
+            batch.design(self.root, transfer=True)
+
     def test_checkpoint_specific_schedule_and_no_implicit_run(self):
         choices = {name: Mock() for name in batch.STUDIES}
         for name, study in choices.items():

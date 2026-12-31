@@ -59,7 +59,7 @@ class OverviewTest(unittest.TestCase):
             "docs/assistant-bridge.md", "docs/release-criteria.md", "docs/roadmap.zh-CN.md",
         } <= links)
         destinations = {attrs["href"]: attrs.get("data-zh-href") for tag, attrs in doc.tags if tag == "a"}
-        for report in ("results/try-joint.html", "results/households.html"):
+        for report in ("results/try-joint.html", "results/households.html", "results/withdrawal.html"):
             self.assertEqual(destinations[report], report + "#zh")
         self.assertEqual(destinations["docs/joint.md"], "docs/joint.zh-CN.md")
         self.assertTrue(set(doc.values("aria-controls")) <= set(ids))

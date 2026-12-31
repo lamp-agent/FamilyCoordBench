@@ -65,12 +65,27 @@ JOINT = (
           ("-m", "familycoordbench.joint.practice", "--verify", "results/try-joint.html"),
           ("results/try-joint.html",)),
 )
+TRANSFER = (
+    Check("shortcuts",
+          ("-m", "familycoordbench.analysis.shortcuts", "--verify", "results/shortcuts.json"),
+          ("results/shortcuts.json", "results/pipeline/plan.json", "results/instructions/plan.json")),
+    Check("visibility",
+          ("-m", "familycoordbench.analysis.visibility", "--verify", "results/visibility/results.json"),
+          ("results/visibility/results.json",)),
+    Check("contingency",
+          ("-m", "familycoordbench.contingency", "verify", "results/contingency", "--full"),
+          ("results/contingency/manifest.json",)),
+    Check("withdrawal-demo",
+          ("-m", "familycoordbench.analysis.withdrawal_demo", "--verify", "results/withdrawal.html"),
+          ("results/withdrawal.html",)),
+)
 DESIGN = (
     Check("model-inputs",
-          ("-m", "familycoordbench.experiments.measurement", "verify", "results", "--pilot"),
+          ("-m", "familycoordbench.experiments.measurement", "verify", "results", "--pilot", "--transfer"),
           ("results/instruction-pilot/binding.json", "results/recovery/controls.jsonl.gz",
            *(f"results/{name}/plan.json" for name in
-             ("instructions", "intentions", "recovery", "contacts", "pipeline", "reader-effects")))),
+             ("instructions", "intentions", "recovery", "contacts", "pipeline", "reader-effects",
+              "forecast", "crossed")), "results/forecast/menus.jsonl")),
 )
 COHORT = (
     Check("cohort-comparison",
@@ -129,7 +144,7 @@ def run_check(check):
 
 def scopes():
     studies = {"world": WORLD, "studies": STUDIES, "joint": JOINT, "cohort": COHORT,
-               "members": MEMBERS, "timing": TIMING, "design": DESIGN,
+               "members": MEMBERS, "timing": TIMING, "design": DESIGN, "transfer": TRANSFER,
                "handoff": HANDOFF, "talk": TALK, "sim": SIM, "forks": FORKS}
     studies["all"] = sum(studies.values(), ()) + EARLIER
     return studies

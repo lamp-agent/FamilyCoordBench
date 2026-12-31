@@ -7,7 +7,7 @@ from pathlib import Path
 import json
 
 from .checkpoints import GGUF
-from .runtime import open_runtime, validate_metadata, validate_record
+from .runtime import open_runtime, validate_record, validate_study
 from ..households.catalog import templates, variants, reorder
 from ..records import check, digest, encode, json_bytes, manifest, store
 
@@ -71,10 +71,8 @@ def prepare(root):
 def _prefix(folder, model, trials):
     """Validate every completed trial before resuming or scoring it."""
     meta = json.loads((folder / "metadata.json").read_bytes())
-    validate_metadata(meta)
+    validate_study(meta, model, SETTINGS)
     check(folder / "metadata.json", json_bytes(meta))
-    if any(meta[k] != v for k, v in dict(model=model, **SETTINGS).items()):
-        raise ValueError("model or budget changed")
     records = []
     context = digest(meta)
     with (folder / "responses.jsonl").open("rb") as log:
@@ -104,6 +102,7 @@ def collect(root, model):
     else:
         old, rows = None, []
     with open_runtime(model, **SETTINGS) as rt:
+        validate_study(rt.metadata, model, SETTINGS)
         if old is not None:
             check(folder / "metadata.json", json_bytes(rt.metadata))
         else:

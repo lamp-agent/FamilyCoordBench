@@ -8,6 +8,10 @@ Copyright © FamilyCoordBench contributors. The project code is available under 
 
 | Directory in `results/` | Family unit | Purpose |
 | --- | --- | --- |
+| `contingency`, `withdrawal.html` | 120 households, three forecasts per home | [17,280 simulated branches](contingency.md), weighted using specified withdrawal probabilities. [Independent bounds](contingency-bound.md) |
+| `visibility` | 120 households in both languages | [Paired observations](visibility.md) before and after information becomes available |
+| `shortcuts.json` | 96 households needing service and 24 with other outcomes | [Position controls](shortcuts.md) with 2,400 simulated days, including sensitivity to template weights |
+| `crossed`, `forecast` | 120 households | Plans for [same-home instruction changes](crossed.md) and [recipient selection](forecast-selection.md). Forecast menus are public |
 | `joint`, `try-joint.html` | 120 public households with two contact limits and a pair of priorities | Three simultaneous errands and an exhaustive evaluation of 16 possible calendars per card. [Assumptions and limits](joint.md) |
 | `cohort-cautious`, `cohort-example`, `cohort-comparison.json` | 40 transfer homes under all 15 morning conditions | 600 external worker sessions and a matched reference. The cautious rule repeats a subset of the matched study. [Evaluation protocol](submissions.md) |
 | `world`, `world-en` | Two language views of the same home for 30 days | Four reference assistants, visible action histories, private settlement digests and interactive replays |

@@ -132,6 +132,13 @@ def validate_metadata(metadata, *, spec=None):
              "metadata differs from pinned model")
 
 
+def validate_study(metadata, model, settings):
+    """Require the frozen CPU environment before writing or continuing a measurement."""
+    validate_metadata(metadata)
+    expected = dict(model=model, backend="gguf", version=metadata["expected_version"], **settings)
+    _require(all(metadata.get(k) == v for k, v in expected.items()), "model, runtime or budget changed")
+
+
 def validate_record(record, system, user, *, metadata, labels=None, max_tokens=64):
     """Replay the prompt and decision contract without contacting a model."""
     expected_keys = {

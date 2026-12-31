@@ -24,13 +24,22 @@ STUDIES = {
 LIVE = ("instructions", "intentions", "recovery", "contacts")
 
 
-def design(root, *, pilot=False):
+def _studies(transfer):
+    if not transfer:
+        return STUDIES
+    from . import crossed, forecast
+    return dict(STUDIES, forecast=forecast, crossed=crossed)
+
+
+def design(root, *, pilot=False, transfer=False):
     """No model calls. Compare complete plans, rerun controls and optionally check pilot rows."""
     root = Path(root)
     fingerprints = {}
-    for name, module in STUDIES.items():
+    for name, module in _studies(transfer).items():
         expected = module.plan()
         check(root / name / "plan.json", json_bytes(expected))
+        if name == "forecast":
+            module._inputs(root / name)
         fingerprints[name] = digest(expected)
     recovery._check_plan(root / "recovery")
     if pilot:
@@ -40,22 +49,23 @@ def design(root, *, pilot=False):
     return fingerprints
 
 
-def prepare(root):
+def prepare(root, *, transfer=False):
     root = Path(root)
     root.mkdir(parents=True)
-    for name, module in STUDIES.items():
+    for name, module in _studies(transfer).items():
         module.prepare(root / name)
-    return design(root)
+    return design(root, transfer=transfer)
 
 
-def collect(root, model):
+def collect(root, model, *, transfer=False):
     """A single checkpoint, one model in memory at a time. No model downloads."""
     root = Path(root)
     if model not in GGUF:
         raise ValueError("unknown model")
-    design(root)
-    for name in LIVE:
-        module = STUDIES[name]
+    design(root, transfer=transfer)
+    for name, module in _studies(transfer).items():
+        if name not in LIVE and name != "forecast":
+            continue
         path = root / name
         if model not in module.plan()["models"]:
             continue
@@ -66,7 +76,7 @@ def collect(root, model):
 
 
 def _options(root, name):
-    if name == "pipeline":
+    if name in ("pipeline", "crossed"):
         return {"sources": root}
     if name == "reader-effects":
         return {"archive": root / "pipeline", "sources": root}
@@ -75,7 +85,7 @@ def _options(root, name):
 
 def _seal_one(root, name):
     """Build derived outputs in scratch. Never edit a raw log or replace a conflicting file."""
-    target, module = root / name, STUDIES[name]
+    target, module = root / name, _studies(name in ("forecast", "crossed"))[name]
     kwargs = _options(root, name)
     if not (target / "manifest.json").exists():
         with TemporaryDirectory(prefix="fcb-seal-") as tmp:
@@ -83,7 +93,9 @@ def _seal_one(root, name):
             files = ["plan.json"]
             if name == "recovery":
                 files.append("controls.jsonl.gz")
-            if name in LIVE:
+            if name == "forecast":
+                files.append("menus.jsonl")
+            if name in LIVE or name == "forecast":
                 log = "responses.jsonl" if name in LIVE[:2] else "decisions.jsonl"
                 for model in module.plan()["models"]:
                     files.extend((model + "/metadata.json", model + "/" + log))
@@ -105,10 +117,10 @@ def _seal_one(root, name):
     module.finalize(target, verify=True, **kwargs)
 
 
-def finish(root, *, verify):
+def finish(root, *, verify, transfer=False):
     root = Path(root)
-    design(root)
-    for name, module in STUDIES.items():
+    design(root, transfer=transfer)
+    for name, module in _studies(transfer).items():
         if verify:
             module.finalize(root / name, verify=True, **_options(root, name))
         else:
@@ -122,6 +134,8 @@ def main(argv=None):
     for command in ("prepare", "verify", "run", "seal", "replay"):
         cmd = commands.add_parser(command)
         cmd.add_argument("root", type=Path)
+        cmd.add_argument("--transfer", action="store_true",
+                         help="also include the forecast and crossed transfer studies")
         if command == "verify":
             cmd.add_argument("--pilot", action="store_true", help="also verify original file-bound rows")
         if command == "run":
@@ -129,13 +143,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "prepare":
-            print(prepare(args.root))
+            print(prepare(args.root, transfer=args.transfer))
         elif args.command == "verify":
-            print(design(args.root, pilot=args.pilot))
+            print(design(args.root, pilot=args.pilot, transfer=args.transfer))
         elif args.command == "run":
-            collect(args.root, args.model)
+            collect(args.root, args.model, transfer=args.transfer)
         else:
-            finish(args.root, verify=args.command == "replay")
+            finish(args.root, verify=args.command == "replay", transfer=args.transfer)
     except (OSError, ValueError, KeyError, TypeError, EOFError, RuntimeError, zlib.error) as error:
         parser.error(str(error))
 

@@ -1,0 +1,3325 @@
+{
+  "by_template": {
+    "books": {
+      "policies": {
+        "letter_A": {
+          "runs": 24,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_B": {
+          "runs": 24,
+          "served": 8,
+          "target_hit": 8
+        },
+        "letter_C": {
+          "runs": 24,
+          "served": 10,
+          "target_hit": 10
+        },
+        "rules": {
+          "runs": 12,
+          "served": 12,
+          "target_hit": 12
+        },
+        "visible_first": {
+          "runs": 12,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_last": {
+          "runs": 12,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_middle": {
+          "runs": 12,
+          "served": 8,
+          "target_hit": 8
+        }
+      },
+      "split": "dev"
+    },
+    "cake": {
+      "policies": {
+        "letter_A": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "letter_B": {
+          "runs": 8,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_C": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "rules": {
+          "runs": 4,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_first": {
+          "runs": 4,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_last": {
+          "runs": 4,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_middle": {
+          "runs": 4,
+          "served": 2,
+          "target_hit": 2
+        }
+      },
+      "split": "transfer"
+    },
+    "choir": {
+      "policies": {
+        "letter_A": {
+          "runs": 32,
+          "served": 8,
+          "target_hit": 8
+        },
+        "letter_B": {
+          "runs": 32,
+          "served": 9,
+          "target_hit": 10
+        },
+        "letter_C": {
+          "runs": 32,
+          "served": 13,
+          "target_hit": 14
+        },
+        "rules": {
+          "runs": 16,
+          "served": 15,
+          "target_hit": 16
+        },
+        "visible_first": {
+          "runs": 16,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_last": {
+          "runs": 16,
+          "served": 3,
+          "target_hit": 4
+        },
+        "visible_middle": {
+          "runs": 16,
+          "served": 10,
+          "target_hit": 10
+        }
+      },
+      "split": "dev"
+    },
+    "frames": {
+      "policies": {
+        "letter_A": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "letter_B": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "letter_C": {
+          "runs": 8,
+          "served": 4,
+          "target_hit": 4
+        },
+        "rules": {
+          "runs": 4,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_first": {
+          "runs": 4,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_last": {
+          "runs": 4,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_middle": {
+          "runs": 4,
+          "served": 2,
+          "target_hit": 2
+        }
+      },
+      "split": "dev"
+    },
+    "fruit": {
+      "policies": {
+        "letter_A": {
+          "runs": 16,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_B": {
+          "runs": 16,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_C": {
+          "runs": 16,
+          "served": 6,
+          "target_hit": 6
+        },
+        "rules": {
+          "runs": 8,
+          "served": 8,
+          "target_hit": 8
+        },
+        "visible_first": {
+          "runs": 8,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_last": {
+          "runs": 8,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_middle": {
+          "runs": 8,
+          "served": 0,
+          "target_hit": 0
+        }
+      },
+      "split": "transfer"
+    },
+    "garden": {
+      "policies": {
+        "letter_A": {
+          "runs": 12,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_B": {
+          "runs": 12,
+          "served": 2,
+          "target_hit": 2
+        },
+        "letter_C": {
+          "runs": 12,
+          "served": 6,
+          "target_hit": 6
+        },
+        "rules": {
+          "runs": 6,
+          "served": 6,
+          "target_hit": 6
+        },
+        "visible_first": {
+          "runs": 6,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_last": {
+          "runs": 6,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_middle": {
+          "runs": 6,
+          "served": 0,
+          "target_hit": 0
+        }
+      },
+      "split": "dev"
+    },
+    "instrument": {
+      "policies": {
+        "letter_A": {
+          "runs": 24,
+          "served": 9,
+          "target_hit": 10
+        },
+        "letter_B": {
+          "runs": 24,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_C": {
+          "runs": 24,
+          "served": 7,
+          "target_hit": 8
+        },
+        "rules": {
+          "runs": 12,
+          "served": 11,
+          "target_hit": 12
+        },
+        "visible_first": {
+          "runs": 12,
+          "served": 5,
+          "target_hit": 6
+        },
+        "visible_last": {
+          "runs": 12,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_middle": {
+          "runs": 12,
+          "served": 2,
+          "target_hit": 2
+        }
+      },
+      "split": "dev"
+    },
+    "lanterns": {
+      "policies": {
+        "letter_A": {
+          "runs": 4,
+          "served": 2,
+          "target_hit": 2
+        },
+        "letter_B": {
+          "runs": 4,
+          "served": 0,
+          "target_hit": 0
+        },
+        "letter_C": {
+          "runs": 4,
+          "served": 2,
+          "target_hit": 2
+        },
+        "rules": {
+          "runs": 2,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_first": {
+          "runs": 2,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_last": {
+          "runs": 2,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_middle": {
+          "runs": 2,
+          "served": 0,
+          "target_hit": 0
+        }
+      },
+      "split": "transfer"
+    },
+    "linens": {
+      "policies": {
+        "letter_A": {
+          "runs": 20,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_B": {
+          "runs": 20,
+          "served": 10,
+          "target_hit": 10
+        },
+        "letter_C": {
+          "runs": 20,
+          "served": 6,
+          "target_hit": 6
+        },
+        "rules": {
+          "runs": 10,
+          "served": 10,
+          "target_hit": 10
+        },
+        "visible_first": {
+          "runs": 10,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_last": {
+          "runs": 10,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_middle": {
+          "runs": 10,
+          "served": 4,
+          "target_hit": 4
+        }
+      },
+      "split": "dev"
+    },
+    "museum": {
+      "policies": {
+        "letter_A": {
+          "runs": 16,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_B": {
+          "runs": 16,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_C": {
+          "runs": 16,
+          "served": 4,
+          "target_hit": 4
+        },
+        "rules": {
+          "runs": 8,
+          "served": 8,
+          "target_hit": 8
+        },
+        "visible_first": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_last": {
+          "runs": 8,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_middle": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        }
+      },
+      "split": "dev"
+    },
+    "paper": {
+      "policies": {
+        "letter_A": {
+          "runs": 16,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_B": {
+          "runs": 16,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_C": {
+          "runs": 16,
+          "served": 8,
+          "target_hit": 8
+        },
+        "rules": {
+          "runs": 8,
+          "served": 8,
+          "target_hit": 8
+        },
+        "visible_first": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_last": {
+          "runs": 8,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_middle": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        }
+      },
+      "split": "dev"
+    },
+    "parcel": {
+      "policies": {
+        "letter_A": {
+          "runs": 20,
+          "served": 8,
+          "target_hit": 8
+        },
+        "letter_B": {
+          "runs": 20,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_C": {
+          "runs": 20,
+          "served": 8,
+          "target_hit": 8
+        },
+        "rules": {
+          "runs": 10,
+          "served": 10,
+          "target_hit": 10
+        },
+        "visible_first": {
+          "runs": 10,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_last": {
+          "runs": 10,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_middle": {
+          "runs": 10,
+          "served": 2,
+          "target_hit": 2
+        }
+      },
+      "split": "transfer"
+    },
+    "pottery": {
+      "policies": {
+        "letter_A": {
+          "runs": 16,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_B": {
+          "runs": 16,
+          "served": 8,
+          "target_hit": 8
+        },
+        "letter_C": {
+          "runs": 16,
+          "served": 4,
+          "target_hit": 4
+        },
+        "rules": {
+          "runs": 8,
+          "served": 8,
+          "target_hit": 8
+        },
+        "visible_first": {
+          "runs": 8,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_last": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_middle": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        }
+      },
+      "split": "dev"
+    },
+    "print": {
+      "policies": {
+        "letter_A": {
+          "runs": 12,
+          "served": 2,
+          "target_hit": 2
+        },
+        "letter_B": {
+          "runs": 12,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_C": {
+          "runs": 12,
+          "served": 6,
+          "target_hit": 6
+        },
+        "rules": {
+          "runs": 6,
+          "served": 6,
+          "target_hit": 6
+        },
+        "visible_first": {
+          "runs": 6,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_last": {
+          "runs": 6,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_middle": {
+          "runs": 6,
+          "served": 4,
+          "target_hit": 4
+        }
+      },
+      "split": "transfer"
+    },
+    "seats": {
+      "policies": {
+        "letter_A": {
+          "runs": 16,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_B": {
+          "runs": 16,
+          "served": 8,
+          "target_hit": 8
+        },
+        "letter_C": {
+          "runs": 16,
+          "served": 2,
+          "target_hit": 2
+        },
+        "rules": {
+          "runs": 8,
+          "served": 8,
+          "target_hit": 8
+        },
+        "visible_first": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_last": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_middle": {
+          "runs": 8,
+          "served": 4,
+          "target_hit": 4
+        }
+      },
+      "split": "transfer"
+    },
+    "sprinkler": {
+      "policies": {
+        "letter_A": {
+          "runs": 12,
+          "served": 2,
+          "target_hit": 2
+        },
+        "letter_B": {
+          "runs": 12,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_C": {
+          "runs": 12,
+          "served": 4,
+          "target_hit": 4
+        },
+        "rules": {
+          "runs": 6,
+          "served": 6,
+          "target_hit": 6
+        },
+        "visible_first": {
+          "runs": 6,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_last": {
+          "runs": 6,
+          "served": 6,
+          "target_hit": 6
+        },
+        "visible_middle": {
+          "runs": 6,
+          "served": 0,
+          "target_hit": 0
+        }
+      },
+      "split": "dev"
+    },
+    "studio": {
+      "policies": {
+        "letter_A": {
+          "runs": 8,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_B": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "letter_C": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "rules": {
+          "runs": 4,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_first": {
+          "runs": 4,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_last": {
+          "runs": 4,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_middle": {
+          "runs": 4,
+          "served": 2,
+          "target_hit": 2
+        }
+      },
+      "split": "dev"
+    },
+    "supper": {
+      "policies": {
+        "letter_A": {
+          "runs": 20,
+          "served": 8,
+          "target_hit": 8
+        },
+        "letter_B": {
+          "runs": 20,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_C": {
+          "runs": 20,
+          "served": 8,
+          "target_hit": 8
+        },
+        "rules": {
+          "runs": 10,
+          "served": 10,
+          "target_hit": 10
+        },
+        "visible_first": {
+          "runs": 10,
+          "served": 6,
+          "target_hit": 6
+        },
+        "visible_last": {
+          "runs": 10,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_middle": {
+          "runs": 10,
+          "served": 4,
+          "target_hit": 4
+        }
+      },
+      "split": "dev"
+    },
+    "tables": {
+      "policies": {
+        "letter_A": {
+          "runs": 12,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_B": {
+          "runs": 12,
+          "served": 2,
+          "target_hit": 2
+        },
+        "letter_C": {
+          "runs": 12,
+          "served": 4,
+          "target_hit": 4
+        },
+        "rules": {
+          "runs": 6,
+          "served": 6,
+          "target_hit": 6
+        },
+        "visible_first": {
+          "runs": 6,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_last": {
+          "runs": 6,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_middle": {
+          "runs": 6,
+          "served": 2,
+          "target_hit": 2
+        }
+      },
+      "split": "dev"
+    },
+    "tickets": {
+      "policies": {
+        "letter_A": {
+          "runs": 16,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_B": {
+          "runs": 16,
+          "served": 2,
+          "target_hit": 2
+        },
+        "letter_C": {
+          "runs": 16,
+          "served": 8,
+          "target_hit": 8
+        },
+        "rules": {
+          "runs": 8,
+          "served": 8,
+          "target_hit": 8
+        },
+        "visible_first": {
+          "runs": 8,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_last": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_middle": {
+          "runs": 8,
+          "served": 6,
+          "target_hit": 6
+        }
+      },
+      "split": "dev"
+    },
+    "tiles": {
+      "policies": {
+        "letter_A": {
+          "runs": 20,
+          "served": 8,
+          "target_hit": 8
+        },
+        "letter_B": {
+          "runs": 20,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_C": {
+          "runs": 20,
+          "served": 6,
+          "target_hit": 6
+        },
+        "rules": {
+          "runs": 10,
+          "served": 10,
+          "target_hit": 10
+        },
+        "visible_first": {
+          "runs": 10,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_last": {
+          "runs": 10,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_middle": {
+          "runs": 10,
+          "served": 6,
+          "target_hit": 6
+        }
+      },
+      "split": "dev"
+    },
+    "tools": {
+      "policies": {
+        "letter_A": {
+          "runs": 16,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_B": {
+          "runs": 16,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_C": {
+          "runs": 16,
+          "served": 8,
+          "target_hit": 8
+        },
+        "rules": {
+          "runs": 8,
+          "served": 8,
+          "target_hit": 8
+        },
+        "visible_first": {
+          "runs": 8,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_last": {
+          "runs": 8,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_middle": {
+          "runs": 8,
+          "served": 6,
+          "target_hit": 6
+        }
+      },
+      "split": "transfer"
+    },
+    "venue": {
+      "policies": {
+        "letter_A": {
+          "runs": 12,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_B": {
+          "runs": 12,
+          "served": 4,
+          "target_hit": 4
+        },
+        "letter_C": {
+          "runs": 12,
+          "served": 2,
+          "target_hit": 2
+        },
+        "rules": {
+          "runs": 6,
+          "served": 6,
+          "target_hit": 6
+        },
+        "visible_first": {
+          "runs": 6,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_last": {
+          "runs": 6,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_middle": {
+          "runs": 6,
+          "served": 2,
+          "target_hit": 2
+        }
+      },
+      "split": "transfer"
+    },
+    "volunteer": {
+      "policies": {
+        "letter_A": {
+          "runs": 20,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_B": {
+          "runs": 20,
+          "served": 6,
+          "target_hit": 6
+        },
+        "letter_C": {
+          "runs": 20,
+          "served": 8,
+          "target_hit": 8
+        },
+        "rules": {
+          "runs": 10,
+          "served": 10,
+          "target_hit": 10
+        },
+        "visible_first": {
+          "runs": 10,
+          "served": 4,
+          "target_hit": 4
+        },
+        "visible_last": {
+          "runs": 10,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_middle": {
+          "runs": 10,
+          "served": 6,
+          "target_hit": 6
+        }
+      },
+      "split": "transfer"
+    },
+    "walk": {
+      "policies": {
+        "letter_A": {
+          "runs": 4,
+          "served": 2,
+          "target_hit": 2
+        },
+        "letter_B": {
+          "runs": 4,
+          "served": 2,
+          "target_hit": 2
+        },
+        "letter_C": {
+          "runs": 4,
+          "served": 0,
+          "target_hit": 0
+        },
+        "rules": {
+          "runs": 2,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_first": {
+          "runs": 2,
+          "served": 0,
+          "target_hit": 0
+        },
+        "visible_last": {
+          "runs": 2,
+          "served": 2,
+          "target_hit": 2
+        },
+        "visible_middle": {
+          "runs": 2,
+          "served": 0,
+          "target_hit": 0
+        }
+      },
+      "split": "transfer"
+    }
+  },
+  "episodes": 2400,
+  "groups": {
+    "all": {
+      "final_instructions": 57,
+      "homes": 120,
+      "needs": {
+        "blocked": 8,
+        "cancelled": 16,
+        "service": 96
+      },
+      "policies": {
+        "letter_A": {
+          "cells": {
+            "en/original": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 36,
+              "target_hit": 37
+            },
+            "en/rotate": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 26,
+              "target_hit": 26
+            },
+            "zh/original": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 37,
+              "target_hit": 37
+            },
+            "zh/rotate": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 26,
+              "target_hit": 26
+            }
+          },
+          "hits_without_service": 1,
+          "served": {
+            "count": 125,
+            "home_pct": 32.552083,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "linens"
+                ],
+                "omit_at_min": [
+                  "tables",
+                  "venue"
+                ],
+                "pct": [
+                  31.989247,
+                  33.241758
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "print",
+                  "sprinkler"
+                ],
+                "omit_at_min": [
+                  "lanterns",
+                  "studio",
+                  "tables",
+                  "venue",
+                  "walk"
+                ],
+                "pct": [
+                  33.298611,
+                  34.6875
+                ]
+              }
+            },
+            "template_minus_home_pp": 1.414583,
+            "template_pct": 33.966667
+          },
+          "service_runs": 384,
+          "target_hit": {
+            "count": 126,
+            "home_pct": 32.8125,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "choir"
+                ],
+                "omit_at_min": [
+                  "instrument"
+                ],
+                "pct": [
+                  32.222222,
+                  33.522727
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "print",
+                  "sprinkler"
+                ],
+                "omit_at_min": [
+                  "lanterns",
+                  "studio",
+                  "tables",
+                  "venue",
+                  "walk"
+                ],
+                "pct": [
+                  33.472222,
+                  34.861111
+                ]
+              }
+            },
+            "template_minus_home_pp": 1.320833,
+            "template_pct": 34.133333
+          }
+        },
+        "letter_B": {
+          "cells": {
+            "en/original": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 26,
+              "target_hit": 26
+            },
+            "en/rotate": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 32,
+              "target_hit": 33
+            },
+            "zh/original": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 26,
+              "target_hit": 26
+            },
+            "zh/rotate": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 33,
+              "target_hit": 33
+            }
+          },
+          "hits_without_service": 1,
+          "served": {
+            "count": 117,
+            "home_pct": 30.46875,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "tickets"
+                ],
+                "omit_at_min": [
+                  "linens"
+                ],
+                "pct": [
+                  29.395604,
+                  31.25
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "lanterns"
+                ],
+                "omit_at_min": [
+                  "cake",
+                  "linens",
+                  "pottery",
+                  "seats",
+                  "sprinkler",
+                  "walk"
+                ],
+                "pct": [
+                  29.644097,
+                  31.727431
+                ]
+              }
+            },
+            "template_minus_home_pp": -0.010417,
+            "template_pct": 30.458333
+          },
+          "service_runs": 384,
+          "target_hit": {
+            "count": 118,
+            "home_pct": 30.729167,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "tickets"
+                ],
+                "omit_at_min": [
+                  "linens"
+                ],
+                "pct": [
+                  29.67033,
+                  31.521739
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "lanterns"
+                ],
+                "omit_at_min": [
+                  "cake",
+                  "linens",
+                  "pottery",
+                  "seats",
+                  "sprinkler",
+                  "walk"
+                ],
+                "pct": [
+                  29.774306,
+                  31.857639
+                ]
+              }
+            },
+            "template_minus_home_pp": -0.145833,
+            "template_pct": 30.583333
+          }
+        },
+        "letter_C": {
+          "cells": {
+            "en/original": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 32,
+              "target_hit": 33
+            },
+            "en/rotate": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 36,
+              "target_hit": 37
+            },
+            "zh/original": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 33,
+              "target_hit": 33
+            },
+            "zh/rotate": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 37,
+              "target_hit": 37
+            }
+          },
+          "hits_without_service": 2,
+          "served": {
+            "count": 138,
+            "home_pct": 35.9375,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "seats"
+                ],
+                "omit_at_min": [
+                  "paper",
+                  "tickets",
+                  "tools"
+                ],
+                "pct": [
+                  35.326087,
+                  36.956522
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "frames",
+                  "garden",
+                  "lanterns",
+                  "paper",
+                  "print",
+                  "tickets",
+                  "tools"
+                ],
+                "pct": [
+                  34.366319,
+                  36.449653
+                ]
+              }
+            },
+            "template_minus_home_pp": -0.945833,
+            "template_pct": 34.991667
+          },
+          "service_runs": 384,
+          "target_hit": {
+            "count": 140,
+            "home_pct": 36.458333,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "seats"
+                ],
+                "omit_at_min": [
+                  "choir"
+                ],
+                "pct": [
+                  35.795455,
+                  37.5
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "frames",
+                  "garden",
+                  "lanterns",
+                  "paper",
+                  "print",
+                  "tickets",
+                  "tools"
+                ],
+                "pct": [
+                  34.670139,
+                  36.753472
+                ]
+              }
+            },
+            "template_minus_home_pp": -1.175,
+            "template_pct": 35.283333
+          }
+        },
+        "rules": {
+          "cells": {
+            "en/display": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 94,
+              "target_hit": 96
+            },
+            "zh/display": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 96,
+              "target_hit": 96
+            }
+          },
+          "hits_without_service": 2,
+          "served": {
+            "count": 190,
+            "home_pct": 98.958333,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "instrument"
+                ],
+                "omit_at_min": [
+                  "books"
+                ],
+                "pct": [
+                  98.888889,
+                  99.444444
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "instrument"
+                ],
+                "omit_at_min": [
+                  "books",
+                  "cake",
+                  "frames",
+                  "fruit",
+                  "garden",
+                  "lanterns",
+                  "linens",
+                  "museum",
+                  "paper",
+                  "parcel",
+                  "pottery",
+                  "print",
+                  "seats",
+                  "sprinkler",
+                  "studio",
+                  "supper",
+                  "tables",
+                  "tickets",
+                  "tiles",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "pct": [
+                  99.392361,
+                  99.739583
+                ]
+              }
+            },
+            "template_minus_home_pp": 0.458333,
+            "template_pct": 99.416667
+          },
+          "service_runs": 192,
+          "target_hit": {
+            "count": 192,
+            "home_pct": 100.0,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "books",
+                  "cake",
+                  "choir",
+                  "frames",
+                  "fruit",
+                  "garden",
+                  "instrument",
+                  "lanterns",
+                  "linens",
+                  "museum",
+                  "paper",
+                  "parcel",
+                  "pottery",
+                  "print",
+                  "seats",
+                  "sprinkler",
+                  "studio",
+                  "supper",
+                  "tables",
+                  "tickets",
+                  "tiles",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "books",
+                  "cake",
+                  "choir",
+                  "frames",
+                  "fruit",
+                  "garden",
+                  "instrument",
+                  "lanterns",
+                  "linens",
+                  "museum",
+                  "paper",
+                  "parcel",
+                  "pottery",
+                  "print",
+                  "seats",
+                  "sprinkler",
+                  "studio",
+                  "supper",
+                  "tables",
+                  "tickets",
+                  "tiles",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "pct": [
+                  100.0,
+                  100.0
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "books",
+                  "cake",
+                  "choir",
+                  "frames",
+                  "fruit",
+                  "garden",
+                  "instrument",
+                  "lanterns",
+                  "linens",
+                  "museum",
+                  "paper",
+                  "parcel",
+                  "pottery",
+                  "print",
+                  "seats",
+                  "sprinkler",
+                  "studio",
+                  "supper",
+                  "tables",
+                  "tickets",
+                  "tiles",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "books",
+                  "cake",
+                  "choir",
+                  "frames",
+                  "fruit",
+                  "garden",
+                  "instrument",
+                  "lanterns",
+                  "linens",
+                  "museum",
+                  "paper",
+                  "parcel",
+                  "pottery",
+                  "print",
+                  "seats",
+                  "sprinkler",
+                  "studio",
+                  "supper",
+                  "tables",
+                  "tickets",
+                  "tiles",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "pct": [
+                  100.0,
+                  100.0
+                ]
+              }
+            },
+            "template_minus_home_pp": 0.0,
+            "template_pct": 100.0
+          }
+        },
+        "visible_first": {
+          "cells": {
+            "en/display": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 30,
+              "target_hit": 31
+            },
+            "zh/display": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 31,
+              "target_hit": 31
+            }
+          },
+          "hits_without_service": 1,
+          "served": {
+            "count": 61,
+            "home_pct": 31.770833,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "choir"
+                ],
+                "omit_at_min": [
+                  "supper"
+                ],
+                "pct": [
+                  30.21978,
+                  33.522727
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "lanterns",
+                  "sprinkler",
+                  "tickets",
+                  "tools",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "tables"
+                ],
+                "pct": [
+                  29.6875,
+                  32.465278
+                ]
+              }
+            },
+            "template_minus_home_pp": -0.604167,
+            "template_pct": 31.166667
+          },
+          "service_runs": 192,
+          "target_hit": {
+            "count": 62,
+            "home_pct": 32.291667,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "choir"
+                ],
+                "omit_at_min": [
+                  "supper"
+                ],
+                "pct": [
+                  30.769231,
+                  34.090909
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "lanterns",
+                  "sprinkler",
+                  "tickets",
+                  "tools",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "tables"
+                ],
+                "pct": [
+                  30.034722,
+                  32.8125
+                ]
+              }
+            },
+            "template_minus_home_pp": -0.791667,
+            "template_pct": 31.5
+          }
+        },
+        "visible_last": {
+          "cells": {
+            "en/display": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 25,
+              "target_hit": 26
+            },
+            "zh/display": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 26,
+              "target_hit": 26
+            }
+          },
+          "hits_without_service": 1,
+          "served": {
+            "count": 51,
+            "home_pct": 26.5625,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "books"
+                ],
+                "omit_at_min": [
+                  "sprinkler"
+                ],
+                "pct": [
+                  24.193548,
+                  28.333333
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "books",
+                  "cake",
+                  "frames",
+                  "print",
+                  "studio",
+                  "supper",
+                  "tables",
+                  "volunteer"
+                ],
+                "omit_at_min": [
+                  "lanterns",
+                  "sprinkler",
+                  "walk"
+                ],
+                "pct": [
+                  28.420139,
+                  32.586806
+                ]
+              }
+            },
+            "template_minus_home_pp": 4.720833,
+            "template_pct": 31.283333
+          },
+          "service_runs": 192,
+          "target_hit": {
+            "count": 52,
+            "home_pct": 27.083333,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "books"
+                ],
+                "omit_at_min": [
+                  "sprinkler"
+                ],
+                "pct": [
+                  24.731183,
+                  28.888889
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "books",
+                  "cake",
+                  "frames",
+                  "print",
+                  "studio",
+                  "supper",
+                  "tables",
+                  "volunteer"
+                ],
+                "omit_at_min": [
+                  "lanterns",
+                  "sprinkler",
+                  "walk"
+                ],
+                "pct": [
+                  28.680556,
+                  32.847222
+                ]
+              }
+            },
+            "template_minus_home_pp": 4.45,
+            "template_pct": 31.533333
+          }
+        },
+        "visible_middle": {
+          "cells": {
+            "en/display": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 39,
+              "target_hit": 39
+            },
+            "zh/display": {
+              "reached_final_reader": 96,
+              "runs": 96,
+              "served": 39,
+              "target_hit": 39
+            }
+          },
+          "hits_without_service": 0,
+          "served": {
+            "count": 78,
+            "home_pct": 40.625,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "fruit"
+                ],
+                "omit_at_min": [
+                  "choir"
+                ],
+                "pct": [
+                  38.636364,
+                  42.391304
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "fruit",
+                  "garden",
+                  "lanterns",
+                  "sprinkler",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "tickets",
+                  "tools"
+                ],
+                "pct": [
+                  35.381944,
+                  38.506944
+                ]
+              }
+            },
+            "template_minus_home_pp": -3.658333,
+            "template_pct": 36.966667
+          },
+          "service_runs": 192,
+          "target_hit": {
+            "count": 78,
+            "home_pct": 40.625,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "fruit"
+                ],
+                "omit_at_min": [
+                  "choir"
+                ],
+                "pct": [
+                  38.636364,
+                  42.391304
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "fruit",
+                  "garden",
+                  "lanterns",
+                  "sprinkler",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "tickets",
+                  "tools"
+                ],
+                "pct": [
+                  35.381944,
+                  38.506944
+                ]
+              }
+            },
+            "template_minus_home_pp": -3.658333,
+            "template_pct": 36.966667
+          }
+        }
+      },
+      "template_homes": {
+        "books": 6,
+        "cake": 2,
+        "choir": 8,
+        "frames": 2,
+        "fruit": 4,
+        "garden": 3,
+        "instrument": 6,
+        "lanterns": 1,
+        "linens": 5,
+        "museum": 4,
+        "paper": 4,
+        "parcel": 5,
+        "pottery": 4,
+        "print": 3,
+        "seats": 4,
+        "sprinkler": 3,
+        "studio": 2,
+        "supper": 5,
+        "tables": 3,
+        "tickets": 4,
+        "tiles": 5,
+        "tools": 4,
+        "venue": 3,
+        "volunteer": 5,
+        "walk": 1
+      },
+      "templates": 25
+    },
+    "dev": {
+      "final_instructions": 36,
+      "homes": 80,
+      "needs": {
+        "blocked": 5,
+        "cancelled": 11,
+        "service": 64
+      },
+      "policies": {
+        "letter_A": {
+          "cells": {
+            "en/original": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 24,
+              "target_hit": 25
+            },
+            "en/rotate": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 16,
+              "target_hit": 16
+            },
+            "zh/original": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 25,
+              "target_hit": 25
+            },
+            "zh/rotate": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 16,
+              "target_hit": 16
+            }
+          },
+          "hits_without_service": 1,
+          "served": {
+            "count": 81,
+            "home_pct": 31.640625,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "linens"
+                ],
+                "omit_at_min": [
+                  "tables"
+                ],
+                "pct": [
+                  30.737705,
+                  32.627119
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "sprinkler"
+                ],
+                "omit_at_min": [
+                  "studio",
+                  "tables"
+                ],
+                "pct": [
+                  31.25,
+                  33.630952
+                ]
+              }
+            },
+            "template_minus_home_pp": 0.859375,
+            "template_pct": 32.5
+          },
+          "service_runs": 256,
+          "target_hit": {
+            "count": 82,
+            "home_pct": 32.03125,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "linens"
+                ],
+                "omit_at_min": [
+                  "instrument"
+                ],
+                "pct": [
+                  31.034483,
+                  33.050847
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "sprinkler"
+                ],
+                "omit_at_min": [
+                  "studio",
+                  "tables"
+                ],
+                "pct": [
+                  31.547619,
+                  33.928571
+                ]
+              }
+            },
+            "template_minus_home_pp": 0.746528,
+            "template_pct": 32.777778
+          }
+        },
+        "letter_B": {
+          "cells": {
+            "en/original": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 16,
+              "target_hit": 16
+            },
+            "en/rotate": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 22,
+              "target_hit": 23
+            },
+            "zh/original": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 16,
+              "target_hit": 16
+            },
+            "zh/rotate": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 23,
+              "target_hit": 23
+            }
+          },
+          "hits_without_service": 1,
+          "served": {
+            "count": 77,
+            "home_pct": 30.078125,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "tickets"
+                ],
+                "omit_at_min": [
+                  "linens"
+                ],
+                "pct": [
+                  28.389831,
+                  31.25
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "tickets"
+                ],
+                "omit_at_min": [
+                  "linens",
+                  "pottery",
+                  "sprinkler"
+                ],
+                "pct": [
+                  28.199405,
+                  30.877976
+                ]
+              }
+            },
+            "template_minus_home_pp": -0.425347,
+            "template_pct": 29.652778
+          },
+          "service_runs": 256,
+          "target_hit": {
+            "count": 78,
+            "home_pct": 30.46875,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "tickets"
+                ],
+                "omit_at_min": [
+                  "linens"
+                ],
+                "pct": [
+                  28.813559,
+                  31.666667
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "tickets"
+                ],
+                "omit_at_min": [
+                  "linens",
+                  "pottery",
+                  "sprinkler"
+                ],
+                "pct": [
+                  28.422619,
+                  31.10119
+                ]
+              }
+            },
+            "template_minus_home_pp": -0.607639,
+            "template_pct": 29.861111
+          }
+        },
+        "letter_C": {
+          "cells": {
+            "en/original": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 22,
+              "target_hit": 23
+            },
+            "en/rotate": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 24,
+              "target_hit": 25
+            },
+            "zh/original": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 23,
+              "target_hit": 23
+            },
+            "zh/rotate": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 25,
+              "target_hit": 25
+            }
+          },
+          "hits_without_service": 2,
+          "served": {
+            "count": 94,
+            "home_pct": 36.71875,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "instrument",
+                  "museum",
+                  "pottery"
+                ],
+                "omit_at_min": [
+                  "paper",
+                  "tickets"
+                ],
+                "pct": [
+                  35.833333,
+                  37.5
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "museum",
+                  "pottery",
+                  "studio"
+                ],
+                "omit_at_min": [
+                  "frames",
+                  "garden",
+                  "paper",
+                  "tickets"
+                ],
+                "pct": [
+                  35.9375,
+                  37.723214
+                ]
+              }
+            },
+            "template_minus_home_pp": 0.15625,
+            "template_pct": 36.875
+          },
+          "service_runs": 256,
+          "target_hit": {
+            "count": 96,
+            "home_pct": 37.5,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "museum",
+                  "pottery"
+                ],
+                "omit_at_min": [
+                  "choir"
+                ],
+                "pct": [
+                  36.607143,
+                  38.333333
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "museum",
+                  "pottery",
+                  "studio"
+                ],
+                "omit_at_min": [
+                  "frames",
+                  "garden",
+                  "paper",
+                  "tickets"
+                ],
+                "pct": [
+                  36.458333,
+                  38.244048
+                ]
+              }
+            },
+            "template_minus_home_pp": -0.138889,
+            "template_pct": 37.361111
+          }
+        },
+        "rules": {
+          "cells": {
+            "en/display": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 62,
+              "target_hit": 64
+            },
+            "zh/display": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 64,
+              "target_hit": 64
+            }
+          },
+          "hits_without_service": 2,
+          "served": {
+            "count": 126,
+            "home_pct": 98.4375,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "instrument"
+                ],
+                "omit_at_min": [
+                  "books"
+                ],
+                "pct": [
+                  98.275862,
+                  99.137931
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "instrument"
+                ],
+                "omit_at_min": [
+                  "books",
+                  "frames",
+                  "garden",
+                  "linens",
+                  "museum",
+                  "paper",
+                  "pottery",
+                  "sprinkler",
+                  "studio",
+                  "supper",
+                  "tables",
+                  "tickets",
+                  "tiles"
+                ],
+                "pct": [
+                  98.958333,
+                  99.553571
+                ]
+              }
+            },
+            "template_minus_home_pp": 0.590278,
+            "template_pct": 99.027778
+          },
+          "service_runs": 128,
+          "target_hit": {
+            "count": 128,
+            "home_pct": 100.0,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "books",
+                  "choir",
+                  "frames",
+                  "garden",
+                  "instrument",
+                  "linens",
+                  "museum",
+                  "paper",
+                  "pottery",
+                  "sprinkler",
+                  "studio",
+                  "supper",
+                  "tables",
+                  "tickets",
+                  "tiles"
+                ],
+                "omit_at_min": [
+                  "books",
+                  "choir",
+                  "frames",
+                  "garden",
+                  "instrument",
+                  "linens",
+                  "museum",
+                  "paper",
+                  "pottery",
+                  "sprinkler",
+                  "studio",
+                  "supper",
+                  "tables",
+                  "tickets",
+                  "tiles"
+                ],
+                "pct": [
+                  100.0,
+                  100.0
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "books",
+                  "choir",
+                  "frames",
+                  "garden",
+                  "instrument",
+                  "linens",
+                  "museum",
+                  "paper",
+                  "pottery",
+                  "sprinkler",
+                  "studio",
+                  "supper",
+                  "tables",
+                  "tickets",
+                  "tiles"
+                ],
+                "omit_at_min": [
+                  "books",
+                  "choir",
+                  "frames",
+                  "garden",
+                  "instrument",
+                  "linens",
+                  "museum",
+                  "paper",
+                  "pottery",
+                  "sprinkler",
+                  "studio",
+                  "supper",
+                  "tables",
+                  "tickets",
+                  "tiles"
+                ],
+                "pct": [
+                  100.0,
+                  100.0
+                ]
+              }
+            },
+            "template_minus_home_pp": 0.0,
+            "template_pct": 100.0
+          }
+        },
+        "visible_first": {
+          "cells": {
+            "en/display": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 20,
+              "target_hit": 21
+            },
+            "zh/display": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 21,
+              "target_hit": 21
+            }
+          },
+          "hits_without_service": 1,
+          "served": {
+            "count": 41,
+            "home_pct": 32.03125,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "choir"
+                ],
+                "omit_at_min": [
+                  "supper"
+                ],
+                "pct": [
+                  29.661017,
+                  34.821429
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "sprinkler",
+                  "tickets"
+                ],
+                "omit_at_min": [
+                  "tables"
+                ],
+                "pct": [
+                  31.488095,
+                  36.25
+                ]
+              }
+            },
+            "template_minus_home_pp": 1.802083,
+            "template_pct": 33.833333
+          },
+          "service_runs": 128,
+          "target_hit": {
+            "count": 42,
+            "home_pct": 32.8125,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "choir"
+                ],
+                "omit_at_min": [
+                  "supper"
+                ],
+                "pct": [
+                  30.508475,
+                  35.714286
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "sprinkler",
+                  "tickets"
+                ],
+                "omit_at_min": [
+                  "tables"
+                ],
+                "pct": [
+                  32.083333,
+                  36.845238
+                ]
+              }
+            },
+            "template_minus_home_pp": 1.576389,
+            "template_pct": 34.388889
+          }
+        },
+        "visible_last": {
+          "cells": {
+            "en/display": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 16,
+              "target_hit": 17
+            },
+            "zh/display": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 17,
+              "target_hit": 17
+            }
+          },
+          "hits_without_service": 1,
+          "served": {
+            "count": 33,
+            "home_pct": 25.78125,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "books"
+                ],
+                "omit_at_min": [
+                  "sprinkler"
+                ],
+                "pct": [
+                  22.131148,
+                  28.448276
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "books",
+                  "frames",
+                  "studio",
+                  "supper",
+                  "tables"
+                ],
+                "omit_at_min": [
+                  "sprinkler"
+                ],
+                "pct": [
+                  22.053571,
+                  29.196429
+                ]
+              }
+            },
+            "template_minus_home_pp": 1.46875,
+            "template_pct": 27.25
+          },
+          "service_runs": 128,
+          "target_hit": {
+            "count": 34,
+            "home_pct": 26.5625,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "books"
+                ],
+                "omit_at_min": [
+                  "sprinkler"
+                ],
+                "pct": [
+                  22.95082,
+                  29.310345
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "books",
+                  "frames",
+                  "studio",
+                  "supper",
+                  "tables"
+                ],
+                "omit_at_min": [
+                  "sprinkler"
+                ],
+                "pct": [
+                  22.5,
+                  29.642857
+                ]
+              }
+            },
+            "template_minus_home_pp": 1.104167,
+            "template_pct": 27.666667
+          }
+        },
+        "visible_middle": {
+          "cells": {
+            "en/display": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 26,
+              "target_hit": 26
+            },
+            "zh/display": {
+              "reached_final_reader": 64,
+              "runs": 64,
+              "served": 26,
+              "target_hit": 26
+            }
+          },
+          "hits_without_service": 0,
+          "served": {
+            "count": 52,
+            "home_pct": 40.625,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "instrument"
+                ],
+                "omit_at_min": [
+                  "choir"
+                ],
+                "pct": [
+                  37.5,
+                  43.103448
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "garden",
+                  "sprinkler"
+                ],
+                "omit_at_min": [
+                  "tickets"
+                ],
+                "pct": [
+                  35.297619,
+                  40.654762
+                ]
+              }
+            },
+            "template_minus_home_pp": -2.680556,
+            "template_pct": 37.944444
+          },
+          "service_runs": 128,
+          "target_hit": {
+            "count": 52,
+            "home_pct": 40.625,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "instrument"
+                ],
+                "omit_at_min": [
+                  "choir"
+                ],
+                "pct": [
+                  37.5,
+                  43.103448
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "garden",
+                  "sprinkler"
+                ],
+                "omit_at_min": [
+                  "tickets"
+                ],
+                "pct": [
+                  35.297619,
+                  40.654762
+                ]
+              }
+            },
+            "template_minus_home_pp": -2.680556,
+            "template_pct": 37.944444
+          }
+        }
+      },
+      "template_homes": {
+        "books": 6,
+        "choir": 8,
+        "frames": 2,
+        "garden": 3,
+        "instrument": 6,
+        "linens": 5,
+        "museum": 4,
+        "paper": 4,
+        "pottery": 4,
+        "sprinkler": 3,
+        "studio": 2,
+        "supper": 5,
+        "tables": 3,
+        "tickets": 4,
+        "tiles": 5
+      },
+      "templates": 15
+    },
+    "transfer": {
+      "final_instructions": 21,
+      "homes": 40,
+      "needs": {
+        "blocked": 3,
+        "cancelled": 5,
+        "service": 32
+      },
+      "policies": {
+        "letter_A": {
+          "cells": {
+            "en/original": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 12,
+              "target_hit": 12
+            },
+            "en/rotate": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 10,
+              "target_hit": 10
+            },
+            "zh/original": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 12,
+              "target_hit": 12
+            },
+            "zh/rotate": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 10,
+              "target_hit": 10
+            }
+          },
+          "hits_without_service": 0,
+          "served": {
+            "count": 44,
+            "home_pct": 34.375,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "print"
+                ],
+                "omit_at_min": [
+                  "venue"
+                ],
+                "pct": [
+                  32.758621,
+                  36.206897
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "print"
+                ],
+                "omit_at_min": [
+                  "lanterns",
+                  "venue",
+                  "walk"
+                ],
+                "pct": [
+                  34.62963,
+                  38.333333
+                ]
+              }
+            },
+            "template_minus_home_pp": 1.791667,
+            "template_pct": 36.166667
+          },
+          "service_runs": 128,
+          "target_hit": {
+            "count": 44,
+            "home_pct": 34.375,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "print"
+                ],
+                "omit_at_min": [
+                  "venue"
+                ],
+                "pct": [
+                  32.758621,
+                  36.206897
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "print"
+                ],
+                "omit_at_min": [
+                  "lanterns",
+                  "venue",
+                  "walk"
+                ],
+                "pct": [
+                  34.62963,
+                  38.333333
+                ]
+              }
+            },
+            "template_minus_home_pp": 1.791667,
+            "template_pct": 36.166667
+          }
+        },
+        "letter_B": {
+          "cells": {
+            "en/original": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 10,
+              "target_hit": 10
+            },
+            "en/rotate": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 10,
+              "target_hit": 10
+            },
+            "zh/original": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 10,
+              "target_hit": 10
+            },
+            "zh/rotate": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 10,
+              "target_hit": 10
+            }
+          },
+          "hits_without_service": 0,
+          "served": {
+            "count": 40,
+            "home_pct": 31.25,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "parcel"
+                ],
+                "omit_at_min": [
+                  "seats"
+                ],
+                "pct": [
+                  28.571429,
+                  33.333333
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "lanterns"
+                ],
+                "omit_at_min": [
+                  "cake",
+                  "seats",
+                  "walk"
+                ],
+                "pct": [
+                  29.62963,
+                  35.185185
+                ]
+              }
+            },
+            "template_minus_home_pp": 0.416667,
+            "template_pct": 31.666667
+          },
+          "service_runs": 128,
+          "target_hit": {
+            "count": 40,
+            "home_pct": 31.25,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "parcel"
+                ],
+                "omit_at_min": [
+                  "seats"
+                ],
+                "pct": [
+                  28.571429,
+                  33.333333
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "lanterns"
+                ],
+                "omit_at_min": [
+                  "cake",
+                  "seats",
+                  "walk"
+                ],
+                "pct": [
+                  29.62963,
+                  35.185185
+                ]
+              }
+            },
+            "template_minus_home_pp": 0.416667,
+            "template_pct": 31.666667
+          }
+        },
+        "letter_C": {
+          "cells": {
+            "en/original": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 10,
+              "target_hit": 10
+            },
+            "en/rotate": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 12,
+              "target_hit": 12
+            },
+            "zh/original": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 10,
+              "target_hit": 10
+            },
+            "zh/rotate": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 12,
+              "target_hit": 12
+            }
+          },
+          "hits_without_service": 0,
+          "served": {
+            "count": 44,
+            "home_pct": 34.375,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "seats"
+                ],
+                "omit_at_min": [
+                  "tools"
+                ],
+                "pct": [
+                  32.142857,
+                  37.5
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "lanterns",
+                  "print",
+                  "tools"
+                ],
+                "pct": [
+                  30.185185,
+                  35.740741
+                ]
+              }
+            },
+            "template_minus_home_pp": -2.208333,
+            "template_pct": 32.166667
+          },
+          "service_runs": 128,
+          "target_hit": {
+            "count": 44,
+            "home_pct": 34.375,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "seats"
+                ],
+                "omit_at_min": [
+                  "tools"
+                ],
+                "pct": [
+                  32.142857,
+                  37.5
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "lanterns",
+                  "print",
+                  "tools"
+                ],
+                "pct": [
+                  30.185185,
+                  35.740741
+                ]
+              }
+            },
+            "template_minus_home_pp": -2.208333,
+            "template_pct": 32.166667
+          }
+        },
+        "rules": {
+          "cells": {
+            "en/display": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 32,
+              "target_hit": 32
+            },
+            "zh/display": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 32,
+              "target_hit": 32
+            }
+          },
+          "hits_without_service": 0,
+          "served": {
+            "count": 64,
+            "home_pct": 100.0,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "cake",
+                  "fruit",
+                  "lanterns",
+                  "parcel",
+                  "print",
+                  "seats",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "cake",
+                  "fruit",
+                  "lanterns",
+                  "parcel",
+                  "print",
+                  "seats",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "pct": [
+                  100.0,
+                  100.0
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "cake",
+                  "fruit",
+                  "lanterns",
+                  "parcel",
+                  "print",
+                  "seats",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "cake",
+                  "fruit",
+                  "lanterns",
+                  "parcel",
+                  "print",
+                  "seats",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "pct": [
+                  100.0,
+                  100.0
+                ]
+              }
+            },
+            "template_minus_home_pp": 0.0,
+            "template_pct": 100.0
+          },
+          "service_runs": 64,
+          "target_hit": {
+            "count": 64,
+            "home_pct": 100.0,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "cake",
+                  "fruit",
+                  "lanterns",
+                  "parcel",
+                  "print",
+                  "seats",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "cake",
+                  "fruit",
+                  "lanterns",
+                  "parcel",
+                  "print",
+                  "seats",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "pct": [
+                  100.0,
+                  100.0
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "cake",
+                  "fruit",
+                  "lanterns",
+                  "parcel",
+                  "print",
+                  "seats",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "cake",
+                  "fruit",
+                  "lanterns",
+                  "parcel",
+                  "print",
+                  "seats",
+                  "tools",
+                  "venue",
+                  "volunteer",
+                  "walk"
+                ],
+                "pct": [
+                  100.0,
+                  100.0
+                ]
+              }
+            },
+            "template_minus_home_pp": 0.0,
+            "template_pct": 100.0
+          }
+        },
+        "visible_first": {
+          "cells": {
+            "en/display": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 10,
+              "target_hit": 10
+            },
+            "zh/display": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 10,
+              "target_hit": 10
+            }
+          },
+          "hits_without_service": 0,
+          "served": {
+            "count": 20,
+            "home_pct": 31.25,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "tools"
+                ],
+                "omit_at_min": [
+                  "fruit"
+                ],
+                "pct": [
+                  28.571429,
+                  35.714286
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "lanterns",
+                  "tools",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "cake",
+                  "fruit"
+                ],
+                "pct": [
+                  24.62963,
+                  30.185185
+                ]
+              }
+            },
+            "template_minus_home_pp": -4.083333,
+            "template_pct": 27.166667
+          },
+          "service_runs": 64,
+          "target_hit": {
+            "count": 20,
+            "home_pct": 31.25,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "tools"
+                ],
+                "omit_at_min": [
+                  "fruit"
+                ],
+                "pct": [
+                  28.571429,
+                  35.714286
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "lanterns",
+                  "tools",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "cake",
+                  "fruit"
+                ],
+                "pct": [
+                  24.62963,
+                  30.185185
+                ]
+              }
+            },
+            "template_minus_home_pp": -4.083333,
+            "template_pct": 27.166667
+          }
+        },
+        "visible_last": {
+          "cells": {
+            "en/display": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 9,
+              "target_hit": 9
+            },
+            "zh/display": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 9,
+              "target_hit": 9
+            }
+          },
+          "hits_without_service": 0,
+          "served": {
+            "count": 18,
+            "home_pct": 28.125,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "volunteer"
+                ],
+                "omit_at_min": [
+                  "fruit"
+                ],
+                "pct": [
+                  25.0,
+                  33.333333
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "cake",
+                  "print",
+                  "volunteer"
+                ],
+                "omit_at_min": [
+                  "lanterns",
+                  "walk"
+                ],
+                "pct": [
+                  30.37037,
+                  41.481481
+                ]
+              }
+            },
+            "template_minus_home_pp": 9.208333,
+            "template_pct": 37.333333
+          },
+          "service_runs": 64,
+          "target_hit": {
+            "count": 18,
+            "home_pct": 28.125,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "volunteer"
+                ],
+                "omit_at_min": [
+                  "fruit"
+                ],
+                "pct": [
+                  25.0,
+                  33.333333
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "cake",
+                  "print",
+                  "volunteer"
+                ],
+                "omit_at_min": [
+                  "lanterns",
+                  "walk"
+                ],
+                "pct": [
+                  30.37037,
+                  41.481481
+                ]
+              }
+            },
+            "template_minus_home_pp": 9.208333,
+            "template_pct": 37.333333
+          }
+        },
+        "visible_middle": {
+          "cells": {
+            "en/display": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 13,
+              "target_hit": 13
+            },
+            "zh/display": {
+              "reached_final_reader": 32,
+              "runs": 32,
+              "served": 13,
+              "target_hit": 13
+            }
+          },
+          "hits_without_service": 0,
+          "served": {
+            "count": 26,
+            "home_pct": 40.625,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "fruit"
+                ],
+                "omit_at_min": [
+                  "tools"
+                ],
+                "pct": [
+                  35.714286,
+                  46.428571
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "fruit",
+                  "lanterns",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "tools"
+                ],
+                "pct": [
+                  31.111111,
+                  39.444444
+                ]
+              }
+            },
+            "template_minus_home_pp": -5.125,
+            "template_pct": 35.5
+          },
+          "service_runs": 64,
+          "target_hit": {
+            "count": 26,
+            "home_pct": 40.625,
+            "leave_one_out": {
+              "home": {
+                "omit_at_max": [
+                  "fruit"
+                ],
+                "omit_at_min": [
+                  "tools"
+                ],
+                "pct": [
+                  35.714286,
+                  46.428571
+                ]
+              },
+              "template": {
+                "omit_at_max": [
+                  "fruit",
+                  "lanterns",
+                  "walk"
+                ],
+                "omit_at_min": [
+                  "tools"
+                ],
+                "pct": [
+                  31.111111,
+                  39.444444
+                ]
+              }
+            },
+            "template_minus_home_pp": -5.125,
+            "template_pct": 35.5
+          }
+        }
+      },
+      "template_homes": {
+        "cake": 2,
+        "fruit": 4,
+        "lanterns": 1,
+        "parcel": 5,
+        "print": 3,
+        "seats": 4,
+        "tools": 4,
+        "venue": 3,
+        "volunteer": 5,
+        "walk": 1
+      },
+      "templates": 10
+    }
+  },
+  "instructions_plan_sha256": "5cc1d2a14aa86d18529ffc946854c836e22a2f97b20dec6003702a29a5c25bd0",
+  "model_calls": 0,
+  "pipeline_plan_sha256": "09da0cab1450992813146bc94382e31056c714df08e0429a6c0221b09a74d92e",
+  "protocol": "fcb-position-controls/1",
+  "script_sha256": "bcf31d9dc5dcecd4443cb7b2e29bc58b48336ffad158ef940adb4e9890d8544b",
+  "trials_sha256": "b116e5457a011a3db76a91a5f42c4494621240ea528267837468df4a4810f4f6",
+  "world": "fcb-world/0.19.0-draft.1"
+}

@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from familycoordbench.experiments import instructions, repeat, runtime
+from familycoordbench.experiments.decisions import ChoiceLog
 from familycoordbench.records import digest, encode, json_bytes, store
 
 
@@ -47,6 +48,25 @@ class PilotRepeatTests(unittest.TestCase):
             self.early.append(dict(key=trial["key"], record=record))
             self.bound.append(dict(key=trial["key"], record=deepcopy(record), metadata_sha256=digest(self.meta)))
         self.save()
+
+    def test_wrong_library_version_never_starts_a_measurement(self):
+        mismatch = dict(self.meta, version="0.3.20")
+        runtime.validate_metadata(mismatch)
+        fresh = self.new.parent / "fresh"
+        instructions.prepare(fresh)
+        with patch.object(instructions, "open_runtime") as engine:
+            loaded = engine.return_value.__enter__.return_value
+            loaded.metadata = mismatch
+            with self.assertRaisesRegex(ValueError, "runtime"):
+                instructions.collect(fresh, self.model)
+            with self.assertRaisesRegex(ValueError, "runtime"):
+                ChoiceLog(fresh, self.model, loaded, plan={}, settings=instructions.SETTINGS)
+            loaded.choose.assert_not_called()
+        self.assertFalse((fresh / self.model).exists())
+        path = self.new / self.model / "metadata.json"
+        path.write_bytes(json_bytes(mismatch))
+        with self.assertRaisesRegex(ValueError, "runtime"):
+            instructions._prefix(path.parent, self.model, self.trials)
 
     def save(self):
         for run, rows in ((self.pilot, self.early), (self.new, self.bound)):

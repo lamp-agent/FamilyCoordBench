@@ -6,7 +6,7 @@ import json
 from collections import Counter
 
 from ..records import check, digest, encode, json_bytes, store
-from .runtime import validate_metadata, validate_record
+from .runtime import validate_record, validate_study
 
 
 class ChoiceLog:
@@ -17,18 +17,14 @@ class ChoiceLog:
         folder = root / model
         self.log = folder / "decisions.jsonl"
         if runtime is not None:
-            validate_metadata(runtime.metadata)
-            if any(runtime.metadata[k] != v for k, v in dict(model=model, **settings).items()):
-                raise ValueError("runtime differs from the expected model or budget")
+            validate_study(runtime.metadata, model, settings)
         if not folder.exists() and runtime is not None:
             folder.mkdir()
             store(folder / "metadata.json", runtime.metadata)
             self.log.touch(exist_ok=False)
         self.meta = json.loads((folder / "metadata.json").read_bytes())
-        validate_metadata(self.meta)
+        validate_study(self.meta, model, settings)
         check(folder / "metadata.json", json_bytes(self.meta))
-        if any(self.meta[k] != v for k, v in dict(model=model, **settings).items()):
-            raise ValueError("unexpected model or budget")
         if runtime and encode(self.meta) != encode(runtime.metadata):
             raise ValueError("inconsistent runtime")
         self.binding = digest([plan, self.meta])

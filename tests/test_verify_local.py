@@ -91,6 +91,7 @@ class VerifyLocalTests(unittest.TestCase):
             "world-matched", "world-history", "world-language", "world-horizon",
             "wording-sensitivity", "households-report",
             "joint", "joint-practice", "cohort-comparison", "model-inputs",
+            "visibility", "contingency", "withdrawal-demo", "shortcuts",
         })
         for name, call in zip(names, self.launch.call_args_list, strict=True):
             args = call.args[0][2:]

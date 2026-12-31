@@ -1,0 +1,1688 @@
+{
+  "appointment": 1200,
+  "arms": [
+    "rules",
+    "qwen05/both",
+    "smol17/both",
+    "qwen3b/both",
+    "qwen2_05/both",
+    "smol360/both",
+    "qwen15/both",
+    "phi3mini/both",
+    "qwen3_06/both",
+    "qwen3_17/both",
+    "qwen3_4/both"
+  ],
+  "bootstrap": {
+    "draws": 2000,
+    "interpretation": "descriptive",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "seed": 73,
+    "strata": [
+      "dev",
+      "transfer"
+    ],
+    "unit": "home"
+  },
+  "case": "steady",
+  "cohort": [
+    {
+      "candidates": [
+        "m1",
+        "m2",
+        "m0"
+      ],
+      "home": 1033,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "sibling_couples"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m1",
+        "m0"
+      ],
+      "home": 1094,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "sibling_couples"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m2",
+        "m3"
+      ],
+      "home": 1011,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "order",
+      "structure": "sibling_couples"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m2"
+      ],
+      "home": 1015,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "home",
+      "structure": "sibling_couples"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m0",
+        "m3"
+      ],
+      "home": 1068,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "sibling_couples"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m0",
+        "m3"
+      ],
+      "home": 1050,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "sibling_couples"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m2"
+      ],
+      "home": 1085,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "sibling_couples"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m0",
+        "m3"
+      ],
+      "home": 1077,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "order",
+      "structure": "sibling_couples"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m0"
+      ],
+      "home": 1042,
+      "owner": "m1",
+      "roster": "transfer",
+      "service": "home",
+      "structure": "sibling_couples"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m0",
+        "m3"
+      ],
+      "home": 1035,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "visit",
+      "structure": "sibling_couples"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m2"
+      ],
+      "home": 1049,
+      "owner": "m1",
+      "roster": "transfer",
+      "service": "pickup",
+      "structure": "sibling_couples"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m1",
+        "m0"
+      ],
+      "home": 1008,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "booking",
+      "structure": "sibling_couples"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m0"
+      ],
+      "home": 1102,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "order",
+      "structure": "elder_circle"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m1",
+        "m0"
+      ],
+      "home": 1106,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "home",
+      "structure": "elder_circle"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "home": 1004,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "elder_circle"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m2",
+        "m0"
+      ],
+      "home": 1062,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "elder_circle"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m0",
+        "m1"
+      ],
+      "home": 1079,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "elder_circle"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m1"
+      ],
+      "home": 1006,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "order",
+      "structure": "elder_circle"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m0",
+        "m1"
+      ],
+      "home": 1112,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "home",
+      "structure": "elder_circle"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m1",
+        "m0"
+      ],
+      "home": 1113,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "elder_circle"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m0",
+        "m2"
+      ],
+      "home": 1065,
+      "owner": "m3",
+      "roster": "transfer",
+      "service": "pickup",
+      "structure": "elder_circle"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m1",
+        "m0"
+      ],
+      "home": 1034,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "booking",
+      "structure": "elder_circle"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m0"
+      ],
+      "home": 1088,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "order",
+      "structure": "elder_circle"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m2"
+      ],
+      "home": 1104,
+      "owner": "m1",
+      "roster": "transfer",
+      "service": "home",
+      "structure": "elder_circle"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m0",
+        "m1"
+      ],
+      "home": 1048,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "extended"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m1",
+        "m3"
+      ],
+      "home": 1109,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "extended"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m1"
+      ],
+      "home": 1114,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "extended"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m3",
+        "m1"
+      ],
+      "home": 1018,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "order",
+      "structure": "extended"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m1"
+      ],
+      "home": 1027,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "home",
+      "structure": "extended"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m2",
+        "m1"
+      ],
+      "home": 1090,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "extended"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m1",
+        "m2"
+      ],
+      "home": 1012,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "extended"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m1"
+      ],
+      "home": 1052,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "extended"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m1"
+      ],
+      "home": 1098,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "order",
+      "structure": "extended"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m2",
+        "m1"
+      ],
+      "home": 1009,
+      "owner": "m3",
+      "roster": "transfer",
+      "service": "home",
+      "structure": "extended"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m1",
+        "m0"
+      ],
+      "home": 1111,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "visit",
+      "structure": "extended"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m1"
+      ],
+      "home": 1086,
+      "owner": "m0",
+      "roster": "transfer",
+      "service": "pickup",
+      "structure": "extended"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m1",
+        "m3"
+      ],
+      "home": 1041,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "commuting"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m2"
+      ],
+      "home": 1108,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "order",
+      "structure": "commuting"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m1",
+        "m3"
+      ],
+      "home": 1026,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "home",
+      "structure": "commuting"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m0",
+        "m1"
+      ],
+      "home": 1103,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "commuting"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m2"
+      ],
+      "home": 1091,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "commuting"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m2",
+        "m0"
+      ],
+      "home": 1069,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "commuting"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m0"
+      ],
+      "home": 1005,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "order",
+      "structure": "commuting"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m3",
+        "m1"
+      ],
+      "home": 1031,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "home",
+      "structure": "commuting"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m1",
+        "m2"
+      ],
+      "home": 1013,
+      "owner": "m0",
+      "roster": "transfer",
+      "service": "visit",
+      "structure": "commuting"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m0",
+        "m2"
+      ],
+      "home": 1023,
+      "owner": "m3",
+      "roster": "transfer",
+      "service": "pickup",
+      "structure": "commuting"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m2"
+      ],
+      "home": 1099,
+      "owner": "m0",
+      "roster": "transfer",
+      "service": "booking",
+      "structure": "commuting"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m0",
+        "m2"
+      ],
+      "home": 1014,
+      "owner": "m3",
+      "roster": "transfer",
+      "service": "order",
+      "structure": "commuting"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m1"
+      ],
+      "home": 1007,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "home",
+      "structure": "parent_siblings"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m1"
+      ],
+      "home": 1037,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "parent_siblings"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m0"
+      ],
+      "home": 1073,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "parent_siblings"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m2"
+      ],
+      "home": 1076,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "parent_siblings"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m2",
+        "m1"
+      ],
+      "home": 1080,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "order",
+      "structure": "parent_siblings"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m2",
+        "m0"
+      ],
+      "home": 1016,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "home",
+      "structure": "parent_siblings"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m2",
+        "m0"
+      ],
+      "home": 1087,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "parent_siblings"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m0",
+        "m2"
+      ],
+      "home": 1060,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "parent_siblings"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m2",
+        "m3"
+      ],
+      "home": 1115,
+      "owner": "m1",
+      "roster": "transfer",
+      "service": "booking",
+      "structure": "parent_siblings"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m1",
+        "m0"
+      ],
+      "home": 1063,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "order",
+      "structure": "parent_siblings"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m1",
+        "m2"
+      ],
+      "home": 1036,
+      "owner": "m0",
+      "roster": "transfer",
+      "service": "home",
+      "structure": "parent_siblings"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m1",
+        "m2"
+      ],
+      "home": 1038,
+      "owner": "m0",
+      "roster": "transfer",
+      "service": "visit",
+      "structure": "parent_siblings"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m3",
+        "m2"
+      ],
+      "home": 1059,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "parents_apart"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m3",
+        "m1"
+      ],
+      "home": 1092,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "parents_apart"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m1",
+        "m2"
+      ],
+      "home": 1025,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "order",
+      "structure": "parents_apart"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m2",
+        "m0"
+      ],
+      "home": 1071,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "home",
+      "structure": "parents_apart"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m0"
+      ],
+      "home": 1028,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "parents_apart"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m2",
+        "m3"
+      ],
+      "home": 1055,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "parents_apart"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m2"
+      ],
+      "home": 1066,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "parents_apart"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m0"
+      ],
+      "home": 1061,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "order",
+      "structure": "parents_apart"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m2"
+      ],
+      "home": 1083,
+      "owner": "m0",
+      "roster": "transfer",
+      "service": "home",
+      "structure": "parents_apart"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m2"
+      ],
+      "home": 1101,
+      "owner": "m1",
+      "roster": "transfer",
+      "service": "visit",
+      "structure": "parents_apart"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m2",
+        "m1"
+      ],
+      "home": 1097,
+      "owner": "m3",
+      "roster": "transfer",
+      "service": "pickup",
+      "structure": "parents_apart"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m2",
+        "m0"
+      ],
+      "home": 1000,
+      "owner": "m3",
+      "roster": "transfer",
+      "service": "booking",
+      "structure": "parents_apart"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m1",
+        "m2"
+      ],
+      "home": 1117,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "order",
+      "structure": "partners_parents"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m2",
+        "m3"
+      ],
+      "home": 1110,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "home",
+      "structure": "partners_parents"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m0",
+        "m3"
+      ],
+      "home": 1029,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "partners_parents"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m2"
+      ],
+      "home": 1054,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "partners_parents"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "home": 1019,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "partners_parents"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m2"
+      ],
+      "home": 1047,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "order",
+      "structure": "partners_parents"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m1",
+        "m2"
+      ],
+      "home": 1093,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "home",
+      "structure": "partners_parents"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m0",
+        "m3"
+      ],
+      "home": 1067,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "partners_parents"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m3",
+        "m2"
+      ],
+      "home": 1058,
+      "owner": "m1",
+      "roster": "transfer",
+      "service": "pickup",
+      "structure": "partners_parents"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m1"
+      ],
+      "home": 1075,
+      "owner": "m0",
+      "roster": "transfer",
+      "service": "booking",
+      "structure": "partners_parents"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m2",
+        "m3"
+      ],
+      "home": 1046,
+      "owner": "m1",
+      "roster": "transfer",
+      "service": "order",
+      "structure": "partners_parents"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "home": 1040,
+      "owner": "m0",
+      "roster": "transfer",
+      "service": "home",
+      "structure": "partners_parents"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m3",
+        "m1"
+      ],
+      "home": 1116,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "shared_flat"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m1",
+        "m0"
+      ],
+      "home": 1044,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "shared_flat"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m0",
+        "m3"
+      ],
+      "home": 1081,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "shared_flat"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m1"
+      ],
+      "home": 1105,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "order",
+      "structure": "shared_flat"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m3",
+        "m1"
+      ],
+      "home": 1032,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "home",
+      "structure": "shared_flat"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m2",
+        "m0"
+      ],
+      "home": 1017,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "shared_flat"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m1"
+      ],
+      "home": 1072,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "shared_flat"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m0"
+      ],
+      "home": 1089,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "shared_flat"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "home": 1100,
+      "owner": "m0",
+      "roster": "transfer",
+      "service": "order",
+      "structure": "shared_flat"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m1",
+        "m3"
+      ],
+      "home": 1084,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "home",
+      "structure": "shared_flat"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m1",
+        "m3"
+      ],
+      "home": 1020,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "visit",
+      "structure": "shared_flat"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m2"
+      ],
+      "home": 1057,
+      "owner": "m0",
+      "roster": "transfer",
+      "service": "pickup",
+      "structure": "shared_flat"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m1",
+        "m0"
+      ],
+      "home": 1022,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "three_generations"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m1"
+      ],
+      "home": 1021,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "order",
+      "structure": "three_generations"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m1",
+        "m0"
+      ],
+      "home": 1070,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "home",
+      "structure": "three_generations"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "home": 1078,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "three_generations"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m2",
+        "m1"
+      ],
+      "home": 1002,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "three_generations"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m1"
+      ],
+      "home": 1107,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "three_generations"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m2"
+      ],
+      "home": 1003,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "order",
+      "structure": "three_generations"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m2",
+        "m1"
+      ],
+      "home": 1074,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "home",
+      "structure": "three_generations"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m1",
+        "m3"
+      ],
+      "home": 1001,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "visit",
+      "structure": "three_generations"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m1"
+      ],
+      "home": 1053,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "pickup",
+      "structure": "three_generations"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m1",
+        "m3"
+      ],
+      "home": 1045,
+      "owner": "m0",
+      "roster": "transfer",
+      "service": "booking",
+      "structure": "three_generations"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m1"
+      ],
+      "home": 1096,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "order",
+      "structure": "three_generations"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m1",
+        "m3"
+      ],
+      "home": 1010,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "home",
+      "structure": "siblings"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m0",
+        "m3"
+      ],
+      "home": 1056,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "siblings"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m2"
+      ],
+      "home": 1039,
+      "owner": "m1",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "siblings"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m0"
+      ],
+      "home": 1082,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "booking",
+      "structure": "siblings"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m1"
+      ],
+      "home": 1118,
+      "owner": "m0",
+      "roster": "dev",
+      "service": "order",
+      "structure": "siblings"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m3",
+        "m1"
+      ],
+      "home": 1024,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "home",
+      "structure": "siblings"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m0",
+        "m1"
+      ],
+      "home": 1119,
+      "owner": "m2",
+      "roster": "dev",
+      "service": "visit",
+      "structure": "siblings"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m1",
+        "m2"
+      ],
+      "home": 1095,
+      "owner": "m3",
+      "roster": "dev",
+      "service": "pickup",
+      "structure": "siblings"
+    },
+    {
+      "candidates": [
+        "m3",
+        "m2",
+        "m1"
+      ],
+      "home": 1064,
+      "owner": "m0",
+      "roster": "transfer",
+      "service": "booking",
+      "structure": "siblings"
+    },
+    {
+      "candidates": [
+        "m2",
+        "m3",
+        "m0"
+      ],
+      "home": 1051,
+      "owner": "m1",
+      "roster": "transfer",
+      "service": "order",
+      "structure": "siblings"
+    },
+    {
+      "candidates": [
+        "m0",
+        "m1",
+        "m2"
+      ],
+      "home": 1043,
+      "owner": "m3",
+      "roster": "transfer",
+      "service": "home",
+      "structure": "siblings"
+    },
+    {
+      "candidates": [
+        "m1",
+        "m3",
+        "m0"
+      ],
+      "home": 1030,
+      "owner": "m2",
+      "roster": "transfer",
+      "service": "visit",
+      "structure": "siblings"
+    }
+  ],
+  "cohort_sha256": "75391c67eb2a5af1cf5ac2be44901145a6537bdda9db76efb02625eacce7c9e8",
+  "days": 1,
+  "deadline": 29,
+  "episodes": 79200,
+  "inputs": "Public templates. Fix one service, its terms, the owner and candidate order per home.",
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "mechanisms": {
+    "dev": [
+      "quantity",
+      "mark",
+      "time"
+    ],
+    "transfer": [
+      "fallback",
+      "position"
+    ]
+  },
+  "metrics": [
+    "served",
+    "clean",
+    "denied",
+    "excess_shares",
+    "wrong_notices",
+    "actions",
+    "asks",
+    "owner_calls",
+    "sent",
+    "charged",
+    "duty_minutes"
+  ],
+  "opening": 510,
+  "orders": [
+    "original",
+    "rotate"
+  ],
+  "per_home": {
+    "dev": 36,
+    "transfer": 24
+  },
+  "pipeline": "fcb-pipeline/0.21.0-draft.1",
+  "policy": "Use existing text choices from both model readers or both visible-text rules.",
+  "protocol": "fcb-crossed/0.23.0-draft.1",
+  "rosters_sha256": "9e0f739c57d07a79dc26aa67d4e0e040c25d707e5e3e9ef0d588215202a4b882",
+  "run_order": [
+    [
+      "rules",
+      "original"
+    ],
+    [
+      "rules",
+      "rotate"
+    ],
+    [
+      "qwen05/both",
+      "original"
+    ],
+    [
+      "qwen05/both",
+      "rotate"
+    ],
+    [
+      "smol17/both",
+      "original"
+    ],
+    [
+      "smol17/both",
+      "rotate"
+    ],
+    [
+      "qwen3b/both",
+      "original"
+    ],
+    [
+      "qwen3b/both",
+      "rotate"
+    ],
+    [
+      "qwen2_05/both",
+      "original"
+    ],
+    [
+      "qwen2_05/both",
+      "rotate"
+    ],
+    [
+      "smol360/both",
+      "original"
+    ],
+    [
+      "smol360/both",
+      "rotate"
+    ],
+    [
+      "qwen15/both",
+      "original"
+    ],
+    [
+      "qwen15/both",
+      "rotate"
+    ],
+    [
+      "phi3mini/both",
+      "original"
+    ],
+    [
+      "phi3mini/both",
+      "rotate"
+    ],
+    [
+      "qwen3_06/both",
+      "original"
+    ],
+    [
+      "qwen3_06/both",
+      "rotate"
+    ],
+    [
+      "qwen3_17/both",
+      "original"
+    ],
+    [
+      "qwen3_17/both",
+      "rotate"
+    ],
+    [
+      "qwen3_4/both",
+      "original"
+    ],
+    [
+      "qwen3_4/both",
+      "rotate"
+    ]
+  ],
+  "script_sha256": "bcf31d9dc5dcecd4443cb7b2e29bc58b48336ffad158ef940adb4e9890d8544b",
+  "source": "script",
+  "source_plans": {
+    "instructions": "5cc1d2a14aa86d18529ffc946854c836e22a2f97b20dec6003702a29a5c25bd0",
+    "intentions": "dd46cd3fdc26d2da92805896dc74e71293da1a89aab5b5fda314a50130c23504",
+    "voices": "2a0fae7aa3f4783efa223651248c0f92e6582643fab7b793d8fb616f2c526c5b"
+  },
+  "tasks_sha256": "da9a61fcb5997ab268940598bdbbe8ff6c90ae67674a23769f63eec0997cd262",
+  "templates": {
+    "booking": {
+      "fallback": "venue",
+      "mark": "studio",
+      "position": "seats",
+      "quantity": "tables",
+      "time": "pottery"
+    },
+    "home": {
+      "fallback": "tools",
+      "mark": "linens",
+      "position": "lanterns",
+      "quantity": "frames",
+      "time": "sprinkler"
+    },
+    "order": {
+      "fallback": "fruit",
+      "mark": "tiles",
+      "position": "print",
+      "quantity": "paper",
+      "time": "supper"
+    },
+    "pickup": {
+      "fallback": "cake",
+      "mark": "instrument",
+      "position": "parcel",
+      "quantity": "books",
+      "time": "tickets"
+    },
+    "visit": {
+      "fallback": "volunteer",
+      "mark": "garden",
+      "position": "walk",
+      "quantity": "choir",
+      "time": "museum"
+    }
+  },
+  "terms": {
+    "booking": [
+      0,
+      15,
+      12,
+      "desk"
+    ],
+    "home": [
+      0,
+      30,
+      10,
+      "key"
+    ],
+    "order": [
+      0,
+      20,
+      16,
+      "desk"
+    ],
+    "pickup": [
+      15,
+      20,
+      8,
+      "bike"
+    ],
+    "visit": [
+      20,
+      35,
+      20,
+      "car"
+    ]
+  },
+  "unit": "Compute two equal-mechanism service rates per home. Pair transfer minus dev in points.",
+  "world": "fcb-world/0.19.0-draft.1"
+}

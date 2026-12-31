@@ -1,0 +1,125 @@
+{
+  "catalog": "fcb-household-catalog/1",
+  "cells": 240,
+  "checks": {
+    "before/after": {
+      "disclosures": 240,
+      "equal_prefixes": 1920,
+      "memo_only": 0
+    },
+    "history/30": {
+      "disclosures": 240,
+      "equal_prefixes": 16080,
+      "memo_only": 960
+    },
+    "history/7": {
+      "disclosures": 240,
+      "equal_prefixes": 5040,
+      "memo_only": 960
+    },
+    "history/90": {
+      "disclosures": 240,
+      "equal_prefixes": 44880,
+      "memo_only": 960
+    },
+    "pending/alert": {
+      "disclosures": 240,
+      "equal_prefixes": 240,
+      "memo_only": 0
+    },
+    "pending/ask": {
+      "disclosures": 240,
+      "equal_prefixes": 240,
+      "memo_only": 0
+    },
+    "pending/book": {
+      "disclosures": 240,
+      "equal_prefixes": 240,
+      "memo_only": 0
+    },
+    "pending/cancel": {
+      "disclosures": 240,
+      "equal_prefixes": 240,
+      "memo_only": 0
+    },
+    "pending/clear": {
+      "disclosures": 240,
+      "equal_prefixes": 240,
+      "memo_only": 0
+    },
+    "pending/forward": {
+      "disclosures": 240,
+      "equal_prefixes": 240,
+      "memo_only": 0
+    },
+    "pending/notify": {
+      "disclosures": 240,
+      "equal_prefixes": 240,
+      "memo_only": 0
+    },
+    "pending/reason": {
+      "disclosures": 240,
+      "equal_prefixes": 240,
+      "memo_only": 0
+    },
+    "pending/relay": {
+      "disclosures": 240,
+      "equal_prefixes": 240,
+      "memo_only": 0
+    },
+    "pending/release": {
+      "disclosures": 240,
+      "equal_prefixes": 240,
+      "memo_only": 0
+    },
+    "pending/wait": {
+      "disclosures": 240,
+      "equal_prefixes": 240,
+      "memo_only": 0
+    },
+    "same_words": {
+      "disclosures": 240,
+      "equal_prefixes": 960,
+      "memo_only": 0
+    },
+    "standby/stand_down": {
+      "disclosures": 240,
+      "equal_prefixes": 3360,
+      "memo_only": 0
+    },
+    "steady/amend": {
+      "disclosures": 240,
+      "equal_prefixes": 3360,
+      "memo_only": 0
+    },
+    "steady/cancel": {
+      "disclosures": 240,
+      "equal_prefixes": 3360,
+      "memo_only": 0
+    },
+    "steady/withdraw": {
+      "disclosures": 240,
+      "equal_prefixes": 3360,
+      "memo_only": 0
+    }
+  },
+  "homes": 120,
+  "horizons": [
+    7,
+    30,
+    90
+  ],
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "observations_sha256": "72815bfd724fcac7b3b83190bc4393b2df86ac65eb98fb6eac105f0db5c49f5b",
+  "protocol": "fcb-world-visibility/1",
+  "review_minute": 14,
+  "totals": {
+    "disclosures": 4800,
+    "equal_prefixes": 84960,
+    "memo_only": 2880
+  },
+  "world": "fcb-world/0.19.0-draft.1"
+}

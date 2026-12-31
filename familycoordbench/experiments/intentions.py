@@ -9,7 +9,7 @@ from pathlib import Path
 from . import voices
 from .checkpoints import GGUF
 from .interpretation import ARCHIVE, CLASSES, SOURCES, TARGETS, _counts
-from .runtime import open_runtime, validate_metadata, validate_record
+from .runtime import open_runtime, validate_record, validate_study
 from ..households.speech import scripted
 from ..records import check, digest, encode, json_bytes, manifest, store
 
@@ -104,10 +104,7 @@ def _validated(root):
 
 
 def _identity(spec, model, meta):
-    validate_metadata(meta)
-    if (any(meta[k] != v for k, v in dict(model=model, backend="gguf", **SETTINGS).items())
-            or meta["version"] != meta["expected_version"]):
-        raise ValueError("model, runtime or budget changed")
+    validate_study(meta, model, SETTINGS)
     return digest([spec, meta])
 
 

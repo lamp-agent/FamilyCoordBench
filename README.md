@@ -28,11 +28,14 @@ Open `runs/week/report.html`. Follow a booking with a missing receipt and compar
 | Does the assistant remember exactly who received which version? | [Commitments](docs/members.md), [permissions and receipts](docs/household-memory.md) and [paired histories](docs/recall.zh-CN.md) | `python -B verify_local.py --scope members` |
 | Can a handoff wait until review? | [144 timed cases](docs/timing-protocol.md) with feasible paths and impossible requests | `python -B verify_local.py --scope timing` |
 | How does an external assistant compare with a public rule? | [Matched cohort](docs/submissions.md) with 600 sessions per policy | `python -B verify_local.py --scope cohort` |
-| How much does a model actually decide? | [Five study designs](docs/measurement.md) with frozen tasks, replies and tool budgets | `python -B verify_local.py --scope design` |
+| What if the most reliable helper needs a break? | [Try a pickup](results/withdrawal.html), inspect [17,280 branches](docs/contingency.md) and check [what is visible](docs/visibility.md) | `python -B verify_local.py --scope transfer` |
+| How much does a model actually decide? | [Model experiments](docs/measurement.md) with frozen tasks, replies and tool budgets, including [matched transfers](docs/crossed.md) | `python -B verify_local.py --scope design` |
 
 The studies reuse households and conditions. They do not supply independent observations for every turn. In the allocation study, a change in priority mattered on 175 of 240 matched pairs. In the quarterly study a policy that knew the public templates met every stated agreement. The transfer cases are public. See [what scores mean](docs/world.md), [how the ledger is checked](docs/world-audit.md) and [where these tasks fit](docs/related-work.md).
 
 ## Connect your own assistant
+
+Independent evaluators can use the [private instruction kit](docs/holdout.md) and [one-day trials](docs/holdout-world.md) to write fresh cases, check overlap and keep the answer key separate. Practice with the two public households first.
 
 Start with the [example](examples/world_assistant.py). The runner sends a JSON observation on each line. The worker returns one action. One process can retain memory across a whole episode. Offline verification rebuilds the consequences of recorded actions without starting the worker.
 

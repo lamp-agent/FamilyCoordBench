@@ -1,0 +1,9 @@
+{
+  "protocol": "fcb-contingency/0.23.0-draft.1",
+  "sha256": {
+    "episodes.jsonl.gz": "8f6afb7a541c7c6a389ef9cc5038694b06ace65cbe2898a2cca8d3650237418d",
+    "households.jsonl.gz": "bdcea3e87e89dbfdd4d2d6e21616bc821bc37553fe46ddaf3e69ffc86daee67e",
+    "plan.json": "b340a9441a8a5dac4539e0b61afb32244bb6433a21a9985509442d5ac9d44cf0",
+    "results.json": "7956b282612c44f7982c2e4c7c1f603c10767fe788f7f80a5af8710cef1ac69d"
+  }
+}

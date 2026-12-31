@@ -26,22 +26,28 @@ Each complete run has **6,000** instruction decisions and **2,720** reply decisi
 
 The two closed-loop studies use four of the ten checkpoints. The simulator executes each choice before showing the next menu. Identical prompts and candidate labels within a study and checkpoint reuse a choice. Each model has 80 recovery episodes and 1,280 contact episodes. See [costs, reuse and planning boundaries](closed-loop.md).
 
+The household sample can favor one menu position even when the instruction study is perfectly balanced. A coordinator that always picks the middle option in the household display serves 78 of 192 cases with scripted replies. That is 40.625% with equal household weights and 36.97% with equal template weights. See [position controls](shortcuts.md). The same households appear in both languages.
+
 ## Check the design offline
 
 Run from the source directory with Python 3.10 or newer. No model or network is needed.
 
 ~~~sh
 python -B verify_local.py --scope design
-python -B -m familycoordbench.experiments.measurement verify results --pilot
+python -B -m familycoordbench.experiments.measurement verify results --pilot --transfer
 ~~~
 
-These commands rebuild all five plans, the paired analysis plan and the fixed recovery controls. They verify 1,800 earlier instruction decisions in [three pilot logs](../results/instruction-pilot/binding.json). The pilot associated each file with its model. Every row in the new measurement also binds the model metadata. The pilots remain separate and never fill in missing measurements. Once both are available, compare their tokenization fingerprints, selected letters and logits with the following command.
+These commands rebuild all five plans, the paired analysis plan, the fixed recovery controls and the two transfer designs below. They verify 1,800 earlier instruction decisions in [three pilot logs](../results/instruction-pilot/binding.json). The pilot associated each file with its model. Every row in the new measurement also binds the model metadata. The pilots remain separate and never fill in missing measurements. Once both are available, compare their tokenization fingerprints, selected letters and logits with the following command.
 
 ~~~sh
 python -B -m familycoordbench.experiments.repeat verify results/instruction-pilot results/instructions
 ~~~
 
+This last command requires the comparison manifest in `instruction-pilot`. If the revision only has `binding.json` and the three original logs, wait for all repeated decisions. To make your own comparison, copy the original pilot directory to a fresh location and use `repeat seal` there with your repeated instruction directory. Both measurements must use identical runtime metadata. Keep the reference unchanged.
+
 ## Measure again
+
+For the extended run, append `--transfer` to **every** command in this section, starting with `prepare`. It adds [recipient selection](forecast-selection.md) for the four tool models and [within-household instruction changes](crossed.md) using recorded choices from all ten. Only recipient selection needs additional model calls. Its menus are frozen before those calls. Without the flag, the core design stays unchanged.
 
 Use a separate checkout with the [pinned model files and CPU runtime](checkpoints.md). Review upstream terms before obtaining model files. The new run uses the same public synthetic messages. It will take time even with all weights already present. No command below downloads a model or calls a remote service.
 

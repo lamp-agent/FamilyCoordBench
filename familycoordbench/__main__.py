@@ -19,6 +19,7 @@ def main(argv=None):
             ("study", "generate a full public rule study"),
             ("evaluate", "plan, run, verify or compare complete assistant cohorts"),
             ("joint", "allocate three simultaneous requests"),
+            ("contingency", "coordinate a private handoff under a withdrawal forecast"),
             ("timing", "test a handoff before a deadline"),
             ("mcp", "host a local MCP practice session"),
         ):
@@ -27,6 +28,8 @@ def main(argv=None):
         return
     if args[0] == "joint":
         from .joint.__main__ import main as command
+    elif args[0] == "contingency":
+        from .contingency import main as command
     elif args[0] == "timing":
         from .timing.__main__ import main as command
     elif args[0] == "evaluate":

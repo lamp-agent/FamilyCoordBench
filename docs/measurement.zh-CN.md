@@ -26,22 +26,28 @@
 
 其中四个模型还要各做 80 次预约补救和 1,280 次联系决策情境。模拟器执行当前操作，下一步显示实际结果。同一实验、同一模型只对完全相同的输入和候选字母测量一次。详见[动作预算与分工](closed-loop.md)。
 
+单条指令的正确选项分布均匀，放回家庭后未必如此。固定调度器遇到脚本回复时，始终选家庭界面的中间项也能办成 78/192 次，按家庭等权计 40.625%，按模板等权计 36.97%。这 192 次来自 96 户各两种语言。详见[位置对照](shortcuts.md)。
+
 ## 离线核对实验设计
 
 在仓库根目录使用 Python 3.10 或更新版本。下列命令无需权重和网络。
 
 ~~~sh
 python -B verify_local.py --scope design
-python -B -m familycoordbench.experiments.measurement verify results --pilot
+python -B -m familycoordbench.experiments.measurement verify results --pilot --transfer
 ~~~
 
-程序重建五项实验计划、配对分析计划和预约补救的三条对照策略，同时核对[早期试跑](../results/instruction-pilot/binding.json)的 1,800 条选择。早期记录以文件为单位关联模型，本轮记录在每一行都绑定模型配置。试跑单独留存，不补入正式测量。两次都封存后，可以逐条比较分词摘要、选择和候选分数。
+程序重建五项实验计划、配对分析计划、两项[迁移实验](transfer.zh-CN.md)和预约补救的三条对照策略，同时核对[早期试跑](../results/instruction-pilot/binding.json)的 1,800 条选择。早期记录以文件为单位关联模型，本轮记录在每一行都绑定模型配置。试跑单独留存，不补入正式测量。两次都封存后，可以逐条比较分词摘要、选择和候选分数。
 
 ~~~sh
 python -B -m familycoordbench.experiments.repeat verify results/instruction-pilot results/instructions
 ~~~
 
+最后一条命令要求 `instruction-pilot` 里已有对照清单。若当前版本只有 `binding.json` 和三份原始记录，需等重测完成。自行比较时，先将原始试跑目录复制到新位置，再对副本和重测的指令目录使用 `repeat seal`。两次测量的运行环境信息须完全一致，保留原件不动。
+
 ## 从头实测
+
+要包含两项迁移实验，请从 `prepare` 开始，在本节**每条命令**的末尾都加上 `--transfer`。四个能操作工具的模型会多做一次选人实验，使用预先固定的题面。同户更换委托规则的实验直接重用十个模型已有的判断。省略该参数时只跑基础方案。
 
 参照[权重与环境](checkpoints.md)，在单独的源码副本中准备指定的本地文件和 CPU 推理环境。请事先查看各模型的使用条款。下面的命令不会代为下载权重或调用在线服务。
 
