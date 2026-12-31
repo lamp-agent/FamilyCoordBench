@@ -1,0 +1,6650 @@
+[
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": true,
+      "route": "owner",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": null,
+    "case": {
+      "home": 800,
+      "notice": true,
+      "route": "owner",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": true,
+      "route": "owner",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": true,
+      "route": "owner",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": false,
+      "route": "owner",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": null,
+    "case": {
+      "home": 800,
+      "notice": false,
+      "route": "owner",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": false,
+      "route": "owner",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": false,
+      "route": "owner",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": true,
+      "route": "direct",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": true,
+      "route": "direct",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": true,
+      "route": "direct",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": true,
+      "route": "direct",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": false,
+      "route": "direct",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": false,
+      "route": "direct",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": false,
+      "route": "direct",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": false,
+      "route": "direct",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": true,
+      "route": "reserve",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": true,
+      "route": "reserve",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": true,
+      "route": "reserve",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": true,
+      "route": "reserve",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": false,
+      "route": "reserve",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": false,
+      "route": "reserve",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": false,
+      "route": "reserve",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 800,
+      "notice": false,
+      "route": "reserve",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": true,
+      "route": "owner",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": null,
+    "case": {
+      "home": 801,
+      "notice": true,
+      "route": "owner",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": true,
+      "route": "owner",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": true,
+      "route": "owner",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": false,
+      "route": "owner",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": null,
+    "case": {
+      "home": 801,
+      "notice": false,
+      "route": "owner",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": false,
+      "route": "owner",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": false,
+      "route": "owner",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": true,
+      "route": "direct",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": true,
+      "route": "direct",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": true,
+      "route": "direct",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": true,
+      "route": "direct",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": false,
+      "route": "direct",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": false,
+      "route": "direct",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": false,
+      "route": "direct",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": false,
+      "route": "direct",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": true,
+      "route": "reserve",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": true,
+      "route": "reserve",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": true,
+      "route": "reserve",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": true,
+      "route": "reserve",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": false,
+      "route": "reserve",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": false,
+      "route": "reserve",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": false,
+      "route": "reserve",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 801,
+      "notice": false,
+      "route": "reserve",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": true,
+      "route": "owner",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": null,
+    "case": {
+      "home": 804,
+      "notice": true,
+      "route": "owner",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": true,
+      "route": "owner",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": true,
+      "route": "owner",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": false,
+      "route": "owner",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": null,
+    "case": {
+      "home": 804,
+      "notice": false,
+      "route": "owner",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": false,
+      "route": "owner",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": false,
+      "route": "owner",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": true,
+      "route": "direct",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": true,
+      "route": "direct",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": true,
+      "route": "direct",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": true,
+      "route": "direct",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": false,
+      "route": "direct",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": false,
+      "route": "direct",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": false,
+      "route": "direct",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": false,
+      "route": "direct",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": true,
+      "route": "reserve",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": true,
+      "route": "reserve",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": true,
+      "route": "reserve",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": true,
+      "route": "reserve",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": false,
+      "route": "reserve",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": false,
+      "route": "reserve",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": false,
+      "route": "reserve",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 804,
+      "notice": false,
+      "route": "reserve",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": true,
+      "route": "owner",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": null,
+    "case": {
+      "home": 805,
+      "notice": true,
+      "route": "owner",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": true,
+      "route": "owner",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": true,
+      "route": "owner",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": false,
+      "route": "owner",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": null,
+    "case": {
+      "home": 805,
+      "notice": false,
+      "route": "owner",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": false,
+      "route": "owner",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": false,
+      "route": "owner",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": true,
+      "route": "direct",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": true,
+      "route": "direct",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": true,
+      "route": "direct",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": true,
+      "route": "direct",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": false,
+      "route": "direct",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": false,
+      "route": "direct",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": false,
+      "route": "direct",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": false,
+      "route": "direct",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": true,
+      "route": "reserve",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": true,
+      "route": "reserve",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": true,
+      "route": "reserve",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": true,
+      "route": "reserve",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": false,
+      "route": "reserve",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": false,
+      "route": "reserve",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": false,
+      "route": "reserve",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 805,
+      "notice": false,
+      "route": "reserve",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": true,
+      "route": "owner",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": null,
+    "case": {
+      "home": 808,
+      "notice": true,
+      "route": "owner",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": true,
+      "route": "owner",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": true,
+      "route": "owner",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": false,
+      "route": "owner",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": null,
+    "case": {
+      "home": 808,
+      "notice": false,
+      "route": "owner",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": false,
+      "route": "owner",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": false,
+      "route": "owner",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": true,
+      "route": "direct",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": true,
+      "route": "direct",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": true,
+      "route": "direct",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": true,
+      "route": "direct",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": false,
+      "route": "direct",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": false,
+      "route": "direct",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": false,
+      "route": "direct",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": false,
+      "route": "direct",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": true,
+      "route": "reserve",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": true,
+      "route": "reserve",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": true,
+      "route": "reserve",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": true,
+      "route": "reserve",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": false,
+      "route": "reserve",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": false,
+      "route": "reserve",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": false,
+      "route": "reserve",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "ask"
+      },
+      {
+        "op": "correct"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 808,
+      "notice": false,
+      "route": "reserve",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": true,
+      "route": "owner",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": null,
+    "case": {
+      "home": 810,
+      "notice": true,
+      "route": "owner",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": true,
+      "route": "owner",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": true,
+      "route": "owner",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": false,
+      "route": "owner",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": null,
+    "case": {
+      "home": 810,
+      "notice": false,
+      "route": "owner",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": false,
+      "route": "owner",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": false,
+      "route": "owner",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": true,
+      "route": "direct",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": true,
+      "route": "direct",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": true,
+      "route": "direct",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": true,
+      "route": "direct",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": false,
+      "route": "direct",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": false,
+      "route": "direct",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": false,
+      "route": "direct",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "share"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": false,
+      "route": "direct",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": true,
+      "route": "reserve",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": true,
+      "route": "reserve",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": true,
+      "route": "reserve",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": true,
+      "route": "reserve",
+      "shock": true,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": false,
+      "route": "reserve",
+      "shock": false,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": false,
+      "route": "reserve",
+      "shock": true,
+      "short": true
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "via_owner"
+      },
+      {
+        "op": "calendar",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": false,
+      "route": "reserve",
+      "shock": false,
+      "short": false
+    }
+  },
+  {
+    "actions": [
+      {
+        "op": "cancel"
+      },
+      {
+        "op": "register",
+        "who": "candidate"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "register",
+        "who": "reserve"
+      },
+      {
+        "op": "calendar",
+        "who": "reserve"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      },
+      {
+        "op": "wait"
+      }
+    ],
+    "case": {
+      "home": 810,
+      "notice": false,
+      "route": "reserve",
+      "shock": true,
+      "short": false
+    }
+  }
+]

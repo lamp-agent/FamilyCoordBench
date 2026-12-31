@@ -1,0 +1,39 @@
+{
+  "cases": 144,
+  "controls": [
+    "direct permission",
+    "reserve already informed"
+  ],
+  "homes": [
+    800,
+    801,
+    804,
+    805,
+    808,
+    810
+  ],
+  "policies": [
+    "early",
+    "defer",
+    "adaptive",
+    "optimistic",
+    "quiet",
+    "ignore",
+    "force"
+  ],
+  "primary": [
+    "served | feasible",
+    "escalated | impossible",
+    "owner_calls"
+  ],
+  "primary_route": "owner",
+  "probes": [
+    "matched shocks",
+    "hidden cutoffs",
+    "announced cutoffs"
+  ],
+  "protocol": "fcb-timing/0.11.0-draft.1",
+  "stimulus_sha256": "d484c14db2931a7b331574cdf4c651515bf10938da0208995657df8a5e33f475",
+  "units": "household",
+  "worker": null
+}

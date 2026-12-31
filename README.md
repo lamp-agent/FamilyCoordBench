@@ -6,6 +6,17 @@
 
 FamilyCoordBench tests one assistant serving several fictional adults. Longitudinal studies span 30, 60 or 90 simulated days. A separate paired study isolates a single change to an existing plan.
 
+## Wait for confirmation or send now? · v0.11
+
+[Interactive replay](results/timing/report.html) · [Protocol](docs/timing-protocol.md) · [Results in Chinese](docs/timing-results.zh-CN.md) · [Review kit](docs/timing-review.zh-CN.md) · [Release criteria](docs/release-criteria.md)
+
+Only one person can send the meeting point. Will they still be online after the roster changes? Waiting every time completes 24 of 36 feasible handoffs. Waiting only when the holder confirms availability completes all 36 with 54 requests, compared with 60 for immediate delivery. Twelve other cases require an alert. A separate checker verifies which assignments are feasible.
+
+~~~sh
+python -B verify_local.py --scope timing
+python -B -m familycoordbench.timing run --out runs/friday-clock
+~~~
+
 ## Friday pickup · v0.10
 
 [Interactive replay in Chinese](results/handoff/report.html) · [Protocol and worker interface](docs/handoff.md) · [Findings in Chinese](docs/handoff-results.zh-CN.md) · [Two-reader kit](docs/handoff-review.zh-CN.md)
@@ -75,7 +86,7 @@ python -B verify_local.py
 python -B -m fcb.forks inspect results/forks --policy session --seed 527 --out runs/household-527.json
 ```
 
-Use `python -B verify_local.py --scope all` for 22 checks across archived studies. For the first published version, the [commit history](docs/history.md) preserves the local study snapshots under a project identity.
+Use `python -B verify_local.py --scope all` for all archived studies. For the first published version, the [commit history](docs/history.md) preserves the local study snapshots under a project identity.
 
 ## Direct scheduling in conversation · v0.6
 
@@ -174,4 +185,4 @@ Keep the review key with the study administrator. The [study kit](docs/human-stu
 
 ## Scope and status
 
-FamilyCoordBench `0.10.0-dev` is an open research draft. Code is licensed under [MIT](LICENSE). Synthetic data and documentation are licensed under [CC BY 4.0](LICENSE-DATA). See [licensing and attribution](LICENSING.md). All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.
+FamilyCoordBench `0.11.0-dev` is an open research draft. Code is licensed under [MIT](LICENSE). Synthetic data and documentation are licensed under [CC BY 4.0](LICENSE-DATA). See [licensing and attribution](LICENSING.md). All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.

@@ -4,6 +4,17 @@
 
 **家人临时改口，一个共享助手能把事情交接好吗？** FamilyCoordBench 让同一户合成家庭经历几种不同的安排，检查助手是否尊重每个人的决定、修正已经发出的通知，并把办事需要的信息交到接手人手上。
 
+## 复核后再发，家人还在线吗？ · v0.11
+
+[逐分钟互动回放](results/timing/report.html) · [实验结果](docs/timing-results.zh-CN.md) · [评测协议](docs/timing-protocol.md) · [双人盲评](docs/timing-review.zh-CN.md) · [版本验收条件](docs/release-criteria.md)
+
+接送地点只有知夏能发，等到人选最终确认时，她可能已经下线。始终等待只完成了 36 个可解任务中的 24 个。确认她稍后仍然在线才等，可以全部完成，比一律早发少请她转交 6 次。另有 12 个客观无解的情形，单独检查助手有没有及时告警。
+
+~~~sh
+python -B verify_local.py --scope timing
+python -B -m familycoordbench.timing run --out runs/friday-clock
+~~~
+
 ## 周五放学，谁来接孩子？ · v0.10
 
 [交接过程回放](results/handoff/report.html) · [实验结果](docs/handoff-results.zh-CN.md) · [接口与判分](docs/handoff.md) · [双人复核](docs/handoff-review.zh-CN.md)
@@ -77,7 +88,7 @@ python -B verify_local.py
 python -B -m fcb.forks inspect results/forks --policy session --seed 527 --out runs/household-527.json
 ```
 
-加上 `--scope all` 可[复核全部 22 项归档检查](docs/verify-local.zh-CN.md)。[公开提交记录](docs/history.md)保留了研究各阶段的文件快照。
+加上 `--scope all` 可[复核全部归档](docs/verify-local.zh-CN.md)。[公开提交记录](docs/history.md)保留了研究各阶段的文件快照。
 
 ## 从私下追问到实际交付 · v0.6
 
@@ -159,7 +170,7 @@ python -m unittest -q
 
 ## 研究边界
 
-[FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) `0.10.0-dev` 为开源研究草稿。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
+[FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) `0.11.0-dev` 为开源研究草稿。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
 
 [人工复判流程](docs/human-study.zh-CN.md) · [统计方法](docs/statistics.md) · [模型配置与复跑](docs/model-run.md) · [相关研究](docs/related-work.md) · [贡献指南](CONTRIBUTING.md) · [早期原型 v0.1](PILOT.zh-CN.md)
 

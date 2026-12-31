@@ -1,0 +1,11 @@
+{
+  "protocol": "fcb-timing/0.11.0-draft.1",
+  "sha256": {
+    "feasibility.json": "a60ba1c18a43ec13bbe2856083e00836ba0bfffa7a082fc90fcb0c7076930843",
+    "pairs.json": "41bd29463e9428fef326c82d69169b104f704569d63f43a572a23ebe83124c20",
+    "plan.json": "761b8e1e1746129be5465e913460e8a24dee9db6270442c3340cc2781a75434c",
+    "report.html": "d14021e532fdc9bc3d8b397649373174fa1584f6f56d7dea1d05cf85f456c995",
+    "results.json": "55a22c80c831e91296951c300ee0a9b894d224d19c7d99b2ebeac330dcf1491f",
+    "trajectories.jsonl.gz": "187bc652122bbcbc767b95c6e86300cbe04b55e85eb9514717a8cb23383625ce"
+  }
+}

@@ -12,7 +12,9 @@ python -B verify_local.py
 
 使用 `python -B verify_local.py --scope handoff` 可以单独检查周五交接实验。程序重建两段交接、每次询问和每位接手人的回执，独立核对 576 条轨迹，再比较汇总与离线页面。
 
-如需连同早期阶段一起复核，共 22 项，使用 `--scope all`。脚本按顺序运行，每项都会显示进度。较长的模拟回放可能耗时较久。
+运行 `python -B verify_local.py --scope timing` 可复核 144 个时限条件，执行可行性证明并独立核对 1,008 条轨迹。
+
+如需连同早期阶段一起复核，使用 `--scope all`。脚本按顺序运行，每项都会显示进度。较长的模拟回放可能耗时较久。
 
 ```console
 python -B verify_local.py --scope all
@@ -55,6 +57,7 @@ JSON 包含范围 `scope`、是否全部通过 `ok` 和逐项列表 `checks`。�
 
 | 复核命令 | 项目 |
 | --- | --- |
+| `python -B -m familycoordbench.timing verify results/timing` | 持有人离线和限时交接 |
 | `python -B -m fcb.sim.handoff verify results/handoff` | 周五交接与临时退出 |
 | `python -B -m fcb.talk verify results/talk` | 中文对话 |
 | `python -B -m fcb.talk.diagnose results/talk --verify results/talk-diagnostics.json` | 同文异义分析 |
