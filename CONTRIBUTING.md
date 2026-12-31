@@ -2,6 +2,8 @@
 
 The current research question concerns changes in household delegation over time. New scenarios should make a decision harder for a meaningful reason. A new name or a different menu item is a seed variation.
 
+Start with [an assistant submission](docs/submissions.md) for the shared household, or [three competing requests](docs/joint.md) for the contact budget task. A benchmark contribution should include an example that succeeds, a failure with an observable consequence and a test that distinguishes them.
+
 1. Start with one task, a named decision maker, a permissible action set and a failure that would matter to a household.
 2. Write a matched control that changes only one fact. Add a placebo in which the correct decision set stays constant.
 3. Check at least one alternative valid solution, any no-solution case, and an incorrect policy that appears successful under a weaker metric.
@@ -10,6 +12,9 @@ The current research question concerns changes in household delegation over time
 
 ```sh
 python -m unittest -v
+python -B verify_local.py --scope world
+python -B verify_local.py --scope joint
+python -B verify_local.py --scope cohort
 python -B verify_local.py
 python -m fcb.live run --days 30 --households 2 --out runs/check-stream
 python -m fcb.live.compare runs/check-stream --out runs/check-stream-pairs.json

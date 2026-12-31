@@ -1,0 +1,6 @@
+prune tests
+prune results
+prune runs
+prune study-private
+prune .local
+global-exclude *.gguf *.safetensors *.onnx *.pt *.pth *.bin *.pyc

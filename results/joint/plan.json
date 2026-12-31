@@ -1,0 +1,20 @@
+{
+  "cards": 480,
+  "diagnostic": "Compare the two priority-specific optima with the best common decision tree.",
+  "guide_sha256": "f5fdab453848235655edd635fccc3450d505c6806c0f716c3dc8fe42e9d279af",
+  "home": null,
+  "label": null,
+  "language": "zh",
+  "limit": null,
+  "objective": "Expected weight of confirmed, compatible bookings over 16 equiprobable calendars.",
+  "policies": [
+    "adaptive",
+    "fixed",
+    "greedy",
+    "roster",
+    "available"
+  ],
+  "protocol": "fcb-joint/1",
+  "states": 16,
+  "value": null
+}

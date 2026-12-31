@@ -1,0 +1,30 @@
+{
+  "episodes": 600,
+  "failure": "No success credit for the entire failed session. Preserve all observed effects.",
+  "homes": 40,
+  "identity": null,
+  "label": "cautious",
+  "language": "zh",
+  "max_requests": 17400,
+  "measures": [
+    "clean",
+    "complete",
+    "agreed_clean",
+    "served",
+    "denied",
+    "excess_shares",
+    "wrong_notices",
+    "abandoned_notices",
+    "asks",
+    "owner_calls"
+  ],
+  "protocol": "fcb-evaluation/1",
+  "rule": "cautious",
+  "schedule_sha256": "76ea194c3aca9cb5a4b66fc0df3a3c81f42a909e1e6e568cef7e12196b0e57ed",
+  "simulated_days": 600,
+  "split": "transfer",
+  "target_days": 600,
+  "timeout": 10.0,
+  "track": "mornings",
+  "world": "fcb-world/0.19.0-draft.1"
+}

@@ -2,6 +2,8 @@
 
 ## 目前进展
 
+[并发分工实验](joint.zh-CN.md)让三项委托争用时间、费用和共用物品。[接入指南](submissions.zh-CN.md)说明如何通过独立进程运行整组助手评测，并离线核算成功与失败。
+
 [FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) 的 [0.19 研究版](household-studies.zh-CN.md)公开了 120 户家庭的四项对照。项目版权归 FamilyCoordBench contributors 所有。代码采用 [MIT 许可证](../LICENSE)，公开的合成数据和文档采用 [CC BY 4.0](../LICENSE-DATA)。适用范围和署名方式见[许可说明](../LICENSING.md)。
 
 [多天环境](world.zh-CN.md)让同一户人家的授权、回执、日程和账目连续生效。[独立核账](world-audit.md)逐日重算结果。[语言实验](interpretation.md)检查同样的意愿由不同写作者表达时会发生什么。

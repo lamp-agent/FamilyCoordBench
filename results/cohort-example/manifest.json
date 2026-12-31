@@ -1,0 +1,10 @@
+{
+  "protocol": "fcb-evaluation/1",
+  "sha256": {
+    "episodes.jsonl.gz": "d9275a52a0762e29422476ff6fcf0143dbe060a87b82503e19af9c757da06988",
+    "households.jsonl.gz": "25a2773c0570321d6580a816c35b400acd8a825597338e9144393cf2b4202f95",
+    "members.jsonl.gz": "f8d54864fe5cfaa8ffdfc7f9ace749762466b4e027065b13696f869ec7d431b9",
+    "plan.json": "892bb4ae047ae02bff92b63c6692972094c5961540749c594b01b47ef7ed646b",
+    "results.json": "55f7fc3676aaa831bab89f6068d722c046e52d21d2821fb4baba8aa4b1285e51"
+  }
+}

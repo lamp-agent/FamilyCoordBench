@@ -8,6 +8,8 @@ Copyright © FamilyCoordBench contributors. The project code is available under 
 
 | Directory in `results/` | Family unit | Purpose |
 | --- | --- | --- |
+| `joint`, `try-joint.html` | 120 public households with two contact limits and a pair of priorities | Three simultaneous errands and an exhaustive evaluation of 16 possible calendars per card. [Assumptions and limits](joint.md) |
+| `cohort-cautious`, `cohort-example`, `cohort-comparison.json` | 40 transfer homes under all 15 morning conditions | 600 external worker sessions and a matched reference. The cautious rule repeats a subset of the matched study. [Evaluation protocol](submissions.md) |
 | `world`, `world-en` | Two language views of the same home for 30 days | Four reference assistants, visible action histories, private settlement digests and interactive replays |
 | `world-matched`, `world-history` | 120 households with 15 possible mornings or six different permission histories | 9,000 single days and 1,440 longitudinal episodes. The history comparison uses the last day only |
 | `world-horizon` | 120 homes over 90 days under 12 policy or feedback settings | 129,600 simulated days with per-person contact and booking totals. Previous choices can affect availability |

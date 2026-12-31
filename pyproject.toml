@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "familycoordbench"
+dynamic = ["version"]
+description = "Local evaluation and replay for a shared household assistant"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSE-DATA", "LICENSING.md"]
+authors = [{name = "FamilyCoordBench contributors"}]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/lamp-agent/FamilyCoordBench"
+Documentation = "https://github.com/lamp-agent/FamilyCoordBench/blob/main/docs/installation.md"
+
+[project.scripts]
+familycoordbench = "familycoordbench.__main__:main"
+familycoordbench-timing = "familycoordbench.timing.__main__:main"
+familycoordbench-joint = "familycoordbench.joint.__main__:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "familycoordbench.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["familycoordbench", "familycoordbench.*", "fcb", "fcb.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"fcb.arena" = ["practice.html"]
+"fcb.relay" = ["voices.json"]

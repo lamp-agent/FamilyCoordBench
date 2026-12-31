@@ -1,0 +1,12 @@
+**
+!LICENSE
+!LICENSE-DATA
+!LICENSING.md
+!familycoordbench/
+!familycoordbench/**/*.py
+!fcb/
+!fcb/**/*.py
+!fcb/relay/voices.json
+!fcb/arena/practice.html
+**/__pycache__/
+**/*.pyc

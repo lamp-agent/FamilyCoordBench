@@ -3,6 +3,21 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip download --only-binary=:all: --no-deps --dest runs/build-deps setuptools==84.2.1
+      - run: python -B tools/check_wheel.py --wheelhouse runs/build-deps
+      - run: python -B verify_local.py --scope joint
+      - run: python -B verify_local.py --scope cohort
+      - run: python -B -m familycoordbench joint run --out runs/joint-demo --label example --worker python -I -B -S -u examples/joint_assistant.py
+      - run: python -B -m familycoordbench joint verify runs/joint-demo
   study:
     runs-on: ubuntu-latest
     strategy:
@@ -41,6 +56,8 @@ jobs:
       - run: python -B verify_local.py --scope world
       - run: python -B -m familycoordbench.world run --out runs/worker --days 7 --label demo --worker python -I -B -S -u examples/world_assistant.py
       - run: python -B -m familycoordbench.world verify runs/worker
+      - run: python -B -m familycoordbench evaluate run --label example --out runs/eval --worker python -I -B -S -u examples/world_assistant.py
+      - run: python -B -m familycoordbench evaluate verify runs/eval
   check:
     runs-on: ubuntu-latest
     strategy:

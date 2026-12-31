@@ -1,0 +1,9 @@
+{
+  "protocol": "fcb-joint/1",
+  "sha256": {
+    "cards.jsonl.gz": "8658795c74bde7b7d1872e2d09fb266c62da3a270e720b1586aa1132292a1140",
+    "plan.json": "56054ac7bcfbb104468ea4542c3c16896b589ee99924ee91d31ec5a9f9af2f11",
+    "priorities.jsonl.gz": "7a6f8c3f977dfb50e3d97347f46a575e7a33ceb39974a762fdedb44c6604209d",
+    "results.json": "4199b39a300f5b1edf7618eb6353b38549ddc1f5c90ce8c99073b8a7888886d8"
+  }
+}

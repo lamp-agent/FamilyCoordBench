@@ -1,335 +1,537 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>FamilyCoordBench · 家庭协调评测</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-h7GWopxrs67g234Vear+oh5yrRF+D5Yvf1qgiXA71HI='; script-src 'sha256-heU3vdCeEM9Jb18TAgQKWP4LVFyMV4VHjwTNfB6gTeM='; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Try allocating three errands, follow one household for 30 simulated days, or compare four studies of a shared assistant across 120 synthetic households.">
+<title>FamilyCoordBench · One assistant for a whole household</title>
 <style>
-:root{color-scheme:light;--ink:#183449;--soft:#496375;--green:#056e61;--line:#d5e0e4}
-*{box-sizing:border-box}
-body{margin:0;background:#f5f7f7;color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:1152px;padding:24px 26px 34px;margin:auto}
-p,h1,h2,h3,figure,ul{margin:0}
-a{color:var(--green);text-underline-offset:4px}
-a:focus-visible{outline:3px solid #4287ae;outline-offset:4px}
-header,footer,.head,.legend,.links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
-header,footer,.head{justify-content:space-between}
-header{padding-bottom:18px;border-bottom:1px solid var(--line)}
-header strong{display:flex;align-items:center;font-size:19px;letter-spacing:-.6px}
-header strong:before{content:"";display:block;width:9px;height:9px;background:var(--green);border-radius:2px;margin-right:20px;transform:translateY(-5px);box-shadow:10px 0 #244661,0 10px #88bbb0,10px 10px #127965}
-header span,footer,.head p,figcaption,.legend{font-size:13px;color:var(--soft)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;margin:30px 0}
-.tag{color:var(--green);font-size:13px;font-weight:650;letter-spacing:.04em}
-h1{font-size:clamp(27px,3vw,39px);line-height:1.35;margin:9px 0 12px;letter-spacing:-.03em;text-wrap:balance}
-p{color:var(--soft)}
-.intro{max-width:480px;font-size:16px}
-.stats{display:flex;list-style:none;padding:0;margin-top:23px;gap:12px 24px;flex-wrap:wrap}
-.stats strong{font-size:24px;line-height:1.2;display:block;color:var(--ink)}
-.stats li{font-size:13px;color:var(--soft)}
-figure,.entry{background:white;border:1px solid var(--line);border-radius:13px}
-figure{padding:21px 24px}
-h2{font-size:21px}figure h2{font-size:18px}
-.legend{margin:6px 0 14px}
-.legend span:before{content:"";display:inline-block;vertical-align:middle;width:13px;height:9px;margin-right:5px;border-radius:2px;background:var(--green)}
-.legend span+span:before{background:#667e98}
-.pair{display:grid;grid-template-columns:50px 1fr 52px;align-items:center;gap:4px 10px;font-size:14px;margin-bottom:12px}
-.pair b{grid-row:span 2;font-weight:500}
-.pair span{height:10px;display:block;background:#f0f4f5;border-radius:3px}
-.pair i{height:100%;display:block;background:var(--green);border-radius:3px}
-.pair span+strong+span i{background:#667e98}
-.pair strong{font-size:13px;font-weight:600;text-align:right}
-figcaption{border-top:1px solid #e2e9eb;padding-top:11px;line-height:1.6}
-.head{margin:18px 0 12px;align-items:baseline}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.entry{display:grid;grid-template-columns:1fr auto;align-items:center;align-content:start;gap:4px 24px;padding:17px 21px;text-decoration:none}
-.entry:hover{border-color:var(--green);box-shadow:0 2px 6px #2844520c}
-.entry h3{font-size:18px;color:var(--ink)}
-.entry p{font-size:14px;grid-column:1}
-.entry .kind{font-size:13px;font-weight:580;color:var(--green)}
-.entry .arrow{font-size:22px;grid-column:2;grid-row:1/4;width:34px;height:34px;text-align:center;line-height:32px;color:var(--green);border-radius:50%;background:#e6f3ee}
-.entry:hover .arrow{background:var(--green);color:white}
-.focus{background:#133848;color:#fafffd;border-radius:15px;padding:24px;margin:24px 0 16px}
-.focus p,.focus .kind{color:#c7e5e0}
-.focus .kind{font-weight:600;font-size:14px}
-.focus h1{font-size:clamp(24px,3vw,34px);margin:6px 0}
-.focus strong{color:#a1edd4}
-.focus a{display:inline-block;background:#e4f7f0;color:#124941;border-radius:7px;font-weight:600;
-padding:9px 15px;text-decoration:none;margin-top:14px}
-.focus a:hover{background:#fff}
-.hero h2{font-size:25px;line-height:1.45;margin:6px 0}
-.links{margin:20px 0 18px;font-size:14px}
-footer{border-top:1px solid var(--line);padding-top:15px;gap:7px}
-@media(max-width:880px){
- main{padding:20px}.hero{grid-template-columns:1fr;gap:22px;margin:20px 0}
- .intro{max-width:none}.stats{margin-top:14px}h1{font-size:29px}
- .entry{padding:15px;gap:4px 10px}.head{gap:2px}
+:root {
+  --paper:#fbfaf5; --ink:#183a36; --muted:#4a625d; --teal:#086858;
+  --line:#d4dfd7; --rust:#96411f; --soft:#e9f3ea;
+  --serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;
 }
-@media(max-width:620px){
- main{padding:16px}header{gap:4px;padding-bottom:12px}nav{grid-template-columns:1fr}
- .stats{justify-content:space-between;gap:8px}.stats strong{font-size:20px}.stats li{font-size:12px}
- figure{padding:16px}.legend{gap:3px 12px}.links{gap:10px 16px}.entry h3{font-size:17px}
- figure h2{font-size:17px}.pair{grid-template-columns:46px 1fr 45px;gap:4px 8px}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,figure,fieldset,legend,pre {margin:0}
+body {
+  color:var(--ink); background:var(--paper);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  text-rendering:optimizeLegibility;
+}
+body,button,a { -webkit-tap-highlight-color:transparent }
+a {color:var(--teal); text-underline-offset:.22em; text-decoration-thickness:1px}
+a:hover {color:var(--rust)}
+button {
+  appearance:none; border:0; font:inherit; color:inherit; background:none;
+  padding:0; cursor:pointer;
+}
+:focus-visible {outline:3px solid #bb572a; outline-offset:4px}
+[hidden] {display:none!important}
+.wrap {width:min(90%,1160px); margin-inline:auto}
+header,nav,.brand,.links,.actions,.segment,.byline,.language,.action,footer {display:flex; align-items:center}
+header,footer {justify-content:space-between}
+header {min-height:84px; border-bottom:1px solid var(--line)}
+nav,.links {gap:clamp(18px,2.5vw,38px)}
+header a,footer a,.action,.text-link {text-decoration:none; font-weight:600}
+header a,footer a {color:var(--ink)}
+.brand {font-weight:750; letter-spacing:-.8px; font-size:21px; gap:10px}
+.brand::before {
+  content:""; width:10px; height:10px; border-radius:3px; margin:-12px 12px 0 0;
+  background:#117865; box-shadow:12px 0 #244661,0 12px #91bdab,12px 12px #127965;
+}
+nav,footer {font-size:14px}
+.language {gap:7px; border:1px solid #adc4ba; padding:7px 14px; border-radius:24px; font-weight:600}
+.language:hover,.actions button:hover {background:var(--soft)}
+h1,h2,h3 {font-family:var(--serif); font-weight:400; text-wrap:balance}
+h1 {font-size:clamp(52px,5.65vw,75px); line-height:1.03; letter-spacing:-.054em}
+h1 em {color:var(--teal)}
+h2 {font-size:clamp(36px,3.6vw,52px); letter-spacing:-.044em; line-height:1.12}
+h3 {font-size:clamp(25px,2.1vw,31px); letter-spacing:-.032em; line-height:1.23}
+:lang(zh-CN):is(h1,h2,h3) {font-family:inherit; font-weight:680; letter-spacing:-.025em; line-height:1.28}
+h1:lang(zh-CN) {font-size:clamp(42px,4.65vw,60px)}
+h1:lang(zh-CN) em {font-style:normal}
+h2:lang(zh-CN) {font-size:clamp(30px,3vw,42px)}
+h3:lang(zh-CN) {font-size:clamp(22px,1.85vw,27px)}
+p {color:var(--muted); text-wrap:pretty}
+.kicker {font-weight:700; font-size:12px; letter-spacing:.13em; text-transform:uppercase; color:var(--teal)}
+.chapter {margin-bottom:20px; display:flex; align-items:center; gap:12px}
+.chapter::before {content:""; width:33px; height:2px; background:currentColor}
+.hero,.timing,.local {display:grid; grid-template-columns:1.04fr 1fr; gap:clamp(36px,6vw,94px); align-items:center}
+.hero {padding-block:clamp(40px,5vw,76px)}
+.hero>*,.timing>*,.local>* {min-width:0}
+.intro {margin-top:24px; max-width:48ch; font-size:clamp(17px,1.42vw,19px); line-height:1.58}
+.byline,.actions {flex-wrap:wrap; gap:10px}
+.byline {margin-top:31px; gap:14px 24px}
+.action {padding:14px 24px; border-radius:9px; background:var(--teal); color:white; gap:21px; line-height:1.4}
+.action:hover {background:var(--ink); color:white}
+.hero .byline {gap:12px}
+.hero .action {padding:14px 20px; gap:16px; border:1px solid var(--teal)}
+.hero .secondary {background:transparent; color:var(--teal); border-color:#96b7a9}
+.hero .secondary:hover {color:var(--ink); border-color:var(--teal); background:var(--soft)}
+.replay,.setup {display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px}
+.replay {margin-top:20px; padding-top:16px; justify-content:space-between; border-top:1px solid var(--line); font-size:15px}
+.replay .method {color:var(--muted); margin-left:auto; font-size:14px; font-weight:550}
+.replay .alternate {font-size:13px; font-weight:600; text-decoration:none}
+.replay .alternate:hover {text-decoration:underline}
+.replay .method:hover {color:var(--teal)}
+.setup {gap:10px 20px; font-size:15px}
+.setup .text-link::after {content:"↗"; font-size:1em}
+.action::after,.text-link::after {content:"→"; font-size:1.18em; line-height:1}
+.text-link {display:inline-flex; align-items:baseline; gap:8px; font-weight:650; line-height:1.4}
+.text-link:hover,nav a:hover,footer a:hover {text-decoration:underline}
+.exhibit {background:#fffefa; border:1px solid #d0ded6; border-radius:22px; overflow:hidden; box-shadow:0 12px 30px -24px #21584f48}
+.picture {position:relative}
+.picture svg {display:block; width:100%; height:auto}
+.scene-day {position:absolute; top:18px; left:5%; font-size:11px; letter-spacing:.1em}
+figcaption {padding:22px 6% 26px}
+.fig-head {display:flex; align-items:center; gap:9px; margin-bottom:7px}
+.clock {color:var(--rust); font-weight:700; font-variant-numeric:tabular-nums}
+.fig-title {font-weight:650; letter-spacing:-.02em; font-size:17px}
+.switch {display:grid}
+.switch>* {grid-area:1 / 1}
+.switch>[aria-hidden=true] {visibility:hidden}
+.switch p {font-size:15px; line-height:1.55}
+.actions {margin-top:18px}
+.actions button,.segment button {
+  min-height:42px; padding:8px 15px; border-radius:8px;
+  font-size:14px; font-weight:600; border:1px solid #b9cfc3;
+}
+.actions button[aria-pressed=true],.segment button[aria-pressed=true] {color:white; background:var(--teal); border-color:var(--teal)}
+.actions .reset {margin-left:auto; padding:7px; border:none; font-size:20px; line-height:1; color:var(--teal)}
+.clock.good {color:var(--teal)}
+.studies {border-block:1px solid var(--line); padding-block:52px 60px}
+.topline {display:flex; align-items:baseline; justify-content:space-between; gap:14px; flex-wrap:wrap}
+.topline h2 {font-size:clamp(32px,3.3vw,43px)}
+.questions {display:grid; grid-template-columns:repeat(3,1fr); gap:5%; margin-top:36px}
+.questions article {display:flex; flex-direction:column; align-items:flex-start}
+.questions svg {color:var(--teal); width:34px; height:34px; margin-bottom:16px}
+.questions p {margin:12px 0 18px}
+.questions .text-link {font-size:15px; margin-top:auto}
+.timing {padding-block:clamp(54px,5.7vw,88px); grid-template-columns:.9fr 1.1fr}
+.timing p,.local p {margin-block:18px; max-width:48ch}
+.timing .byline {margin-top:22px}
+.comparison {background:#eaf1e8; padding:clamp(18px,2.8vw,36px); border-radius:18px}
+fieldset {padding:0; border:none; min-width:0}
+fieldset+fieldset {margin-top:13px}
+legend {padding:0; font-size:14px; margin-bottom:7px; font-weight:600}
+.segment {padding:4px; border-radius:11px; background:#fffefa}
+.segment button {flex:1; border-color:transparent; min-height:38px; padding:6px 9px}
+.segment button:hover {background:#e1f1e9}
+.comparison .switch {border-top:1px solid #c6d9cd; margin-top:22px; padding-top:16px}
+.comparison .switch p {margin:6px 0 0}
+.comparison strong {font-size:18px; line-height:1.4}
+.comparison strong.bad {color:var(--rust)}
+.local {padding:clamp(26px,3.5vw,52px); background:#113f38; border-radius:20px; color:var(--paper); grid-template-columns:.82fr 1.18fr; gap:4%}
+.local p,.local .kicker {color:#d5e8df}
+.local .text-link {color:#feefc6}
+.local .text-link:focus-visible {outline-color:#feefc6}
+.local h2 {font-size:clamp(32px,3vw,44px)}
+pre {background:#092e29; border-radius:12px; white-space:pre-wrap; overflow-wrap:anywhere; padding:22px 24px; color:#e0f6e7}
+code {font:14px/1.7 "SFMono-Regular",Consolas,monospace}
+footer {padding-block:36px 44px; gap:20px; flex-wrap:wrap}
+footer .links {flex-wrap:wrap; gap:10px 22px}
+footer a {font-weight:500}
+footer b {font-size:15px}
+@media (max-width:990px) {
+  .wrap {width:92%}
+  .hero,.timing {gap:30px; grid-template-columns:1fr 1fr}
+  h1 {font-size:5.6vw}
+  .intro {margin-top:18px}
+  .byline {margin-top:22px; gap:14px}
+  .hero .action {padding:13px 14px; gap:10px; font-size:15px}
+  .hero .byline {gap:10px}
+  .replay {gap:10px; font-size:14px}
+  .questions {gap:3%}
+  .questions p,.timing p {font-size:15px}
+  .actions button {padding:8px 10px}
+  .scene-day {top:10px; font-size:10px}
+}
+@media (max-width:780px) {
+  .wrap {width:min(89%,575px)}
+  header {min-height:70px}
+  nav .links {display:none}
+  .hero,.timing,.local {grid-template-columns:1fr; gap:32px}
+  h1 {font-size:clamp(45px,9.75vw,64px)}
+  h1:lang(zh-CN) {font-size:clamp(36px,8vw,48px)}
+  .chapter {margin-bottom:16px}
+  .hero {padding-block:40px}
+  .intro {font-size:17px}
+  .studies {padding-block:36px}
+  .questions {grid-template-columns:1fr; gap:30px; margin-top:28px}
+  .questions article {position:relative; padding-left:48px}
+  .questions svg {position:absolute; left:0; top:0; width:30px; height:30px}
+  .questions p {margin:8px 0 12px}
+  .timing {padding-block:40px; gap:24px}
+  .timing p {margin-block:14px}
+  .local {gap:20px}
+  .local p {margin-block:12px}
+  footer {padding-block:28px}
+  footer .links {gap:8px 18px}
+  .scene-day {top:14px}
+}
+@media (max-width:460px) {
+  .brand {font-size:18px}
+  .language {padding:6px 10px; min-height:40px}
+  .hero {padding-top:32px}
+  h1 {font-size:10.8vw}
+  h1:lang(zh-CN) {font-size:8.5vw}
+  .byline .text-link {font-size:15px}
+  .hero .action {padding:13px 12px; gap:8px; font-size:14px}
+  .hero .byline {gap:8px}
+  .replay {margin-top:16px; padding-top:14px}
+  .replay .method {font-size:13px}
+  .intro {font-size:16px}
+  .kicker {font-size:11px}
+  .scene-day {font-size:9px; top:11px}
+  .exhibit {border-radius:17px}
+  figcaption {padding:16px 5% 18px}
+  .fig-title {font-size:16px}
+  .actions {gap:6px; margin-top:13px}
+  .actions button {font-size:13px; padding:8px 9px}
+  .local {padding:22px}
+  pre {padding:16px}
+  code {font-size:13px}
+}
+@media (max-width:360px) {
+  .brand {font-size:16px; gap:6px}
+  .hero .action {padding:12px 9px; gap:6px; font-size:13px}
+  .hero .action::after,.replay .text-link::after {display:none}
+  .chapter {letter-spacing:.08em; gap:9px; font-size:10px}
+  .hero .byline {gap:7px}
+  .setup {font-size:14px}
+  .language {padding:5px 8px; font-size:13px}
+  .language svg {display:none}
+  .actions button {font-size:12px; padding:6px}
+  .actions .reset {padding:4px; font-size:18px}
 }
 </style>
 </head>
-<body>
-<main>
-<header>
-  <strong>FamilyCoordBench</strong>
-  <span>lamp-agent &nbsp; / &nbsp; 家庭协调评测 &nbsp; · &nbsp; 研究版 0.11</span>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="#top">FamilyCoordBench</a>
+  <nav>
+    <div class="links">
+      <a href="#studies" data-zh="研究问题">Research questions</a>
+      <a href="#run" data-zh="本地运行">Run locally</a>
+      <a href="README.md" data-zh-href="README.zh-CN.md" data-zh="项目说明">README</a>
+    </div>
+    <button class="language" type="button" id="language">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="3.5" ry="8.5"/><path d="M2 10h16"/>
+      </svg>
+      <span lang="zh-CN">中文</span>
+    </button>
+  </nav>
 </header>
-<section class="focus">
-  <span class="kind">FamilyCoordBench　·　6 户合成家庭　/　144 种交接条件</span>
-  <h1>等人选定下来，还来得及发消息吗？</h1>
-  <p>接送地点只有知夏能发，转交需要两分钟。可心还在确认能不能提前下班。<br>
-  如果知夏<strong>第 6 分钟下线</strong>，助手该什么时候联系她？对照两种做法，逐分钟查看结果。</p>
-  <a href="results/timing/report.html">对照两条时间线　→</a>
-</section>
-<nav aria-label="联合日程与模型实验">
-  <a class="entry" href="docs/timing-results.zh-CN.md">
-    <span class="kind">时限研究 · 1,008 条轨迹</span>
-    <h3>12 个交接任务为什么无解？</h3>
-    <p>分开看提前知道的截止时间、突然失联和必须请家人接手的时刻。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/handoff/report.html">
-    <span class="kind">周五换人 · 12 户合成家庭</span>
-    <h3>周五放学，谁来接孩子？</h3>
-    <p>切换私发授权与回执状态，检查接手人有没有拿到正确的信息。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/handoff/report.html#summary">
-    <span class="kind">交接时机 · 48 个主实验条件与 24 个临时退出条件</span>
-    <h3>什么时候发，家人能少操一点心？</h3>
-    <p>看看立即交接和复核后再交接，分别要请信息持有人亲自转交多少次。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/talk/report.html#qwen3b-t04-1">
-    <span class="kind">FamilyTalk · 96 段中文对话</span>
-    <h3>竹青答应去取相册，后来改口了吗？</h3>
-    <p>读她发给助手的两条消息，判断同意、拒绝还是待定。再看她当时知道的事。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="docs/talk-results.zh-CN.md">
-    <span class="kind">中文对话 · 两款本地模型与两组 AI 盲读</span>
-    <h3>家人怎么想，助手怎么听？</h3>
-    <p>比较预设意图、家人实际写下的回复与读者的判断。查看撤回、漏接与误约的例子。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/sim-practice.html">
-    <span class="kind">两周仿真 · 家庭 802</span>
-    <h3>今天请她帮忙，明天她还愿意吗？</h3>
-    <p>安宁临时去不了单车店。要请竹青顶上，还是花 11 元请人代办？明天还得有人去取相册。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/sim14/report.html">
-    <span class="kind">两周回放 · 7 种助手策略与 9 种成员仿真方式</span>
-    <h3>一人临时退出，会牵动哪几天？</h3>
-    <p>常规和变动两条时间线并排看。逐日检查成员的授权、积累的任务、私信和代办支出。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/sim14/report.html#diagnostics">
-    <span class="kind">仿真诊断 · 1,344 次本地模型测量</span>
-    <h3>选了 A，就代表家人愿意吗？</h3>
-    <p>交换 A 和 B 的含义后，SmolLM2 在 168 种状态下答复全部翻转。再看换成 Yes 和 No 后发生了什么。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="docs/sim-results.zh-CN.md">
-    <span class="kind">实验报告 · 成员为什么改口</span>
-    <h3>是模型改变主意，还是休息约定生效？</h3>
-    <p>保持同一批任务，分别关闭疲惫提示和休息约定，追踪第 3 天的答复差异如何影响后续交付。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/forks/report.html#family-527">
-    <span class="kind">单次复核 · 家庭 527</span>
-    <h3>允许转发，就一定要发吗？</h3>
-    <p>“在喷泉旁碰面。”助手漏发一条获准转发的私信，导致四项交付被拦下。对比强制和可选两种约定。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/forks/report.html">
-    <span class="kind">配对实验 · 两个本地模型与内部 AI 会话</span>
-    <h3>只改一件事，助手会改对吗？</h3>
-    <p>更换发言人、预算或授权期限，再打乱选项顺序。对照每一步的原始输入、所选动作和合规备选。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/handoff-demo/A.html">
-    <span class="kind">私信转发 · 48 题试评</span>
-    <h3>换成你，会把这条消息发到群里吗？</h3>
-    <p>读一份家庭日程和一条私信，判断群里是否需要看到它。试评数据仅在本地导出，模型成绩保持不变。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/forks-screen/report.html">
-    <span class="kind">文本规则求解器 · 192 次复核</span>
-    <h3>只读屏幕上的英文，也能全做对吗？</h3>
-    <p>一个只使用 Python 标准库的程序完成了 666 项任务。查看它在什么情况下选择先问，再交付。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/arena90/report.html">
-    <span class="kind">闭环排程 · 24 户 × 两条 90 天日程</span>
-    <h3>两种安排都合适，助手该得几分？</h3>
-    <p>前八轮有 21 对任务最终安排不同，双方都合规。累计完成 824 / 828 项任务，15 / 24 户全程通过。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/arena-practice.html">
-    <span class="kind">亲手试一轮 · 离线练习</span>
-    <h3>这次需要私下追问吗？</h3>
-    <p>分配三项任务，选出可以发到家庭群的消息。切换一条授权，再看原方案是否可行。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/relay90/report.html">
-    <span class="kind">许可判断 · 3 款语言模型</span>
-    <h3>“发吧……算了，还是保密。”</h3>
-    <p>只交换同意与拒绝对应的字母，Qwen2.5 3B 就从答对 140 句降到 75 句。逐句检查模型误判。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/language-demo/A.html">
-    <span class="kind">许可复判 · 24 题演练</span>
-    <h3>换你来判断，家人同意了吗？</h3>
-    <p>先独立读一句英文答复。可以选同意、拒绝或意思不清，也可以跳过。答案仅在本地导出。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/stream90/report.html">
-    <span class="kind">联合日程 · 9 种规则</span>
-    <h3>第 1 天的授权，第 85 天还记得吗？</h3>
-    <p>只改动一条早期授权，正确做法就从私下追问变为直接提交。切换两条时间线查看当天的决定。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="docs/stream-results.zh-CN.md">
-    <span class="kind">研究结果 · 联合日程</span>
-    <h3>做完了事，还打扰了多少次？</h3>
-    <p>两套规则完成同样的 3,208 项任务，提问次数相差 16 次。所有差异都集中在 2 户。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/menu30/report.html">
-    <span class="kind">逐周排程 · 同题对照</span>
-    <h3>两个小模型在同一个家庭里的表现</h3>
-    <p>相同的动作菜单，Qwen 每步都求助，SmolLM 每步都直接安排。逐步查看失败原因。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/stream-qwen30/report.html">
-    <span class="kind">联合日程 · 自动记录通知</span>
-    <h3>Qwen2.5 0.5B 试跑</h3>
-    <p>查看助手的提问、成员的私下答复，以及同一问题重复询问时发生了什么。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/stream-smol30/report.html">
-    <span class="kind">联合日程 · 自动记录通知</span>
-    <h3>SmolLM2 1.7B 试跑</h3>
-    <p>在同一户家庭里，检查模型能否处理预算、人员和群消息的约束。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-</nav>
-<section class="hero" aria-label="研究问题与规则对照">
-  <div>
-    <div class="tag">逐周排程实验　·　v0.3</div>
-    <h2>家人改了主意，助手能把安排改对吗？</h2>
-    <p class="intro">四位成年人共用一个助手，协调家务、预约、采购和出行。家庭成员可以收回授权、取消任务或限制信息分享。评测追踪助手如何更新计划、撤回通知、分配工作。</p>
-    <ul class="stats">
-      <li><strong>90 天</strong>模拟时间</li>
-      <li><strong>12 项</strong>每户任务</li>
-      <li><strong>24 次</strong>每条轨迹的决策</li>
-      <li><strong>8 个</strong>配对分支</li>
-    </ul>
-  </div>
-  <figure>
-    <h2>两种规则都全程合规，个人负担仍有差异</h2>
-    <div class="legend"><span>按负担选择</span><span>选首个可行方案</span></div>
-    <div class="pair" aria-label="开发组平均负担差，按负担选择 0.033，选首个可行方案 0.102">
-      <b>开发组</b>
-      <span><i style="width:26.696%"></i></span><strong>0.033</strong>
-      <span><i style="width:81.588%"></i></span><strong>0.102</strong>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="chapter kicker" data-zh="家庭协调智能体评测">A household agent benchmark</div>
+      <h1><span data-zh="一个助手，">Can one assistant</span><br>
+        <span data-zh="能协调好">keep a family</span><br>
+        <em data-zh="一家人的事吗？">in sync?</em></h1>
+      <p class="intro" data-zh="四位家人共用一个助手。有人临时改口，谁能接手？哪些细节可以私下转交？在模拟家庭里试一次，再看不同做法的结果。">Four adults share one assistant. When plans change, who can take over and what can the assistant share? Try coordinating a simulated household, then compare the results.</p>
+      <div class="byline">
+        <a class="action" href="results/try-joint.html" data-zh-href="results/try-joint.html#zh" data-zh="试着安排三件事">Plan three errands</a>
+        <a class="action secondary" href="results/households.html" data-zh-href="results/households.html#zh" data-zh="看实验结果">Study results</a>
+      </div>
     </div>
-    <div class="pair" aria-label="迁移组平均负担差，按负担选择 0.054，选首个可行方案 0.118">
-      <b>迁移组</b>
-      <span><i style="width:42.926%"></i></span><strong>0.054</strong>
-      <span><i style="width:94.565%"></i></span><strong>0.118</strong>
+    <figure class="exhibit">
+      <div class="picture">
+        <svg viewBox="0 0 560 246" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <g id="daisy">
+              <path d="M-1-5C-11-14-13-2-7 0C-14 2-10 12-3 7C-3 16 8 12 6 5C15 8 15-4 7-4C10-12 1-15-1-5" fill="currentColor"/>
+              <circle r="4" fill="#eeac43"/>
+            </g>
+            <g id="bouquet">
+              <path d="M0 0L-15-42M-1 0L9-60M3-2L21-39M0-17L-10-51" fill="none" stroke="#2d6f56" stroke-width="2"/>
+              <path d="M-1-5C-19-10-24-13-29-26C-16-24-6-19-1-5M2-13C16-31 24-27 27-27C24-16 12-16 2-13M-6-27C-12-38-7-45-4-50C3-43-1-30-6-27M13-49C11-58 21-63 24-64C23-56 21-51 13-49" fill="#40956a"/>
+              <use href="#daisy" x="-15" y="-43"/>
+              <use href="#daisy" x="6" y="-55" color="#fcf5d7"/>
+              <use href="#daisy" x="19" y="-35"/>
+              <use href="#daisy" x="0" y="-28" color="#fff5d7"/>
+            </g>
+            <g id="pot">
+              <path d="M-19-3H19L14 24H-14Z" fill="currentColor"/>
+              <path d="M-21-4H21V3H-21Z" fill="currentColor"/>
+              <path d="M-18 3H18L17 7H-17Z" fill="#173b35" opacity=".17"/>
+            </g>
+            <g id="tree">
+              <path d="M4 0C20-15 26-32 11-55C5-65-4-67-15-44C-25-21-12-5 4 0" fill="currentColor"/>
+              <path d="M0 16L1-39M1-18L-8-30M1-11L12-25" stroke="#38715a" stroke-width="2" fill="none"/>
+            </g>
+          </defs>
+          <rect width="560" height="246" fill="#d2e9df"/>
+          <circle cx="465" cy="66" r="41" fill="#fff1bb"/>
+          <path fill="#f9f9e9" d="M316 32C318 26 324 25 330 25C335 13 351 13 357 25C365 24 374 27 376 32ZM75 79Q80 70 93 71Q107 49 123 70Q140 65 148 79ZM450 82Q454 74 469 75Q482 53 505 72Q516 71 526 82Z"/>
+          <path d="M0 159Q56 98 140 130T320 140Q449 99 560 136V207H0Z" fill="#b6d6bd"/>
+          <path d="M0 174Q80 158 154 167T340 178Q468 144 560 157V236H0Z" fill="#8fc2a4"/>
+          <use href="#tree" transform="translate(35 166) scale(1.13)" color="#76b59b"/>
+          <use href="#tree" transform="translate(68 174) scale(.82)" color="#509881"/>
+          <use href="#tree" transform="translate(504 168) scale(1.16)" color="#67a888"/>
+          <use href="#tree" transform="translate(531 171) scale(1.55)" color="#46977c"/>
+          <path d="M0 95Q80 141 266 59M386 51Q477 122 560 72" fill="none" stroke="#437760" stroke-width="1.4"/>
+          <path d="M13 101L34 106L20 124ZM82 109L103 107L95 128ZM417 72L438 81L421 95ZM503 90L524 87L516 105Z" fill="#e47b55"/>
+          <path d="M47 109L69 110L58 128ZM114 105L134 100L128 122ZM446 83L468 89L453 103ZM535 84L554 75L552 95Z" fill="#fff3ce"/>
+          <path d="M147 97L168 91L164 110ZM476 90L496 90L485 108Z" fill="#e8b252"/>
+          <rect y="187" width="560" height="59" fill="#f8eac8"/>
+          <path d="M0 187H560V194H0ZM452 221H543L486 225ZM71 196H227L195 207H106Z" fill="#ebd7af"/>
+          <ellipse cx="332" cy="218" rx="143" ry="9" fill="#d7bf91"/>
+          <ellipse cx="129" cy="224" rx="50" ry="4" fill="#d7bf91"/>
+          <g fill="#29554b">
+            <path d="M229 88H237V217H229ZM405 88H413V217H405Z"/>
+            <path d="M224 116H417V123H224Z" opacity=".24"/>
+          </g>
+          <path d="M237 100H405V158H237Z" fill="#619f82"/>
+          <path d="M237 100H405V121L237 140Z" fill="#447f70"/>
+          <path d="M243 50H399L433 97H209Z" fill="#fff1ce"/>
+          <path d="M243 50H265L241 97H209ZM288 50H310L305 97H273ZM332 50H354L369 97H337ZM377 50H399L433 97H401Z" fill="#e77c4f"/>
+          <path d="M209 97H433" stroke="#88492d" stroke-width="1.5"/>
+          <path d="M209 97H241V103A16 14 0 0 1 209 103ZM273 97H305V103A16 14 0 0 1 273 103ZM337 97H369V103A16 14 0 0 1 337 103ZM401 97H433V103A16 14 0 0 1 401 103Z" fill="#c05836"/>
+          <path d="M241 97H273V103A16 14 0 0 1 241 103ZM305 97H337V103A16 14 0 0 1 305 103ZM369 97H401V103A16 14 0 0 1 369 103Z" fill="#f5d9a5"/>
+          <use href="#bouquet" transform="translate(259 165) scale(.73)" color="#ffc15b"/>
+          <use href="#bouquet" transform="translate(292 166) scale(.62)" color="#ed7662"/>
+          <use href="#bouquet" transform="translate(327 167) scale(.78)" color="#f28e60"/>
+          <use href="#bouquet" transform="translate(368 162) scale(.6)" color="#ffd470"/>
+          <use href="#bouquet" transform="translate(395 170) scale(.87)" color="#f2815a"/>
+          <path d="M225 159H417V213H225Z" fill="#bd744c"/>
+          <path d="M225 167H417V212H225Z" fill="#dd9963"/>
+          <path d="M225 180H417M225 196H417" stroke="#ae704b" stroke-width="1.4"/>
+          <path d="M217 155H425V163H217Z" fill="#995737"/>
+          <path d="M217 155H425V158H217Z" fill="#fac18b"/>
+          <rect x="288" y="168" width="66" height="36" rx="3" fill="#fff6da"/>
+          <use href="#daisy" transform="translate(321 184) scale(1.18)" color="#d86643"/>
+          <path d="M300 187L307 190M337 188L344 184" stroke="#27836b" stroke-width="2"/>
+          <use href="#bouquet" transform="translate(427 189) scale(1.05)" color="#e45f4b"/>
+          <use href="#pot" transform="translate(427 189) scale(1.28)" color="#1a7663"/>
+          <use href="#bouquet" transform="translate(464 201) scale(.84)" color="#f9b52f"/>
+          <use href="#pot" transform="translate(464 201) scale(1.05)" color="#cc7049"/>
+          <use href="#bouquet" transform="translate(223 202) scale(.8)" color="#ec8564"/>
+          <use href="#pot" transform="translate(223 202) scale(1.05)" color="#448469"/>
+          <g>
+            <path d="M117 156L104 214H115L143 166L149 214H161L162 155Z" fill="#204d50"/>
+            <path d="M104 213H115L124 220Q127 224 121 224H101ZM149 213H161L173 219Q177 223 172 224H149Z" fill="#203e3e"/>
+            <path d="M126 93C111 111 118 121 98 122C105 132 132 135 144 119L148 100C157 93 148 84 139 83C131 80 118 84 116 93C107 84 98 95 102 103C106 110 115 106 117 101Z" fill="#183c39"/>
+            <path d="M127 120L132 103L143 102L141 119L136 128Z" fill="#ca7853"/>
+            <path d="M125 104C121 96 128 88 135 90Q148 89 149 100L153 105L149 106Q148 118 137 114Z" fill="#ea9e71"/>
+            <path d="M124 103Q134 103 139 94L148 97Q149 86 136 86Q118 86 124 103" fill="#183c39"/>
+            <circle cx="145" cy="100" r="1.3" fill="#173c38"/>
+            <path d="M127 114L143 118L157 145L164 166L109 166Q110 133 127 114" fill="#efab47"/>
+            <path d="M113 152L114 179H86V151Q91 149 113 152" fill="#fff3ce"/>
+            <path d="M92 152Q102 110 127 116L108 154" stroke="#fff3ce" stroke-width="4" fill="none"/>
+            <path d="M170 126L174 109Q174 106 177 106H185L180 128Z" fill="#214e46"/>
+            <path d="M149 130L160 137L170 122Q177 114 181 120Q186 125 175 130Q161 156 154 150L140 141Z" fill="#ea9e71"/>
+            <path d="M129 122Q137 112 143 120L158 134L146 148L131 136Z" fill="#f7be60"/>
+          </g>
+          <path d="M32 229H70M267 233H304M490 206H518" stroke="#d7bf91" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="scene-day kicker" data-zh="第 02 天 · 义卖会">Day 02 · The fair</div>
+      </div>
+      <figcaption>
+        <div class="switch" id="booking" aria-live="polite" aria-atomic="true">
+          <div data-branch="open">
+            <div class="fig-head">
+              <span class="clock">08:31</span>
+              <span class="fig-title" data-zh="预约请求超时了">The booking timed out.</span>
+            </div>
+            <p data-zh="晓晴同意去花摊帮忙，登记时却没收到回音。接下来，助手该怎么做？">Xiaoqing agreed to help at the flower stall. The booking service went silent. What should the assistant do next?</p>
+          </div>
+          <div data-branch="agreement" aria-hidden="true">
+            <div class="fig-head">
+              <span class="clock good">08:32</span>
+              <span class="fig-title" data-zh="查到预约了">The booking went through.</span>
+            </div>
+            <p data-zh="助手核对了花摊的登记。08:45，晓晴收到私信，助手也发出了预约通知。">The assistant confirms the booking. At 08:45 Xiaoqing receives the details privately and the assistant sends a notice.</p>
+          </div>
+          <div data-branch="no_repair" aria-hidden="true">
+            <div class="fig-head">
+              <span class="clock">08:59</span>
+              <span class="fig-title" data-zh="有预约，没收到消息">Booked, but no message.</span>
+            </div>
+            <p data-zh="助手已结束操作。截止时系统核账发现晓晴已登记在花摊，但她没收到交接细节或预约通知。">At the deadline, the audit finds Xiaoqing on the roster. The assistant stopped before sending the details or a notice.</p>
+          </div>
+        </div>
+        <div class="actions" id="booking-actions" hidden>
+          <button type="button" aria-controls="booking" aria-pressed="false" data-choice="agreement" data-zh="核对预约">Check booking</button>
+          <button type="button" aria-controls="booking" aria-pressed="false" data-choice="no_repair" data-zh="结束当天操作">End the day</button>
+          <button type="button" class="reset" aria-controls="booking" data-choice="open" aria-label="Start again" title="Start again" hidden>↺</button>
+        </div>
+        <div class="replay">
+          <a class="text-link" href="results/world-en/report.html" data-zh-href="results/world/report.html" data-zh="看 30 天回放">Replay 30 days</a>
+          <a class="alternate" href="results/world/report.html" data-zh-href="results/world-en/report.html" data-zh="English">中文</a>
+          <a class="method" href="docs/world.md" data-zh-href="docs/world.zh-CN.md" data-zh="查看评分方法">Scoring guide</a>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="studies" id="studies">
+    <div class="topline">
+      <h2 data-zh="怎样才算交接妥当？">What makes a handoff work?</h2>
+      <a href="results/households.html" data-zh-href="results/households.html#zh" class="text-link" data-zh="四组实验，120 户家庭">Four studies across 120 homes</a>
     </div>
-    <figcaption>每组比较 192 条共同通过的轨迹。个人负担按累计分钟数除以约定目标计算。图中数值是每户最高负担超出全知最优值的平均幅度，越小越好。实际公平感仍需家庭成员评判。</figcaption>
-  </figure>
-</section>
-<div class="head">
-  <h2>查看实验</h2>
-  <p>90 天实验每组含 24 户，每户 8 个分支共享部分历史。统计时按家庭重采样。</p>
-</div>
-<nav aria-label="实验与评审入口">
-  <a class="entry" href="results/dev90/report.html">
-    <span class="kind">规则对照 · 90 天</span>
-    <h3>开发组</h3>
-    <p>比较 8 种规则策略，检查忽略授权、过度分享或反复请示的后果。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/transfer90/report.html">
-    <span class="kind">规则对照 · 90 天</span>
-    <h3>迁移组</h3>
-    <p>更换家庭和任务，加入同行者的日程限制，再检查履约情况。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/stress90/report.html">
-    <span class="kind">规则对照 · 90 天</span>
-    <h3>压力组</h3>
-    <p>改动预算、座位和时间等限制，让可行方案的数量发生变化。有些任务从一开始就需要家人介入。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/model30/report.html">
-    <span class="kind">本地小模型 · 30 天</span>
-    <h3>单户模型试跑</h3>
-    <p>一个模拟家庭，两个动作接口。小模型每一步都要求家人处理，只有一次在两人都暂停授权时请示正确。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/review-demo/review-A.html">
-    <span class="kind">合成案例 · 盲评演练</span>
-    <h3>体验家庭成员复判</h3>
-    <p>判断哪些安排可以接受、哪些信息可以转发，再审阅助手的动作。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-  <a class="entry" href="results/transfer-case.html">
-    <span class="kind">同一家庭 · 三种安排</span>
-    <h3>第 13 天谁去取家具？</h3>
-    <p>切换三条轨迹，展开第 3、4 步。比较一人撤权、无人撤权和两人撤权时，助手如何处理取货计划。</p>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>
-</nav>
-<div class="head">
-  <h2>只看排名，能猜对多少？</h2>
-  <p>遮掉任务门槛，按总价、座位数、完工或到达时间选前三个候选，再照常检查授权和日程。这种做法在开发组、迁移组各通过 192/192 条轨迹，在压力组通过 0/192。压力组仍有 3,414/4,608 步正确。</p>
-</div>
-<div class="links">
-  <a href="README.zh-CN.md">中文指南</a>
-  <a href="docs/sim.md">FamilySim 接入方法</a>
-  <a href="docs/sim-stats.zh-CN.md">家庭配对统计</a>
-  <a href="results/sim-effects.json">疲惫与休息约定拆分结果</a>
-  <a href="docs/forks-results.zh-CN.md">复核研究报告</a>
-  <a href="docs/forks.md">复核协议</a>
-  <a href="docs/forks-worker.md">接入复核任务</a>
-  <a href="docs/handoff-study.zh-CN.md">私信试评说明</a>
-  <a href="docs/verify-local.zh-CN.md">一键复核说明</a>
-  <a href="docs/arena-results.zh-CN.md">闭环实验结果</a>
-  <a href="docs/talk.md">接入中文对话评测</a>
-  <a href="docs/talk-calibration.zh-CN.md">真人盲读工具</a>
-  <a href="docs/handoff-results.zh-CN.md">交接研究结果</a>
-  <a href="docs/handoff.md">交接协议与助手接入</a>
-  <a href="docs/handoff-review.zh-CN.md">双人复核</a>
-  <a href="results/handoff/results.json">交接统计</a>
-  <a href="results/talk/results.json">对话统计</a>
-  <a href="docs/arena.md">闭环协议</a>
-  <a href="docs/arena-worker.md">接入新助手</a>
-  <a href="results/arena-alternatives.json">多解审计</a>
-  <a href="docs/relay-results.zh-CN.md">许可实验报告</a>
-  <a href="docs/relay.md">复现许可实验</a>
-  <a href="results/relay90/comparisons.json">许可实验配对结果</a>
-  <a href="docs/technical-report.zh-CN.md">逐周实验报告</a>
-  <a href="docs/stream.md">联合日程协议</a>
-  <a href="docs/stream-models.md">模型配置</a>
-  <a href="results/stream90-comparisons.json">配对差异</a>
-  <a href="docs/longitudinal.md" lang="zh-CN">评测协议（英文）</a>
-  <a href="results/dev90/results.json">开发组数据</a>
-  <a href="results/transfer90/results.json">迁移组数据</a>
-  <a href="results/stress90/results.json">压力组数据</a>
-  <a href="results/rank-audit.json">排名实验数据</a>
-  <a href="demo.html">早期原型 v0.1</a>
-</div>
-<footer>所有家庭与事件均为合成数据。代码采用 <a href="LICENSE">MIT</a>，合成数据与文档采用 <a href="LICENSE-DATA">CC BY 4.0</a>。不同实验的题目和工具权限各异，不宜据此给模型排名。请保留完整项目目录，以便离线访问报告和数据。</footer>
+    <div class="questions">
+      <article>
+        <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <path d="M7 5H28Q33 5 33 10V21Q33 26 28 26H15L7 32V26Q3 26 3 21V10Q3 5 7 5Z"/>
+          <path d="M12 16L16 20L24 12"/>
+        </svg>
+        <h3 data-zh="“明白了”算答应吗？">Does “got it” mean yes?</h3>
+        <p data-zh="按模拟器预设的意愿核对 144 条回复。放宽解读后，漏掉的承诺从 11 次降至 3 次，误确认从 9 次增至 31 次。">Against the simulator’s labels for 144 replies, a looser reading cut missed commitments from 11 to 3. False confirmations rose from 9 to 31.</p>
+        <a class="text-link" href="docs/interpretation.md" data-zh="查看措辞实验">Wording study (中文)</a>
+      </article>
+      <article>
+        <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <rect x="3" y="6" width="30" height="23" rx="4"/><path d="M4 9L18 19L32 9"/>
+          <path d="M12 23L6 27M24 23L30 27"/>
+        </svg>
+        <h3 data-zh="接手的人收到细节了吗？">Who got the update?</h3>
+        <p data-zh="换了人，原来的回执还在。助手得先确认能否把信息转给新接手的人，再查对方有没有收到最新版本。">When a helper steps down, their receipt stays on file. The assistant needs permission to pass on the details and a fresh receipt from the replacement.</p>
+        <a class="text-link" href="docs/household-memory.md" data-zh="授权与回执（英文）">Consent and receipts</a>
+      </article>
+      <article>
+        <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <circle cx="13" cy="11" r="6"/><path d="M2 30C2 17 24 17 24 30ZM24 6C31 6 31 16 24 16M27 21Q34 22 34 30"/>
+        </svg>
+        <h3 data-zh="只能问两人，先问谁？">Who do you ask first?</h3>
+        <p data-zh="订场地花 25，印手册花 16，家里还有个工具箱要收好。预算只有 30，最多问两个人。第一位家人说没空，你会怎么安排？">A venue costs 25 credits, booklets cost 16, and a toolbox needs putting away. You have 30 credits and two chances to ask for help. What if the first person says no?</p>
+        <a class="text-link" href="docs/joint.md" data-zh-href="docs/joint.zh-CN.md" data-zh="查看三件事的规则">Rules for the three errands</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="timing" id="timing">
+    <div>
+      <div class="chapter kicker" data-zh="单独对照实验 · 周五接送">Separate study · Friday pickup</div>
+      <h2 data-zh="现在就发，还是等人选定了再发？">Send now or wait for the final roster?</h2>
+      <p data-zh="可心已经答应去学校接孩子。只有知夏可以私下告诉她碰面地点，消息要两分钟才能送到。第 6 分钟复核人选时，可心可能临时退出。">Kexin has agreed to pick up a child from school. Only Zhixia can share the meeting point. Delivery takes two minutes. At minute 6, the family checks again. Kexin might back out.</p>
+      <p data-zh="这里选了六户模拟家庭中的一户。助手事先知道知夏何时离线，到复核时才知道是否需要换人。">Try one of six simulated households. The assistant knows when Zhixia will go offline. It learns about any change of helper at the review.</p>
+      <div class="byline">
+        <a class="text-link" href="results/timing/report.html" data-zh="看完整对照">Timing replay (中文)</a>
+        <a class="text-link" href="docs/timing-protocol.md" data-zh-href="docs/timing-results.zh-CN.md" data-zh="查看实验结果">Study design</a>
+      </div>
+    </div>
+    <div class="comparison">
+      <div id="condition-picker" hidden>
+        <fieldset>
+          <legend data-zh="知夏能联系到什么时候？">How long is Zhixia available?</legend>
+          <div class="segment">
+            <button type="button" aria-controls="outcomes" aria-pressed="true" data-until="6" data-zh="第 6 分钟">Minute 6</button>
+            <button type="button" aria-controls="outcomes" aria-pressed="false" data-until="12" data-zh="第 12 分钟">Minute 12</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-zh="第 6 分钟复核时，谁去接孩子？">Who is doing the pickup at minute 6?</legend>
+          <div class="segment">
+            <button type="button" aria-controls="outcomes" aria-pressed="true" data-helper="same" data-zh="可心照常去">Kexin stays</button>
+            <button type="button" aria-controls="outcomes" aria-pressed="false" data-helper="new" data-zh="换成冬青">Dongqing steps in</button>
+          </div>
+        </fieldset>
+      </div>
+      <noscript>Zhixia goes offline at minute 6. Kexin stays.</noscript>
+      <div class="switch" id="outcomes" aria-live="polite" aria-atomic="true">
+        <div data-scenario="6-same">
+          <strong data-zh="提前请知夏发，刚好赶上">An early request makes it just in time.</strong>
+          <p data-zh="第 4 分钟请知夏转交，可心在知夏离线前一刻收到地点。若等到复核，助手只能请家人接管，错过本来能完成的交接。">Ask at minute 4 and Kexin gets the location just before Zhixia goes offline. An assistant that waits has to ask the family for help with a handoff it could have finished.</p>
+        </div>
+        <div data-scenario="6-new" aria-hidden="true">
+          <strong class="bad" data-zh="两种做法都只能求助">Both approaches need the family’s help.</strong>
+          <p data-zh="冬青能接手时，知夏已经离线。可心的回执对冬青无效。两种做法都在第 8 分钟及时求助，交接仍未完成。">By the time Dongqing can step in, Zhixia is offline. Kexin’s receipt cannot count for Dongqing. Both assistants alert the family at minute 8. Neither can finish the handoff.</p>
+        </div>
+        <div data-scenario="12-same" aria-hidden="true">
+          <strong data-zh="两种做法都能按时交接">Either approach works.</strong>
+          <p data-zh="两种做法都只需联系知夏一次。提前发，可心第 6 分钟收到地点。等复核再发，第 8 分钟收到，也赶得上第 12 分钟的出发时间。">Each assistant asks Zhixia once. Kexin gets the location at minute 6 with the early request, or minute 8 after the review. Both meet the minute 12 deadline.</p>
+        </div>
+        <div data-scenario="12-new" aria-hidden="true">
+          <strong data-zh="等到复核，能少打扰知夏一次">Waiting saves one request.</strong>
+          <p data-zh="提前发，可心先收到一份，换人后还得再请知夏发一次。等到复核，只需联系知夏一次。两种做法下冬青都在第 10 分钟收到地点。">An early request reaches Kexin, so Zhixia has to send the details again. Waiting takes just one request. Dongqing gets the location at minute 10 either way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="local" id="run">
+    <div>
+      <h2 data-zh="在本地跑一遍">Run it locally</h2>
+      <p data-zh="用 Python 3.10 或更新版本，在项目根目录复现这户人家的 30 天。选一个新目录保存结果。四种规则都可以只用标准库离线运行。">Reproduce one household’s 30 days from the project root with Python 3.10 or later. Use a fresh output directory. The four rules run offline with the standard library.</p>
+      <div class="setup">
+        <a class="text-link" href="docs/installation.md" data-zh="离线安装（英文）">Offline setup</a>
+        <a class="text-link" href="docs/mcp-practice.md" data-zh="MCP 练习（英文）">Try MCP</a>
+        <a class="text-link" href="docs/assistant-bridge.md" data-zh="接入自己的助手（英文）">Connect your assistant</a>
+      </div>
+    </div>
+    <pre><code><span data-zh="python -B -m familycoordbench.world run --home 1000 --days 30 --language zh --out runs/my-family">python -B -m familycoordbench.world run --home 1000 --days 30 --language en --out runs/my-family</span>
+
+python -B -m familycoordbench.world verify runs/my-family</code></pre>
+  </section>
 </main>
+<footer class="wrap">
+  <a href="README.md" data-zh-href="README.zh-CN.md"><b>FamilyCoordBench</b></a>
+  <div class="links">
+    <a href="archive.html" data-zh="早期实验">Earlier studies</a>
+    <a href="docs/world-audit.md" data-zh="核账方法（英文）">Ledger checks</a>
+    <a href="docs/release-criteria.md" data-zh="发布标准（英文）">Release criteria</a>
+    <a href="docs/roadmap.zh-CN.md" data-zh="研究路线">Roadmap (中文)</a>
+    <a href="LICENSING.md" data-zh="许可和署名">Licensing</a>
+  </div>
+</footer>
+<script>
+const byId = id => document.getElementById(id);
+const all = selector => [...document.querySelectorAll(selector)];
+const translations = all('[data-zh]').map(node => [node, node.textContent]);
+const paths = all('[data-zh-href]').map(node => [node, node.getAttribute('href')]);
+const title = document.title;
+const reset = byId('booking-actions').querySelector('.reset');
+
+function setLanguage(chinese) {
+  document.documentElement.lang = chinese ? 'zh-CN' : 'en';
+  document.title = chinese ? 'FamilyCoordBench · 家庭协调智能体评测' : title;
+  const next = byId('language').querySelector('span');
+  next.lang = chinese ? 'en' : 'zh-CN';
+  next.textContent = chinese ? 'English' : '中文';
+  reset.title = chinese ? '重新选择' : 'Start again';
+  reset.setAttribute('aria-label', reset.title);
+  for (const [node, english] of translations) {
+    node.textContent = chinese ? node.dataset.zh : english;
+  }
+  for (const [link, english] of paths) {
+    link.setAttribute('href', chinese ? link.dataset.zhHref : english);
+  }
+}
+byId('language').addEventListener('click', () => setLanguage(document.documentElement.lang === 'en'));
+if (location.hash === '#zh') setLanguage(true);
+
+function show(selector, key, value) {
+  for (const item of all(selector)) {
+    item.setAttribute('aria-hidden', String(item.dataset[key] !== value));
+  }
+}
+function select(selector, choice) {
+  for (const item of all(selector)) {
+    item.setAttribute('aria-pressed', String(item === choice));
+  }
+}
+for (const button of all('[data-choice]')) {
+  button.addEventListener('click', () => {
+    select('[data-choice][aria-pressed]', button);
+    show('[data-branch]', 'branch', button.dataset.choice);
+    reset.hidden = button === reset;
+    if (button === reset) byId('booking-actions').querySelector('button').focus();
+  });
+}
+for (const field of ['until', 'helper']) {
+  for (const button of all('[data-' + field + ']')) {
+    button.addEventListener('click', () => {
+      select('[data-' + field + ']', button);
+      const until = document.querySelector('[data-until][aria-pressed=true]').dataset.until;
+      const helper = document.querySelector('[data-helper][aria-pressed=true]').dataset.helper;
+      show('[data-scenario]', 'scenario', until + '-' + helper);
+    });
+  }
+}
+byId('booking-actions').hidden = false;
+byId('condition-picker').hidden = false;
+</script>
 </body>
 </html>

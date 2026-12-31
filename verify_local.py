@@ -58,6 +58,20 @@ STUDIES = (
           ("-m", "familycoordbench.analysis.report", "--verify", "results/households.html"),
           ("results/households.html",)),
 )
+JOINT = (
+    Check("joint", ("-m", "familycoordbench.joint", "verify", "results/joint", "--full"),
+          ("results/joint/manifest.json",)),
+    Check("joint-practice",
+          ("-m", "familycoordbench.joint.practice", "--verify", "results/try-joint.html"),
+          ("results/try-joint.html",)),
+)
+COHORT = (
+    Check("cohort-comparison",
+          ("-m", "familycoordbench.evaluate", "compare", "results/cohort-cautious",
+           "results/cohort-example", "--verify", "results/cohort-comparison.json"),
+          ("results/cohort-cautious/manifest.json", "results/cohort-example/manifest.json",
+           "results/cohort-comparison.json")),
+)
 SIM = (_trial("fcb.sim", "sim14"), _audit("fcb.sim.effects", "sim-effects", "sim14"))
 
 FORKS = (
@@ -107,7 +121,8 @@ def run_check(check):
 
 
 def scopes():
-    studies = {"world": WORLD, "studies": STUDIES, "members": MEMBERS, "timing": TIMING,
+    studies = {"world": WORLD, "studies": STUDIES, "joint": JOINT, "cohort": COHORT,
+               "members": MEMBERS, "timing": TIMING,
                "handoff": HANDOFF, "talk": TALK, "sim": SIM, "forks": FORKS}
     studies["all"] = sum(studies.values(), ()) + EARLIER
     return studies
