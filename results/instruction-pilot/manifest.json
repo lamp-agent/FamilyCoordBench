@@ -1,0 +1,13 @@
+{
+  "protocol": "fcb-cpu-repeat/0.21.0-draft.1",
+  "sha256": {
+    "binding.json": "9838a6c1a344439337455d8e394f941f70b4d0622cc1d0277a4f7d538632cf77",
+    "qwen05/metadata.json": "7628d5c27e90dc5070d42f48b9ba1fd6da901a870c3131a6d298827ea63d3f3c",
+    "qwen05/responses.jsonl": "6f28e1c3579a86f484791b6c0c8093ef8b990b96777f46f0692f73cabda9dc6e",
+    "qwen2_05/metadata.json": "2e94c8bacd73e28acf7bbcd6393f50b1a0759b9092434f8f2371cb705a942b24",
+    "qwen2_05/responses.jsonl": "14ab2046a44e5492512c29126286ad9bdb0d7844196050e3668340eed9e9a64a",
+    "results.json": "53365613260f6397c6ce12d2c43084aecae06eefa4a2753f3a19ab06613440ca",
+    "smol360/metadata.json": "400b2949bc2332ef923e41ab811459518b73bd2bd6da6f338d68d84acc5e5d14",
+    "smol360/responses.jsonl": "10a7798533ee5d2378138422ae73de622f85e79f8a55906302e803145d47a47d"
+  }
+}

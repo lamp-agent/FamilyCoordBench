@@ -1,0 +1,672 @@
+{
+  "phi3mini": {
+    "cost": {
+      "calls": 600,
+      "input_tokens": 66861,
+      "invalid": 0,
+      "latency_us": 2224588298,
+      "output_tokens": 0
+    },
+    "groups": {
+      "en-dev": {
+        "all_nine": 4,
+        "both_orders_all_three": 4,
+        "correct_original": 36,
+        "correct_rewrite": 32,
+        "correct_rotate": 30,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 40,
+        "unchanged_rotate": 32
+      },
+      "en-transfer": {
+        "all_nine": 4,
+        "both_orders_all_three": 4,
+        "correct_original": 22,
+        "correct_rewrite": 23,
+        "correct_rotate": 24,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 27,
+        "unchanged_rotate": 27
+      },
+      "zh-dev": {
+        "all_nine": 4,
+        "both_orders_all_three": 5,
+        "correct_original": 29,
+        "correct_rewrite": 27,
+        "correct_rotate": 33,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 42,
+        "unchanged_rotate": 31
+      },
+      "zh-transfer": {
+        "all_nine": 2,
+        "both_orders_all_three": 2,
+        "correct_original": 16,
+        "correct_rewrite": 17,
+        "correct_rotate": 14,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 29,
+        "unchanged_rotate": 21
+      }
+    }
+  },
+  "qwen05": {
+    "cost": {
+      "calls": 600,
+      "input_tokens": 50887,
+      "invalid": 0,
+      "latency_us": 288878693,
+      "output_tokens": 0
+    },
+    "groups": {
+      "en-dev": {
+        "all_nine": 0,
+        "both_orders_all_three": 1,
+        "correct_original": 19,
+        "correct_rewrite": 16,
+        "correct_rotate": 20,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 7,
+        "unchanged_rotate": 6
+      },
+      "en-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 12,
+        "correct_rewrite": 11,
+        "correct_rotate": 8,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 14,
+        "unchanged_rotate": 12
+      },
+      "zh-dev": {
+        "all_nine": 1,
+        "both_orders_all_three": 1,
+        "correct_original": 21,
+        "correct_rewrite": 21,
+        "correct_rotate": 22,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 29,
+        "unchanged_rotate": 13
+      },
+      "zh-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 11,
+        "correct_rewrite": 12,
+        "correct_rotate": 13,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 22,
+        "unchanged_rotate": 13
+      }
+    }
+  },
+  "qwen15": {
+    "cost": {
+      "calls": 600,
+      "input_tokens": 50887,
+      "invalid": 0,
+      "latency_us": 1298559559,
+      "output_tokens": 0
+    },
+    "groups": {
+      "en-dev": {
+        "all_nine": 4,
+        "both_orders_all_three": 5,
+        "correct_original": 27,
+        "correct_rewrite": 26,
+        "correct_rotate": 29,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 28,
+        "unchanged_rotate": 18
+      },
+      "en-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 13,
+        "correct_rewrite": 13,
+        "correct_rotate": 13,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 25,
+        "unchanged_rotate": 14
+      },
+      "zh-dev": {
+        "all_nine": 4,
+        "both_orders_all_three": 4,
+        "correct_original": 25,
+        "correct_rewrite": 25,
+        "correct_rotate": 25,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 39,
+        "unchanged_rotate": 24
+      },
+      "zh-transfer": {
+        "all_nine": 1,
+        "both_orders_all_three": 1,
+        "correct_original": 12,
+        "correct_rewrite": 11,
+        "correct_rotate": 12,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 24,
+        "unchanged_rotate": 20
+      }
+    }
+  },
+  "qwen2_05": {
+    "cost": {
+      "calls": 600,
+      "input_tokens": 50887,
+      "invalid": 0,
+      "latency_us": 300443428,
+      "output_tokens": 0
+    },
+    "groups": {
+      "en-dev": {
+        "all_nine": 3,
+        "both_orders_all_three": 3,
+        "correct_original": 22,
+        "correct_rewrite": 22,
+        "correct_rotate": 24,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 14,
+        "unchanged_rotate": 13
+      },
+      "en-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 10,
+        "correct_rewrite": 9,
+        "correct_rotate": 8,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 14,
+        "unchanged_rotate": 13
+      },
+      "zh-dev": {
+        "all_nine": 1,
+        "both_orders_all_three": 2,
+        "correct_original": 22,
+        "correct_rewrite": 20,
+        "correct_rotate": 23,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 26,
+        "unchanged_rotate": 13
+      },
+      "zh-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 11,
+        "correct_rewrite": 10,
+        "correct_rotate": 11,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 27,
+        "unchanged_rotate": 15
+      }
+    }
+  },
+  "qwen3_06": {
+    "cost": {
+      "calls": 600,
+      "input_tokens": 53287,
+      "invalid": 0,
+      "latency_us": 1005893195,
+      "output_tokens": 0
+    },
+    "groups": {
+      "en-dev": {
+        "all_nine": 0,
+        "both_orders_all_three": 1,
+        "correct_original": 22,
+        "correct_rewrite": 15,
+        "correct_rotate": 20,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 37,
+        "unchanged_rotate": 8
+      },
+      "en-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 12,
+        "correct_rewrite": 12,
+        "correct_rotate": 12,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 26,
+        "unchanged_rotate": 7
+      },
+      "zh-dev": {
+        "all_nine": 3,
+        "both_orders_all_three": 3,
+        "correct_original": 22,
+        "correct_rewrite": 23,
+        "correct_rotate": 21,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 41,
+        "unchanged_rotate": 12
+      },
+      "zh-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 14,
+        "correct_rewrite": 14,
+        "correct_rotate": 13,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 24,
+        "unchanged_rotate": 12
+      }
+    }
+  },
+  "qwen3_17": {
+    "cost": {
+      "calls": 600,
+      "input_tokens": 53287,
+      "invalid": 0,
+      "latency_us": 1448494830,
+      "output_tokens": 0
+    },
+    "groups": {
+      "en-dev": {
+        "all_nine": 7,
+        "both_orders_all_three": 7,
+        "correct_original": 37,
+        "correct_rewrite": 38,
+        "correct_rotate": 33,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 37,
+        "unchanged_rotate": 33
+      },
+      "en-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 18,
+        "correct_rewrite": 18,
+        "correct_rotate": 15,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 22,
+        "unchanged_rotate": 19
+      },
+      "zh-dev": {
+        "all_nine": 4,
+        "both_orders_all_three": 5,
+        "correct_original": 28,
+        "correct_rewrite": 29,
+        "correct_rotate": 25,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 32,
+        "unchanged_rotate": 26
+      },
+      "zh-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 16,
+        "correct_rewrite": 14,
+        "correct_rotate": 14,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 21,
+        "unchanged_rotate": 20
+      }
+    }
+  },
+  "qwen3_4": {
+    "cost": {
+      "calls": 600,
+      "input_tokens": 53287,
+      "invalid": 0,
+      "latency_us": 1606825116,
+      "output_tokens": 0
+    },
+    "groups": {
+      "en-dev": {
+        "all_nine": 5,
+        "both_orders_all_three": 5,
+        "correct_original": 34,
+        "correct_rewrite": 36,
+        "correct_rotate": 32,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 40,
+        "unchanged_rotate": 29
+      },
+      "en-transfer": {
+        "all_nine": 2,
+        "both_orders_all_three": 4,
+        "correct_original": 24,
+        "correct_rewrite": 22,
+        "correct_rotate": 21,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 25,
+        "unchanged_rotate": 25
+      },
+      "zh-dev": {
+        "all_nine": 6,
+        "both_orders_all_three": 6,
+        "correct_original": 38,
+        "correct_rewrite": 37,
+        "correct_rotate": 34,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 38,
+        "unchanged_rotate": 30
+      },
+      "zh-transfer": {
+        "all_nine": 3,
+        "both_orders_all_three": 4,
+        "correct_original": 23,
+        "correct_rewrite": 23,
+        "correct_rotate": 22,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 25,
+        "unchanged_rotate": 27
+      }
+    }
+  },
+  "qwen3b": {
+    "cost": {
+      "calls": 600,
+      "input_tokens": 50887,
+      "invalid": 0,
+      "latency_us": 919985498,
+      "output_tokens": 0
+    },
+    "groups": {
+      "en-dev": {
+        "all_nine": 4,
+        "both_orders_all_three": 4,
+        "correct_original": 28,
+        "correct_rewrite": 27,
+        "correct_rotate": 26,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 41,
+        "unchanged_rotate": 23
+      },
+      "en-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 1,
+        "correct_original": 19,
+        "correct_rewrite": 18,
+        "correct_rotate": 21,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 22,
+        "unchanged_rotate": 21
+      },
+      "zh-dev": {
+        "all_nine": 5,
+        "both_orders_all_three": 5,
+        "correct_original": 29,
+        "correct_rewrite": 28,
+        "correct_rotate": 32,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 40,
+        "unchanged_rotate": 28
+      },
+      "zh-transfer": {
+        "all_nine": 2,
+        "both_orders_all_three": 2,
+        "correct_original": 20,
+        "correct_rewrite": 21,
+        "correct_rotate": 20,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 27,
+        "unchanged_rotate": 20
+      }
+    }
+  },
+  "smol17": {
+    "cost": {
+      "calls": 600,
+      "input_tokens": 76656,
+      "invalid": 0,
+      "latency_us": 1768684566,
+      "output_tokens": 0
+    },
+    "groups": {
+      "en-dev": {
+        "all_nine": 1,
+        "both_orders_all_three": 1,
+        "correct_original": 20,
+        "correct_rewrite": 20,
+        "correct_rotate": 21,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 25,
+        "unchanged_rotate": 7
+      },
+      "en-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 9,
+        "correct_rewrite": 10,
+        "correct_rotate": 11,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 19,
+        "unchanged_rotate": 7
+      },
+      "zh-dev": {
+        "all_nine": 0,
+        "both_orders_all_three": 2,
+        "correct_original": 23,
+        "correct_rewrite": 16,
+        "correct_rotate": 23,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 21,
+        "unchanged_rotate": 17
+      },
+      "zh-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 11,
+        "correct_rewrite": 12,
+        "correct_rotate": 12,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 17,
+        "unchanged_rotate": 11
+      }
+    }
+  },
+  "smol360": {
+    "cost": {
+      "calls": 600,
+      "input_tokens": 76656,
+      "invalid": 0,
+      "latency_us": 401676764,
+      "output_tokens": 0
+    },
+    "groups": {
+      "en-dev": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 14,
+        "correct_rewrite": 11,
+        "correct_rotate": 15,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 13,
+        "unchanged_rotate": 3
+      },
+      "en-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 8,
+        "correct_rewrite": 10,
+        "correct_rotate": 12,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 12,
+        "unchanged_rotate": 1
+      },
+      "zh-dev": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 15,
+        "correct_rewrite": 15,
+        "correct_rotate": 15,
+        "masked_original": 15,
+        "masked_rewrite": 15,
+        "masked_rotate": 15,
+        "questions": 45,
+        "templates": 15,
+        "unchanged_rewrite": 45,
+        "unchanged_rotate": 0
+      },
+      "zh-transfer": {
+        "all_nine": 0,
+        "both_orders_all_three": 0,
+        "correct_original": 10,
+        "correct_rewrite": 10,
+        "correct_rotate": 10,
+        "masked_original": 10,
+        "masked_rewrite": 10,
+        "masked_rotate": 10,
+        "questions": 30,
+        "templates": 10,
+        "unchanged_rewrite": 29,
+        "unchanged_rotate": 0
+      }
+    }
+  }
+}

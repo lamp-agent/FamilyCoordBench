@@ -8,6 +8,7 @@ Copyright © FamilyCoordBench contributors. The project code is available under 
 
 | Directory in `results/` | Family unit | Purpose |
 | --- | --- | --- |
+| `instructions`, `instruction-pilot` | 25 task templates in two languages | [6,000 choices](instruction-results.md) from ten local checkpoints. The 1,800 earlier pilot decisions support a separate repeat comparison |
 | `contingency`, `withdrawal.html` | 120 households, three forecasts per home | [17,280 simulated branches](contingency.md), weighted using specified withdrawal probabilities. [Independent bounds](contingency-bound.md) |
 | `visibility` | 120 households in both languages | [Paired observations](visibility.md) before and after information becomes available |
 | `shortcuts.json` | 96 households needing service and 24 with other outcomes | [Position controls](shortcuts.md) with 2,400 simulated days, including sensitivity to template weights |

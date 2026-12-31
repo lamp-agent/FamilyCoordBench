@@ -29,6 +29,7 @@ Open `runs/week/report.html`. Follow a booking with a missing receipt and compar
 | Can a handoff wait until review? | [144 timed cases](docs/timing-protocol.md) with feasible paths and impossible requests | `python -B verify_local.py --scope timing` |
 | How does an external assistant compare with a public rule? | [Matched cohort](docs/submissions.md) with 600 sessions per policy | `python -B verify_local.py --scope cohort` |
 | What if the most reliable helper needs a break? | [Try a pickup](results/withdrawal.html), inspect [17,280 branches](docs/contingency.md) and check [what is visible](docs/visibility.md) | `python -B verify_local.py --scope transfer` |
+| Does the same score hide different choices? | [6,000 instruction decisions](docs/instruction-results.md) across ten local checkpoints, with paired option changes | `python -B -m familycoordbench.analysis.rotation` |
 | How much does a model actually decide? | [Model experiments](docs/measurement.md) with frozen tasks, replies and tool budgets, including [matched transfers](docs/crossed.md) | `python -B verify_local.py --scope design` |
 
 The studies reuse households and conditions. They do not supply independent observations for every turn. In the allocation study, a change in priority mattered on 175 of 240 matched pairs. In the quarterly study a policy that knew the public templates met every stated agreement. The transfer cases are public. See [what scores mean](docs/world.md), [how the ledger is checked](docs/world-audit.md) and [where these tasks fit](docs/related-work.md).

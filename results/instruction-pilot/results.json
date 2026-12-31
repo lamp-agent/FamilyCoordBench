@@ -1,0 +1,29 @@
+{
+  "qwen05": {
+    "identical_tokenization": 600,
+    "max_abs_logit_change": 0,
+    "pilot_input": 50887,
+    "pilot_latency_us": 445236126,
+    "same_choice": 600,
+    "same_logits": 600,
+    "trials": 600
+  },
+  "qwen2_05": {
+    "identical_tokenization": 600,
+    "max_abs_logit_change": 0,
+    "pilot_input": 50887,
+    "pilot_latency_us": 275155522,
+    "same_choice": 600,
+    "same_logits": 600,
+    "trials": 600
+  },
+  "smol360": {
+    "identical_tokenization": 600,
+    "max_abs_logit_change": 0,
+    "pilot_input": 76656,
+    "pilot_latency_us": 1605302146,
+    "same_choice": 600,
+    "same_logits": 600,
+    "trials": 600
+  }
+}

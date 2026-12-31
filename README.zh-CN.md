@@ -29,6 +29,7 @@ python -B -m familycoordbench verify runs/week
 | 交接能等到复核后再办吗？ | [144 个时限情境](docs/timing-results.zh-CN.md)，区分可行路径和无解请求 | `python -B verify_local.py --scope timing` |
 | 外部助手和公开规则表现如何？ | [同户对照](docs/submissions.zh-CN.md)，每条策略各 600 次委托 | `python -B verify_local.py --scope cohort` |
 | 最不容易退出的人，这周本来该休息，怎么办？ | [试一局取件](results/withdrawal.html#zh)，查看 [17,280 条分支](docs/contingency.zh-CN.md)和[迁移实验](docs/transfer.zh-CN.md) | `python -B verify_local.py --scope transfer` |
+| 得分没变，答对的还是同一批委托吗？ | 十个本地模型的 [6,000 次委托判断](docs/instruction-results.zh-CN.md)，逐题对照换序前后的选择 | `python -B -m familycoordbench.analysis.rotation` |
 | 哪些决定由模型做，哪些由程序做？ | [模型实验](docs/measurement.zh-CN.md)，固定指令、回复和操作预算，同一户逐项更换委托规则 | `python -B verify_local.py --scope design` |
 
 这些实验会反复用到同一户家庭。并发任务有 240 对，其中 175 对需要按优先级调整决策才能两边都最优。季度实验中，一条熟悉公开模板的规则已经能每天合规完成并满足当周约定。公开迁移组也能查看全部题目。详见[计分方法](docs/world.zh-CN.md)、[独立核账](docs/world-audit.md)和[相关工作](docs/related-work.md)。
