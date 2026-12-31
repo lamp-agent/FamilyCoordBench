@@ -1,9 +1,9 @@
 {
-  "protocol": "fcb-world/0.18.0-draft.1",
+  "protocol": "fcb-world/0.19.0-draft.1",
   "sha256": {
-    "episodes.jsonl.gz": "5ed9bb09626929fd7a1d91ef9408509ff7b94484cf513672a044a7e308474749",
-    "match.json": "c28746f335e128a4a18f6c76d74fdc35ed972c0a1414011fe337a7196a1ac99d",
+    "episodes.jsonl.gz": "f535988e921bf0100a114fbf7a8a37cbcf90a754f6457408b5bf3fb87f7c893a",
+    "match.json": "ad616f46a85584c93749968c35e7a41c813a512d8811435f4d81b8761b116a71",
     "report.html": "973b293dd7273085183b3c6009970cc6357b60445d0c4de04921b4fd07f5dabd",
-    "results.json": "596567e7754428d16267afc3f5fc11b3efdfbe82e8a4ce13b2a01fc4bba79633"
+    "results.json": "8b13342c6c9f0579d7268520b3c65792c39ec827fbc71a8e829d10ae6413cb0d"
   }
 }

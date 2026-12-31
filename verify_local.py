@@ -48,6 +48,16 @@ WORLD = (
     _trial("familycoordbench.world", "world-en"),
     _trial("familycoordbench.experiments.interpretation", "interpretation"),
 )
+STUDIES = (
+    *(Check("world-" + name,
+            ("-m", "familycoordbench.world", "verify", "results/world-" + name, "--study", name),
+            ("results/world-" + name + "/manifest.json",))
+      for name in ("matched", "history", "language", "horizon")),
+    _audit("familycoordbench.analysis.wording", "wording-sensitivity", "world-language"),
+    Check("households-report",
+          ("-m", "familycoordbench.analysis.report", "--verify", "results/households.html"),
+          ("results/households.html",)),
+)
 SIM = (_trial("fcb.sim", "sim14"), _audit("fcb.sim.effects", "sim-effects", "sim14"))
 
 FORKS = (
@@ -97,7 +107,7 @@ def run_check(check):
 
 
 def scopes():
-    studies = {"world": WORLD, "members": MEMBERS, "timing": TIMING,
+    studies = {"world": WORLD, "studies": STUDIES, "members": MEMBERS, "timing": TIMING,
                "handoff": HANDOFF, "talk": TALK, "sim": SIM, "forks": FORKS}
     studies["all"] = sum(studies.values(), ()) + EARLIER
     return studies

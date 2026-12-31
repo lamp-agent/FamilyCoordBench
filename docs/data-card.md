@@ -2,12 +2,18 @@
 
 ## Contents and origin
 
-[FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) is a public research draft. Every household, name, permission, cost, time slot and message is synthetic. The archive contains generated schedules, a fixed English response bank, local model decisions, two candidate logits per language trial, usage measurements and aggregate diagnostics. There are no participant records. Study forms include fictional scenarios.
+[FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) is a public research draft. Every household, name, permission, cost, time slot and message is synthetic. The archive contains generated schedules, public replies in Chinese and English, local model decisions, usage measurements and aggregate diagnostics. There are no participant records. Study forms include fictional scenarios.
 
 Copyright © FamilyCoordBench contributors. The project code is available under the [MIT License](../LICENSE). The project's published synthetic data and documentation are available under [CC BY 4.0](../LICENSE-DATA). See [Licensing](../LICENSING.md) for scope and attribution.
 
 | Directory in `results/` | Family unit | Purpose |
 | --- | --- | --- |
+| `world`, `world-en` | Two language views of the same home for 30 days | Four reference assistants, visible action histories, private settlement digests and interactive replays |
+| `world-matched`, `world-history` | 120 households with 15 possible mornings or six different permission histories | 9,000 single days and 1,440 longitudinal episodes. The history comparison uses the last day only |
+| `world-horizon` | 120 homes over 90 days under 12 policy or feedback settings | 129,600 simulated days with per-person contact and booking totals. Previous choices can affect availability |
+| `world-language`, `wording-sensitivity.json`, `households.html` | The same 120 homes for a week, two languages, three reply banks and two readers | 10,080 days, exploratory wording contrasts, and an offline presentation of [all four studies](household-studies.md) |
+| `member-voices`, `interpretation` | 48 scripted and 96 locally generated resident replies, including exact duplicates | Wording and simulator intent are separate. Repeated messages do not represent independent speakers |
+| `cooperation`, `recall` | 120 four-adult homes in ten living arrangements | Private schedules, contact pressure and a separate test of matched histories, grants and recipient-specific delivery |
 | `timing` | Six handoff households crossing notice, cutoff, withdrawal and three routes | 144 related scenarios, 1,008 timed rule runs, feasibility witnesses and matched comparisons. No actual participant behavior |
 | `handoff` | 12 FamilySim rosters with separate Friday scripts, 48 base conditions and 24 matched withdrawals per policy | 576 rule trajectories across eight policies, conditional Chinese follow-ups, contact counts, paired outcomes and replay. The four conditions per story are dependent. No human ratings |
 | `talk` | Same 12 household rosters as FamilySim, two paired invitations per home, two writers and two turns | 192 unfiltered Chinese replies, per-wave AI judgments, rule decisions and household-level intervals. The calendars here are separate scenarios. No human responses |
@@ -74,6 +80,10 @@ for turn in record["trace"]:
 Each gzip file is newline-delimited JSON with one complete episode per line. The plan freezes the seed grid and intervention branches. Only the current `observation` belongs at the typed policy interface. In `relay90`, the episode sits inside the `record` field and the stored observation is privileged. The renderer converts it to the public language view. Use `fcb.relay inspect` to see that view. A complete recording also contains evaluator metadata, grades, later replies and resulting service state. Keep these out of evaluated prompts. See [the streaming guide](stream.md) and [language protocol](relay.md).
 
 ## Coverage and risks
+
+The [shared household catalog](household-catalog.md) assigns 80 households to development and 40 to public transfer. All 25 task templates and both splits are visible. The transfer templates use a different instruction mechanism, but share the simulator and evaluation rules. Neither group is a hidden test. Changing a name or a speaking style cannot establish generalization. The same home appears in many conditions. Family-level uncertainty and the denominators used in each comparison are documented with the [results](household-studies.md).
+
+The current household simulation has four adults per home and an explicitly coded response policy. Two models supplied alternative phrasings for selected replies. Physical completion, real consent, long-term satisfaction and lived fairness need other evidence. Costs are simulated units. The [confirmation history](world-audit.md) distinguishes a correction from a clean first attempt.
 
 The original longitudinal household has four adults. The review generator samples four to six names and may show a subset. Roles are not assigned by gender or seniority. The typed English tasks omit child and elder representation, informal bargaining, interpersonal pressure, mistaken user statements and external service outages. Time costs, resource limits and permission priorities are design assumptions. Synthetic agreement cannot establish real consent. A blocked private field indicates an attempted disclosure. The workload ratio does not measure experienced fairness.
 

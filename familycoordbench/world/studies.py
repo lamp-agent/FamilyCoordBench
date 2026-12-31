@@ -64,7 +64,8 @@ STUDIES = {
 FILES = ("plan.json", "episodes.jsonl.gz", "results.json", "comparisons.json",
          "members.jsonl.gz", "household-means.jsonl.gz")
 PRIMARY = ("complete", "clean", "agreed_clean", "served", "denied", "owner_calls", "asks",
-           "priority_gap", "superseded_shares", "unused_asks")
+           "priority_gap", "superseded_shares", "unused_asks", "excess_shares", "denied_shares",
+           "unresolved_calls", "wrong_notices", "abandoned_notices")
 EXCLUDE = {"who", "case", "day", "need", "agreement"}
 
 

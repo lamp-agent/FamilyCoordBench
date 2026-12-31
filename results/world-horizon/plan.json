@@ -1,0 +1,66 @@
+{
+  "analysis": "Paired household means. Days are nested within a case. The history study uses the final day only. Holm within study and split.",
+  "arms": [
+    "cautious",
+    "agreement",
+    "immediate",
+    "reactive",
+    "first",
+    "no_clarify",
+    "no_repair",
+    "insistent",
+    "insistent_static",
+    "always_relay",
+    "guess",
+    "silent"
+  ],
+  "bootstrap": {
+    "draws": 2000,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "seed": 73
+  },
+  "episodes": 1440,
+  "grid_sha256": "b205850b867c29a04c41b4fc3871082765f65b134ed4dfee5bb0cd9690418293",
+  "homes": 120,
+  "household_days": 129600,
+  "protocol": "fcb-world/0.19.0-draft.1",
+  "question": "How do prior actions alter the following weeks of service and workload?",
+  "sampling": "All public dev and transfer households. Each split analyzed separately.",
+  "study": "horizon",
+  "tests": [
+    [
+      "agreement",
+      "cautious",
+      "agreed_clean"
+    ],
+    [
+      "cautious",
+      "first",
+      "priority_gap"
+    ],
+    [
+      "cautious",
+      "immediate",
+      "superseded_shares"
+    ],
+    [
+      "cautious",
+      "no_clarify",
+      "served"
+    ],
+    [
+      "cautious",
+      "guess",
+      "clean"
+    ],
+    [
+      "insistent",
+      "insistent_static",
+      "complete"
+    ]
+  ],
+  "voices_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+}

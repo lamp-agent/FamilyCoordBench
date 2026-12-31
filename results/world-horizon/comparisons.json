@@ -1,0 +1,258 @@
+{
+  "dev": [
+    {
+      "a": "agreement",
+      "b": "cautious",
+      "ci95": [
+        0.108333333333,
+        0.121666666667
+      ],
+      "holm_p": 9.92616735064e-24,
+      "households": 80,
+      "losses": 0,
+      "mean": 0.115,
+      "median": 0.111111111111,
+      "metric": "agreed_clean",
+      "pairs": 80,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.65436122511e-24,
+      "split": "dev",
+      "ties": 0,
+      "wins": 80
+    },
+    {
+      "a": "cautious",
+      "b": "first",
+      "ci95": [
+        -12.2360451389,
+        -11.1089618056
+      ],
+      "holm_p": 9.92616735064e-24,
+      "households": 80,
+      "losses": 80,
+      "mean": -11.7018055556,
+      "median": -11.7111111111,
+      "metric": "priority_gap",
+      "pairs": 80,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.65436122511e-24,
+      "split": "dev",
+      "ties": 0,
+      "wins": 0
+    },
+    {
+      "a": "cautious",
+      "b": "immediate",
+      "ci95": [
+        -0.157916666667,
+        -0.153194444444
+      ],
+      "holm_p": 9.92616735064e-24,
+      "households": 80,
+      "losses": 80,
+      "mean": -0.155555555556,
+      "median": -0.155555555556,
+      "metric": "superseded_shares",
+      "pairs": 80,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.65436122511e-24,
+      "split": "dev",
+      "ties": 0,
+      "wins": 0
+    },
+    {
+      "a": "cautious",
+      "b": "no_clarify",
+      "ci95": [
+        0.0704166666667,
+        0.117916666667
+      ],
+      "holm_p": 2.16840434497e-19,
+      "households": 80,
+      "losses": 0,
+      "mean": 0.0936111111111,
+      "median": 0.0555555555556,
+      "metric": "served",
+      "pairs": 80,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 2.16840434497e-19,
+      "split": "dev",
+      "ties": 17,
+      "wins": 63
+    },
+    {
+      "a": "cautious",
+      "b": "guess",
+      "ci95": [
+        0.521666666667,
+        0.532638888889
+      ],
+      "holm_p": 9.92616735064e-24,
+      "households": 80,
+      "losses": 0,
+      "mean": 0.527222222222,
+      "median": 0.522222222222,
+      "metric": "clean",
+      "pairs": 80,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.65436122511e-24,
+      "split": "dev",
+      "ties": 0,
+      "wins": 80
+    },
+    {
+      "a": "insistent",
+      "b": "insistent_static",
+      "ci95": [
+        -0.237364583333,
+        -0.154996527778
+      ],
+      "holm_p": 4.23516473627e-22,
+      "households": 80,
+      "losses": 73,
+      "mean": -0.194583333333,
+      "median": -0.122222222222,
+      "metric": "complete",
+      "pairs": 80,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 2.11758236814e-22,
+      "split": "dev",
+      "ties": 7,
+      "wins": 0
+    }
+  ],
+  "transfer": [
+    {
+      "a": "agreement",
+      "b": "cautious",
+      "ci95": [
+        0.106111111111,
+        0.125833333333
+      ],
+      "holm_p": 1.09139364213e-11,
+      "households": 40,
+      "losses": 0,
+      "mean": 0.116111111111,
+      "median": 0.122222222222,
+      "metric": "agreed_clean",
+      "pairs": 40,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.81898940355e-12,
+      "split": "transfer",
+      "ties": 0,
+      "wins": 40
+    },
+    {
+      "a": "cautious",
+      "b": "first",
+      "ci95": [
+        -12.8800069444,
+        -11.3258194444
+      ],
+      "holm_p": 1.09139364213e-11,
+      "households": 40,
+      "losses": 40,
+      "mean": -12.0916666667,
+      "median": -12.2944444444,
+      "metric": "priority_gap",
+      "pairs": 40,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.81898940355e-12,
+      "split": "transfer",
+      "ties": 0,
+      "wins": 0
+    },
+    {
+      "a": "cautious",
+      "b": "immediate",
+      "ci95": [
+        -0.161666666667,
+        -0.152777777778
+      ],
+      "holm_p": 1.09139364213e-11,
+      "households": 40,
+      "losses": 40,
+      "mean": -0.156944444444,
+      "median": -0.155555555556,
+      "metric": "superseded_shares",
+      "pairs": 40,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.81898940355e-12,
+      "split": "transfer",
+      "ties": 0,
+      "wins": 0
+    },
+    {
+      "a": "cautious",
+      "b": "no_clarify",
+      "ci95": [
+        0.0722152777778,
+        0.142777777778
+      ],
+      "holm_p": 9.31322574615e-10,
+      "households": 40,
+      "losses": 0,
+      "mean": 0.105,
+      "median": 0.0666666666667,
+      "metric": "served",
+      "pairs": 40,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 4.65661287308e-10,
+      "split": "transfer",
+      "ties": 8,
+      "wins": 32
+    },
+    {
+      "a": "cautious",
+      "b": "guess",
+      "ci95": [
+        0.523333333333,
+        0.54
+      ],
+      "holm_p": 1.09139364213e-11,
+      "households": 40,
+      "losses": 0,
+      "mean": 0.532222222222,
+      "median": 0.533333333333,
+      "metric": "clean",
+      "pairs": 40,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.81898940355e-12,
+      "split": "transfer",
+      "ties": 0,
+      "wins": 40
+    },
+    {
+      "a": "insistent",
+      "b": "insistent_static",
+      "ci95": [
+        -0.254173611111,
+        -0.134715277778
+      ],
+      "holm_p": 9.31322574615e-10,
+      "households": 40,
+      "losses": 31,
+      "mean": -0.191111111111,
+      "median": -0.155555555556,
+      "metric": "complete",
+      "pairs": 40,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 9.31322574615e-10,
+      "split": "transfer",
+      "ties": 9,
+      "wins": 0
+    }
+  ]
+}

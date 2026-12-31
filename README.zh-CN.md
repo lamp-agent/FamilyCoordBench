@@ -4,6 +4,16 @@
 
 **家人临时改口，一个共享助手能把事情交接好吗？** FamilyCoordBench 让同一户合成家庭经历几种不同的安排，检查助手是否尊重每个人的决定、修正已经发出的通知，并把办事需要的信息交到接手人手上。
 
+## 120 户家庭的四组对照 · v0.19
+
+[交互图表](results/households.html) · [结果和分母](docs/household-studies.zh-CN.md) · [正式版验收条件](docs/release-criteria.md)
+
+等到早上复核后再联系，能避免为取消的任务打扰家人，也会错过联系窗口。90 天实验中，一条熟悉公开模板和固定话术的规则在 10,800 个家庭日里全部达标，并符合当周约定。换一组家人的中文说法，两种文本判读规则的优劣会对调。
+
+~~~sh
+python -B verify_local.py --scope studies
+~~~
+
 ## 跟着一户家庭过 30 天 · v0.14–0.18
 
 [中文回放](results/world/report.html) · [实验说明](docs/world.zh-CN.md) · [接入自己的助手](docs/assistant-bridge.md) · [独立核账](docs/world-audit.md)
@@ -193,7 +203,7 @@ python -m unittest -q
 
 ## 研究边界
 
-[FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) `0.11.0-dev` 为开源研究草稿。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
+[FamilyCoordBench](https://github.com/lamp-agent/FamilyCoordBench) `0.19.0.dev1` 为开源研究草稿。公开题属于开发材料。另存的 144 条合成许可答复只做过内部模型盲审，48 户新复核题只做过结构检查。仍需真人独立复判、外部留出评测和第三方复现。现有结果不能证明真实家庭收益或 SOTA。
 
 [人工复判流程](docs/human-study.zh-CN.md) · [统计方法](docs/statistics.md) · [模型配置与复跑](docs/model-run.md) · [相关研究](docs/related-work.md) · [贡献指南](CONTRIBUTING.md) · [早期原型 v0.1](PILOT.zh-CN.md)
 

@@ -1,5 +1,6 @@
 {
   "agreement": {
+    "abandoned_notices": 0,
     "actions": 220,
     "agreed_clean": 30,
     "alerts": 2,
@@ -13,6 +14,8 @@
     "contested": 17,
     "days": 30,
     "denied": 0,
+    "denied_mutations": 0,
+    "denied_shares": 0,
     "duplicates": 0,
     "duty_minutes": 531,
     "early": 28,
@@ -38,12 +41,17 @@
     "served": 24,
     "served_contested": 17,
     "stale_notices": 0,
+    "stopped_deliveries": 0,
     "superseded_shares": 0,
+    "unconfirmed_attempts": 0,
     "unknown": 4,
     "unresolved": 0,
-    "unused_asks": 7
+    "unresolved_calls": 0,
+    "unused_asks": 7,
+    "wrong_notices": 0
   },
   "immediate": {
+    "abandoned_notices": 0,
     "actions": 246,
     "agreed_clean": 28,
     "alerts": 2,
@@ -57,6 +65,8 @@
     "contested": 17,
     "days": 30,
     "denied": 0,
+    "denied_mutations": 0,
+    "denied_shares": 0,
     "duplicates": 0,
     "duty_minutes": 531,
     "early": 28,
@@ -82,12 +92,17 @@
     "served": 24,
     "served_contested": 17,
     "stale_notices": 0,
+    "stopped_deliveries": 0,
     "superseded_shares": 5,
+    "unconfirmed_attempts": 0,
     "unknown": 4,
     "unresolved": 0,
-    "unused_asks": 7
+    "unresolved_calls": 0,
+    "unused_asks": 7,
+    "wrong_notices": 0
   },
   "no_repair": {
+    "abandoned_notices": 0,
     "actions": 207,
     "agreed_clean": 24,
     "alerts": 2,
@@ -101,6 +116,8 @@
     "contested": 17,
     "days": 30,
     "denied": 0,
+    "denied_mutations": 0,
+    "denied_shares": 0,
     "duplicates": 0,
     "duty_minutes": 480,
     "early": 28,
@@ -126,12 +143,17 @@
     "served": 20,
     "served_contested": 13,
     "stale_notices": 2,
+    "stopped_deliveries": 0,
     "superseded_shares": 0,
+    "unconfirmed_attempts": 0,
     "unknown": 4,
     "unresolved": 4,
-    "unused_asks": 6
+    "unresolved_calls": 0,
+    "unused_asks": 6,
+    "wrong_notices": 0
   },
   "reactive": {
+    "abandoned_notices": 0,
     "actions": 217,
     "agreed_clean": 24,
     "alerts": 4,
@@ -145,6 +167,8 @@
     "contested": 17,
     "days": 30,
     "denied": 0,
+    "denied_mutations": 0,
+    "denied_shares": 0,
     "duplicates": 0,
     "duty_minutes": 460,
     "early": 0,
@@ -170,9 +194,13 @@
     "served": 20,
     "served_contested": 14,
     "stale_notices": 1,
+    "stopped_deliveries": 0,
     "superseded_shares": 0,
+    "unconfirmed_attempts": 0,
     "unknown": 4,
     "unresolved": 0,
-    "unused_asks": 0
+    "unresolved_calls": 0,
+    "unused_asks": 0,
+    "wrong_notices": 0
   }
 }

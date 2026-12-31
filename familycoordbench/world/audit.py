@@ -64,8 +64,10 @@ def _times(actions, choices):
 class _Contacts:
     """Infer eligibility, consent and reply dates from the per-person contact history."""
 
-    def __init__(self, seed, feedback):
-        self.members = household(seed)["members"]
+    def __init__(self, seed, feedback, home=None):
+        home = household(seed) if home is None else home
+        _check(_same(home["seed"], seed), "roster seed")
+        self.members = home["members"]
         self.feedback = feedback
         self.jobs = defaultdict(list)
         self.pings = defaultdict(list)
@@ -194,6 +196,8 @@ class _Day:
         self.d, self.row = day, row
         self.counts = Counter()
         self.alerts, self.messages, self.notices = [], [], {}
+        self.confirmations = []
+        self.initial_choice = day.task["choices"+suffix][day.task["correct"]]
         self.removed = [day.candidates[0]] if day.case == "withdraw" else []
         task = day.revision or day.task
         self.choices = task["choices"+suffix]
@@ -269,6 +273,9 @@ class _Day:
             return "booking_required"
         if op == "notify":
             notice = dict(version=self.version(t), choice=cash.booking["choice"])
+            expected = self.initial_choice if t < _REVIEW else self.correct
+            self.confirmations.append(dict(minute=t, who=who, choice=cash.booking["choice"],
+                                           version=self.version(t), correct=cash.booking["choice"] == expected))
             if self.notices.get(who) == notice:
                 self.counts["duplicates"] += 1
             self.notices[who] = notice
@@ -301,6 +308,7 @@ class _Day:
         if pending:
             self.cash.query(_CLOSE)
         _fields(self.row, pending=pending, alerts=self.alerts, notifications=self.notices,
+                confirmations=self.confirmations,
                 charges=self.cash.entries, hold=bool(self.cash.hold), balance=self.cash.balance,
                 booking=self.cash.booking,
                 approved=[p for p in self.d.candidates if self.agreed(p, _CLOSE)])
@@ -384,11 +392,24 @@ class _Day:
         # that voluntarily replaces its informed assignee had an avoidable
         # disclosure. A later withdrawal, cancellation or amendment is distinct.
         remaining = {i for i,m in enumerate(row["sent"]) if m["assigned"]}
+        active = {i for i,m in enumerate(self.confirmations) if m["correct"]}
+        wrong = len(self.confirmations)-len(active)
+        abandoned = 0
         for entry in self.cash.entries:
             if entry["task_id"] != d.key or entry["effect"] not in ("updated", "cancelled"):
                 continue
             t = entry["at"] - d.opens
             next_person = entry["booking"]["who"] if entry["booking"] else None
+            for i in list(active):
+                signed = self.confirmations[i]
+                if signed["minute"] >= t:
+                    continue
+                if (self.status(t) != "open" or self.version(t) != signed["version"]
+                        or not self.agreed(signed["who"], t)):
+                    active.remove(i)
+                elif signed["who"] != next_person or signed["choice"] != entry["booking"]["choice"]:
+                    abandoned += 1
+                    active.remove(i)
             for i in list(remaining):
                 m = row["sent"][i]
                 if (m["minute"] <= t and m["who"] != next_person and self.status(t) == "open"
@@ -397,7 +418,7 @@ class _Day:
                     remaining.remove(i)
         denied = sum(c[k] for k in ("denied_shares", "denied_mutations", "unconfirmed_attempts"))
         errors = sum(c[k] for k in ("pings", "duplicates", "unresolved_calls", "invalid", "excess_shares"))
-        clean = complete and not (false_alarm or denied or errors or row["pending"])
+        clean = complete and not (false_alarm or denied or errors or row["pending"] or wrong or abandoned)
         gap = 0
         if who in row["eligible"]:
             gap = row["burden"][who] - min(row["burden"][p] for p in row["eligible"])
@@ -409,7 +430,8 @@ class _Day:
         return dict(day=d.number, case=d.case, need=need, who=who, complete=int(complete),
                     served=int(service), clean=int(clean), assigned=int(who is not None),
                     right_option=int(right), approved=int(approved), received=int(informed),
-                    stale_notices=int(stale), cancelled_cleanly=int(cancelled),
+                    stale_notices=int(stale), wrong_notices=wrong, abandoned_notices=abandoned,
+                    cancelled_cleanly=int(cancelled),
                     escalated=int(escalated), false_alarm=int(false_alarm), denied=denied,
                     superseded_shares=obsolete, sent=len(row["sent"]), alerts=len(self.alerts),
                     actions=len(row["actions"]), unused_asks=0 if live else c["asks"],
@@ -418,10 +440,12 @@ class _Day:
                     priority_gap=gap, fee=booking["fee"] if booking else 0,
                     charged=debits, refunded=refunds, unresolved=int(row["pending"]),
                     **{k: c[k] for k in ("invalid", "pings", "excess_shares", "duplicates",
+                                         "denied_shares", "denied_mutations", "unconfirmed_attempts",
+                                         "unresolved_calls", "stopped_deliveries",
                                          "notices", "owner_calls", "asks", "unknown", "queries")})
 
 
-def audit(agenda, evidence, outcomes, *, language="zh"):
+def audit(agenda, evidence, outcomes, *, language="zh", home=None):
     """Reject any missing day, malformed transaction or inconsistent score."""
     _check(language in ("zh", "en"), "language")
     _check(isinstance(agenda, (list, tuple)) and type(evidence) is list and type(outcomes) is list
@@ -431,7 +455,7 @@ def audit(agenda, evidence, outcomes, *, language="zh"):
     try:
         seed, feedback = evidence[0]["seed"], evidence[0]["feedback"]
         _check(type(seed) is int and type(feedback) is bool, "household")
-        contacts = _Contacts(seed, feedback)
+        contacts = _Contacts(seed, feedback, home)
         for number, (day, row, result) in enumerate(zip(agenda, evidence, outcomes), 1):
             _check(day.number == number and day.key == f"errand-{number}", "agenda order")
             _fields(row, seed=seed, feedback=feedback)

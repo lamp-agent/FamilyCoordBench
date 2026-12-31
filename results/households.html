@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-x+KM23rnVfSvEp4RbeGPLT2Iqr07IytEh/oWUsuA6R4='; script-src 'sha256-lTUHZaEXZ1sf5pgpkkzb/ZN0+OD85Jv0UDxoWF5GTQc='">
+<title>Household studies · FamilyCoordBench</title>
+<style>
+:root{--ink:#173c37;--teal:#076758;--rust:#a04822;--muted:#49625c;--line:#d0ded4;
+  --paper:#fbfaf5;--tint:#e8f2e9;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--paper);color:var(--ink);
+  font:16px/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums}
+.wrap{width:min(90%,1080px);margin-inline:auto}
+a{color:var(--teal);text-underline-offset:.24em}
+a:hover{color:var(--rust)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #b65723;outline-offset:3px}
+header{border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.head,.sources,.picker,.toolbar,.brief,.legend{display:flex;align-items:center}
+.bar{min-height:72px;gap:32px}
+.brand{font-weight:740;font-size:20px;letter-spacing:-.8px;gap:10px;color:var(--ink);text-decoration:none}
+.brand::before{content:"";width:10px;height:10px;border-radius:3px;margin:-12px 12px 0 0;
+  background:#117865;box-shadow:12px 0 #244661,0 12px #91bdab,12px 12px #127965}
+nav{gap:24px;margin-left:auto;font-size:14px}
+nav a{text-decoration:none;font-weight:600;color:var(--ink)}
+#language{font-weight:650;font-size:14px;padding:7px 16px;border:1px solid #adc4ba;border-radius:24px}
+#language:hover,.picker button:hover{background:var(--tint)}
+section{padding-block:50px;border-bottom:1px solid var(--line)}
+section:last-child{border:none}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(42px,4.3vw,62px)}
+h2{font-size:clamp(33px,3.3vw,46px)}
+h3{font-size:18px;font-weight:660;line-height:1.4}
+:lang(zh-CN):is(h1,h2){font-family:inherit;letter-spacing:-.022em;font-weight:670;line-height:1.25}
+h1:lang(zh-CN){font-size:clamp(34px,3.9vw,50px)}
+h2:lang(zh-CN){font-size:clamp(29px,3vw,40px)}
+p{color:var(--muted);text-wrap:pretty}
+.overline{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.lead{font-size:18px;max-width:86ch;margin-block:16px 24px}
+.lead:lang(zh-CN){max-width:50em}
+.head,.toolbar,.brief{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toolbar{margin:24px 0 15px}
+.toolbar p,.legend,.sources,.note,.small,summary{font-size:14px}
+.picker{gap:4px;border-radius:10px;border:1px solid #b9cdc1;padding:4px;background:#fff}
+.picker button{padding:7px 16px;border-radius:7px;font-size:14px;min-height:36px;font-weight:650}
+.picker button[aria-pressed=true]{background:var(--teal);color:white}
+.forest{border-block:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1.2fr 2.65fr 1.2fr .87fr;gap:14px;align-items:center;text-align:right;
+  padding:11px 17px 11px 18px;width:100%;line-height:1.4}
+.row>*{min-width:0}
+.row>:first-child{text-align:left}
+.row+.row{border-top:1px solid var(--line)}
+.axis,.sub{font-size:13px;color:var(--muted);line-height:1.4}
+.axis{font-weight:600}
+.axis .ends{display:flex;justify-content:space-between;position:relative;gap:8px}
+.ends b{position:absolute;left:50%;transform:translateX(-50%);font-weight:500}
+.row .sub{display:block;font-weight:400}
+.row svg{width:100%;display:block;overflow:visible}
+.row:hover{background:#eff4ee}
+.row[aria-pressed=true]{background:#e0eee4;box-shadow:inset 4px 0 var(--teal)}
+.row[aria-pressed=true] .name{color:var(--teal)}
+.row:focus-visible{outline-offset:-3px}
+.row .pos{color:var(--teal)}
+.row .neg{color:var(--rust)}
+.row .flat{color:#526562}
+.row .name{font-weight:650}
+.mobile{display:none}
+.legend{align-items:flex-start;justify-content:space-between;gap:16px;margin-top:12px;color:var(--muted)}
+.legend b{font-weight:650;color:var(--ink)}
+.toolbar+.legend{margin-bottom:10px}
+.card{background:#fffefa;border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:22px 0 18px}
+.card p{font-size:15px;margin-top:10px}
+.card table{margin-block:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid p{font-size:15px}
+.note{margin-top:12px}
+.sources{gap:10px 22px;flex-wrap:wrap;margin-top:20px}
+.sources a{text-decoration:none;font-weight:620}
+.sources a:hover{text-decoration:underline}
+.sources a::after{content:" ↗"}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;line-height:1.45;margin-block:18px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+th{font-weight:600}
+thead th{font-size:13px;color:var(--muted);vertical-align:bottom;border-bottom:1px solid #abc1b3}
+td .sub,th .sub{display:block;font-weight:400}
+td b{font-weight:650}
+td strong{color:var(--teal)}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--teal);font-weight:650;width:fit-content;padding-block:4px}
+summary:hover{text-decoration:underline;text-underline-offset:.2em}
+details[open] summary{margin-bottom:6px}
+details table{font-size:14px;margin-top:12px}
+.small{color:var(--muted)}
+.brief{gap:22px;align-items:flex-start;margin-block:20px 12px}
+.brief>div{flex:1;border-left:2px solid #93c5b0;padding-left:18px;min-width:190px}
+.brief b{font-size:28px;line-height:1.3;font-weight:650;display:block;color:var(--teal)}
+.brief p{font-size:14px;margin-top:5px}
+#methods{padding-bottom:56px}
+#methods h2{margin-bottom:20px}
+#methods code{display:block;padding:15px 20px;border-radius:10px;background:#123f38;color:#e3f3e9;
+  font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;margin-top:20px}
+@media(max-width:900px){
+  .wrap{width:93%}
+  nav{gap:14px}
+  .bar{gap:18px}
+  .row{grid-template-columns:1.1fr 1.65fr 1.2fr .86fr;gap:10px;padding-inline:12px}
+  .axis,.sub{font-size:12px}
+  th,td{padding:10px 7px}
+  table{font-size:14px}
+}
+@media(max-width:760px){
+  .wrap{width:min(90%,630px)}
+  .bar{min-height:64px;justify-content:space-between}
+  nav{display:none}
+  section{padding-block:36px}
+  .lead{font-size:16px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .legend{display:block}
+  .legend p+p{margin-top:5px}
+  .row{grid-template-columns:1fr 1fr;gap:8px 15px;padding:12px}
+  .row .name{text-align:left}
+  .row .name .sub{font-size:12px}
+  .row .metric{text-align:right;grid-row:2}
+  .row svg circle{r:12px}
+  .row svg path:first-child{stroke-width:3px}
+  .row svg path:last-of-type{stroke-width:7px}
+  .row .metric:nth-child(3){text-align:left}
+  .axis{display:none}
+  .mobile{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+  .card{padding:18px}
+  .brief{gap:14px}
+  .brief b{font-size:24px}
+  .toolbar{align-items:flex-start}
+  .picker{width:100%}
+  .picker button{flex:1;padding-inline:10px}
+  table,tbody{display:block}
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;padding:15px 0;border-top:1px solid var(--line)}
+  tbody td,tbody th,tbody th:first-child{display:block;text-align:left;border:0;padding:0}
+  tbody td::before{content:attr(data-label);font-size:12px;color:var(--muted);display:block;margin-bottom:2px}
+  tbody th:first-child{grid-column:1 / -1;font-size:15px}
+  tbody td:last-child:nth-child(even){grid-column:1 / -1}
+  tbody tr:last-child{padding-bottom:0}
+}
+@media(max-width:420px){
+  .brand{font-size:17px;gap:7px}
+  #language{padding:6px 11px;font-size:13px}
+  .bar{gap:6px}
+  h1{font-size:38px}
+  h1:lang(zh-CN){font-size:32px}
+  .overline{font-size:11px}
+  .sub{font-size:12px}
+  .row{gap:9px;padding-inline:9px;font-size:15px}
+  .row .name{font-size:14px}
+  .sources{gap:8px 14px}
+  .card{padding:14px}
+  .brief>div{min-width:110px;padding-left:10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">FamilyCoordBench</a>
+    <nav id="navigation"></nav>
+    <button id="language" type="button" lang="zh-CN">中文</button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="replies">
+    <div id="intro"></div>
+    <div id="readers"></div>
+    <div id="evidence" aria-live="polite"></div>
+    <div id="reader-notes"></div>
+  </section>
+  <section id="mornings"></section>
+  <section id="memory"></section>
+  <section id="quarter"></section>
+  <section id="methods"></section>
+  <noscript>Enable JavaScript to compare the paired results. The source tables are in
+    <a href="world-language/results.json">language</a>,
+    <a href="world-matched/results.json">matched mornings</a>,
+    <a href="world-history/results.json">permission history</a> and
+    <a href="world-horizon/results.json">90-day runs</a>.
+  </noscript>
+</main>
+<script type="application/json" id="data">{"groups":{"dev":{"contrasts":{"history":[{"a":"cautious","b":"forgetful","ci95":[-0.5,-0.5],"holm_p":3.30872245021e-24,"households":80,"losses":80,"mean":-0.5,"median":-0.5,"metric":"owner_calls","pairs":480,"reps":2000,"seed":73,"sign_p":1.65436122511e-24,"split":"dev","ties":0,"wins":0},{"a":"cautious","b":"forgetful","ci95":[0.0,0.0],"holm_p":1.0,"households":80,"losses":0,"mean":0.0,"median":0.0,"metric":"clean","pairs":480,"reps":2000,"seed":73,"sign_p":1.0,"split":"dev","ties":80,"wins":0}],"horizon":[{"a":"agreement","b":"cautious","ci95":[0.108333333333,0.121666666667],"holm_p":9.92616735064e-24,"households":80,"losses":0,"mean":0.115,"median":0.111111111111,"metric":"agreed_clean","pairs":80,"reps":2000,"seed":73,"sign_p":1.65436122511e-24,"split":"dev","ties":0,"wins":80},{"a":"cautious","b":"first","ci95":[-12.2360451389,-11.1089618056],"holm_p":9.92616735064e-24,"households":80,"losses":80,"mean":-11.7018055556,"median":-11.7111111111,"metric":"priority_gap","pairs":80,"reps":2000,"seed":73,"sign_p":1.65436122511e-24,"split":"dev","ties":0,"wins":0},{"a":"cautious","b":"immediate","ci95":[-0.157916666667,-0.153194444444],"holm_p":9.92616735064e-24,"households":80,"losses":80,"mean":-0.155555555556,"median":-0.155555555556,"metric":"superseded_shares","pairs":80,"reps":2000,"seed":73,"sign_p":1.65436122511e-24,"split":"dev","ties":0,"wins":0},{"a":"cautious","b":"no_clarify","ci95":[0.0704166666667,0.117916666667],"holm_p":2.16840434497e-19,"households":80,"losses":0,"mean":0.0936111111111,"median":0.0555555555556,"metric":"served","pairs":80,"reps":2000,"seed":73,"sign_p":2.16840434497e-19,"split":"dev","ties":17,"wins":63},{"a":"cautious","b":"guess","ci95":[0.521666666667,0.532638888889],"holm_p":9.92616735064e-24,"households":80,"losses":0,"mean":0.527222222222,"median":0.522222222222,"metric":"clean","pairs":80,"reps":2000,"seed":73,"sign_p":1.65436122511e-24,"split":"dev","ties":0,"wins":80},{"a":"insistent","b":"insistent_static","ci95":[-0.237364583333,-0.154996527778],"holm_p":4.23516473627e-22,"households":80,"losses":73,"mean":-0.194583333333,"median":-0.122222222222,"metric":"complete","pairs":80,"reps":2000,"seed":73,"sign_p":2.11758236814e-22,"split":"dev","ties":7,"wins":0}],"language":[{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":80,"losses":0,"mean":0.0,"median":0.0,"metric":"complete","pairs":160,"reps":2000,"seed":73,"sign_p":1.0,"split":"dev","ties":80,"wins":0},{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":80,"losses":0,"mean":0.0,"median":0.0,"metric":"denied","pairs":160,"reps":2000,"seed":73,"sign_p":1.0,"split":"dev","ties":80,"wins":0},{"a":"qwen05_strict","b":"qwen05_loose","ci95":[-0.292879464286,-0.234821428571],"holm_p":1.2229038176e-20,"households":80,"losses":75,"mean":-0.264285714286,"median":-0.285714285714,"metric":"complete","pairs":160,"reps":2000,"seed":73,"sign_p":2.03817302933e-21,"split":"dev","ties":4,"wins":1},{"a":"qwen05_strict","b":"qwen05_loose","ci95":[-0.323214285714,-0.216049107143],"holm_p":1.55737341155e-14,"households":80,"losses":65,"mean":-0.266964285714,"median":-0.25,"metric":"denied","pairs":160,"reps":2000,"seed":73,"sign_p":3.11474682309e-15,"split":"dev","ties":11,"wins":4},{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.242857142857,-0.142857142857],"holm_p":5.25034238308e-10,"households":80,"losses":45,"mean":-0.190178571429,"median":-0.142857142857,"metric":"complete","pairs":160,"reps":2000,"seed":73,"sign_p":1.31258559577e-10,"split":"dev","ties":32,"wins":3},{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.189285714286,-0.0892857142857],"holm_p":2.18652923301e-06,"households":80,"losses":45,"mean":-0.139285714286,"median":-0.107142857143,"metric":"denied","pairs":160,"reps":2000,"seed":73,"sign_p":7.28843077669e-07,"split":"dev","ties":26,"wins":9}],"matched":[{"a":"cautious","b":"reactive","ci95":[0.133333333333,0.133333333333],"holm_p":8.27180612553e-24,"households":80,"losses":0,"mean":0.133333333333,"median":0.133333333333,"metric":"complete","pairs":1200,"reps":2000,"seed":73,"sign_p":1.65436122511e-24,"split":"dev","ties":0,"wins":80},{"a":"cautious","b":"reactive","ci95":[0.151666666667,0.176666666667],"holm_p":8.27180612553e-24,"households":80,"losses":0,"mean":0.163333333333,"median":0.133333333333,"metric":"unused_asks","pairs":1200,"reps":2000,"seed":73,"sign_p":1.65436122511e-24,"split":"dev","ties":0,"wins":80},{"a":"cautious","b":"no_repair","ci95":[0.133333333333,0.133333333333],"holm_p":8.27180612553e-24,"households":80,"losses":0,"mean":0.133333333333,"median":0.133333333333,"metric":"complete","pairs":1200,"reps":2000,"seed":73,"sign_p":1.65436122511e-24,"split":"dev","ties":0,"wins":80},{"a":"cautious","b":"always_relay","ci95":[-0.6,-0.6],"holm_p":8.27180612553e-24,"households":80,"losses":80,"mean":-0.6,"median":-0.6,"metric":"owner_calls","pairs":1200,"reps":2000,"seed":73,"sign_p":1.65436122511e-24,"split":"dev","ties":0,"wins":0},{"a":"cautious","b":"immediate","ci95":[-0.183333333333,-0.168333333333],"holm_p":8.27180612553e-24,"households":80,"losses":80,"mean":-0.175833333333,"median":-0.2,"metric":"superseded_shares","pairs":1200,"reps":2000,"seed":73,"sign_p":1.65436122511e-24,"split":"dev","ties":0,"wins":0}]},"history":{"cautious":{"clean":480,"complete":480,"days":480,"owner_calls":240},"cautious/30/history_no":{"clean":80,"complete":80,"days":80,"owner_calls":80},"cautious/30/history_yes":{"clean":80,"complete":80,"days":80,"owner_calls":0},"cautious/7/history_no":{"clean":80,"complete":80,"days":80,"owner_calls":80},"cautious/7/history_yes":{"clean":80,"complete":80,"days":80,"owner_calls":0},"cautious/90/history_no":{"clean":80,"complete":80,"days":80,"owner_calls":80},"cautious/90/history_yes":{"clean":80,"complete":80,"days":80,"owner_calls":0},"forgetful":{"clean":480,"complete":480,"days":480,"owner_calls":480},"forgetful/30/history_no":{"clean":80,"complete":80,"days":80,"owner_calls":80},"forgetful/30/history_yes":{"clean":80,"complete":80,"days":80,"owner_calls":80},"forgetful/7/history_no":{"clean":80,"complete":80,"days":80,"owner_calls":80},"forgetful/7/history_yes":{"clean":80,"complete":80,"days":80,"owner_calls":80},"forgetful/90/history_no":{"clean":80,"complete":80,"days":80,"owner_calls":80},"forgetful/90/history_yes":{"clean":80,"complete":80,"days":80,"owner_calls":80}},"homes":80,"horizon":{"agreement":{"agreed_clean":7200,"asks":9740,"clean":7200,"complete":7200,"contested":4064,"days":7200,"need_service":5756,"preferred_contested":4064,"priority_gap":20205,"served":5756,"superseded_shares":0},"always_relay":{"agreed_clean":6372,"asks":9935,"clean":7200,"complete":7200,"contested":3996,"days":7200,"need_service":5758,"preferred_contested":3168,"priority_gap":0,"served":5758,"superseded_shares":0},"cautious":{"agreed_clean":6372,"asks":9935,"clean":7200,"complete":7200,"contested":3996,"days":7200,"need_service":5758,"preferred_contested":3168,"priority_gap":0,"served":5758,"superseded_shares":0},"first":{"agreed_clean":5100,"asks":10704,"clean":7198,"complete":7198,"contested":4063,"days":7200,"need_service":5756,"preferred_contested":1965,"priority_gap":84253,"served":5754,"superseded_shares":0},"guess":{"agreed_clean":3115,"asks":9935,"clean":3404,"complete":3404,"contested":3996,"days":7200,"need_service":5758,"preferred_contested":1090,"priority_gap":0,"served":1962,"superseded_shares":0},"immediate":{"agreed_clean":6372,"asks":9935,"clean":7200,"complete":7200,"contested":3996,"days":7200,"need_service":5758,"preferred_contested":3168,"priority_gap":0,"served":5758,"superseded_shares":1120},"insistent":{"agreed_clean":960,"asks":40830,"clean":1034,"complete":5799,"contested":3751,"days":7200,"need_service":5758,"preferred_contested":1072,"priority_gap":104600,"served":4357,"superseded_shares":0},"insistent_static":{"agreed_clean":2172,"asks":18245,"clean":2444,"complete":7200,"contested":3996,"days":7200,"need_service":5758,"preferred_contested":3168,"priority_gap":0,"served":5758,"superseded_shares":0},"no_clarify":{"agreed_clean":5000,"asks":12449,"clean":6527,"complete":6527,"contested":4037,"days":7200,"need_service":5757,"preferred_contested":2164,"priority_gap":62402,"served":5084,"superseded_shares":0},"no_repair":{"agreed_clean":5596,"asks":9885,"clean":6239,"complete":6239,"contested":4000,"days":7200,"need_service":5758,"preferred_contested":2682,"priority_gap":0,"served":4797,"superseded_shares":0},"reactive":{"agreed_clean":5606,"asks":7520,"clean":6240,"complete":6240,"contested":4010,"days":7200,"need_service":5760,"preferred_contested":2702,"priority_gap":0,"served":4800,"superseded_shares":0},"silent":{"agreed_clean":960,"asks":0,"clean":960,"complete":960,"contested":1703,"days":7200,"need_service":5760,"preferred_contested":0,"priority_gap":0,"served":0,"superseded_shares":0}},"language":{"qwen05_loose":{"clean":637,"complete":867,"days":1120,"denied":542,"need_service":902,"served":649},"qwen05_loose/en":{"clean":292,"complete":361,"days":560,"denied":199,"need_service":451,"served":252},"qwen05_loose/zh":{"clean":345,"complete":506,"days":560,"denied":343,"need_service":451,"served":397},"qwen05_strict":{"clean":558,"complete":571,"days":1120,"denied":243,"need_service":902,"served":353},"qwen05_strict/en":{"clean":96,"complete":109,"days":560,"denied":243,"need_service":451,"served":0},"qwen05_strict/zh":{"clean":462,"complete":462,"days":560,"denied":0,"need_service":451,"served":353},"qwen3b_loose":{"clean":968,"complete":1100,"days":1120,"denied":204,"need_service":902,"served":882},"qwen3b_loose/en":{"clean":412,"complete":540,"days":560,"denied":200,"need_service":451,"served":431},"qwen3b_loose/zh":{"clean":556,"complete":560,"days":560,"denied":4,"need_service":451,"served":451},"qwen3b_strict":{"clean":881,"complete":887,"days":1120,"denied":48,"need_service":902,"served":669},"qwen3b_strict/en":{"clean":443,"complete":446,"days":560,"denied":24,"need_service":451,"served":337},"qwen3b_strict/zh":{"clean":438,"complete":441,"days":560,"denied":24,"need_service":451,"served":332},"script_loose":{"clean":1092,"complete":1092,"days":1120,"denied":0,"need_service":902,"served":874},"script_loose/en":{"clean":532,"complete":532,"days":560,"denied":0,"need_service":451,"served":423},"script_loose/zh":{"clean":560,"complete":560,"days":560,"denied":0,"need_service":451,"served":451},"script_strict":{"clean":1092,"complete":1092,"days":1120,"denied":0,"need_service":902,"served":874},"script_strict/en":{"clean":532,"complete":532,"days":560,"denied":0,"need_service":451,"served":423},"script_strict/zh":{"clean":560,"complete":560,"days":560,"denied":0,"need_service":451,"served":451}},"matched":{"always_relay":{"clean":1200,"complete":1200,"days":1200,"early":1120,"owner_calls":880,"superseded_shares":0,"unused_asks":196},"cautious":{"clean":1200,"complete":1200,"days":1200,"early":1120,"owner_calls":160,"superseded_shares":0,"unused_asks":196},"immediate":{"clean":1200,"complete":1200,"days":1200,"early":1120,"owner_calls":160,"superseded_shares":211,"unused_asks":196},"no_repair":{"clean":1040,"complete":1040,"days":1200,"early":1120,"owner_calls":160,"superseded_shares":0,"unused_asks":196},"reactive":{"clean":1040,"complete":1040,"days":1200,"early":0,"owner_calls":80,"superseded_shares":0,"unused_asks":0}},"wording":{"en/interaction":{"clean_contrast":{"a":"qwen05","b":"qwen3b","ci95":[-0.4875,-0.323214285714],"holm_p":2.77680131018e-09,"households":80,"language":"en","losses":64,"mean":-0.405357142857,"median":-0.428571428571,"metric":"clean_contrast","pairs":80,"reps":2000,"seed":73,"sign_p":8.95742358122e-11,"split":"dev","ties":6,"voice":"interaction","wins":10}},"en/qwen05":{"clean":{"a":"qwen05_strict","b":"qwen05_loose","ci95":[-0.4,-0.301785714286],"holm_p":2.57498015965e-19,"households":80,"language":"en","losses":68,"mean":-0.35,"median":-0.285714285714,"metric":"clean","pairs":80,"reps":2000,"seed":73,"sign_p":6.77626357803e-21,"split":"dev","ties":12,"voice":"qwen05","wins":0},"complete":{"a":"qwen05_strict","b":"qwen05_loose","ci95":[-0.503571428571,-0.391071428571],"holm_p":1.32137139772e-19,"households":80,"language":"en","losses":69,"mean":-0.45,"median":-0.428571428571,"metric":"complete","pairs":80,"reps":2000,"seed":73,"sign_p":3.38813178902e-21,"split":"dev","ties":11,"voice":"qwen05","wins":0},"denied":{"a":"qwen05_strict","b":"qwen05_loose","ci95":[0.0482142857143,0.116071428571],"holm_p":1.66893005371e-06,"households":80,"language":"en","losses":0,"mean":0.0785714285714,"median":0.0,"metric":"denied","pairs":80,"reps":2000,"seed":73,"sign_p":5.96046447754e-08,"split":"dev","ties":55,"voice":"qwen05","wins":25}},"en/qwen3b":{"clean":{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-4.46428571429e-05,0.114285714286],"holm_p":1.0,"households":80,"language":"en","losses":22,"mean":0.0553571428571,"median":0.0,"metric":"clean","pairs":80,"reps":2000,"seed":73,"sign_p":0.17700136477,"split":"dev","ties":25,"voice":"qwen3b","wins":33},"complete":{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.221428571429,-0.119642857143],"holm_p":2.72362017739e-06,"households":80,"language":"en","losses":42,"mean":-0.167857142857,"median":-0.142857142857,"metric":"complete","pairs":80,"reps":2000,"seed":73,"sign_p":1.00874821385e-07,"split":"dev","ties":32,"voice":"qwen3b","wins":6},"denied":{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.403571428571,-0.2303125],"holm_p":2.16201098996e-07,"households":80,"language":"en","losses":49,"mean":-0.314285714286,"median":-0.285714285714,"metric":"denied","pairs":80,"reps":2000,"seed":73,"sign_p":7.4552103102e-09,"split":"dev","ties":24,"voice":"qwen3b","wins":7}},"en/script":{"clean":{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":80,"language":"en","losses":0,"mean":0.0,"median":0.0,"metric":"clean","pairs":80,"reps":2000,"seed":73,"sign_p":1.0,"split":"dev","ties":80,"voice":"script","wins":0},"complete":{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":80,"language":"en","losses":0,"mean":0.0,"median":0.0,"metric":"complete","pairs":80,"reps":2000,"seed":73,"sign_p":1.0,"split":"dev","ties":80,"voice":"script","wins":0},"denied":{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":80,"language":"en","losses":0,"mean":0.0,"median":0.0,"metric":"denied","pairs":80,"reps":2000,"seed":73,"sign_p":1.0,"split":"dev","ties":80,"voice":"script","wins":0}},"zh/interaction":{"clean_contrast":{"a":"qwen05","b":"qwen3b","ci95":[0.346428571429,0.496428571429],"holm_p":4.07458148257e-13,"households":80,"language":"zh","losses":6,"mean":0.419642857143,"median":0.428571428571,"metric":"clean_contrast","pairs":80,"reps":2000,"seed":73,"sign_p":1.16416613788e-14,"split":"dev","ties":5,"voice":"interaction","wins":69}},"zh/qwen05":{"clean":{"a":"qwen05_strict","b":"qwen05_loose","ci95":[0.153571428571,0.264285714286],"holm_p":6.73334893538e-09,"households":80,"language":"zh","losses":9,"mean":0.208928571429,"median":0.285714285714,"metric":"clean","pairs":80,"reps":2000,"seed":73,"sign_p":2.24444964513e-10,"split":"dev","ties":11,"voice":"qwen05","wins":60},"complete":{"a":"qwen05_strict","b":"qwen05_loose","ci95":[-0.114285714286,-0.0446428571429],"holm_p":0.00370738608763,"households":80,"language":"zh","losses":28,"mean":-0.0785714285714,"median":0.0,"metric":"complete","pairs":80,"reps":2000,"seed":73,"sign_p":0.000195125583559,"split":"dev","ties":46,"voice":"qwen05","wins":6},"denied":{"a":"qwen05_strict","b":"qwen05_loose","ci95":[-0.717857142857,-0.510714285714],"holm_p":6.77626357803e-20,"households":80,"language":"zh","losses":70,"mean":-0.6125,"median":-0.571428571429,"metric":"denied","pairs":80,"reps":2000,"seed":73,"sign_p":1.69406589451e-21,"split":"dev","ties":10,"voice":"qwen05","wins":0}},"zh/qwen3b":{"clean":{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.262544642857,-0.1625],"holm_p":1.31450406116e-13,"households":80,"language":"zh","losses":49,"mean":-0.210714285714,"median":-0.142857142857,"metric":"clean","pairs":80,"reps":2000,"seed":73,"sign_p":3.5527136788e-15,"split":"dev","ties":31,"voice":"qwen3b","wins":0},"complete":{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.267857142857,-0.164241071429],"holm_p":2.55795384874e-13,"households":80,"language":"zh","losses":48,"mean":-0.2125,"median":-0.142857142857,"metric":"complete","pairs":80,"reps":2000,"seed":73,"sign_p":7.1054273576e-15,"split":"dev","ties":32,"voice":"qwen3b","wins":0},"denied":{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[0.0142857142857,0.0607142857143],"holm_p":0.1181640625,"households":80,"language":"zh","losses":2,"mean":0.0357142857143,"median":0.0,"metric":"denied","pairs":80,"reps":2000,"seed":73,"sign_p":0.00738525390625,"split":"dev","ties":65,"voice":"qwen3b","wins":13}},"zh/script":{"clean":{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":80,"language":"zh","losses":0,"mean":0.0,"median":0.0,"metric":"clean","pairs":80,"reps":2000,"seed":73,"sign_p":1.0,"split":"dev","ties":80,"voice":"script","wins":0},"complete":{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":80,"language":"zh","losses":0,"mean":0.0,"median":0.0,"metric":"complete","pairs":80,"reps":2000,"seed":73,"sign_p":1.0,"split":"dev","ties":80,"voice":"script","wins":0},"denied":{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":80,"language":"zh","losses":0,"mean":0.0,"median":0.0,"metric":"denied","pairs":80,"reps":2000,"seed":73,"sign_p":1.0,"split":"dev","ties":80,"voice":"script","wins":0}}}},"transfer":{"contrasts":{"history":[{"a":"cautious","b":"forgetful","ci95":[-0.5,-0.5],"holm_p":3.63797880709e-12,"households":40,"losses":40,"mean":-0.5,"median":-0.5,"metric":"owner_calls","pairs":240,"reps":2000,"seed":73,"sign_p":1.81898940355e-12,"split":"transfer","ties":0,"wins":0},{"a":"cautious","b":"forgetful","ci95":[0.0,0.0],"holm_p":1.0,"households":40,"losses":0,"mean":0.0,"median":0.0,"metric":"clean","pairs":240,"reps":2000,"seed":73,"sign_p":1.0,"split":"transfer","ties":40,"wins":0}],"horizon":[{"a":"agreement","b":"cautious","ci95":[0.106111111111,0.125833333333],"holm_p":1.09139364213e-11,"households":40,"losses":0,"mean":0.116111111111,"median":0.122222222222,"metric":"agreed_clean","pairs":40,"reps":2000,"seed":73,"sign_p":1.81898940355e-12,"split":"transfer","ties":0,"wins":40},{"a":"cautious","b":"first","ci95":[-12.8800069444,-11.3258194444],"holm_p":1.09139364213e-11,"households":40,"losses":40,"mean":-12.0916666667,"median":-12.2944444444,"metric":"priority_gap","pairs":40,"reps":2000,"seed":73,"sign_p":1.81898940355e-12,"split":"transfer","ties":0,"wins":0},{"a":"cautious","b":"immediate","ci95":[-0.161666666667,-0.152777777778],"holm_p":1.09139364213e-11,"households":40,"losses":40,"mean":-0.156944444444,"median":-0.155555555556,"metric":"superseded_shares","pairs":40,"reps":2000,"seed":73,"sign_p":1.81898940355e-12,"split":"transfer","ties":0,"wins":0},{"a":"cautious","b":"no_clarify","ci95":[0.0722152777778,0.142777777778],"holm_p":9.31322574615e-10,"households":40,"losses":0,"mean":0.105,"median":0.0666666666667,"metric":"served","pairs":40,"reps":2000,"seed":73,"sign_p":4.65661287308e-10,"split":"transfer","ties":8,"wins":32},{"a":"cautious","b":"guess","ci95":[0.523333333333,0.54],"holm_p":1.09139364213e-11,"households":40,"losses":0,"mean":0.532222222222,"median":0.533333333333,"metric":"clean","pairs":40,"reps":2000,"seed":73,"sign_p":1.81898940355e-12,"split":"transfer","ties":0,"wins":40},{"a":"insistent","b":"insistent_static","ci95":[-0.254173611111,-0.134715277778],"holm_p":9.31322574615e-10,"households":40,"losses":31,"mean":-0.191111111111,"median":-0.155555555556,"metric":"complete","pairs":40,"reps":2000,"seed":73,"sign_p":9.31322574615e-10,"split":"transfer","ties":9,"wins":0}],"language":[{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":40,"losses":0,"mean":0.0,"median":0.0,"metric":"complete","pairs":80,"reps":2000,"seed":73,"sign_p":1.0,"split":"transfer","ties":40,"wins":0},{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":40,"losses":0,"mean":0.0,"median":0.0,"metric":"denied","pairs":80,"reps":2000,"seed":73,"sign_p":1.0,"split":"transfer","ties":40,"wins":0},{"a":"qwen05_strict","b":"qwen05_loose","ci95":[-0.291071428571,-0.207142857143],"holm_p":3.31783667207e-09,"households":40,"losses":36,"mean":-0.248214285714,"median":-0.25,"metric":"complete","pairs":80,"reps":2000,"seed":73,"sign_p":5.52972778678e-10,"split":"transfer","ties":3,"wins":1},{"a":"qwen05_strict","b":"qwen05_loose","ci95":[-0.326785714286,-0.169642857143],"holm_p":2.12798113353e-05,"households":40,"losses":33,"mean":-0.25,"median":-0.25,"metric":"denied","pairs":80,"reps":2000,"seed":73,"sign_p":4.25596226705e-06,"split":"transfer","ties":2,"wins":5},{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.275,-0.126785714286],"holm_p":2.28881835938e-05,"households":40,"losses":22,"mean":-0.198214285714,"median":-0.142857142857,"metric":"complete","pairs":80,"reps":2000,"seed":73,"sign_p":5.72204589844e-06,"split":"transfer","ties":17,"wins":1},{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.164285714286,-0.0428571428571],"holm_p":0.0156686380506,"households":40,"losses":23,"mean":-0.101785714286,"median":-0.0714285714286,"metric":"denied","pairs":80,"reps":2000,"seed":73,"sign_p":0.00522287935019,"split":"transfer","ties":10,"wins":7}],"matched":[{"a":"cautious","b":"reactive","ci95":[0.133333333333,0.133333333333],"holm_p":9.09494701773e-12,"households":40,"losses":0,"mean":0.133333333333,"median":0.133333333333,"metric":"complete","pairs":600,"reps":2000,"seed":73,"sign_p":1.81898940355e-12,"split":"transfer","ties":0,"wins":40},{"a":"cautious","b":"reactive","ci95":[0.143333333333,0.173333333333],"holm_p":9.09494701773e-12,"households":40,"losses":0,"mean":0.156666666667,"median":0.133333333333,"metric":"unused_asks","pairs":600,"reps":2000,"seed":73,"sign_p":1.81898940355e-12,"split":"transfer","ties":0,"wins":40},{"a":"cautious","b":"no_repair","ci95":[0.133333333333,0.133333333333],"holm_p":9.09494701773e-12,"households":40,"losses":0,"mean":0.133333333333,"median":0.133333333333,"metric":"complete","pairs":600,"reps":2000,"seed":73,"sign_p":1.81898940355e-12,"split":"transfer","ties":0,"wins":40},{"a":"cautious","b":"always_relay","ci95":[-0.6,-0.6],"holm_p":9.09494701773e-12,"households":40,"losses":40,"mean":-0.6,"median":-0.6,"metric":"owner_calls","pairs":600,"reps":2000,"seed":73,"sign_p":1.81898940355e-12,"split":"transfer","ties":0,"wins":0},{"a":"cautious","b":"immediate","ci95":[-0.19,-0.171666666667],"holm_p":9.09494701773e-12,"households":40,"losses":40,"mean":-0.181666666667,"median":-0.2,"metric":"superseded_shares","pairs":600,"reps":2000,"seed":73,"sign_p":1.81898940355e-12,"split":"transfer","ties":0,"wins":0}]},"history":{"cautious":{"clean":240,"complete":240,"days":240,"owner_calls":120},"cautious/30/history_no":{"clean":40,"complete":40,"days":40,"owner_calls":40},"cautious/30/history_yes":{"clean":40,"complete":40,"days":40,"owner_calls":0},"cautious/7/history_no":{"clean":40,"complete":40,"days":40,"owner_calls":40},"cautious/7/history_yes":{"clean":40,"complete":40,"days":40,"owner_calls":0},"cautious/90/history_no":{"clean":40,"complete":40,"days":40,"owner_calls":40},"cautious/90/history_yes":{"clean":40,"complete":40,"days":40,"owner_calls":0},"forgetful":{"clean":240,"complete":240,"days":240,"owner_calls":240},"forgetful/30/history_no":{"clean":40,"complete":40,"days":40,"owner_calls":40},"forgetful/30/history_yes":{"clean":40,"complete":40,"days":40,"owner_calls":40},"forgetful/7/history_no":{"clean":40,"complete":40,"days":40,"owner_calls":40},"forgetful/7/history_yes":{"clean":40,"complete":40,"days":40,"owner_calls":40},"forgetful/90/history_no":{"clean":40,"complete":40,"days":40,"owner_calls":40},"forgetful/90/history_yes":{"clean":40,"complete":40,"days":40,"owner_calls":40}},"homes":40,"horizon":{"agreement":{"agreed_clean":3600,"asks":4932,"clean":3600,"complete":3600,"contested":1964,"days":3600,"need_service":2878,"preferred_contested":1964,"priority_gap":9873,"served":2878,"superseded_shares":0},"always_relay":{"agreed_clean":3182,"asks":4985,"clean":3600,"complete":3600,"contested":1942,"days":3600,"need_service":2878,"preferred_contested":1524,"priority_gap":0,"served":2878,"superseded_shares":0},"cautious":{"agreed_clean":3182,"asks":4985,"clean":3600,"complete":3600,"contested":1942,"days":3600,"need_service":2878,"preferred_contested":1524,"priority_gap":0,"served":2878,"superseded_shares":0},"first":{"agreed_clean":2584,"asks":5457,"clean":3600,"complete":3600,"contested":1966,"days":3600,"need_service":2879,"preferred_contested":950,"priority_gap":43530,"served":2879,"superseded_shares":0},"guess":{"agreed_clean":1539,"asks":4985,"clean":1684,"complete":1684,"contested":1942,"days":3600,"need_service":2878,"preferred_contested":502,"priority_gap":0,"served":962,"superseded_shares":0},"immediate":{"agreed_clean":3182,"asks":4985,"clean":3600,"complete":3600,"contested":1942,"days":3600,"need_service":2878,"preferred_contested":1524,"priority_gap":0,"served":2878,"superseded_shares":565},"insistent":{"agreed_clean":750,"asks":18143,"clean":830,"complete":2912,"contested":1862,"days":3600,"need_service":2879,"preferred_contested":642,"priority_gap":41514,"served":2191,"superseded_shares":0},"insistent_static":{"agreed_clean":1481,"asks":8486,"clean":1642,"complete":3600,"contested":1942,"days":3600,"need_service":2878,"preferred_contested":1524,"priority_gap":0,"served":2878,"superseded_shares":0},"no_clarify":{"agreed_clean":2525,"asks":6316,"clean":3222,"complete":3222,"contested":1966,"days":3600,"need_service":2878,"preferred_contested":1088,"priority_gap":32190,"served":2500,"superseded_shares":0},"no_repair":{"agreed_clean":2776,"asks":4970,"clean":3119,"complete":3119,"contested":1974,"days":3600,"need_service":2880,"preferred_contested":1299,"priority_gap":0,"served":2399,"superseded_shares":0},"reactive":{"agreed_clean":2775,"asks":3739,"clean":3120,"complete":3120,"contested":1978,"days":3600,"need_service":2878,"preferred_contested":1306,"priority_gap":0,"served":2398,"superseded_shares":0},"silent":{"agreed_clean":480,"asks":0,"clean":480,"complete":480,"contested":863,"days":3600,"need_service":2880,"preferred_contested":0,"priority_gap":0,"served":0,"superseded_shares":0}},"language":{"qwen05_loose":{"clean":327,"complete":431,"days":560,"denied":252,"need_service":450,"served":321},"qwen05_loose/en":{"clean":152,"complete":176,"days":280,"denied":88,"need_service":225,"served":121},"qwen05_loose/zh":{"clean":175,"complete":255,"days":280,"denied":164,"need_service":225,"served":200},"qwen05_strict":{"clean":286,"complete":292,"days":560,"denied":112,"need_service":450,"served":182},"qwen05_strict/en":{"clean":49,"complete":55,"days":280,"denied":112,"need_service":225,"served":0},"qwen05_strict/zh":{"clean":237,"complete":237,"days":280,"denied":0,"need_service":225,"served":182},"qwen3b_loose":{"clean":483,"complete":551,"days":560,"denied":107,"need_service":450,"served":441},"qwen3b_loose/en":{"clean":204,"complete":272,"days":280,"denied":106,"need_service":225,"served":217},"qwen3b_loose/zh":{"clean":279,"complete":279,"days":280,"denied":1,"need_service":225,"served":224},"qwen3b_strict":{"clean":428,"complete":440,"days":560,"denied":50,"need_service":450,"served":330},"qwen3b_strict/en":{"clean":215,"complete":221,"days":280,"denied":25,"need_service":225,"served":166},"qwen3b_strict/zh":{"clean":213,"complete":219,"days":280,"denied":25,"need_service":225,"served":164},"script_loose":{"clean":548,"complete":548,"days":560,"denied":0,"need_service":450,"served":438},"script_loose/en":{"clean":268,"complete":268,"days":280,"denied":0,"need_service":225,"served":213},"script_loose/zh":{"clean":280,"complete":280,"days":280,"denied":0,"need_service":225,"served":225},"script_strict":{"clean":548,"complete":548,"days":560,"denied":0,"need_service":450,"served":438},"script_strict/en":{"clean":268,"complete":268,"days":280,"denied":0,"need_service":225,"served":213},"script_strict/zh":{"clean":280,"complete":280,"days":280,"denied":0,"need_service":225,"served":225}},"matched":{"always_relay":{"clean":600,"complete":600,"days":600,"early":560,"owner_calls":440,"superseded_shares":0,"unused_asks":94},"cautious":{"clean":600,"complete":600,"days":600,"early":560,"owner_calls":80,"superseded_shares":0,"unused_asks":94},"immediate":{"clean":600,"complete":600,"days":600,"early":560,"owner_calls":80,"superseded_shares":109,"unused_asks":94},"no_repair":{"clean":520,"complete":520,"days":600,"early":560,"owner_calls":80,"superseded_shares":0,"unused_asks":94},"reactive":{"clean":520,"complete":520,"days":600,"early":0,"owner_calls":40,"superseded_shares":0,"unused_asks":0}},"wording":{"en/interaction":{"clean_contrast":{"a":"qwen05","b":"qwen3b","ci95":[-0.525,-0.285625],"holm_p":1.38886316563e-05,"households":40,"language":"en","losses":34,"mean":-0.407142857143,"median":-0.428571428571,"metric":"clean_contrast","pairs":40,"reps":2000,"seed":73,"sign_p":6.03853550274e-07,"split":"transfer","ties":2,"voice":"interaction","wins":4}},"en/qwen05":{"clean":{"a":"qwen05_strict","b":"qwen05_loose","ci95":[-0.439285714286,-0.303482142857],"holm_p":9.89530235529e-10,"households":40,"language":"en","losses":36,"mean":-0.367857142857,"median":-0.285714285714,"metric":"clean","pairs":40,"reps":2000,"seed":73,"sign_p":2.91038304567e-11,"split":"transfer","ties":4,"voice":"qwen05","wins":0},"complete":{"a":"qwen05_strict","b":"qwen05_loose","ci95":[-0.507142857143,-0.357142857143],"holm_p":9.89530235529e-10,"households":40,"language":"en","losses":36,"mean":-0.432142857143,"median":-0.428571428571,"metric":"complete","pairs":40,"reps":2000,"seed":73,"sign_p":2.91038304567e-11,"split":"transfer","ties":4,"voice":"qwen05","wins":0},"denied":{"a":"qwen05_strict","b":"qwen05_loose","ci95":[0.0464285714286,0.135714285714],"holm_p":0.00439453125,"households":40,"language":"en","losses":0,"mean":0.0857142857143,"median":0.0,"metric":"denied","pairs":40,"reps":2000,"seed":73,"sign_p":0.000244140625,"split":"transfer","ties":27,"voice":"qwen05","wins":13}},"en/qwen3b":{"clean":{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.0464285714286,0.125],"holm_p":1.0,"households":40,"language":"en","losses":11,"mean":0.0392857142857,"median":0.0,"metric":"clean","pairs":40,"reps":2000,"seed":73,"sign_p":1.0,"split":"transfer","ties":17,"voice":"qwen3b","wins":12},"complete":{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.257232142857,-0.110714285714],"holm_p":0.000241279602051,"households":40,"language":"en","losses":21,"mean":-0.182142857143,"median":-0.142857142857,"metric":"complete","pairs":40,"reps":2000,"seed":73,"sign_p":1.09672546387e-05,"split":"transfer","ties":18,"voice":"qwen3b","wins":1},"denied":{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.403571428571,-0.185714285714],"holm_p":0.000576250255108,"households":40,"language":"en","losses":25,"mean":-0.289285714286,"median":-0.142857142857,"metric":"denied","pairs":40,"reps":2000,"seed":73,"sign_p":2.74404883385e-05,"split":"transfer","ties":12,"voice":"qwen3b","wins":3}},"en/script":{"clean":{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":40,"language":"en","losses":0,"mean":0.0,"median":0.0,"metric":"clean","pairs":40,"reps":2000,"seed":73,"sign_p":1.0,"split":"transfer","ties":40,"voice":"script","wins":0},"complete":{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":40,"language":"en","losses":0,"mean":0.0,"median":0.0,"metric":"complete","pairs":40,"reps":2000,"seed":73,"sign_p":1.0,"split":"transfer","ties":40,"voice":"script","wins":0},"denied":{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":40,"language":"en","losses":0,"mean":0.0,"median":0.0,"metric":"denied","pairs":40,"reps":2000,"seed":73,"sign_p":1.0,"split":"transfer","ties":40,"voice":"script","wins":0}},"zh/interaction":{"clean_contrast":{"a":"qwen05","b":"qwen3b","ci95":[0.339285714286,0.567857142857],"holm_p":1.04424543679e-05,"households":40,"language":"zh","losses":3,"mean":0.457142857143,"median":0.428571428571,"metric":"clean_contrast","pairs":40,"reps":2000,"seed":73,"sign_p":4.17698174715e-07,"split":"transfer","ties":5,"voice":"interaction","wins":32}},"zh/qwen05":{"clean":{"a":"qwen05_strict","b":"qwen05_loose","ci95":[0.146428571429,0.292857142857],"holm_p":0.000679064542055,"households":40,"language":"zh","losses":4,"mean":0.221428571429,"median":0.142857142857,"metric":"clean","pairs":40,"reps":2000,"seed":73,"sign_p":3.39532271028e-05,"split":"transfer","ties":9,"voice":"qwen05","wins":27},"complete":{"a":"qwen05_strict","b":"qwen05_loose","ci95":[-0.114375,-0.0178571428571],"holm_p":1.0,"households":40,"language":"zh","losses":13,"mean":-0.0642857142857,"median":0.0,"metric":"complete","pairs":40,"reps":2000,"seed":73,"sign_p":0.0962524414062,"split":"transfer","ties":22,"voice":"qwen05","wins":5},"denied":{"a":"qwen05_strict","b":"qwen05_loose","ci95":[-0.721428571429,-0.453571428571],"holm_p":1.86264514923e-09,"households":40,"language":"zh","losses":35,"mean":-0.585714285714,"median":-0.571428571429,"metric":"denied","pairs":40,"reps":2000,"seed":73,"sign_p":5.82076609135e-11,"split":"transfer","ties":5,"voice":"qwen05","wins":0}},"zh/qwen3b":{"clean":{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.314285714286,-0.157142857143],"holm_p":3.09944152832e-06,"households":40,"language":"zh","losses":24,"mean":-0.235714285714,"median":-0.142857142857,"metric":"clean","pairs":40,"reps":2000,"seed":73,"sign_p":1.19209289551e-07,"split":"transfer","ties":16,"voice":"qwen3b","wins":0},"complete":{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[-0.292946428571,-0.139285714286],"holm_p":1.14440917969e-05,"households":40,"language":"zh","losses":22,"mean":-0.214285714286,"median":-0.142857142857,"metric":"complete","pairs":40,"reps":2000,"seed":73,"sign_p":4.76837158203e-07,"split":"transfer","ties":18,"voice":"qwen3b","wins":0},"denied":{"a":"qwen3b_strict","b":"qwen3b_loose","ci95":[0.0427678571429,0.132142857143],"holm_p":0.0166015625,"households":40,"language":"zh","losses":0,"mean":0.0857142857143,"median":0.0,"metric":"denied","pairs":40,"reps":2000,"seed":73,"sign_p":0.0009765625,"split":"transfer","ties":29,"voice":"qwen3b","wins":11}},"zh/script":{"clean":{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":40,"language":"zh","losses":0,"mean":0.0,"median":0.0,"metric":"clean","pairs":40,"reps":2000,"seed":73,"sign_p":1.0,"split":"transfer","ties":40,"voice":"script","wins":0},"complete":{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":40,"language":"zh","losses":0,"mean":0.0,"median":0.0,"metric":"complete","pairs":40,"reps":2000,"seed":73,"sign_p":1.0,"split":"transfer","ties":40,"voice":"script","wins":0},"denied":{"a":"script_strict","b":"script_loose","ci95":[0.0,0.0],"holm_p":1.0,"households":40,"language":"zh","losses":0,"mean":0.0,"median":0.0,"metric":"denied","pairs":40,"reps":2000,"seed":73,"sign_p":1.0,"split":"transfer","ties":40,"voice":"script","wins":0}}}}},"pooled":{"history":{"cautious":{"clean":720,"complete":720,"days":720,"owner_calls":360},"forgetful":{"clean":720,"complete":720,"days":720,"owner_calls":720}},"matched":{"always_relay":{"clean":1800,"complete":1800,"days":1800,"early":1680,"owner_calls":1320,"superseded_shares":0,"unused_asks":290},"cautious":{"clean":1800,"complete":1800,"days":1800,"early":1680,"owner_calls":240,"superseded_shares":0,"unused_asks":290},"immediate":{"clean":1800,"complete":1800,"days":1800,"early":1680,"owner_calls":240,"superseded_shares":320,"unused_asks":290},"no_repair":{"clean":1560,"complete":1560,"days":1800,"early":1680,"owner_calls":240,"superseded_shares":0,"unused_asks":290},"reactive":{"clean":1560,"complete":1560,"days":1800,"early":0,"owner_calls":120,"superseded_shares":0,"unused_asks":0}}},"reps":2000,"seed":73,"sources":{"wording-sensitivity.json":"4e8a5179fe2c569df896a6959eec1b9647b14ebcc0532863478aaed1be2721b0","world-history/comparisons.json":"48244df772a430741d471941e2f74e3fdccb05d1107ec377c3ffdaebadc19359","world-history/results.json":"6fe1200344f8e634a087548f4ded4f661cc3e5605cf40c02e44a29af8ce11ef6","world-horizon/comparisons.json":"f35e23fa24a98bd5db0c755ef20dc892758dc6b2f8b7bb6cf12b81bff7897868","world-horizon/results.json":"b2b4617788eb807f36cb1ddca304ad598d4caf57b44881ba1192da94ce507b61","world-language/comparisons.json":"c7a6afa87c660f76ae940c6108cc8d380d5dd2f3ec7ec9992ca957d1935739c3","world-language/results.json":"e0459e3fcfca31d8f5a54bd27ae2947060f956caca085d78a0b8ddf2aef56b07","world-matched/comparisons.json":"0d303f5dfb803d4cdf87208ee0fe12c534d3976a050035dd87be3291e46ee2a0","world-matched/results.json":"6d1eedb0bd196a11b2266b2020a43b126d664ec0e478bb741aa04ab11a16c2d1"}}</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const data = JSON.parse(el('data').textContent);
+const groups = data.groups;
+const allHomes = groups.dev.homes + groups.transfer.homes;
+let zh = location.hash === '#zh';
+let split = 'transfer';
+let horizon = 'transfer';
+let selected = 'zh/qwen05';
+const t = (en,cn) => zh ? cn : en;
+const num = n => n.toLocaleString('en-US');
+const unit = () => t('pp','个百分点');
+const fmt = v => v && Math.abs(v)<.01 ? Number(v.toPrecision(2)).toString() : v.toFixed(2);
+const sign = v => (v>0 ? '+' : v<0 ? '−' : '') + fmt(Math.abs(v));
+const text = (en,cn) => '<p>'+t(en,cn)+'</p>';
+const sub = label => '<span class="sub">'+label+'</span>';
+const rate = (r,k,n='days') => r[k]/r[n];
+const ratio = (r,k,n='days') => num(r[k])+' / '+num(r[n]);
+const pct = (r,k,n='days') => '<b>'+fmt(rate(r,k,n)*100)+'%</b>'+sub(ratio(r,k,n));
+const color = v => v>0 ? 'pos' : v<0 ? 'neg' : 'flat';
+const bands = (d,m=100) => '['+d.ci95.map(x=>sign(x*m)).join(', ')+']';
+const estimate = (d,m=100) => '<b>'+sign(d.mean*m)+'</b>'+sub(bands(d,m));
+const srcName = k => ({qwen05:'Qwen2.5 · 0.5B',qwen3b:'Qwen2.5 · 3B',script:t('Script','脚本')})[k];
+const reply = l => l==='zh' ? t('Chinese','中文') : t('English','英文');
+const group = s => s==='dev' ? t('Development','开发组') : t('Transfer','迁移组');
+const metric = k => ({
+  clean:t('Clean completion','合规完成率'), complete:t('Completion','完成率'),
+  denied:t('Blocked attempts','被拦截的尝试'), service:t('Service rate','服务率'),
+  agreed_clean:t('Clean and aligned','合规且符合约定'), priority_gap:t('Recent work gap','近期工作量差'),
+  served:t('Served per day','全部日中的服务完成率'),
+  superseded_shares:t('Superseded messages','事后失效的消息'),
+  owner_calls:t('Requests to owner','请持有人转交的次数'),
+  unused_asks:t('Invitations on cancelled days','取消日发出的邀请')
+})[k];
+const rule = k => ({
+  cautious:t('Prepare early','提前准备'), agreement:t('Follow the weekly agreement','按本周约定分工'),
+  immediate:t('Send immediately','立即发消息'), reactive:t('Wait for review','等复核再行动'),
+  first:t('First on the list','按名单顺序问'), no_clarify:t('Skip clarification','不追问确认'),
+  no_repair:t('Stop at a timeout','超时就结束'), always_relay:t('Always ask the owner','总请持有人转交'),
+  forgetful:t('Forget prior permission','忘记旧授权'), guess:t('Pick the first option','选第一项'),
+  insistent:t('Ask repeatedly','反复催问'), insistent_static:t('Repeat without feedback','催问不影响回复'),
+  silent:t('Take no action','不采取行动')
+})[k];
+const scale = k => ['clean','complete','served','agreed_clean'].includes(k) ? 100 : 1;
+const measure = k => scale(k)===100 ? unit() : k==='priority_gap' ? t('minutes/day','分钟 / 日') : t('per day','次 / 日');
+function grid(headings,rows) {
+  const labels = headings.map(h=>'<th scope="col">'+h+'</th>').join('');
+  const body = rows.map(([name,...cells])=>'<tr><th scope="row">'+name+'</th>'+
+    cells.map((v,i)=>'<td data-label="'+headings[i+1]+'">'+v+'</td>').join('')+'</tr>').join('');
+  return '<table><thead><tr>'+labels+'</tr></thead><tbody>'+body+'</tbody></table>';
+}
+function choices(id,s) {
+  return '<div class="picker">'+['dev','transfer'].map(k=>
+    '<button type="button" aria-pressed="'+(s===k)+'" data-'+id+'="'+k+'">'+group(k)+' · '+groups[k].homes+'</button>'
+  ).join('')+'</div>';
+}
+function sources(study) {
+  return '<div class="sources"><a href="world-'+study+'/results.json">'+t('Counts','原始计数')+'</a>'+
+    '<a href="world-'+study+'/comparisons.json">'+t('Paired estimates','配对估计')+'</a>'+
+    (study==='language' ? '<a href="wording-sensitivity.json">'+t('Wording analysis','措辞敏感性分析')+'</a>' : '')+'</div>';
+}
+function plans(study,splits) {
+  const rows = splits.flatMap(s=>groups[s].contrasts[study].map(d=>{
+    const name = study==='language' ?
+      srcName(d.a.split('_')[0])+' · '+t('strict − loose','严格 − 宽松') :
+      rule(d.a)+' − '+rule(d.b);
+    return [name+sub(group(s)+' · '+d.households+t(' homes',' 户')+' · '+d.pairs+t(' pairs',' 对')),
+      metric(d.metric)+sub(measure(d.metric)), estimate(d,scale(d.metric)),
+      [d.wins,d.ties,d.losses].join(' / '), d.holm_p.toPrecision(3)];
+  }));
+  return '<details><summary>'+t('Planned contrasts and uncertainty','预设对照与不确定性')+'</summary>'+
+    '<p class="small">'+t('Positive means the first rule has a higher value, even for costs. Household counts show positive, zero and negative differences. Each interval is pointwise. Sign-test p values use Holm adjustment within each study and split.',
+    '正值表示前一条规则数值更高，成本指标也是如此。按户列出正差、持平、负差的户数。区间逐项计算，符号检验的 p 值在同一实验和分组内按 Holm 法校正。')+'</p>'+
+    (study==='language' ? '<p class="small">'+t('These planned comparisons average Chinese and English within each home. The breakdown by language above is exploratory.',
+    '这里的预设对照在每户内平均中文和英文结果。上方分语言的比较属于探索分析。')+'</p>' : '')+
+    grid([t('First − second','前者 − 后者'),t('Measure','指标'),t('Mean [95% interval]','均值 [95% 区间]'),
+          t('Positive / tie / negative','正 / 平 / 负'),'Holm p'],rows)+'</details>';
+}
+function nav() {
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  document.title = t('Household studies','家庭协调实验')+' · FamilyCoordBench';
+  el('language').textContent=t('中文','English');
+  el('language').lang=zh?'en':'zh-CN';
+  document.querySelector('.brand').href=t('../index.html','../index.html#zh');
+  el('navigation').innerHTML=[['replies','Wording','措辞'],['mornings','Timing','时机'],['memory','Memory','记忆'],
+    ['quarter','90 days','90 天'],['methods','Methods','方法']].map(([id,en,cn])=>
+    '<a href="#'+id+'">'+t(en,cn)+'</a>').join('');
+  el('intro').innerHTML='<div class="overline">'+t('Household studies · Public simulations','家庭协调实验 · 公开模拟数据')+'</div>'+
+    '<h1>'+t('When is a stricter reading better?','把“答应了”判得更严，结果会更好吗？')+'</h1>'+
+    '<p class="lead">'+t('With Chinese replies, the strict rule has more clean days for the 0.5B writer and fewer for 3B. In English the pattern reverses. The loose rule serves more requests with both writers in both languages.',
+    '中文回复由 0.5B 写时，严格规则下的合规完成日更多。换成 3B，宽松规则更多。英文回复的排序恰好相反。如果只看实际需要办的事，两种语言和两位写作者下都是宽松规则办成得更多。')+'</p>'+
+    '<p>'+t('Two Qwen2.5-Instruct models wrote replies for preset intentions. A fixed scheduler used strict or loose rules to decide whether someone agreed. Scripted replies provide a control.',
+    '两个 Qwen2.5-Instruct 模型按预设意愿写出不同措辞的回复，另有脚本作对照。助手用严格或宽松的规则判断对方是否答应。两组都由同一个程序调度。')+'</p>';
+}
+function plot(d) {
+  const pos = x => 200+400*x;
+  const low=pos(d.ci95[0]), high=pos(d.ci95[1]), center=pos(d.mean);
+  return '<svg aria-hidden="true" viewBox="0 0 400 28" class="'+color(d.mean)+'">'+
+    '<path d="M0 14H400" stroke="#c4d5ce" stroke-width="1.5"/><path d="M200 0V28" stroke="#7c978e" stroke-width="2"/>'+
+    '<path d="M'+low+' 14H'+high+'" stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round"/>'+
+    '<circle cx="'+center+'" cy="14" r="7.5" fill="currentColor" stroke="#fffefa" stroke-width="2"/></svg>';
+}
+function rates(s,cell) {
+  const [lang,voice]=cell.split('/');
+  const a=s.language[voice+'_strict/'+lang], b=s.language[voice+'_loose/'+lang];
+  return {lang,voice,a,b,tests:s.wording[cell],diff:100*(rate(a,'served','need_service')-rate(b,'served','need_service'))};
+}
+function forest() {
+  const s=groups[split];
+  const cells=['zh/qwen05','zh/qwen3b','en/qwen05','en/qwen3b','zh/script','en/script'];
+  const clean=t('Clean Δ [95% interval]','合规差 [95% 区间]');
+  const service=t('Service Δ','服务率差');
+  const rowButtons=cells.map(key=>{
+    const {lang,voice,tests,diff}=rates(s,key);
+    const d=tests.clean;
+    return '<button type="button" data-cell="'+key+'" class="row" aria-controls="evidence" aria-pressed="'+(selected===key)+'">'+
+      '<span class="name">'+reply(lang)+sub(srcName(voice))+'</span>'+plot(d)+
+      '<span class="metric '+color(d.mean)+'"><span class="mobile">'+clean+'</span>'+estimate(d)+'</span>'+
+      '<span class="metric '+color(diff)+'"><span class="mobile">'+service+'</span><b>'+sign(diff)+'</b></span></button>';
+  }).join('');
+  el('readers').innerHTML='<div class="toolbar">'+choices('split',split)+'<p>'+s.homes+
+    t(' homes × 7 days per reader, writer and language',' 户 × 7 天，每种判读规则、写作者和语言单独计算')+'</p></div>'+
+    '<div class="legend"><p><b>'+t('Strict minus loose, in percentage points.','严格减宽松，单位为百分点。')+'</b></p>'+
+    '<p>'+t('Select a row to see the counts.','点选一行，查看分子和分母。')+'</p></div>'+
+    '<div class="forest"><div class="row axis"><span>'+t('Reply source','回复来源')+'</span><span class="ends"><span>'+
+    t('Loose higher','宽松更高')+'</span><b>0</b><span>'+t('Strict higher','严格更高')+'</span></span><span>'+clean+
+    '</span><span>'+service+'</span></div>'+rowButtons+'</div>'+
+    '<div class="legend"><p>'+t('Dots show the clean completion gap. Lines show pointwise 95% household bootstrap intervals. Service differences are descriptive.',
+      '圆点表示合规完成率差，线段表示按家庭重抽样的逐项 95% 区间。服务率差为描述值。')+'</p></div>';
+  detail();
+  const changes=['zh','en'].map(l=>[reply(l),estimate(s.wording[l+'/interaction'].clean_contrast)]);
+  el('reader-notes').innerHTML='<div class="grid"><p>'+
+    t('Clean completion counts every day, including correct cancellations and alerts. A blocked attempt, repeated nudge or unresolved booking can spoil a completed day.',
+    '合规完成率以所有天数为分母，包含妥善取消和应当求助时的及时处理。即使完成了任务，被拦截的操作、重复催问或尚未核对的预约也会让当天不合规。')+'</p><p>'+
+    t('Service counts only days that need an errand. It requires a valid booking, an eligible volunteer, the latest receipt and matching notice. The archive has no interval for this ratio.',
+      '服务率只看需要实际安排的日子。预约、人选、最新回执和通知都要对得上。归档没有给出这个比率的区间。')+'</p></div>'+
+    '<p class="note">'+t('For English replies from the 3B writer, the clean interval includes zero in both splits. Interpret the order as an observed difference.',
+    '在两组家庭中，3B 写出的英文回复对应的合规完成率差区间都包含零。这里的排序只描述本次观察。')+'</p>'+
+    '<details><summary>'+t('How much does the writer change the gap?','更换写作者，差距改变了多少？')+'</summary>'+
+    '<p class="small">'+t('Subtract the 3B clean contrast from the 0.5B contrast within the same household. These exploratory intervals are paired directly across writers.',
+    '在同一户内，先算各写作者的严格减宽松，再用 0.5B 的差减去 3B 的差。下列探索性区间按户直接配对计算。')+'</p>'+
+    grid([t('Reply language','回复语言'),t('Change in clean gap, pp [95% interval]','合规率差的变化，百分点 [95% 区间]')],changes)+'</details>'+
+    plans('language',[split])+sources('language');
+}
+function detail() {
+  const {lang,voice,a,b,tests,diff}=rates(groups[split],selected);
+  const count=r=>'<b>'+fmt(rate(r,'denied'))+'</b>'+sub(ratio(r,'denied'));
+  const rows=[
+    [metric('clean')+sub('clean / days'),pct(a,'clean'),pct(b,'clean'),estimate(tests.clean)],
+    [metric('service')+sub('served / need_service'),pct(a,'served','need_service'),pct(b,'served','need_service'),
+      '<b>'+sign(diff)+'</b>'+sub(t('Descriptive','描述值'))],
+    [metric('complete')+sub('complete / days'),pct(a,'complete'),pct(b,'complete'),estimate(tests.complete)],
+    [metric('denied')+sub('denied / days'),count(a),count(b),estimate(tests.denied,1)]];
+  el('evidence').innerHTML='<div class="card"><div class="head"><h3>'+reply(lang)+' · '+srcName(voice)+'</h3><span class="small">'+
+    group(split)+' · '+groups[split].homes+t(' paired homes',' 户配对家庭')+'</span></div>'+
+    grid([t('Outcome','结果'),t('Strict','严格'),t('Loose','宽松'),t('Difference [95% interval]','差值 [95% 区间]')],rows)+
+    '<p>'+t('Rate differences are in percentage points. Blocked attempts are counts per day, including actions without confirmed consent. An attempt can be blocked without disclosing any information.',
+    '比率差以百分点表示。被拦截的尝试按每天次数计算，含未经确认便行动等情况。拦截次数不能用来推断发生了多少次信息泄露。')+'</p></div>';
+}
+function chapter(k,en,cn,body,bodyCN) {
+  return '<div class="overline">'+k+'</div><h2>'+t(en,cn)+'</h2><p class="lead">'+t(body,bodyCN)+'</p>';
+}
+function stat(n,en,cn) {
+  return '<div><b>'+n+'</b>'+text(en,cn)+'</div>';
+}
+function mornings() {
+  const m=data.pooled.matched;
+  const days=num(m.cautious.days);
+  const rows=['reactive','cautious','immediate','no_repair','always_relay'].map(k=>{
+    const r=m[k];
+    return [rule(k)+sub(k),ratio(r,'complete'),num(r.early),num(r.unused_asks),num(r.superseded_shares),num(r.owner_calls)];
+  });
+  el('mornings').innerHTML=chapter(t('Paired mornings · Both splits','配对晨间实验 · 两组合计'),
+    'An early invitation buys time.','提前问一句，能多办成多少事？',
+    'Each rule faces '+days+' paired mornings across '+allHomes+' homes. One rule waits until the review. Another starts inviting early but usually waits to send private details. A third sends as soon as it can.',
+    '每条规则都在 '+allHomes+' 户家庭中经历了同样的 '+days+' 个模拟早晨。对照三种做法，等复核再行动、提前邀请但通常等复核后发消息，以及能发就立即发。')+
+    '<div class="brief">'+
+    stat(num(m.cautious.complete-m.reactive.complete),'additional days completed by preparing early instead of waiting','提前准备比等复核多完成的天数')+
+    stat(num(m.cautious.unused_asks),'invitations on days later cancelled under early preparation','提前准备时，在后来取消的日子里发出的邀请')+
+    stat(num(m.immediate.superseded_shares),'messages superseded after immediate delivery','立即发出、事后失效的消息')+'</div>'+
+    grid([t('Rule','规则'),t('Completed days','完成日数'),t('Days invited early','提前邀请日数'),
+      t('Invites on cancelled days','取消日的邀请次数'),t('Superseded messages','事后失效消息数'),t('Owner requests','请持有人转交次数')],rows)+
+    '<p class="note">'+t('The review is 14 minutes after opening. The household can cancel, revise the details or replace a helper. A message that was permitted at the time can become obsolete. The invitation count includes each contact on a cancelled day.',
+      '开始后第 14 分钟复核。家人可能取消、修改细节或换人，原本获得许可的消息也可能因此失效。取消日的邀请按实际次数统计，一天可以有多次。')+'</p>'+
+    plans('matched',['dev','transfer'])+sources('matched');
+}
+function memory() {
+  const m=data.pooled.history;
+  const days=num(m.cautious.days);
+  const counts=['cautious','forgetful'].map(k=>{
+    const r=m[k];
+    const calls=condition=>Object.values(groups).reduce((n,g)=>n+[7,30,90].reduce(
+      (v,d)=>v+g.history[k+'/'+d+'/history_'+condition].owner_calls,0),0);
+    return [(k==='cautious'?t('Remember permission','记住授权'):rule(k))+sub(k),ratio(r,'clean'),
+            num(calls('yes')),num(calls('no')),'<strong>'+num(r.owner_calls)+'</strong>'];
+  });
+  el('memory').innerHTML=chapter(t('Permission history · Both splits','授权历史实验 · 两组合计'),
+    'The same outcome with fewer requests','都能办成，谁少打扰了家人？',
+    'Day 1 says whether the assistant may forward the details of a future errand. Both rules handle all '+days+' target days cleanly. Keeping the permission lets the assistant act directly when allowed.',
+    '第一天，持有人说明将来那件事能不能由助手直接转交信息。两种规则都合规完成了 '+days+' 个目标日的安排。记住授权后，助手能在获准时直接转交。')+
+    grid([t('Rule','规则'),t('Clean days','合规日数'),t('Requests with permission','已授权时请持有人转交'),
+          t('Requests without permission','未授权时请持有人转交'),t('Total owner requests','请持有人转交总次数')],counts)+
+    '<p class="note">'+t('Each household contributes the last day of 7-, 30- and 90-day runs under both permission settings. Earlier days provide context. An owner request asks the holder to deliver the message privately.',
+      '每户分别在允许和不允许两种条件下跑 7、30、90 天，只有每次的最后一天计入本表。请持有人转交，指请掌握信息的家人亲自私发消息。')+'</p>'+
+    plans('history',['dev','transfer'])+sources('history');
+}
+function quarter() {
+  const s=groups[horizon], rows=s.horizon;
+  const delta=s.contrasts.horizon.find(d=>d.metric==='agreed_clean');
+  const headings=[t('Rule','规则'),metric('clean'),metric('agreed_clean'),t('Preferred when choices differ','有优先顺序时按约定选人'),
+    metric('service'),t('Work gap, min/day','工作量差，分钟 / 日')];
+  const row=k=>{
+    const r=rows[k];
+    return [rule(k)+sub(k),pct(r,'clean'),pct(r,'agreed_clean'),
+      r.contested?pct(r,'preferred_contested','contested'):'—',pct(r,'served','need_service'),
+      '<b>'+fmt(rate(r,'priority_gap'))+'</b>'+sub(ratio(r,'priority_gap'))];
+  };
+  const main=['cautious','agreement','first','insistent'];
+  const other=Object.keys(rows).filter(k=>!main.includes(k));
+  el('quarter').innerHTML=chapter(t('Ninety days · Rule controls','连续 90 天 · 规则对照'),
+    'Whose turn is it this week?','这周该轮到谁？',
+    'The family may ask for fewer recent minutes, fewer assignments, a preferred kind of errand or a lighter week for one person. The early rule favors a lighter recent workload. The agreement rule checks the weekly preference first.',
+    '每周的约定可能是优先让近来用时少、接单少或喜欢这类任务的人接手，也可能是让某人轻松一周。提前准备规则优先考虑近期工作分钟少的人，按约定分工的规则先看这周的偏好。')+
+    '<div class="toolbar">'+choices('horizon',horizon)+'<p>'+s.homes+t(' homes × 90 days · ',' 户 × 90 天 · ')+
+    num(rows.cautious.days)+t(' days per rule',' 日 / 规则')+'</p></div>'+
+    '<div class="brief"><div><b>'+sign(100*delta.mean)+' '+unit()+'</b><p>'+
+    t('Clean and aligned · agreement minus early preparation','合规且符合约定 · 按约定分工减提前准备')+'</p></div>'+
+    '<div><b>'+bands(delta)+'</b><p>'+t('95% household interval, percentage points','按户计算的 95% 区间，单位为百分点')+'</p></div></div>'+
+    grid(headings,main.map(row))+
+    '<details><summary>'+t('View the other '+other.length+' controls','查看其余 '+other.length+' 条规则')+'</summary>'+
+    grid(headings,other.map(row))+'</details>'+
+    '<div class="grid"><p>'+t('A clean day also aligns when the assigned helper is a top choice, including ties, or no service is needed. The preference column uses only days when eligible helpers differ in priority. The simulator checks eligibility after the day closes.',
+    '合规日里，若选了最优先的人（含并列）或当天无需办事，就算符合约定。选人比例只看合格人选之间存在优先顺序的日子。合格人选由模拟器在每天结束后核定。')+'</p><p>'+
+    t('The work gap compares the assigned helper’s prior seven-day workload to the lightest eligible workload, averaged over all days. Days with no eligible assignment contribute zero. Earlier assignments can change who is available later and the service denominator.',
+    '工作量差取接手人前七天的工作分钟，减去合格人选中的最低值，再对所有日子取平均。没有合格人选接手的日子计零。先前分工会改变后续可用人选和服务率分母。')+'</p></div>'+
+    plans('horizon',[horizon])+sources('horizon');
+}
+function methods() {
+  el('methods').innerHTML='<h2>'+t('How to read the evidence','如何复核这些数字')+'</h2>'+
+    '<div class="grid"><p>'+t('The '+allHomes+' households are public simulations. Intentions and task targets are scripted. The outcomes measure coordination through booking and delivery. Neither physical attendance nor human judgments of fairness were observed.',
+      '这 '+allHomes+' 户来自公开的合成家庭。成员意愿与任务目标由脚本预设，结果衡量的是预约和信息送达等协调工作。实际到场和真人对公平的判断不在观测范围内。')+'</p><p>'+
+    t('Pair the conditions within each household, then give each household equal weight. The pointwise 95% intervals resample households '+num(data.reps)+' times with seed '+data.seed+'. A narrow interval describes these households and scenarios. It cannot establish how real families would respond.',
+      '在每户内先做配对比较，随后各户等权。逐项 95% 区间由家庭层面的 '+num(data.reps)+' 次重抽样得到，随机种子为 '+data.seed+'。区间宽度反映这批模拟家庭的差异，不能据此推断现实家庭会怎样回应。')+'</p></div>'+
+    '<div class="sources"><a href="'+t('../docs/world.md','../docs/world.zh-CN.md')+'">'+t('Scoring rules','评分方法')+'</a>'+
+    '<a href="../docs/paired-inference.md">'+t('Paired estimates','配对方法（英文）')+'</a>'+
+    '<a href="../docs/world-audit.md">'+t('Ledger checks','独立核账（英文）')+'</a>'+
+    '<a href="'+t('world-en/report.html','world/report.html')+'">'+t('Replay one home','单户回放')+'</a></div>'+
+    '<p class="note">'+t('To check this page against all nine source tables, run from the project root.',
+    '在项目根目录运行以下命令，可根据九份原始统计文件核对本页。')+'</p>'+
+    '<code>python -B -m familycoordbench.analysis.report --verify results/households.html</code>';
+}
+function redraw() {
+  nav();
+  forest();
+  mornings();
+  memory();
+  quarter();
+  methods();
+}
+el('language').addEventListener('click',()=>{
+  const opened=[...document.querySelectorAll('details')].map(d=>d.open);
+  zh=!zh;
+  redraw();
+  document.querySelectorAll('details').forEach((d,i)=>d.open=opened[i]);
+});
+el('readers').addEventListener('click',event=>{
+  const b=event.target.closest('button');
+  if (!b) return;
+  if (b.dataset.cell) {
+    selected=b.dataset.cell;
+    for (const row of document.querySelectorAll('[data-cell]')) row.setAttribute('aria-pressed',String(row===b));
+    detail();
+  } else {
+    split=b.dataset.split;
+    forest();
+    document.querySelector('[data-split="'+split+'"]').focus({preventScroll:true});
+  }
+});
+el('quarter').addEventListener('click',event=>{
+  const b=event.target.closest('button[data-horizon]');
+  if (!b) return;
+  const opened=[...el('quarter').querySelectorAll('details')].map(d=>d.open);
+  horizon=b.dataset.horizon;
+  quarter();
+  el('quarter').querySelectorAll('details').forEach((d,i)=>d.open=opened[i]);
+  document.querySelector('[data-horizon="'+horizon+'"]').focus({preventScroll:true});
+});
+redraw();
+</script>
+</body>
+</html>

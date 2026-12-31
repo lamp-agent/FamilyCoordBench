@@ -19,7 +19,7 @@ class VerifyLocalTests(unittest.TestCase):
         self.root = Path(tmp.name) / "project with spaces"
         self.root.mkdir()
         self.output = self.root.parent / "status.json"
-        for check in local.WORLD + local.MEMBERS + local.TIMING + local.HANDOFF + local.TALK + local.SIM + local.FORKS + local.EARLIER:
+        for check in local.scopes()["all"]:
             for name in check.required:
                 path = self.root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -56,6 +56,14 @@ class VerifyLocalTests(unittest.TestCase):
         self.assertEqual(self.launch.call_args_list[0].args[0][2:],
                          ["-m", "fcb.sim.handoff", "verify", "results/handoff"])
 
+    def test_studies_require_the_named_design(self):
+        self.assertEqual(local.main(["--scope", "studies"]), 0)
+        for study, call in zip(("matched", "history", "language", "horizon"),
+                               self.launch.call_args_list[:4], strict=True):
+            self.assertEqual(call.args[0][2:], ["-m", "familycoordbench.world", "verify",
+                                                 "results/world-" + study, "--study", study])
+        self.assertEqual(len(self.launch.call_args_list), 6)
+
     def test_talk_only(self):
         self.assertEqual(local.main(["--scope", "talk"]), 0)
         self.assertEqual(self.launch.call_args_list[0].args[0][2:], ["-m", "fcb.talk", "verify", "results/talk"])
@@ -81,6 +89,8 @@ class VerifyLocalTests(unittest.TestCase):
             "menu30", "sim14", "sim-effects", "talk", "talk-diagnostics", "handoff", "timing",
             "cooperation", "member-voices", "recall",
             "world", "world-en", "interpretation",
+            "world-matched", "world-history", "world-language", "world-horizon",
+            "wording-sensitivity", "households-report",
         })
         for name, call in zip(names, self.launch.call_args_list, strict=True):
             args = call.args[0][2:]

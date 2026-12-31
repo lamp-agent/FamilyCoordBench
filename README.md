@@ -6,6 +6,16 @@
 
 FamilyCoordBench tests one assistant serving several fictional adults. Longitudinal studies span 30, 60 or 90 simulated days. A separate paired study isolates a single change to an existing plan.
 
+## Four controlled studies across 120 homes · v0.19
+
+[Explore the comparisons offline](results/households.html) · [Findings and denominators](docs/household-studies.md) · [Research release criteria](docs/release-criteria.md)
+
+Waiting for the morning review avoids invitations for requests that disappear. It also misses an early deadline at every home. A different rule completes all 10,800 days in the 90-day study while matching each week's stated agreement. It knows the public wording and task templates. Changing how the residents speak can reverse which text reader does better.
+
+~~~sh
+python -B verify_local.py --scope studies
+~~~
+
 ## A month with one household · v0.14–0.18
 
 [Interactive replay](results/world-en/report.html) · [Environment and scoring](docs/world.md) · [Worker interface](docs/assistant-bridge.md) · [Independent ledger checks](docs/world-audit.md)
@@ -208,4 +218,4 @@ Keep the review key with the study administrator. The [study kit](docs/human-stu
 
 ## Scope and status
 
-FamilyCoordBench `0.11.0-dev` is an open research draft. Code is licensed under [MIT](LICENSE). Synthetic data and documentation are licensed under [CC BY 4.0](LICENSE-DATA). See [licensing and attribution](LICENSING.md). All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.
+FamilyCoordBench `0.19.0.dev1` is an open research draft. Code is licensed under [MIT](LICENSE). Synthetic data and documentation are licensed under [CC BY 4.0](LICENSE-DATA). See [licensing and attribution](LICENSING.md). All people, requests and messages are synthetic. Real negotiation, perceived fairness and human agreement remain unvalidated. External replication and an independently maintained test set are still needed before comparing autonomous agents.

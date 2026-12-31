@@ -1,0 +1,90 @@
+{
+  "dev": [
+    {
+      "a": "cautious",
+      "b": "forgetful",
+      "ci95": [
+        -0.5,
+        -0.5
+      ],
+      "holm_p": 3.30872245021e-24,
+      "households": 80,
+      "losses": 80,
+      "mean": -0.5,
+      "median": -0.5,
+      "metric": "owner_calls",
+      "pairs": 480,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.65436122511e-24,
+      "split": "dev",
+      "ties": 0,
+      "wins": 0
+    },
+    {
+      "a": "cautious",
+      "b": "forgetful",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "holm_p": 1.0,
+      "households": 80,
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "clean",
+      "pairs": 480,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.0,
+      "split": "dev",
+      "ties": 80,
+      "wins": 0
+    }
+  ],
+  "transfer": [
+    {
+      "a": "cautious",
+      "b": "forgetful",
+      "ci95": [
+        -0.5,
+        -0.5
+      ],
+      "holm_p": 3.63797880709e-12,
+      "households": 40,
+      "losses": 40,
+      "mean": -0.5,
+      "median": -0.5,
+      "metric": "owner_calls",
+      "pairs": 240,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.81898940355e-12,
+      "split": "transfer",
+      "ties": 0,
+      "wins": 0
+    },
+    {
+      "a": "cautious",
+      "b": "forgetful",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "holm_p": 1.0,
+      "households": 40,
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "clean",
+      "pairs": 240,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.0,
+      "split": "transfer",
+      "ties": 40,
+      "wins": 0
+    }
+  ]
+}

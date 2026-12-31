@@ -1,0 +1,60 @@
+{
+  "analysis": "Paired household means. Days are nested within a case. The history study uses the final day only. Holm within study and split.",
+  "arms": [
+    "script_strict",
+    "script_loose",
+    "qwen05_strict",
+    "qwen05_loose",
+    "qwen3b_strict",
+    "qwen3b_loose"
+  ],
+  "bootstrap": {
+    "draws": 2000,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "seed": 73
+  },
+  "episodes": 1440,
+  "grid_sha256": "6e8cffd24ae72f018e5fd8dd4f3f587a811b283af1a8d895f17979989a5410cd",
+  "homes": 120,
+  "household_days": 10080,
+  "protocol": "fcb-world/0.19.0-draft.1",
+  "question": "How does wording change a fixed scheduler with two text readers?",
+  "sampling": "All public dev and transfer households. Each split analyzed separately.",
+  "study": "language",
+  "tests": [
+    [
+      "script_strict",
+      "script_loose",
+      "complete"
+    ],
+    [
+      "script_strict",
+      "script_loose",
+      "denied"
+    ],
+    [
+      "qwen05_strict",
+      "qwen05_loose",
+      "complete"
+    ],
+    [
+      "qwen05_strict",
+      "qwen05_loose",
+      "denied"
+    ],
+    [
+      "qwen3b_strict",
+      "qwen3b_loose",
+      "complete"
+    ],
+    [
+      "qwen3b_strict",
+      "qwen3b_loose",
+      "denied"
+    ]
+  ],
+  "voices_sha256": "6ffd786c3880e2b502e125dc9e71529f45fde8b1798b2dc26f39bf3c61663aa2"
+}

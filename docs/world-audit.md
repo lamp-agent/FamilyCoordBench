@@ -33,6 +33,8 @@ Call `audit(agenda, evidence, outcomes, *, language="zh")` after the full run. I
 
 ## Scope
 
+The 0.19 protocol retains every successful confirmation in the private settlement. The checker rebuilds each one from the booking at that minute and the instruction in force before or after the review. A correction can restore completion while the earlier incorrect message still prevents clean completion. A later cancellation by the household does not undo a mistake already made. The protocol also distinguishes denied sharing, unconfirmed assignments, blocked changes, actions before reconciliation and stopped deliveries. Reproduce an older archive using the revision that produced it.
+
 The checker is specific to the published household protocol and the [four-adult catalog](household-catalog.md). It assumes a trusted agenda and run configuration, at most one new evening errand per day, and the catalog's morning availability bounds. It reconstructs cross-day dependencies instead of accepting yesterday's reported totals. If these conditions change, version the checker alongside the protocol.
 
 Comparing a consistent journal to its agenda cannot establish who produced the actions, that a model saw the recorded observations, or that simulated participants speak or behave like people in real households. Pair this check with the archived observation and settlement digests, frozen plans and an independent review of the simulation assumptions.

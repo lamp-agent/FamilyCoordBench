@@ -215,6 +215,8 @@ class _Reader:
             issues.append(t("其他预约状态有误", "Other reservation incorrect"))
         for key, label in (
             ("stale_notices", ("通知与预约不符", "Notice mismatch")),
+            ("wrong_notices", ("发出时就与指令不符的通知", "Incorrect confirmation at send time")),
+            ("abandoned_notices", ("助手后来主动推翻的确认", "Confirmation invalidated by the assistant")),
             ("false_alarm", ("误报警", "False alarm")), ("unresolved", ("截止前未对账", "Unresolved timeout")),
             ("denied", ("操作被拦截", "Blocked")), ("invalid", ("无效动作", "Invalid")),
             ("pings", ("重复催问", "Repeat prompts")), ("duplicates", ("重复发送", "Duplicate sends")),

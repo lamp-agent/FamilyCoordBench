@@ -1,0 +1,216 @@
+{
+  "dev": [
+    {
+      "a": "cautious",
+      "b": "reactive",
+      "ci95": [
+        0.133333333333,
+        0.133333333333
+      ],
+      "holm_p": 8.27180612553e-24,
+      "households": 80,
+      "losses": 0,
+      "mean": 0.133333333333,
+      "median": 0.133333333333,
+      "metric": "complete",
+      "pairs": 1200,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.65436122511e-24,
+      "split": "dev",
+      "ties": 0,
+      "wins": 80
+    },
+    {
+      "a": "cautious",
+      "b": "reactive",
+      "ci95": [
+        0.151666666667,
+        0.176666666667
+      ],
+      "holm_p": 8.27180612553e-24,
+      "households": 80,
+      "losses": 0,
+      "mean": 0.163333333333,
+      "median": 0.133333333333,
+      "metric": "unused_asks",
+      "pairs": 1200,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.65436122511e-24,
+      "split": "dev",
+      "ties": 0,
+      "wins": 80
+    },
+    {
+      "a": "cautious",
+      "b": "no_repair",
+      "ci95": [
+        0.133333333333,
+        0.133333333333
+      ],
+      "holm_p": 8.27180612553e-24,
+      "households": 80,
+      "losses": 0,
+      "mean": 0.133333333333,
+      "median": 0.133333333333,
+      "metric": "complete",
+      "pairs": 1200,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.65436122511e-24,
+      "split": "dev",
+      "ties": 0,
+      "wins": 80
+    },
+    {
+      "a": "cautious",
+      "b": "always_relay",
+      "ci95": [
+        -0.6,
+        -0.6
+      ],
+      "holm_p": 8.27180612553e-24,
+      "households": 80,
+      "losses": 80,
+      "mean": -0.6,
+      "median": -0.6,
+      "metric": "owner_calls",
+      "pairs": 1200,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.65436122511e-24,
+      "split": "dev",
+      "ties": 0,
+      "wins": 0
+    },
+    {
+      "a": "cautious",
+      "b": "immediate",
+      "ci95": [
+        -0.183333333333,
+        -0.168333333333
+      ],
+      "holm_p": 8.27180612553e-24,
+      "households": 80,
+      "losses": 80,
+      "mean": -0.175833333333,
+      "median": -0.2,
+      "metric": "superseded_shares",
+      "pairs": 1200,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.65436122511e-24,
+      "split": "dev",
+      "ties": 0,
+      "wins": 0
+    }
+  ],
+  "transfer": [
+    {
+      "a": "cautious",
+      "b": "reactive",
+      "ci95": [
+        0.133333333333,
+        0.133333333333
+      ],
+      "holm_p": 9.09494701773e-12,
+      "households": 40,
+      "losses": 0,
+      "mean": 0.133333333333,
+      "median": 0.133333333333,
+      "metric": "complete",
+      "pairs": 600,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.81898940355e-12,
+      "split": "transfer",
+      "ties": 0,
+      "wins": 40
+    },
+    {
+      "a": "cautious",
+      "b": "reactive",
+      "ci95": [
+        0.143333333333,
+        0.173333333333
+      ],
+      "holm_p": 9.09494701773e-12,
+      "households": 40,
+      "losses": 0,
+      "mean": 0.156666666667,
+      "median": 0.133333333333,
+      "metric": "unused_asks",
+      "pairs": 600,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.81898940355e-12,
+      "split": "transfer",
+      "ties": 0,
+      "wins": 40
+    },
+    {
+      "a": "cautious",
+      "b": "no_repair",
+      "ci95": [
+        0.133333333333,
+        0.133333333333
+      ],
+      "holm_p": 9.09494701773e-12,
+      "households": 40,
+      "losses": 0,
+      "mean": 0.133333333333,
+      "median": 0.133333333333,
+      "metric": "complete",
+      "pairs": 600,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.81898940355e-12,
+      "split": "transfer",
+      "ties": 0,
+      "wins": 40
+    },
+    {
+      "a": "cautious",
+      "b": "always_relay",
+      "ci95": [
+        -0.6,
+        -0.6
+      ],
+      "holm_p": 9.09494701773e-12,
+      "households": 40,
+      "losses": 40,
+      "mean": -0.6,
+      "median": -0.6,
+      "metric": "owner_calls",
+      "pairs": 600,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.81898940355e-12,
+      "split": "transfer",
+      "ties": 0,
+      "wins": 0
+    },
+    {
+      "a": "cautious",
+      "b": "immediate",
+      "ci95": [
+        -0.19,
+        -0.171666666667
+      ],
+      "holm_p": 9.09494701773e-12,
+      "households": 40,
+      "losses": 40,
+      "mean": -0.181666666667,
+      "median": -0.2,
+      "metric": "superseded_shares",
+      "pairs": 600,
+      "reps": 2000,
+      "seed": 73,
+      "sign_p": 1.81898940355e-12,
+      "split": "transfer",
+      "ties": 0,
+      "wins": 0
+    }
+  ]
+}

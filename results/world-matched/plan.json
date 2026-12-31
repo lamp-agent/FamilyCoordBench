@@ -1,0 +1,54 @@
+{
+  "analysis": "Paired household means. Days are nested within a case. The history study uses the final day only. Holm within study and split.",
+  "arms": [
+    "cautious",
+    "immediate",
+    "reactive",
+    "no_repair",
+    "always_relay"
+  ],
+  "bootstrap": {
+    "draws": 2000,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "seed": 73
+  },
+  "episodes": 9000,
+  "grid_sha256": "8325294a3070946b81909e1620c098debac71227856cc2b4840a0f478fdd29eb",
+  "homes": 120,
+  "household_days": 9000,
+  "protocol": "fcb-world/0.19.0-draft.1",
+  "question": "What changes when only the morning intervention changes?",
+  "sampling": "All public dev and transfer households. Each split analyzed separately.",
+  "study": "matched",
+  "tests": [
+    [
+      "cautious",
+      "reactive",
+      "complete"
+    ],
+    [
+      "cautious",
+      "reactive",
+      "unused_asks"
+    ],
+    [
+      "cautious",
+      "no_repair",
+      "complete"
+    ],
+    [
+      "cautious",
+      "always_relay",
+      "owner_calls"
+    ],
+    [
+      "cautious",
+      "immediate",
+      "superseded_shares"
+    ]
+  ],
+  "voices_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+}

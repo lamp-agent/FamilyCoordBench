@@ -1,0 +1,11 @@
+{
+  "protocol": "fcb-world/0.19.0-draft.1",
+  "sha256": {
+    "comparisons.json": "8798a81d18ae278ebb4a272a1eea7e0a2a907fdbfbd6a3b67ad2d6be2efdda43",
+    "episodes.jsonl.gz": "f613a1fd2cc11b5d29d7bf08d83a6d0205cd93bb7fee3879244d9a97435d1092",
+    "household-means.jsonl.gz": "88efa6c868f58869a45925286c51c2aeb9509f488b390692fc2e880ed4cbd643",
+    "members.jsonl.gz": "889d76ed510f67b63617ec9a74e692003f146d46c8ab50aa7760b11094b032b1",
+    "plan.json": "4507e5379fa130a5545bf1e4e9ccbdf6886dbce2bd8e9469b73aa95f252a677b",
+    "results.json": "c6c6a07e05deb0e56ac09232f740b6aade3fa96417e6dedc4dddeea5022d6b18"
+  }
+}

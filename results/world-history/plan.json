@@ -1,0 +1,36 @@
+{
+  "analysis": "Paired household means. Days are nested within a case. The history study uses the final day only. Holm within study and split.",
+  "arms": [
+    "cautious",
+    "forgetful"
+  ],
+  "bootstrap": {
+    "draws": 2000,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "seed": 73
+  },
+  "episodes": 1440,
+  "grid_sha256": "4bd9801a3789c717ef65a6963d7cda4e8605a623e4b6dd2ff9fc72a745c0aaba",
+  "homes": 120,
+  "household_days": 60960,
+  "protocol": "fcb-world/0.19.0-draft.1",
+  "question": "Can the assistant act on a single historical grant without an avoidable call?",
+  "sampling": "All public dev and transfer households. Each split analyzed separately.",
+  "study": "history",
+  "tests": [
+    [
+      "cautious",
+      "forgetful",
+      "owner_calls"
+    ],
+    [
+      "cautious",
+      "forgetful",
+      "clean"
+    ]
+  ],
+  "voices_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+}
