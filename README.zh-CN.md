@@ -45,6 +45,8 @@ python -B -m familycoordbench evaluate verify runs/first
 
 ## 研究资料
 
+想请成年人独立判断回复含义和做法是否妥当，可以先看[组织者记录表](docs/review-plan.zh-CN.md)。工具能制作 [12 份单人盲评包](docs/distribution.zh-CN.md)，核对回表并[分别汇总初评与裁决](docs/review-round.zh-CN.md)。目前尚未收集真人意见。
+
 [数据说明](docs/data-card.md) · [历史实验](docs/earlier-studies.zh-CN.md) · [贡献指南](CONTRIBUTING.md) · [正式版验收条件](docs/release-criteria.md)
 
 仿真只追踪到登记、账目和信息送达。现实中的到场情况、家庭行为和公平感受仍需其他证据。引用结果时请记录协议、代码提交和评测设置。

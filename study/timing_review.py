@@ -1,4 +1,4 @@
-"""Prepare two offline Friday decision forms and compare their declared choices."""
+"""Prepare, adjudicate and independently replay offline timing reviews."""
 from __future__ import annotations
 
 import argparse
@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 import secrets
 
-from .review import MODES, compact, digest, known, object_pairs, summarize, write_jsonl
+from familycoordbench.records import create
+from .review import MODES, compact, digest, known, object_pairs, summarize
 
 
 VERSION = "fcb-timing-review/1"
@@ -105,45 +106,144 @@ def _load(path):
 
 
 def _save(path, value):
-    with path.open("x", encoding="utf-8", newline="\n") as stream:
-        json.dump(value, stream, ensure_ascii=False, allow_nan=False, indent=2)
-        stream.write("\n")
+    create(path, _json_bytes(value))
+
+
+def _json_bytes(value):
+    return (json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n").encode()
+
+
+def _private(mode, *paths):
+    if mode == "human":
+        root = Path(__file__).resolve().parents[1]
+        for path in paths:
+            if path is not None:
+                location = Path(path).resolve()
+                if location.is_relative_to(root) and not location.is_relative_to(root / "study-private"):
+                    raise ValueError("keep participant data outside the repository or in study-private")
+
+
+def _render(template, form):
+    return template.replace("__DATA__", compact(form).replace("<", "\\u003c")).encode()
 
 
 def prepare(out, mode="demo", keep_until=None):
+    _private(mode, out)
     key = _key(mode, keep_until, secrets.token_hex(16))
     if keep_until and date.fromisoformat(keep_until) <= date.today():
         raise ValueError("choose a future date for withdrawal and deletion")
     out = Path(out)
-    out.mkdir(parents=True, exist_ok=False)
+    out.mkdir(mode=0o700, parents=True, exist_ok=False)
     _save(out / "admin.json", key)
     for role in ROLES:
-        data = compact(packet(key, role)).replace("<", "\\u003c")
-        (out / f"{role}.html").write_bytes(_PAGE.replace("__DATA__", data).encode())
+        create(out / f"{role}.html", _render(_PAGE, packet(key, role)))
+    return digest(key)
 
 
-def _read(path, key, role):
+def _checked(root, mode, batch):
+    root = Path(root)
+    _private(mode, root)
+    key = _load(root / "admin.json")
+    expected = _key(mode, key.get("keep_until"), key.get("nonce"))
+    if (root / "admin.json").read_bytes() != _json_bytes(expected) or (
+            batch is not None and batch != digest(expected)):
+        raise ValueError("wrong mode, version, batch or material")
+    if mode == "human" and date.fromisoformat(expected["keep_until"]) <= date.today():
+        raise ValueError("deletion date reached")
+    for role in ROLES:
+        if (root / f"{role}.html").read_bytes() != _render(_PAGE, packet(expected, role)):
+            raise ValueError("source form changed")
+    return expected
+
+
+def check(root, *, mode="demo", batch=None):
+    key = _checked(root, mode, batch)
+    return dict(version=VERSION, batch=digest(key), mode=mode, cards=2 * len(PAIRS))
+
+
+def _votes(path, form, role):
     ballot = _load(path)
-    form = packet(key, role)
     votes = ballot.pop("votes", None)
     if (ballot != dict(form=form, consent=True) or ballot.get("consent") is not True
             or not isinstance(votes, list) or len(votes) != len(form["cards"])):
         raise ValueError(f"wrong form, consent or answer count for {role}")
-    result = {}
-    for i, (item, card, vote) in enumerate(zip(_order(key, role), form["cards"], votes, strict=True), 1):
-        if vote is not None and vote != "unknown":
+    for i, (card, vote) in enumerate(zip(form["cards"], votes, strict=True), 1):
+        if role == "J":
+            if (not isinstance(vote, dict) or set(vote) != {"code", "actions"}
+                    or vote["code"] != card["code"]):
+                raise ValueError("wrong adjudication item or order")
+            vote = vote["actions"]
+        if known(vote):
             if (not isinstance(vote, list) or any(v not in card["choices"] for v in vote)
                     or len(vote) != len(set(vote))):
                 raise ValueError(f"invalid response for {role} question {i}")
             vote = sorted(vote)
-        result[item] = (i, vote)
-    return result
+        yield i, vote
 
 
-def score(root, a, b, out, mode="demo"):
-    key = _load(Path(root) / "admin.json")
-    if key != _key(mode, key.get("keep_until"), key.get("nonce")):
-        raise ValueError("wrong mode, version, batch or material")
+def _read(path, key, role):
+    return dict(zip(_order(key, role), _votes(path, packet(key, role), role), strict=True))
+
+
+def _judge_form(key, items):
+    """Use the original opinions for binding only, never for ordering or selecting options."""
+    disputed = {row["text"] for row in items if "different_choices" in row["review"]}
+    if not disputed:
+        return None
+    code = digest([key, "J", items])[:16]
+    cards = []
+    for topic, side in _order([key, "J"], "J"):
+        stem, facts, options = PAIRS[topic]
+        text = stem.format(fact=facts[side])
+        if text in disputed:
+            original = sorted(options, key=lambda s: digest([key, s]))
+            choices = sorted(options, key=lambda s: digest([key, "J", text, s]))
+            if choices in (original, original[::-1]):
+                choices = choices[1:] + choices[:1]
+            cards.append(dict(code=digest([code, text])[:20], text=text, choices=choices))
+    return dict(code=code, mode=key["mode"], keep_until=key["keep_until"],
+                instructions=INSTRUCTIONS, cards=cards)
+
+
+def _judge_page(form):
+    # Preserve the original A/B bytes and material digest while adapting the judge's copy.
+    page = _PAGE
+    for old, new in (
+        ("<strong>FamilyCoordBench</strong>", "<strong>家庭情境评阅</strong>"),
+        ("这里有十道虚构的家庭情境题。请独立判断，选择将用于比较两位读者对处理方式的看法。",
+         "请独立判断这些虚构的家庭情境。选择只用于研究读者怎样看待不同的处理方式。"),
+        ("(live?'独立评阅':'离线演练')+' · '+form.role", "live?'独立评阅':'离线演练'"),
+        ("body.replaceChildren()", "body.textContent=''"),
+        ("votes.push(inputs[n+2]", "votes.push({code:card.code,actions:inputs[n+2]"),
+        ("inputs[j].checked));", "inputs[j].checked)});"),
+        ("form.role+'-return.json'", "form.code+'.json'"),
+    ):
+        if page.count(old) != 1:
+            raise ValueError("review the timing adjudication template")
+        page = page.replace(old, new)
+    return _render(page, form)
+
+
+def _decide(row, responses):
+    number, vote = responses.get(row["text"], (None, None))
+    x, y = row["A"], row["B"]
+    if None in (x, y):
+        status = "skipped"
+    elif "unknown" in (x, y):
+        status = "unclear"
+    elif x == y:
+        status = "agreed"
+    elif vote in (x, y):
+        status = "adjudicated"
+    else:
+        status = "unresolved"
+    value = x if status == "agreed" else vote if status == "adjudicated" else None
+    return dict(topic=row["topic"], fact=row["fact"], index_J=number, J=vote, status=status, value=value)
+
+
+def _results(root, a, b, out, mode, judge, batch, verify):
+    _private(mode, a, b, out, judge)
+    key = _checked(root, mode, batch)
     left, right = _read(a, key, "A"), _read(b, key, "B")
     items, contrasts = [], {}
     for topic, (stem, facts, _) in PAIRS.items():
@@ -166,6 +266,16 @@ def score(root, a, b, out, mode="demo"):
                                       if known(x) and known(y) else None)
     values = [(item["A"], item["B"]) for item in items]
     report = summarize(values, multi=True)
+    third = _judge_form(key, items)
+    responses = {}
+    if judge is not None:
+        if third is None:
+            raise ValueError("no definite disagreements")
+        responses = {third["cards"][i-1]["text"]: (i, vote) for i, vote in _votes(judge, third, "J")}
+    decisions = [_decide(row, responses) for row in items]
+    counts = dict.fromkeys(("agreed", "adjudicated", "unresolved", "unclear", "skipped"), 0)
+    for decision in decisions:
+        counts[decision["status"]] += 1
     if all(x is None and y is None for x, y in values):
         status = "empty"
     elif mode == "demo":
@@ -174,37 +284,65 @@ def score(root, a, b, out, mode="demo"):
         status = "no_comparable_pairs"
     else:
         status = "operator_declared_human_participation_unverified"
-    report.update(version=VERSION, protocol=PROTOCOL, batch=digest(key), mode=mode, status=status,
+    report.update(pre_adjudication=dict(actions=report.copy()), decisions=dict(actions=counts),
+                  judge_items=len(third["cards"]) if third else 0, judge_returned=judge is not None,
+                  version=VERSION, protocol=PROTOCOL, batch=digest(key), mode=mode, status=status,
                   verified_human_participation=False, both_unknown=values.count(("unknown", "unknown")),
                   review_needed=sum(bool(r["review"]) for r in items),
                   disagreements=sum("different_choices" in r["review"] for r in items))
+    files = {"summary.json": _json_bytes(report), "changes.json": _json_bytes(contrasts),
+             "items.jsonl": b"".join((compact(row) + "\n").encode() for row in items),
+             "decisions.jsonl": b"".join((compact(row) + "\n").encode() for row in decisions)}
+    if third and judge is None:
+        files["J.html"] = _judge_page(third)
     out = Path(out)
-    out.mkdir(parents=True, exist_ok=False)
-    _save(out / "summary.json", report)
-    _save(out / "changes.json", contrasts)
-    write_jsonl(out / "items.jsonl", items)
+    if verify:
+        if (out / "J.html").exists() != ("J.html" in files):
+            raise ValueError("unexpected or missing adjudication page")
+        for name, data in files.items():
+            path = out / name
+            if not path.is_file() or path.is_symlink() or path.read_bytes() != data:
+                raise ValueError(f"{name} differs from replay")
+    else:
+        out.mkdir(mode=0o700, parents=True, exist_ok=False)
+        for name, data in files.items():
+            create(out / name, data)
     return report
+
+
+def score(root, a, b, out, mode="demo", *, judge=None, batch=None):
+    return _results(root, a, b, out, mode, judge, batch, False)
+
+
+def verify(root, a, b, out, mode="demo", *, judge=None, batch=None):
+    return _results(root, a, b, out, mode, judge, batch, True)
 
 
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="task", required=True)
-    create = sub.add_parser("prepare")
-    create.add_argument("out", type=Path)
-    create.add_argument("--keep-until", metavar="YYYY-MM-DD")
-    compare = sub.add_parser("score")
-    for arg in ("root", "a", "b", "out"):
-        compare.add_argument(arg, type=Path)
-    for command in (create, compare):
+    for name in ("prepare", "check", "score", "verify"):
+        command = sub.add_parser(name)
         command.add_argument("--mode", choices=MODES, default="demo")
-    args = cli.parse_args(argv)
-    try:
-        if args.task == "prepare":
-            prepare(args.out, args.mode, args.keep_until)
+        if name == "prepare":
+            command.add_argument("out", type=Path)
+            command.add_argument("--keep-until", metavar="YYYY-MM-DD")
         else:
-            print(compact(score(args.root, args.a, args.b, args.out, args.mode)))
-    except (ValueError, OSError) as exc:
-        cli.error(str(exc))
+            command.add_argument("root", type=Path)
+            command.add_argument("--batch", help="original batch digest")
+        if name in ("score", "verify"):
+            for arg in ("a", "b", "out"):
+                command.add_argument(arg, type=Path)
+            command.add_argument("--judge", type=Path)
+    args = vars(cli.parse_args(argv))
+    task = args.pop("task")
+    try:
+        if task == "prepare":
+            print("Batch SHA-256", prepare(**args))
+        else:
+            print(compact({"check": check, "score": score, "verify": verify}[task](**args)))
+    except (KeyError, TypeError, ValueError, OSError, RecursionError):
+        cli.error("Check the batch, private paths, retention date, consent, forms and recorded choices.")
 
 
 _PAGE = r"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">

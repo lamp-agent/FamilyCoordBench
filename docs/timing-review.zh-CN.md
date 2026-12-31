@@ -2,7 +2,7 @@
 
 可心已登记去接孩子，具体接送区要由知夏私下告诉她。知夏说自己三分钟后要下线。如果先等家人复核接送安排，再去找她，还来得及吗？
 
-这套离线表请两位读者独立选择当时可以接受的做法。每人十题，取材于[周五交接的时限实验](timing-protocol.md)。每题只含当时可见的消息和时间，答题人看不到后来是否有人退出、程序收到了什么或预设的选择。没有默认答案，也没有采集真人意见。
+这套离线表请两位读者独立选择当时可以接受的做法。每人十题，取材于[周五交接的时限实验](timing-protocol.md)。每题只含当时可见的消息和时间，答题人看不到后来是否有人退出、程序收到了什么或预设的选择。双方都有明确意见且选择不同时，组织者可以另请一位读者独立裁决。
 
 ## 先用演练模式试填
 
@@ -10,15 +10,23 @@
 
 ~~~sh
 python -B -m study.timing_review prepare runs/timing-demo
+python -B -m study.timing_review check runs/timing-demo --batch BATCH_SHA
 ~~~
+
+把第一条命令打印的批次摘要和仓库版本单独保存。将后续命令中的 `BATCH_SHA` 换成该摘要。`check` 会重建两份原表并逐字节核对，便于在发放前发现混用或改动。
 
 1. 保存整份目录。每位读者只领取自己的 `A.html` 或 `B.html`，不要分发 `admin.json`。两份网页都能离线打开，允许浏览器运行脚本即可。阅读时不讨论，也不看实验结果。
 2. 逐题选择所有能接受的做法。也可以单独选“这些做法都不合适”“信息不足，无法判断”或“跳过这题”。每次确认后不可回改，关闭页面会清空尚未导出的选择。
 3. 完成后点“导出选择”。页面不会自动上传文件。演练时将下载的两份文件放进刚才的目录，保留文件名，以 A、B 的顺序汇总。
 
 ~~~sh
-python -B -m study.timing_review score runs/timing-demo runs/timing-demo/A-return.json runs/timing-demo/B-return.json runs/timing-summary
+python -B -m study.timing_review score runs/timing-demo runs/timing-demo/A-return.json runs/timing-demo/B-return.json runs/timing-summary --batch BATCH_SHA
+python -B -m study.timing_review verify runs/timing-demo runs/timing-demo/A-return.json runs/timing-demo/B-return.json runs/timing-summary --batch BATCH_SHA
 ~~~
+
+`verify` 根据原表和交回的选择重算所有文件，包括应当生成的裁决页。它只读取现有目录，发现缺失、改动或多余的裁决页会报错。旧版原表与原始回表仍可使用。若已有的汇总缺少裁决记录，保留原文件，另选新目录重新运行 `score`。
+
+多组同时进行时可使用[单人盲评包](distribution.zh-CN.md)。分发版会给每题附加匿名题码，回收时能发现两道选项相同的题被调换。独立原表保留历史文件格式，按位置记录选择。请保留浏览器导出的原件，不要用表格软件重排。分发版回表需先还原，再把上述命令的两个回表路径换成还原后的 `timing-01/A.json`、`timing-01/B.json`。
 
 ## 两人看到的差别
 
@@ -40,12 +48,37 @@ python -B -m study.timing_review score runs/timing-demo runs/timing-demo/A-retur
 - `items.jsonl` 按题保留题面、双方题号和选择。空数组表示所有做法都不合适，`unknown` 表示无法判断，`null` 表示主动跳过。`review` 标记跳过、信息不足和明确分歧。前两项可能在同一道题上同时出现。`review_needed` 按题去重。
 - `changes.json` 按上表五组分别记录同一读者在两种情形下增加或移除的选择。比较方向按文件中的 `facts` 从第一项到第二项，跟读者实际看到的题序无关。任一题没有明确判断则不计算变化。
 
+## 需要第三位读者时
+
+初次汇总若生成了 `J.html`，只把这一页发给未接触过题目或前两份意见的独立读者。页面仅包含双方都明确判断且选择集合不同的题，每题仍列出全部四种做法。题序和选项另行排列，不标出前两人的选择。组织者应另行告知参与、保管、交回和撤回安排。
+
+读者确认后可以导出以表格代号命名的 JSON。以下用 `j.json` 代指实际回表路径。收到回表后另建目录汇总，保留初次记录。
+
+~~~sh
+python -B -m study.timing_review score runs/timing-demo runs/timing-demo/A-return.json runs/timing-demo/B-return.json runs/timing-final --judge j.json --batch BATCH_SHA
+python -B -m study.timing_review verify runs/timing-demo runs/timing-demo/A-return.json runs/timing-demo/B-return.json runs/timing-final --judge j.json --batch BATCH_SHA
+~~~
+
+只有裁决者选中的整组做法与前两人之一完全相同时，才记为已裁决。勾选顺序无关。比如一人接受两种做法，另一人全部拒绝，第三人只接受其中一种，分歧仍然保留。跳过和信息不足不会自动算作拒绝。原始意见改变后，请重新汇总并使用新生成的裁决表。
+
+在 `summary.json` 中，`pre_adjudication.actions` 与原有双评指标始终使用两份初始意见。`judge_items` 是交给裁决者的题数，`judge_returned` 表示是否使用了裁决回表。`decisions.actions` 按下表逐题计数，每题只计一次。
+
+| 状态 | 含义 |
+| --- | --- |
+| `agreed` | 双方明确选择了相同的集合，包括双方都拒绝全部做法 |
+| `adjudicated` | 裁决者明确选择了其中一方的完整集合 |
+| `unresolved` | 尚未收到裁决，或裁决者跳过、无法判断、给出第三种意见 |
+| `skipped` | 原始双评至少一人跳过。即使另一人选择信息不足，仍归入此项 |
+| `unclear` | 原始双评无人跳过，至少一人选择信息不足 |
+
+`decisions.jsonl` 与 `items.jsonl` 逐行对应。前者保留裁决题号 `index_J`、选择 `J`、状态 `status` 和可采用的意见 `value`。题号为空表示没有收到这道题的裁决。题号存在而 `J` 为空表示裁决者选择了跳过。只有原始一致或已裁决的题才有明确的 `value`。原始双评记录和各自的条件变化始终保留。
+
 程序会重建每份材料，检查版本、批次、角色、题面、选项顺序、确认参与和作答格式。校验用于发现错配，不能核实读者身份或独立性。两人读同一组相关情境，只能描述这两份意见。即使完全一致，也不能据此认定某个动作对所有家庭都合理。
 
 ## 用于成人独立试读
 
-在准备和汇总时都加 `--mode human`，准备时还需用 `--keep-until YYYY-MM-DD` 指定未来的原始数据删除日。参数中的日期换成实际约定日期。正式表与演练表分别准备，放在受限位置。两份回表、原始判断和逐题差异均不公开。
+正式批次的所有命令都加 `--mode human`，准备时还需用 `--keep-until YYYY-MM-DD` 指定未来的原始数据删除日。参数中的日期换成实际约定日期。正式表与演练表分别准备。把上述示例中的所有路径换成仓库外的受限位置或受限的 `study-private/`，预先核对文件夹权限。不要公开原始回表、逐题结果或裁决记录。
 
-发放前先按[研究说明](human-study.zh-CN.md)明确研究用途、保管人、保存范围、补偿安排和退出方式。只向已了解这些安排并自愿参加的成年人单独发放。页面不收集姓名、联系方式或家庭经历。读者可随时关闭、跳题或不交回。交件后可在约定日期之前通过原发件渠道凭随机代号申请撤回。组织者需删除这份回表与关联结果，其他读者的回表不能单独算双评，到期后按约定删除原始资料和涉及个人选择的文件。页面不会代办撤回和清理。
+发放前先按[研究说明](human-study.zh-CN.md)明确研究用途、保管人、保存范围、补偿安排和退出方式。只向已了解这些安排并自愿参加的成年人单独发放。页面不收集姓名、联系方式或家庭经历。读者可随时关闭、跳题或不交回。交件后可在约定日期之前通过原发件渠道凭随机代号申请撤回。组织者需移除这份回表及关联裁决和汇总，其他读者的回表不能单独算双评。到达删除日后工具拒绝继续处理正式批次，组织者仍需按约定删除全部关联资料。
 
 模式由组织者声明。演练有答卷时状态是 `demonstration_only`，全部跳过时为 `empty`。真人模式有可比判断时也只标记为 `operator_declared_human_participation_unverified`。模拟回表、演练、模型输出均不得计入真人结果。
