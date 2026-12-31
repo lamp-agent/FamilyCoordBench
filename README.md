@@ -6,6 +6,19 @@
 
 FamilyCoordBench tests one assistant serving several fictional adults. Longitudinal studies span 30, 60 or 90 simulated days. A separate paired study isolates a single change to an existing plan.
 
+## A month with one household · v0.14–0.18
+
+[Interactive replay](results/world-en/report.html) · [Environment and scoring](docs/world.md) · [Worker interface](docs/assistant-bridge.md) · [Independent ledger checks](docs/world-audit.md)
+
+The service stops replying. Was the reservation charged? Who received the latest instructions? Compare four assistants, inspect the actual ledger, and check how this week's work affects next week's replies. The example uses transparent rules and one fictional household.
+
+~~~sh
+python -B -m familycoordbench.world run --days 30 --language en --out runs/my-family
+python -B -m familycoordbench.world verify runs/my-family
+~~~
+
+Open `runs/my-family/report.html` locally. Python 3.10+ and the standard library are sufficient.
+
 ## Who agreed, and what did they receive? · v0.12–0.13
 
 [Synthetic households](docs/household-catalog.md) · [Changing replies](docs/members.md) · [Reader study](docs/resident-review.zh-CN.md) · [Consent and receipts](docs/household-memory.md) · [Recall study in Chinese](docs/recall.zh-CN.md)

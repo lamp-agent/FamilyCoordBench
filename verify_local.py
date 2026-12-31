@@ -43,6 +43,11 @@ MEMBERS = (
     _trial("familycoordbench.experiments.voices", "member-voices"),
     _trial("familycoordbench.households.recall", "recall"),
 )
+WORLD = (
+    _trial("familycoordbench.world", "world"),
+    _trial("familycoordbench.world", "world-en"),
+    _trial("familycoordbench.experiments.interpretation", "interpretation"),
+)
 SIM = (_trial("fcb.sim", "sim14"), _audit("fcb.sim.effects", "sim-effects", "sim14"))
 
 FORKS = (
@@ -91,19 +96,24 @@ def run_check(check):
     return dict(name=check.name, status=status, exit_code=code, elapsed_seconds=seconds)
 
 
+def scopes():
+    studies = {"world": WORLD, "members": MEMBERS, "timing": TIMING,
+               "handoff": HANDOFF, "talk": TALK, "sim": SIM, "forks": FORKS}
+    studies["all"] = sum(studies.values(), ()) + EARLIER
+    return studies
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
-    scopes = {"members": MEMBERS, "timing": TIMING, "handoff": HANDOFF, "talk": TALK,
-              "sim": SIM, "forks": FORKS}
-    scopes["all"] = sum(scopes.values(), ()) + EARLIER
-    cli.add_argument("--scope", choices=tuple(scopes), default="forks",
+    studies = scopes()
+    cli.add_argument("--scope", choices=tuple(studies), default="forks",
                      help="choose an archived study or all studies (default: forks)")
     cli.add_argument("--json", type=Path, metavar="FILE", help="write status to a new file")
     args = cli.parse_args(argv)
     if args.json and (args.json.exists() or not args.json.parent.is_dir()):
         cli.error("--json requires a new file in an existing directory")
 
-    checks = scopes[args.scope]
+    checks = studies[args.scope]
     rows = []
     for index, check in enumerate(checks, 1):
         print(f"[{index}/{len(checks)}] {check.name} ... ", end="", flush=True)

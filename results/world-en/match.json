@@ -1,0 +1,14 @@
+{
+  "days": 30,
+  "external": null,
+  "home": 1000,
+  "language": "en",
+  "last": null,
+  "policies": [
+    "agreement",
+    "reactive",
+    "immediate",
+    "no_repair"
+  ],
+  "protocol": "fcb-world/0.18.0-draft.1"
+}

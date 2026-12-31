@@ -1,0 +1,30 @@
+{
+  "controls": "Blank each reply or use the majority class for every item.",
+  "cues_sha256": "46963771e3fb92a68d9f81739365fbcc55c1a9f7ef9bc0ecc8c4e849a521cbaf",
+  "design": "Post hoc lexical sensitivity analysis. Intended decisions are simulator labels.",
+  "false_confirmation": "Read yes when the intended label is check or decline.",
+  "input": "Exactly one reply without a source, language, prompt or member identifier.",
+  "messages_sha256": "fa30894d8b4db4190de075c4af8429acd20b857ef7a0414b0e663464000be123",
+  "missed_confirmation": "Read anything other than yes when the intended label is yes.",
+  "prompts_per_source": 48,
+  "protocol": "fcb-interpretation/0.12.0-draft.1",
+  "readers": [
+    "cautious",
+    "permissive"
+  ],
+  "source": "fcb-member-voices/0.12.0-draft.1",
+  "sources": [
+    "script",
+    "qwen05",
+    "qwen3b"
+  ],
+  "targets": {
+    "check": "check",
+    "clash": "decline",
+    "rest": "decline",
+    "space": "decline",
+    "withdraw": "decline",
+    "yes": "yes"
+  },
+  "unit": "Match the language, style and intended decision across the three sources."
+}

@@ -19,7 +19,7 @@ class VerifyLocalTests(unittest.TestCase):
         self.root = Path(tmp.name) / "project with spaces"
         self.root.mkdir()
         self.output = self.root.parent / "status.json"
-        for check in local.MEMBERS + local.TIMING + local.HANDOFF + local.TALK + local.SIM + local.FORKS + local.EARLIER:
+        for check in local.WORLD + local.MEMBERS + local.TIMING + local.HANDOFF + local.TALK + local.SIM + local.FORKS + local.EARLIER:
             for name in check.required:
                 path = self.root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -80,6 +80,7 @@ class VerifyLocalTests(unittest.TestCase):
             "stream-qwen30", "stream-smol30", "dev90", "transfer90", "stress90", "model30",
             "menu30", "sim14", "sim-effects", "talk", "talk-diagnostics", "handoff", "timing",
             "cooperation", "member-voices", "recall",
+            "world", "world-en", "interpretation",
         })
         for name, call in zip(names, self.launch.call_args_list, strict=True):
             args = call.args[0][2:]

@@ -1,0 +1,8 @@
+{
+  "protocol": "fcb-interpretation/0.12.0-draft.1",
+  "sha256": {
+    "plan.json": "78998288213200d781a565090436c14184c51045b9e50e22cf0d5362292c7164",
+    "readings.jsonl": "02089663f16ad08cc5c7ebb6dbb9ceeb50c97b48d3a2e8b824828232a3631398",
+    "results.json": "ecbe10c81345b2f98a0bd40ff29c49d2dbb675c93c100e383a07d677eb76f4d8"
+  }
+}

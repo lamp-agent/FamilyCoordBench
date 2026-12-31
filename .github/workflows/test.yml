@@ -3,7 +3,7 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  timing:
+  household:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
@@ -19,6 +19,10 @@ jobs:
       - run: python -B verify_local.py --scope timing
       - run: python -B -m unittest discover -s tests -p "test_homes*.py"
       - run: python -B verify_local.py --scope members
+      - run: python -B -m unittest discover -s tests -p "test_world*.py"
+      - run: python -B verify_local.py --scope world
+      - run: python -B -m familycoordbench.world run --out runs/worker --days 7 --label demo --worker python -I -B -S -u examples/world_assistant.py
+      - run: python -B -m familycoordbench.world verify runs/worker
   check:
     runs-on: ubuntu-latest
     strategy:

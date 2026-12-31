@@ -1,0 +1,9 @@
+{
+  "protocol": "fcb-world/0.18.0-draft.1",
+  "sha256": {
+    "episodes.jsonl.gz": "72d8b8095dacf669dfd5d97a83147e82c4cdf16bfbbd721d3dee46ed7e917935",
+    "match.json": "19de835ac325585e772a82f5461a3fdcc61873409a3dd6dadda4becc7470a218",
+    "report.html": "fc37ba6fd75c1414daa1fde560dfb673f371e8b494c0a571cc5efd6d0888f547",
+    "results.json": "596567e7754428d16267afc3f5fc11b3efdfbe82e8a4ce13b2a01fc4bba79633"
+  }
+}

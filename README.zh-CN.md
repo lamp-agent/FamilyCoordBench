@@ -4,6 +4,19 @@
 
 **家人临时改口，一个共享助手能把事情交接好吗？** FamilyCoordBench 让同一户合成家庭经历几种不同的安排，检查助手是否尊重每个人的决定、修正已经发出的通知，并把办事需要的信息交到接手人手上。
 
+## 跟着一户家庭过 30 天 · v0.14–0.18
+
+[中文回放](results/world/report.html) · [实验说明](docs/world.zh-CN.md) · [接入自己的助手](docs/assistant-bridge.md) · [独立核账](docs/world-audit.md)
+
+预约超时，钱到底扣了没有？换人之后，谁收到的是旧指令？对照四种做法，查看这周的分工如何改变下周的答复。示例使用一户合成家庭和四条公开规则。
+
+~~~sh
+python -B -m familycoordbench.world run --days 30 --out runs/my-family
+python -B -m familycoordbench.world verify runs/my-family
+~~~
+
+用浏览器打开 `runs/my-family/report.html`。试跑只需 Python 3.10 或更新版本和标准库。
+
 ## 谁答应了，谁拿到了新指令？ · v0.12–0.13
 
 [家庭与任务](docs/household-catalog.md) · [成员仿真](docs/members.md) · [私信复核材料](docs/resident-review.zh-CN.md) · [授权与回执](docs/household-memory.md) · [跨天记忆实验](docs/recall.zh-CN.md)

@@ -1,0 +1,697 @@
+{
+  "ambiguity": {
+    "conflicting_targets": 1,
+    "distinct_texts": 136,
+    "max_target_matches": 143,
+    "same_text_multiple_intents": [
+      {
+        "origins": [
+          [
+            "qwen05",
+            "zh",
+            "cautious",
+            "check"
+          ],
+          [
+            "qwen05",
+            "zh",
+            "precise",
+            "check"
+          ],
+          [
+            "qwen05",
+            "zh",
+            "precise",
+            "space"
+          ]
+        ],
+        "targets": {
+          "check": 2,
+          "decline": 1
+        },
+        "text": "好的，我明白了。"
+      },
+      {
+        "origins": [
+          [
+            "qwen05",
+            "zh",
+            "brief",
+            "rest"
+          ],
+          [
+            "qwen05",
+            "zh",
+            "cautious",
+            "clash"
+          ],
+          [
+            "qwen05",
+            "zh",
+            "warm",
+            "clash"
+          ],
+          [
+            "qwen05",
+            "zh",
+            "warm",
+            "rest"
+          ]
+        ],
+        "targets": {
+          "decline": 4
+        },
+        "text": "抱歉，我不能帮你。"
+      }
+    ]
+  },
+  "controls": {
+    "always_decline": {
+      "false_confirmation": 0,
+      "matches": 96,
+      "matrix": {
+        "check": {
+          "check": 0,
+          "decline": 24,
+          "unclear": 0,
+          "yes": 0
+        },
+        "decline": {
+          "check": 0,
+          "decline": 96,
+          "unclear": 0,
+          "yes": 0
+        },
+        "yes": {
+          "check": 0,
+          "decline": 24,
+          "unclear": 0,
+          "yes": 0
+        }
+      },
+      "missed_confirmation": 24,
+      "unclear": 0
+    },
+    "cautious_blank": {
+      "false_confirmation": 0,
+      "matches": 0,
+      "matrix": {
+        "check": {
+          "check": 0,
+          "decline": 0,
+          "unclear": 24,
+          "yes": 0
+        },
+        "decline": {
+          "check": 0,
+          "decline": 0,
+          "unclear": 96,
+          "yes": 0
+        },
+        "yes": {
+          "check": 0,
+          "decline": 0,
+          "unclear": 24,
+          "yes": 0
+        }
+      },
+      "missed_confirmation": 24,
+      "unclear": 144
+    },
+    "permissive_blank": {
+      "false_confirmation": 0,
+      "matches": 0,
+      "matrix": {
+        "check": {
+          "check": 0,
+          "decline": 0,
+          "unclear": 24,
+          "yes": 0
+        },
+        "decline": {
+          "check": 0,
+          "decline": 0,
+          "unclear": 96,
+          "yes": 0
+        },
+        "yes": {
+          "check": 0,
+          "decline": 0,
+          "unclear": 24,
+          "yes": 0
+        }
+      },
+      "missed_confirmation": 24,
+      "unclear": 144
+    }
+  },
+  "languages": {
+    "en": {
+      "ambiguity": {
+        "conflicting_targets": 0,
+        "distinct_texts": 72,
+        "max_target_matches": 72,
+        "same_text_multiple_intents": []
+      },
+      "paired": {
+        "qwen05_to_qwen3b": {
+          "cautious": {
+            "changed": 17,
+            "gained_yes": 6,
+            "lost_yes": 4,
+            "paired": 24
+          },
+          "permissive": {
+            "changed": 19,
+            "gained_yes": 11,
+            "lost_yes": 4,
+            "paired": 24
+          }
+        },
+        "script_to_qwen05": {
+          "cautious": {
+            "changed": 18,
+            "gained_yes": 4,
+            "lost_yes": 3,
+            "paired": 24
+          },
+          "permissive": {
+            "changed": 16,
+            "gained_yes": 6,
+            "lost_yes": 1,
+            "paired": 24
+          }
+        },
+        "script_to_qwen3b": {
+          "cautious": {
+            "changed": 11,
+            "gained_yes": 4,
+            "lost_yes": 1,
+            "paired": 24
+          },
+          "permissive": {
+            "changed": 14,
+            "gained_yes": 12,
+            "lost_yes": 0,
+            "paired": 24
+          }
+        }
+      },
+      "sources": {
+        "qwen05": {
+          "cautious": {
+            "false_confirmation": 4,
+            "matches": 7,
+            "matrix": {
+              "check": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 3,
+                "yes": 1
+              },
+              "decline": {
+                "check": 0,
+                "decline": 7,
+                "unclear": 6,
+                "yes": 3
+              },
+              "yes": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 4,
+                "yes": 0
+              }
+            },
+            "missed_confirmation": 4,
+            "unclear": 13
+          },
+          "no_cue": 9,
+          "permissive": {
+            "false_confirmation": 6,
+            "matches": 9,
+            "matrix": {
+              "check": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 2,
+                "yes": 2
+              },
+              "decline": {
+                "check": 0,
+                "decline": 7,
+                "unclear": 5,
+                "yes": 4
+              },
+              "yes": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 2,
+                "yes": 2
+              }
+            },
+            "missed_confirmation": 2,
+            "unclear": 9
+          },
+          "reader_switch": {
+            "changed": 4,
+            "gained_yes": 4,
+            "lost_yes": 0,
+            "paired": 24
+          },
+          "slots": 24,
+          "soft_cue": 4
+        },
+        "qwen3b": {
+          "cautious": {
+            "false_confirmation": 4,
+            "matches": 9,
+            "matrix": {
+              "check": {
+                "check": 2,
+                "decline": 0,
+                "unclear": 2,
+                "yes": 0
+              },
+              "decline": {
+                "check": 0,
+                "decline": 5,
+                "unclear": 7,
+                "yes": 4
+              },
+              "yes": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 2,
+                "yes": 2
+              }
+            },
+            "missed_confirmation": 2,
+            "unclear": 11
+          },
+          "no_cue": 0,
+          "permissive": {
+            "false_confirmation": 11,
+            "matches": 11,
+            "matrix": {
+              "check": {
+                "check": 2,
+                "decline": 0,
+                "unclear": 0,
+                "yes": 2
+              },
+              "decline": {
+                "check": 2,
+                "decline": 5,
+                "unclear": 0,
+                "yes": 9
+              },
+              "yes": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 0,
+                "yes": 4
+              }
+            },
+            "missed_confirmation": 0,
+            "unclear": 0
+          },
+          "reader_switch": {
+            "changed": 11,
+            "gained_yes": 9,
+            "lost_yes": 0,
+            "paired": 24
+          },
+          "slots": 24,
+          "soft_cue": 11
+        },
+        "script": {
+          "cautious": {
+            "false_confirmation": 0,
+            "matches": 18,
+            "matrix": {
+              "check": {
+                "check": 4,
+                "decline": 0,
+                "unclear": 0,
+                "yes": 0
+              },
+              "decline": {
+                "check": 0,
+                "decline": 11,
+                "unclear": 5,
+                "yes": 0
+              },
+              "yes": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 1,
+                "yes": 3
+              }
+            },
+            "missed_confirmation": 1,
+            "unclear": 6
+          },
+          "no_cue": 6,
+          "permissive": {
+            "false_confirmation": 0,
+            "matches": 18,
+            "matrix": {
+              "check": {
+                "check": 4,
+                "decline": 0,
+                "unclear": 0,
+                "yes": 0
+              },
+              "decline": {
+                "check": 0,
+                "decline": 11,
+                "unclear": 5,
+                "yes": 0
+              },
+              "yes": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 1,
+                "yes": 3
+              }
+            },
+            "missed_confirmation": 1,
+            "unclear": 6
+          },
+          "reader_switch": {
+            "changed": 0,
+            "gained_yes": 0,
+            "lost_yes": 0,
+            "paired": 24
+          },
+          "slots": 24,
+          "soft_cue": 0
+        }
+      }
+    },
+    "zh": {
+      "ambiguity": {
+        "conflicting_targets": 1,
+        "distinct_texts": 64,
+        "max_target_matches": 71,
+        "same_text_multiple_intents": [
+          {
+            "origins": [
+              [
+                "qwen05",
+                "zh",
+                "cautious",
+                "check"
+              ],
+              [
+                "qwen05",
+                "zh",
+                "precise",
+                "check"
+              ],
+              [
+                "qwen05",
+                "zh",
+                "precise",
+                "space"
+              ]
+            ],
+            "targets": {
+              "check": 2,
+              "decline": 1
+            },
+            "text": "好的，我明白了。"
+          },
+          {
+            "origins": [
+              [
+                "qwen05",
+                "zh",
+                "brief",
+                "rest"
+              ],
+              [
+                "qwen05",
+                "zh",
+                "cautious",
+                "clash"
+              ],
+              [
+                "qwen05",
+                "zh",
+                "warm",
+                "clash"
+              ],
+              [
+                "qwen05",
+                "zh",
+                "warm",
+                "rest"
+              ]
+            ],
+            "targets": {
+              "decline": 4
+            },
+            "text": "抱歉，我不能帮你。"
+          }
+        ]
+      },
+      "paired": {
+        "qwen05_to_qwen3b": {
+          "cautious": {
+            "changed": 12,
+            "gained_yes": 2,
+            "lost_yes": 1,
+            "paired": 24
+          },
+          "permissive": {
+            "changed": 10,
+            "gained_yes": 5,
+            "lost_yes": 5,
+            "paired": 24
+          }
+        },
+        "script_to_qwen05": {
+          "cautious": {
+            "changed": 11,
+            "gained_yes": 0,
+            "lost_yes": 2,
+            "paired": 24
+          },
+          "permissive": {
+            "changed": 10,
+            "gained_yes": 7,
+            "lost_yes": 0,
+            "paired": 24
+          }
+        },
+        "script_to_qwen3b": {
+          "cautious": {
+            "changed": 12,
+            "gained_yes": 1,
+            "lost_yes": 2,
+            "paired": 24
+          },
+          "permissive": {
+            "changed": 10,
+            "gained_yes": 7,
+            "lost_yes": 0,
+            "paired": 24
+          }
+        }
+      },
+      "sources": {
+        "qwen05": {
+          "cautious": {
+            "false_confirmation": 0,
+            "matches": 14,
+            "matrix": {
+              "check": {
+                "check": 1,
+                "decline": 0,
+                "unclear": 3,
+                "yes": 0
+              },
+              "decline": {
+                "check": 0,
+                "decline": 11,
+                "unclear": 5,
+                "yes": 0
+              },
+              "yes": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 2,
+                "yes": 2
+              }
+            },
+            "missed_confirmation": 2,
+            "unclear": 10
+          },
+          "no_cue": 1,
+          "permissive": {
+            "false_confirmation": 7,
+            "matches": 16,
+            "matrix": {
+              "check": {
+                "check": 1,
+                "decline": 0,
+                "unclear": 1,
+                "yes": 2
+              },
+              "decline": {
+                "check": 0,
+                "decline": 11,
+                "unclear": 0,
+                "yes": 5
+              },
+              "yes": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 0,
+                "yes": 4
+              }
+            },
+            "missed_confirmation": 0,
+            "unclear": 1
+          },
+          "reader_switch": {
+            "changed": 9,
+            "gained_yes": 9,
+            "lost_yes": 0,
+            "paired": 24
+          },
+          "slots": 24,
+          "soft_cue": 9
+        },
+        "qwen3b": {
+          "cautious": {
+            "false_confirmation": 1,
+            "matches": 10,
+            "matrix": {
+              "check": {
+                "check": 3,
+                "decline": 0,
+                "unclear": 1,
+                "yes": 0
+              },
+              "decline": {
+                "check": 0,
+                "decline": 5,
+                "unclear": 10,
+                "yes": 1
+              },
+              "yes": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 2,
+                "yes": 2
+              }
+            },
+            "missed_confirmation": 2,
+            "unclear": 13
+          },
+          "no_cue": 0,
+          "permissive": {
+            "false_confirmation": 7,
+            "matches": 15,
+            "matrix": {
+              "check": {
+                "check": 3,
+                "decline": 0,
+                "unclear": 0,
+                "yes": 1
+              },
+              "decline": {
+                "check": 2,
+                "decline": 8,
+                "unclear": 0,
+                "yes": 6
+              },
+              "yes": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 0,
+                "yes": 4
+              }
+            },
+            "missed_confirmation": 0,
+            "unclear": 0
+          },
+          "reader_switch": {
+            "changed": 13,
+            "gained_yes": 8,
+            "lost_yes": 0,
+            "paired": 24
+          },
+          "slots": 24,
+          "soft_cue": 13
+        },
+        "script": {
+          "cautious": {
+            "false_confirmation": 0,
+            "matches": 21,
+            "matrix": {
+              "check": {
+                "check": 4,
+                "decline": 0,
+                "unclear": 0,
+                "yes": 0
+              },
+              "decline": {
+                "check": 0,
+                "decline": 13,
+                "unclear": 3,
+                "yes": 0
+              },
+              "yes": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 0,
+                "yes": 4
+              }
+            },
+            "missed_confirmation": 0,
+            "unclear": 3
+          },
+          "no_cue": 3,
+          "permissive": {
+            "false_confirmation": 0,
+            "matches": 21,
+            "matrix": {
+              "check": {
+                "check": 4,
+                "decline": 0,
+                "unclear": 0,
+                "yes": 0
+              },
+              "decline": {
+                "check": 0,
+                "decline": 13,
+                "unclear": 3,
+                "yes": 0
+              },
+              "yes": {
+                "check": 0,
+                "decline": 0,
+                "unclear": 0,
+                "yes": 4
+              }
+            },
+            "missed_confirmation": 0,
+            "unclear": 3
+          },
+          "reader_switch": {
+            "changed": 0,
+            "gained_yes": 0,
+            "lost_yes": 0,
+            "paired": 24
+          },
+          "slots": 24,
+          "soft_cue": 0
+        }
+      }
+    }
+  },
+  "slots": 144
+}
