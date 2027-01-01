@@ -20,6 +20,8 @@ Save a copy outside version control. Complete the first table before running the
 
 ## For each attempt
 
+With the [attempt history](attempts.md), enter each attempt number, the exported `report_sha256` and any attempt the tool could not record. Use `start.json` and `finish.json` for timestamps. If the finish record is missing, record the last confirmed state.
+
 | Item | Record |
 | --- | --- |
 | Attempt number and date | |

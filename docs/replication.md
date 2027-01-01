@@ -4,6 +4,8 @@
 
 Can a fresh copy of the benchmark produce the published Chinese and English matches? The [local receipt tool](../study/replication.py) checks the distributed files, replays selected archives, and runs the two matches again from their starting conditions. It works with Python 3.10 or later and the standard library. The runs need no Git checkout, network connection, model, account or API key.
 
+If a run may need a retry, [keep every attempt together](attempts.md). One command runs the same checks and records the receipt, exit codes and first trace differences. The team can export one file for review.
+
 ## Run on a clean copy
 
 The export summary records `commit`, `sha256` for the ZIP, `package_sha256` for the bytes of `REPRODUCTION.json`, and `files` for the number of listed files. Record them together before the first attempt. To require a match even if two receipts happen to agree with one another, add `--expect COMMIT MANIFEST_SHA256` to `run` and `compare`. Supply the full revision and the manifest digest from that record. With a mismatch the command exits with code 2 before launching any replay or writing a receipt. Log that attempt separately.

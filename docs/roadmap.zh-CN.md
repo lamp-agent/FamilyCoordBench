@@ -8,7 +8,7 @@
 
 [模型实测](model-results.zh-CN.md)覆盖十个本地模型的委托与回复判断，其中四个还负责选择操作。[完整数表](model-tables.zh-CN.md)分开统计任务结果、误操作、打扰和调用成本。可按[复现说明](replication.zh-CN.md)分别核对模型实验与 30 天跟踪，也可以在另一套 [CPU 环境](cpu-repeat.zh-CN.md)中重新推理。两次[实际测量](cpu-results.zh-CN.md)共有 11,080 次可配对调用，其中 511 次改选。固定脚本的 960 次判读里有 41 次不同。[逐句重放](reply-effects.zh-CN.md)发现其中 4 次会影响交付。
 
-[复现包](replication.zh-CN.md)从指定提交导出，解压后可以离线核账、重建两组 30 天家庭生活并比较回执。外部团队还应填写[实验记录](replication-record.zh-CN.md)，保留每次尝试和差异。
+[复现包](replication.zh-CN.md)从指定提交导出，解压后可以离线核账、重建两组 30 天家庭生活并比较回执。外部团队还应填写[实验记录](replication-record.zh-CN.md)，[逐次保留失败、中断和成功的记录](attempts.zh-CN.md)。
 
 [取件实验](contingency.zh-CN.md)和[迁移检查](transfer.zh-CN.md)比较助手办成事的概率与家庭约定。模型对照的[测量方案](measurement.zh-CN.md)区分文字判断、工具操作与环境重放。[真人评阅指南](review-plan.zh-CN.md)说明如何分别收取盲评、处理分歧和撤回。独立参与者的判断、独立出题和外部复现仍待收集。
 

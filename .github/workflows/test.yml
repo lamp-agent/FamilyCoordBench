@@ -27,8 +27,10 @@ jobs:
           python -B tools/reproduction.py --out runs/reproduction.zip
           python -B -m zipfile -e runs/reproduction.zip runs/independent-copy
           cd runs/independent-copy/FamilyCoordBench
-          python -B -m study.replication run --scope world --out runs/receipt.json --exit-codes runs/codes.json
-          python -B -m study.replication details runs/receipt.json runs/codes.json
+          python -B -m study.attempts run runs/replay --scope world
+          python -B -m study.replication details runs/replay/0001/receipt.json runs/replay/0001/codes.json
+          python -B -m study.attempts export runs/replay --out runs/report.json
+          python -B -m study.attempts check runs/report.json --scope world
       - run: python -B -m familycoordbench joint run --out runs/joint-demo --label example --worker python -I -B -S -u examples/joint_assistant.py
       - run: python -B -m familycoordbench joint verify runs/joint-demo
   measurements:
