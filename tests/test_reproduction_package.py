@@ -154,6 +154,8 @@ class ReproductionPackageTests(unittest.TestCase):
                      "history-forecasts.json", "review-window/plan.json",
                      "review-window/results.json", "review-window/manifest.json",
                      "review-window/episodes.jsonl.gz", "review-window.html",
+                     "cpu-replies/plan.json", "cpu-replies/manifest.json", "cpu-replies/results.json",
+                     "cpu-replies/episodes.jsonl.gz", "cpu-replies.html",
                      "contact-heuristics.json", "contact-fees.html", "contact-fees/plan.json", "contact-fees/menus.jsonl.gz",
                      "contact-fees/controls.json", "contact-fees/paths.jsonl.gz"):
             self.assertTrue(package._public("results/" + path))
@@ -165,6 +167,7 @@ class ReproductionPackageTests(unittest.TestCase):
                      "linux-cpu/contact-boundary/plan.json", "contact-heuristics-local.json",
                      "review-window/local.json", "review-window/scores.json", "history-forecasts-local.json",
                      "review-window/notes.jsonl.gz", "review-window-local.json",
+                     "cpu-replies/notes.jsonl.gz", "cpu-replies/extra.json", "cpu-replies-local.html",
                      "contact-fees/local.json", "contact-fees/answers.jsonl", "contact-fees/report.json",
                      "linux-cpu/contact-fees/plan.json", "contact-fees/local/plan.json"):
             self.assertFalse(package._public("results/" + path), path)

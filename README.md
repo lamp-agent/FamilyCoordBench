@@ -47,7 +47,7 @@ Open `runs/week/report.html`. Follow a booking with a missing receipt and compar
 
 The studies reuse households and conditions. They do not supply independent observations for every turn. In the allocation study, a change in priority mattered on 175 of 240 matched pairs. In the quarterly study a policy that knew the public templates met every stated agreement. The [order of events](docs/history-forecasts.md) also lets a reader predict half of the tentative reviews from past decisions. On the [same history with four endings](docs/review-results.md), timing invitations from the past delivers 189/360 confirmed requests and asking early delivers 360/360. The transfer cases are public. See [what scores mean](docs/world.md), [how the ledger is checked](docs/world-audit.md) and [where these tasks fit](docs/related-work.md).
 
-The [household charts](results/households.html), calendar and model explorer work locally. Two [CPU runs](docs/cpu-results.md) gave one model 150 deliveries each, with four different household outcomes. See the [pinned runtime and repeat instructions](docs/cpu-repeat.md) to score again.
+The [household charts](results/households.html), calendar and model explorer work locally. Two [CPU runs](docs/cpu-results.md) gave one model 150 deliveries each, with four different household outcomes. In a [one-reply replay](docs/reply-effects.md), changing how another model reads “I'll do it.” costs 33 deliveries. [Try it in one home](results/cpu-replies.html#en/qwen3b/en/rotate/8/WW/1119). See the [pinned runtime and repeat instructions](docs/cpu-repeat.md) to score again.
 
 ## Connect your own assistant
 

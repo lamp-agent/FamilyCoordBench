@@ -62,9 +62,10 @@ python -B -m study.replication run --scope models --progress --out runs/models.j
 python -B -m study.replication run --scope month --progress --out runs/month.json
 python -B -m study.replication run --scope portability --progress --out runs/portability.json
 python -B -m study.replication run --scope window --progress --out runs/window.json
+python -B -m study.replication run --scope sensitivity --progress --out runs/sensitivity.json
 ~~~
 
-各范围都会核对分发包里的所有文件，重建中英文家庭对照。`models` 用已封存的选择检查交接结果、配对比较和公开图表。`month` 还会用另一套程序从逐日记录重新计数，并核对月历。`portability` 比较两次封存的 CPU 运行，核对[分词回执和模型选择](cpu-results.zh-CN.md)，再按原来的情境逐项比较结果。`window` 重新生成 120 户的[四种复核结果](review-results.zh-CN.md)，独立核算交付和邀请，再核对离线页面。全程都不需要运行模型。请用同一提交、同一范围的回执比较两次结果。
+各范围都会核对分发包里的所有文件，重建中英文家庭对照。`models` 用已封存的选择检查交接结果、配对比较和公开图表。`month` 还会用另一套程序从逐日记录重新计数，并核对月历。`portability` 比较两次封存的 CPU 运行，核对[分词回执和模型选择](cpu-results.zh-CN.md)，再按原来的情境逐项比较结果。`window` 重新生成 120 户的[四种复核结果](review-results.zh-CN.md)，独立核算交付和邀请，再核对离线页面。`sensitivity` [逐句替换回复判读](reply-effects.zh-CN.md)，核对每户的成败、邀请次数和两份行动记录。全程都不需要运行模型。请用同一提交、同一范围的回执比较两次结果。
 
 ## 要验收完整研究结果
 

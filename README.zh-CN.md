@@ -47,7 +47,7 @@ python -B -m familycoordbench verify runs/week
 
 这些实验会反复用到同一户家庭。并发任务有 240 对，其中 175 对需要按优先级调整决策才能两边都最优。季度实验中，一条熟悉公开模板的规则已经能每天合规完成并满足当周约定。[排程顺序](docs/history-forecasts.zh-CN.md)也让助手有机会提前猜中一半暂定事项的复核结果。让每户经历[四种不同结局](docs/review-results.zh-CN.md)后，按上次结果决定何时邀请只办成 189/360 项，提前问、确认后再选能办成 360/360 项。[试试第 1000 户](results/review-window.html#zh/1000)。公开迁移组可以查看全部题目。详见[计分方法](docs/world.zh-CN.md)、[独立核账](docs/world-audit.md)和[相关工作](docs/related-work.md)。
 
-[分户图表](results/households.html#zh)、日历和模型结果页都能在本地打开。[两套 CPU 环境下的测量](docs/cpu-results.zh-CN.md)中，同一个模型两次都办成了 150 项，四户的结果却不同。重新打分可按 [CPU 环境与重测步骤](docs/cpu-repeat.zh-CN.md)操作。
+[分户图表](results/households.html#zh)、日历和模型结果页都能在本地打开。[两套 CPU 环境下的测量](docs/cpu-results.zh-CN.md)中，同一个模型两次都办成了 150 项，四户的结果却不同。另一个模型对 “I'll do it.” 的理解有分歧。[只换这一句的判读](docs/reply-effects.zh-CN.md)，就有 33 户从办成变成没办成。可以查看[第 1119 户的两次安排](results/cpu-replies.html#zh/qwen3b/en/rotate/8/WW/1119)。重新打分可按 [CPU 环境与重测步骤](docs/cpu-repeat.zh-CN.md)操作。
 
 ## 接入自己的助手
 

@@ -35,6 +35,8 @@ results/contact-heuristics.json results/contact-fees.html
 results/history-forecasts.json results/review-window/plan.json
 results/review-window/manifest.json results/review-window/results.json
 results/review-window/episodes.jsonl.gz results/review-window.html
+results/cpu-replies/plan.json results/cpu-replies/manifest.json results/cpu-replies/results.json
+results/cpu-replies/episodes.jsonl.gz results/cpu-replies.html
 docs/overview-en.png docs/overview-zh.png
 examples/README.md examples/core-summary.json examples/extended-summary.json examples/forgetful-seed3.json
 study/form.html study/handoff-form.html study/language-form.html study/practice.jsonl study/practice-key.jsonl
@@ -92,7 +94,7 @@ def _public(name):
     if top in SOURCES:
         return name.endswith(".py")
     if top == "results":
-        if parts[0].startswith(("review-window", "history-forecasts")):
+        if parts[0].startswith(("review-window", "history-forecasts", "cpu-replies")):
             return False  # Only the exact files in PUBLIC are distributed.
         if parts[0] in {"second-contact", "contact-boundary", "contact-fees"}:
             return len(parts) == 2 and parts[1] in {

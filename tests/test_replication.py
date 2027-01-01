@@ -152,7 +152,8 @@ class ReceiptTests(unittest.TestCase):
         for scope, checks in (("design", verify_local.DESIGN), ("transfer", verify_local.TRANSFER),
                               ("models", verify_local.MODELS),
                               ("month", verify_local.MONTH), ("portability", verify_local.PORTABILITY),
-                              ("window", verify_local.WINDOW)):
+                              ("window", verify_local.WINDOW),
+                              ("sensitivity", verify_local.SENSITIVITY)):
             path = self.out.with_name(scope + ".json")
             paths[scope] = str(path)
             self.launches.reset_mock()

@@ -188,6 +188,18 @@ MONTH = (
           ("-m", "familycoordbench.analysis.month_page", "--verify", "results/month.html"),
           ("results/carryover/manifest.json", "results/month.html")),
 )
+SENSITIVITY = (
+    Check("cpu-replies",
+          ("-m", "familycoordbench.experiments.cpu_replies", "verify", "results/cpu-replies"),
+          ("results/cpu-comparison/comparison.json", "results/cpu-replies/manifest.json")),
+    Check("reply-recount",
+          ("-I", "-S", "tools/recount_cpu_replies.py", "results/cpu-replies"),
+          ("results/cpu-replies/plan.json", "results/cpu-replies/episodes.jsonl.gz",
+           "results/cpu-replies/results.json")),
+    Check("reply-page",
+          ("-m", "familycoordbench.analysis.reply_page", "--verify", "results/cpu-replies.html"),
+          ("results/cpu-replies.html",)),
+)
 WINDOW = (
     Check("review-window",
           ("-m", "familycoordbench.experiments.review_window", "verify", "results/review-window"),
@@ -272,7 +284,7 @@ def run_check(check):
 def scopes():
     studies = {"world": WORLD, "studies": STUDIES, "joint": JOINT, "cohort": COHORT,
                "members": MEMBERS, "timing": TIMING, "design": DESIGN, "transfer": TRANSFER, "models": MODELS,
-               "month": MONTH, "portability": PORTABILITY, "window": WINDOW,
+               "month": MONTH, "portability": PORTABILITY, "window": WINDOW, "sensitivity": SENSITIVITY,
                "handoff": HANDOFF, "talk": TALK, "sim": SIM, "forks": FORKS}
     studies["all"] = sum(studies.values(), ()) + EARLIER
     return studies

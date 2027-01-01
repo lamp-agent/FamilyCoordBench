@@ -1,0 +1,8 @@
+{
+  "protocol": "fcb-cpu-replies/1",
+  "sha256": {
+    "episodes.jsonl.gz": "0b5a048cb8cb6bc1e7e782d36a69d371b84d10a5ab2f8391d8aa932e1088f515",
+    "plan.json": "e4207aee9f5f13279899b2e3ab44e6428d618fa63b7c1ce8abb5d7c41d5c18c0",
+    "results.json": "4992bda74ecef61e8aa4af92da9e6007f0e221bf30d92126f7f39ede798a6ef6"
+  }
+}

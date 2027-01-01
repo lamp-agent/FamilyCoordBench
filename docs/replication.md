@@ -57,6 +57,7 @@ The attachment contains digests and coordinates. It omits messages, action text 
 | `models` | Recorded model choices, handoffs, paired comparisons and [published reports](model-results.md) |
 | `month` | The [30-day follow-up](carryover.md), an independent recount of daily records and the household calendar |
 | `window` | [Four endings](review-results.md) in each of 120 households, independent accounting and an interactive page |
+| `sensitivity` | [One changed reply](reply-effects.md) at a time, counts from the traces and the interactive comparison |
 | `portability` | [Two CPU measurements](cpu-results.md), vocabulary receipts, paired calls, household outcomes and bilingual tables |
 | `all` | Every offline check listed by this release, including earlier studies |
 
@@ -71,6 +72,7 @@ python -B -m study.replication run --scope models --progress --out runs/models.j
 python -B -m study.replication run --scope month --progress --out runs/month.json
 python -B -m study.replication run --scope portability --progress --out runs/portability.json
 python -B -m study.replication run --scope window --progress --out runs/window.json
+python -B -m study.replication run --scope sensitivity --progress --out runs/sensitivity.json
 ~~~
 
 ## Read a receipt

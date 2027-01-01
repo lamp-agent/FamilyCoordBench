@@ -24,7 +24,7 @@ An earlier choice can change a later menu in recovery and contacts. Menus seen o
 
 Among the 511 changes the median top-two score margins were 0.129 and 0.133. The largest were 9.304 and 3.895 respectively. The margins use raw logits. Their scale may vary by checkpoint. Look up individual changes by prompt digest in the `differences` section of the [comparison](../results/cpu-comparison/comparison.json).
 
-For example, Qwen2.5-3B-Instruct saw “I'll do it.” with the rotated labels. On Windows, agreement scored 45.372 and an unclear answer scored 42.871. On Linux these scored 43.918 and 44.572. Many homes can use the same reply, so we count changes in choices, affected homes and changes in delivery separately.
+For example, Qwen2.5-3B-Instruct saw “I'll do it.” with the rotated labels. On Windows, agreement scored 45.372 and an unclear answer scored 42.871. On Linux these scored 43.918 and 44.572. Many homes can use the same reply, so we count changes in choices, affected homes and changes in delivery separately. The [follow-up](reply-effects.md) swaps this reading alone and finds 33 lost deliveries across 96 service households.
 
 ## What can be inferred?
 

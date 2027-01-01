@@ -20,6 +20,7 @@ In the source root, run `python -B verify_local.py --scope NAME` with a scope fr
 | `design` | [Model inputs and pilot](measurement.md), [second contact](second-contact.md), [one-minute changes](contact-boundary.md), [fees and timing](contact-fees.md) and [confirmation plan](confirmation.md) | Solve 2,040 original menus, 1,152 duration questions and 1,800 fee questions from visible text. The follow-ups repeat 114 and 120 original prompts respectively. Separate checks bind model readings to 64 messages before review |
 | `models` | [Saved model choices](model-results.md) and [paired outcomes](model-tables.md) | Replay both orders, check side effects, reconstruct the tables and check the interactive report. Only four checkpoints choose actions in constrained menus |
 | `window` | [Matched invitations](review-results.md) in 120 homes | Recreate the calendar, compare four endings for each policy, recount service and invitations from the records, and check the interactive example |
+| `sensitivity` | [One reply at a time](reply-effects.md) | Change one of the 41 differing scripted judgments in every home, recount the effects and reproduce both timelines |
 | `portability` | [Two sets of CPU scores](cpu-results.md) with matching model files | Reconstruct all 32 study and model comparisons and 68 paired outcomes. Only a new inference run can generate new scores |
 | `month` | [First-week changes](carryover.md) in 120 households | Recount matched daily records and verify the calendar. The simulator carries the history. Each model sees one reply at a time |
 

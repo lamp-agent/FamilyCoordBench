@@ -117,6 +117,14 @@ class VerifyLocalTests(unittest.TestCase):
             ["-m", "familycoordbench.analysis.review_page", "--verify", "results/review-window.html"],
         ])
 
+    def test_sensitivity_uses_the_scripted_cpu_pair(self):
+        self.assertEqual(local.main(["--scope", "sensitivity"]), 0)
+        self.assertEqual([c.args[0][2:] for c in self.launch.call_args_list], [
+            ["-m", "familycoordbench.experiments.cpu_replies", "verify", "results/cpu-replies"],
+            ["-I", "-S", "tools/recount_cpu_replies.py", "results/cpu-replies"],
+            ["-m", "familycoordbench.analysis.reply_page", "--verify", "results/cpu-replies.html"],
+        ])
+
     def test_all_includes_only_offline_verifiers(self):
         self.assertEqual(local.main(["--scope", "all", "--json", str(self.output)]), 0)
         status = json.loads(self.output.read_bytes())
@@ -143,10 +151,13 @@ class VerifyLocalTests(unittest.TestCase):
             "study-tables", "model-report", "recovery-demo",
             "carryover", "carryover-recount", "carryover-calendar", "cpu-portability", "cpu-recount",
             "review-window", "review-recount", "review-page",
+            "cpu-replies", "reply-recount", "reply-page",
         })
         for name, call in zip(names, self.launch.call_args_list, strict=True):
             args = call.args[0][2:]
-            if name == "review-recount":
+            if name == "reply-recount":
+                self.assertEqual(args, ["-I", "-S", "tools/recount_cpu_replies.py", "results/cpu-replies"])
+            elif name == "review-recount":
                 self.assertEqual(args, ["-I", "-S", "tools/recount_review_window.py", "results/review-window"])
             elif name == "carryover-recount":
                 self.assertEqual(args, ["tools/recount_carryover.py", "results/carryover"])
