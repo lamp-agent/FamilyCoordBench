@@ -32,6 +32,7 @@ Open `runs/week/report.html`. Follow a booking with a missing receipt and compar
 | Question | Evidence | Offline check |
 | --- | --- | --- |
 | Who should the assistant ask after the first reply? | [Try two five-minute delays](results/second-contact.html#en/1000/7/ABC) or [replay your assistant’s choices](docs/second-contact.md#inspect-your-answers) across 34 homes | `python -B verify_local.py --scope design` |
+| Does an extra minute change that choice for just one reply? | [Try six cases in one home](results/contact-boundary.html#en/1014/2/ABC) and [check which shortcuts still work](docs/contact-boundary.md) | `python -B verify_local.py --scope design` |
 | When does a family’s change of priority require a different decision? | [Three simultaneous requests](docs/joint.md), two or three contacts and 16 possible calendars | `python -B verify_local.py --scope joint` |
 | Does a successful handoff also respect permissions and weekly agreements? | [Four controlled studies](docs/household-studies.md) with 13,320 trajectories | `python -B verify_local.py --scope studies` |
 | Does the assistant remember exactly who received which version? | [Commitments](docs/members.md), [permissions and receipts](docs/household-memory.md) and [paired histories](docs/recall.zh-CN.md) | `python -B verify_local.py --scope members` |

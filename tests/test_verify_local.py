@@ -116,7 +116,8 @@ class VerifyLocalTests(unittest.TestCase):
             "wording-sensitivity", "households-report",
             "joint", "joint-practice", "cohort-comparison", "model-inputs",
             "confirmation-plan", "second-contact-plan", "second-contact-recount", "second-contact-text",
-            "second-contact-page",
+            "second-contact-page", "contact-patterns", "contact-boundary-plan", "contact-boundary-text",
+            "contact-boundary-page",
             "visibility", "contingency", "withdrawal-demo", "shortcuts",
             "instructions", "instruction-repeat", "intentions", "recovery", "contacts", "forecast",
             "pipeline", "crossed", "reader-effects", "calendar-conflict",
@@ -133,6 +134,9 @@ class VerifyLocalTests(unittest.TestCase):
             elif name == "second-contact-text":
                 self.assertEqual(args, ["-I", "-S", "tools/read_contact_menus.py",
                                         "results/second-contact/menus.jsonl.gz"])
+            elif name == "contact-boundary-text":
+                self.assertEqual(args, ["-I", "-S", "tools/check_contact_boundary.py",
+                                        "results/second-contact/menus.jsonl.gz", "results/contact-boundary"])
             elif name == "relay-cold":
                 self.assertEqual(args, ["-c", "from fcb.relay.coldcheck import verify\n"
                                        "verify('results/relay-cold.json', 'results/relay90/evidence')"])

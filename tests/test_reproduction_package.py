@@ -144,11 +144,16 @@ class ReproductionPackageTests(unittest.TestCase):
     def test_design_files_exclude_local_comparisons_and_submission_data(self):
         for path in ("confirmation-plan.json", "second-contact.html", "second-contact/menus.jsonl.gz",
                      "second-contact/controls.json", "second-contact/paths.jsonl.gz",
-                     "second-contact/plan.json"):
+                     "second-contact/plan.json", "contact-patterns.json", "contact-boundary.html",
+                     "contact-boundary/plan.json", "contact-boundary/menus.jsonl.gz",
+                     "contact-boundary/controls.json", "contact-boundary/paths.jsonl.gz"):
             self.assertTrue(package._public("results/" + path))
         for path in ("confirmation/report.json", "confirmation-current.json", "confirmations.json",
                      "second-contact/local.json", "second-contact/answers.jsonl", "second-contact-local.html",
-                     "linux-cpu/second-contact/plan.json"):
+                     "linux-cpu/second-contact/plan.json", "contact-boundary/local.json",
+                     "contact-boundary/answers.jsonl", "contact-boundary/responses.jsonl.gz",
+                     "contact-boundary-local.html", "contact-patterns-copy.json",
+                     "linux-cpu/contact-boundary/plan.json"):
             self.assertFalse(package._public("results/" + path))
 
     def test_private_data_weights_and_unsafe_names_are_excluded_even_when_tracked(self):

@@ -30,7 +30,7 @@ LICENSE LICENSE-DATA LICENSING.md make_demo.py MANIFEST.in PILOT.md PILOT.zh-CN.
 pyproject.toml README.md README.zh-CN.md run.py test_contract.py test_metrics.py verify_local.py
 Dockerfile CITATION.cff archive.html docs/FamilyTalk.html docs/familytalk-preview.png fcb/arena/practice.html fcb/relay/voices.json
 results/try-joint.html results/model-results.html results/withdrawal.html results/recovery.html results/month.html
-results/confirmation-plan.json results/second-contact.html
+results/confirmation-plan.json results/second-contact.html results/contact-patterns.json results/contact-boundary.html
 docs/overview-en.png docs/overview-zh.png
 examples/README.md examples/core-summary.json examples/extended-summary.json examples/forgetful-seed3.json
 study/form.html study/handoff-form.html study/language-form.html study/practice.jsonl study/practice-key.jsonl
@@ -88,7 +88,7 @@ def _public(name):
     if top in SOURCES:
         return name.endswith(".py")
     if top == "results":
-        if parts[0] == "second-contact":
+        if parts[0] in {"second-contact", "contact-boundary"}:
             return len(parts) == 2 and parts[1] in {
                 "plan.json", "menus.jsonl.gz", "paths.jsonl.gz", "controls.json"}
         if parts[0] == "linux-cpu":

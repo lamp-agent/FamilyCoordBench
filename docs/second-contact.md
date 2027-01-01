@@ -56,6 +56,14 @@ For each candidate, calculate the best confirmed allocation for each of their tw
 
 The fixed reference knows both possible first replies in advance and maximizes their mean score. This is extra information. Compare the model's points per calendar minus this reference only on the eight base conditions where both replies are observed. Average within homes first. Resample whole homes within each split 2,000 times for descriptive 95% intervals. The 2,040 prompts share 34 households.
 
+## How much can a shortcut explain?
+
+A [supplementary check](../results/contact-patterns.json) adds one clue to the owner rule. If the starts of the two-point task differ by more than 25 minutes, favor the owner of the one- or four-point job. Even without end times, this rule gets 1,698/2,040 choices right and passes 12/34 homes. The rule came from inspecting the public design. The [one-minute study](contact-boundary.md) holds starts fixed and changes only duration and the first reply.
+
+Some homes have the same scores when candidates are aligned by which task they own. The eight base conditions give only ten distinct payoff patterns over 34 homes. Fourteen of the 17 transfer homes share a pattern with development. Including the two delayed schedules gives 20 patterns and reduces the overlap to four transfer homes.
+
+This affects how results average. On the base tasks in transfer, the owner rule beats the fixed-person rule by 0.0404 points per calendar when each household has equal weight. Giving the seven observed transfer patterns equal weight yields −0.0082 points. These are two weightings of the same outcomes. The planned comparisons retain household weights.
+
 ## Try your assistant
 
 Use Python 3.10 or later from a full checkout. Create `runs/` if needed and use new output filenames. These commands use only the standard library.

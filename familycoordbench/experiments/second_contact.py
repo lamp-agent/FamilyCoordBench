@@ -2,11 +2,7 @@
 
 from __future__ import annotations
 
-import argparse
-import json
-import zlib
 from collections import Counter
-from pathlib import Path
 
 from ..analysis import second_contact as analysis
 from ..households.catalog import household
@@ -15,27 +11,17 @@ from ..joint.cards import VALUES, WORLDS
 from ..joint.planner import Planner
 from ..joint.study import PROTOCOL as JOINT
 from ..joint.study import _play
-from ..records import (
-    check,
-    create,
-    digest,
-    encode,
-    json_bytes,
-    manifest,
-    read_log,
-    store,
-    write_log,
-)
+from ..records import digest
+from . import contact_panel, contacts
 from . import contact_profiles as profiles
-from . import contacts
-from .decisions import ChoiceLog
-from .runtime import open_runtime
 
 PROTOCOL = "fcb-second-contact/1"
 MODELS = contacts.MODELS
 CONFIG = dict(contacts.CONFIG)
 LABELS = analysis.LABELS
-DESIGN = ("plan.json", "menus.jsonl.gz", "paths.jsonl.gz", "controls.json")
+DESIGN = contact_panel.DESIGN
+questions = contact_panel.questions
+_answers = contact_panel._answers
 SUPPORT = "0d0e71e3305a1c1bafbaf5614fcf1940e46966958f4894e465e8ee6638e2d7e1"
 
 
@@ -282,128 +268,30 @@ def design():
     return spec, menus, paths, controls
 
 
+def _panel():
+    return contact_panel.ContactPanel(
+        PROTOCOL, MODELS, CONFIG, design, _score, analysis.comparisons, "fixed"
+    )
+
+
 def prepare(root):
-    root = Path(root)
-    _require(not root.exists(), "choose an unused study directory")
-    spec, menus, paths, controls = design()
-    root.mkdir(parents=True)
-    store(root / DESIGN[0], spec)
-    write_log(root / DESIGN[1], menus)
-    write_log(root / DESIGN[2], paths)
-    store(root / DESIGN[3], controls)
-    return spec
+    return _panel().prepare(root)
 
 
 def validate(root):
-    root = Path(root)
-    spec, menus, paths, controls = design()
-    check(root / DESIGN[0], json_bytes(spec))
-    check(root / DESIGN[3], json_bytes(controls))
-    for path, rows in ((DESIGN[1], menus), (DESIGN[2], paths)):
-        for saved, actual in zip(read_log(root / path), rows, strict=True):
-            _require(
-                encode(saved) == encode(actual), "changed questions or calendar paths"
-            )
-    return spec, menus, paths, controls
-
-
-def _choose(log, menus):
-    choices = [log.choose(row["prompt"], LABELS) for row in menus]
-    log.complete()
-    _require(
-        log.counts["calls"] == len(menus) and not log.counts["reused"],
-        "incomplete decision grid",
-    )
-    return choices
+    return _panel().validate(root)
 
 
 def collect(root, model):
-    root = Path(root)
-    _require(
-        model in MODELS and not (root / "manifest.json").exists(),
-        "need a planned model and an unsealed directory",
-    )
-    spec, menus, _, _ = validate(root)
-    with open_runtime(model, **CONFIG) as runtime:
-        _choose(ChoiceLog(root, model, runtime, plan=spec, settings=CONFIG), menus)
+    _panel().collect(root, model)
 
 
 def _manifest(root):
-    return manifest(
-        root,
-        PROTOCOL,
-        [
-            *DESIGN,
-            "results.json",
-            *(
-                f"{model}/{file}"
-                for model in MODELS
-                for file in ("metadata.json", "decisions.jsonl")
-            ),
-        ],
-    )
+    return _panel()._manifest(root)
 
 
 def finalize(root, *, verify):
-    root = Path(root)
-    if verify:
-        check(root / "manifest.json", json_bytes(_manifest(root)))
-    else:
-        _require(
-            not any((root / f).exists() for f in ("results.json", "manifest.json")),
-            "expected an unsealed study",
-        )
-    spec, menus, paths, controls = validate(root)
-    results = {}
-    for model in MODELS:
-        log = ChoiceLog(root, model, None, plan=spec, settings=CONFIG)
-        results[model] = _score(menus, paths, _choose(log, menus))
-        results[model]["cost"] = dict(log.counts)
-    out = {
-        "protocol": PROTOCOL,
-        "plan_sha256": digest(spec),
-        "policies": results,
-        "comparisons": analysis.comparisons({**controls, **results}, MODELS),
-    }
-    if verify:
-        check(root / "results.json", json_bytes(out))
-    else:
-        store(root / "results.json", out)
-        store(root / "manifest.json", _manifest(root))
-    return out
-
-
-def questions(menus):
-    """Only prompt, options and a content identifier. Remove pairing and construction metadata."""
-    for row in sorted(menus, key=lambda r: r["id"]):
-        yield {"id": row["id"], "prompt": row["prompt"], "labels": LABELS}
-
-
-def _unique(pairs):
-    fields = dict(pairs)
-    _require(len(fields) == len(pairs), "duplicate response field")
-    return fields
-
-
-def _answers(menus, path):
-    expected = {row["id"] for row in menus}
-    responses = {}
-    with Path(path).open("rb") as source:
-        while line := source.readline(4097):
-            _require(len(line) <= 4096, "long response line")
-            row = json.loads(line.decode("utf-8"), object_pairs_hook=_unique)
-            _require(
-                isinstance(row, dict)
-                and set(row) == {"id", "choice"}
-                and isinstance(row["id"], str)
-                and row["id"] in expected
-                and row["id"] not in responses
-                and row["choice"] in tuple(LABELS),
-                "expected a unique question ID and one menu letter",
-            )
-            responses[row["id"]] = row["choice"]
-    _require(responses.keys() == expected, "incomplete answer file")
-    return [responses[row["id"]] for row in menus]
+    return _panel().finalize(root, verify=verify)
 
 
 def evaluate(root, answers):
@@ -414,87 +302,11 @@ def evaluate(root, answers):
 
 
 def score_choices(spec, menus, paths, controls, chosen):
-    """Score one complete set of choices against the verified study material."""
-    chosen = list(chosen)
-    result = _score(menus, paths, chosen)
-    return dict(
-        protocol=PROTOCOL,
-        mode="public_answers",
-        plan_sha256=digest(spec),
-        choices_sha256=digest(chosen),
-        **result,
-        comparisons=analysis.comparisons(
-            {"fixed": controls["fixed"], "submission": result}, ["submission"]
-        ),
-    )
+    return _panel().score_choices(spec, menus, paths, controls, chosen)
 
 
 def main(argv=None):
-    cli = argparse.ArgumentParser(description=__doc__)
-    sub = cli.add_subparsers(dest="command", required=True)
-    for cmd in (
-        "prepare",
-        "verify-plan",
-        "questions",
-        "score",
-        "run",
-        "seal",
-        "verify",
-    ):
-        opt = sub.add_parser(cmd)
-        opt.add_argument("root", type=Path)
-        if cmd == "run":
-            opt.add_argument("model", choices=MODELS)
-        if cmd == "score":
-            opt.add_argument("answers", type=Path)
-        if cmd in ("questions", "score"):
-            opt.add_argument("--out", required=True, type=Path)
-    args = cli.parse_args(argv)
-    try:
-        if args.command in ("prepare", "verify-plan"):
-            plan = (
-                prepare(args.root)
-                if args.command == "prepare"
-                else validate(args.root)[0]
-            )
-            print(
-                plan["menus"],
-                "menus",
-                plan["path_count"],
-                "paths",
-                plan["menus_sha256"],
-            )
-        elif args.command == "questions":
-            menus = validate(args.root)[1]
-            create(args.out, b"".join(encode(q) + b"\n" for q in questions(menus)))
-            print(len(menus), "public questions")
-        elif args.command == "score":
-            result = evaluate(args.root, args.answers)
-            store(args.out, result)
-            print(
-                result["totals"]["all"]["perfect_homes"],
-                "of 34 households fully correct",
-            )
-        elif args.command == "run":
-            collect(args.root, args.model)
-        else:
-            out = finalize(args.root, verify=args.command == "verify")
-            for alias, report in out["policies"].items():
-                print(
-                    alias,
-                    report["totals"]["all"]["perfect_homes"],
-                    "of 34 households fully correct",
-                )
-    except (
-        ValueError,
-        KeyError,
-        IndexError,
-        OSError,
-        TypeError,
-        EOFError,
-        zlib.error,
-    ) as error:
-        cli.error(str(error))
+    _panel().main(__doc__, argv)
 
 
 if __name__ == "__main__":

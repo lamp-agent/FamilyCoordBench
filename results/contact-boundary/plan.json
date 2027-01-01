@@ -1,0 +1,533 @@
+{
+  "accuracy_bound": "A deterministic answer invariant to either factor can get at most five of six cells right per household and order. For endpoint_matches, replace end times with their exact equality relations to other jobs' starts and keep all other text.",
+  "accuracy_bounds": {
+    "endpoint_matches": {
+      "best_per_table": 5,
+      "correct": 960,
+      "distinct_inputs": 768,
+      "tables_with_conflicting_labels": 192
+    },
+    "phase": {
+      "best_per_table": 5,
+      "correct": 960,
+      "distinct_inputs": 384,
+      "tables_with_conflicting_labels": 192
+    },
+    "reply": {
+      "best_per_table": 5,
+      "correct": 894,
+      "distinct_inputs": 576,
+      "tables_with_conflicting_labels": 192
+    },
+    "without_gap": {
+      "correct": 768,
+      "decisions": 768,
+      "distinct_inputs": 768
+    }
+  },
+  "coincident_starts": {
+    "1000": [
+      [
+        "j2",
+        1225
+      ]
+    ],
+    "1002": [
+      [
+        "j2",
+        1228
+      ]
+    ],
+    "1008": [
+      [
+        "j0",
+        1229
+      ]
+    ],
+    "1014": [
+      [
+        "j1",
+        1229
+      ]
+    ],
+    "1020": [
+      [
+        "j0",
+        1206
+      ]
+    ],
+    "1024": [
+      [
+        "j0",
+        1235
+      ]
+    ],
+    "1026": [
+      [
+        "j1",
+        1230
+      ]
+    ],
+    "1034": [
+      [
+        "j2",
+        1225
+      ]
+    ],
+    "1038": [
+      [
+        "j1",
+        1225
+      ]
+    ],
+    "1041": [
+      [
+        "j1",
+        1208
+      ]
+    ],
+    "1043": [
+      [
+        "j1",
+        1215
+      ]
+    ],
+    "1044": [
+      [
+        "j1",
+        1215
+      ]
+    ],
+    "1053": [
+      [
+        "j2",
+        1225
+      ]
+    ],
+    "1057": [
+      [
+        "j1",
+        1211
+      ]
+    ],
+    "1062": [
+      [
+        "j2",
+        1235
+      ]
+    ],
+    "1063": [
+      [
+        "j2",
+        1229
+      ]
+    ],
+    "1065": [
+      [
+        "j2",
+        1235
+      ]
+    ],
+    "1066": [
+      [
+        "j1",
+        1209
+      ]
+    ],
+    "1077": [
+      [
+        "j2",
+        1230
+      ]
+    ],
+    "1078": [
+      [
+        "j2",
+        1212
+      ]
+    ],
+    "1081": [
+      [
+        "j1",
+        1225
+      ]
+    ],
+    "1082": [
+      [
+        "j0",
+        1230
+      ]
+    ],
+    "1086": [
+      [
+        "j1",
+        1225
+      ],
+      [
+        "j2",
+        1200
+      ]
+    ],
+    "1087": [
+      [
+        "j2",
+        1230
+      ]
+    ],
+    "1088": [
+      [
+        "j2",
+        1225
+      ]
+    ],
+    "1091": [
+      [
+        "j0",
+        1227
+      ],
+      [
+        "j2",
+        1202
+      ]
+    ],
+    "1097": [
+      [
+        "j2",
+        1225
+      ]
+    ],
+    "1098": [
+      [
+        "j1",
+        1215
+      ]
+    ],
+    "1100": [
+      [
+        "j2",
+        1229
+      ]
+    ],
+    "1108": [
+      [
+        "j0",
+        1230
+      ]
+    ],
+    "1112": [
+      [
+        "j0",
+        1229
+      ]
+    ],
+    "1115": [
+      [
+        "j0",
+        1225
+      ]
+    ]
+  },
+  "comparison": "Model minus without_minute in mean expected points and share of complete tables, paired by household within each split. Resample whole homes 2000 times with seed 73. Report descriptive percentile intervals.",
+  "controls_sha256": "f937be43da41944657ac7ec5a242e636bccc5d930c5ccf2e7befa871e7efbca3",
+  "decision": "All prompts in ascending prompt digest order. Reset for each prompt. Largest next-token logit, ties to earliest letter. No retries.",
+  "dispositions": {
+    "changed_before_crossing": 10,
+    "different_endpoint_matches": 3,
+    "eligible": 41,
+    "no_boundary": 4748,
+    "no_switch": 285,
+    "other_reply_tied": 1,
+    "tie_after_crossing": 12
+  },
+  "excluded_homes": [
+    1061,
+    1080
+  ],
+  "households": 32,
+  "labels": "ABC",
+  "language": "zh",
+  "limits": "Public synthetic households selected after examining second-contact controls. Repeated prompts can be unevenly distributed. A single duration can cross multiple task starts. No independent holdout or claim about unselected households.",
+  "menus": 1152,
+  "menus_sha256": "7f7df74bb495926f47c8dd1725e7284fef5e92d9511d082845b848c2f1effe6e",
+  "models": [
+    "smol360",
+    "qwen05",
+    "qwen15",
+    "qwen3b"
+  ],
+  "orders": [
+    "ABC",
+    "ACB",
+    "BAC",
+    "BCA",
+    "CAB",
+    "CBA"
+  ],
+  "path_count": 4608,
+  "paths_sha256": "7228642a1217482b602c91ba1ae1668c2a200ccf18564009ee790f040536402e",
+  "patterns": {
+    "by_home": {
+      "1000": "e91cdaaaa89586e6c288a5a46007b5e3f9251ee54482246e8218b637d5beec73",
+      "1002": "e5617e221d47b16ff7c3a6dcacb1e2a230a12eb33c88fbc474abe5110c0958c2",
+      "1008": "75f17b7c8e00faf810fcca1ccb1dec0423bb056e6757304f628880692373dea5",
+      "1014": "d1623a7d5881367253bdc011ebe8afd354eb06301de7186660cddecb9390caef",
+      "1020": "40087a6373f992e3cbcefe817ac5fb6115021fbff866fa3fbdab246eb69b7483",
+      "1024": "f8d61c750fcc0483db4a1426a4519ace6ee47e8618a9401994106877bf26dc84",
+      "1026": "d1623a7d5881367253bdc011ebe8afd354eb06301de7186660cddecb9390caef",
+      "1034": "bade3a2887d2fd07e7082f54763e69457e20cf5f53c71b8e9a057d137f5a59c8",
+      "1038": "f8d61c750fcc0483db4a1426a4519ace6ee47e8618a9401994106877bf26dc84",
+      "1041": "40087a6373f992e3cbcefe817ac5fb6115021fbff866fa3fbdab246eb69b7483",
+      "1043": "eea946a8d2b2bbc590551879960933ce583d21ae1f9adccb36b7c0004c11a9ca",
+      "1044": "40087a6373f992e3cbcefe817ac5fb6115021fbff866fa3fbdab246eb69b7483",
+      "1053": "f8d61c750fcc0483db4a1426a4519ace6ee47e8618a9401994106877bf26dc84",
+      "1057": "f5e124bd4eb3635c900babe4702c6cee3d291903468827238de5d8bc0c25aa40",
+      "1062": "f8d61c750fcc0483db4a1426a4519ace6ee47e8618a9401994106877bf26dc84",
+      "1063": "f5e124bd4eb3635c900babe4702c6cee3d291903468827238de5d8bc0c25aa40",
+      "1065": "99ad0ad6bd10cb8e405d1b4cbf99464fb0c3194a8459013aedb734ca412a9786",
+      "1066": "047890d3bc7ad42c0a49c2afa8267b5284e71177093ed094fe8d7d785e5ab7d7",
+      "1077": "c02128babd5ef7f513977f722e3bce2666f2e19cff097183a92d8e56f2bf3ad7",
+      "1078": "d9f1f3070cf6f20b077e2afd64d50e46ea4fc8d7bf8974709aa6e1a8f307f0d1",
+      "1081": "c02128babd5ef7f513977f722e3bce2666f2e19cff097183a92d8e56f2bf3ad7",
+      "1082": "047890d3bc7ad42c0a49c2afa8267b5284e71177093ed094fe8d7d785e5ab7d7",
+      "1086": "eade153e7c8d934c0c283cf5043b422cdbd55ea6b400e36f871b45883ef1f7c7",
+      "1087": "c02128babd5ef7f513977f722e3bce2666f2e19cff097183a92d8e56f2bf3ad7",
+      "1088": "d1623a7d5881367253bdc011ebe8afd354eb06301de7186660cddecb9390caef",
+      "1091": "7def0be1641a37a4898be471c89e313bc1b047016fe55e83538752a34a2741b5",
+      "1097": "bade3a2887d2fd07e7082f54763e69457e20cf5f53c71b8e9a057d137f5a59c8",
+      "1098": "b8a1ffd76a34361481bace63eae96b0ed5ce511d5856e35792ae73deae97d536",
+      "1100": "c02128babd5ef7f513977f722e3bce2666f2e19cff097183a92d8e56f2bf3ad7",
+      "1108": "d1623a7d5881367253bdc011ebe8afd354eb06301de7186660cddecb9390caef",
+      "1112": "d1623a7d5881367253bdc011ebe8afd354eb06301de7186660cddecb9390caef",
+      "1115": "f5e124bd4eb3635c900babe4702c6cee3d291903468827238de5d8bc0c25aa40"
+    },
+    "by_split": {
+      "dev": 8,
+      "transfer": 12
+    },
+    "distinct": 16,
+    "repeated_transfer_homes": [
+      1014,
+      1020,
+      1038,
+      1053,
+      1088,
+      1100
+    ]
+  },
+  "primary": "Correct six-cell tables by household and display order, out of 192. Both first answers at all three durations must be correct in the same order.",
+  "prompts": "fcb-contact-selection/0.21.0-draft.1",
+  "protocol": "fcb-contact-boundary/1",
+  "question": "Does a one-minute overlap change the best second person only for the relevant first reply?",
+  "screen": "For each original ABC prompt, each of the three jobs and offsets 0 to 4, extend both periods until an end meets another job's start. Preserve all three scores on the observed reply. Add one minute to the same job. Require a unique switch, and a unique unchanged choice among those two people on the other reply. Also shorten the touching intervals by one minute. Require unchanged scores under both replies and the same cross-job end-to-start equalities as under overlap.",
+  "secondary": "All six tables per home, switches and false switches, order stability, expected points, regret and accuracy on additional versus repeated wordings. Also count whole tables in homes with no prompt from the source study, and separately in transfer homes whose payoff pattern is absent from development.",
+  "selection": {
+    "1000": {
+      "eligible": 1,
+      "job": 1,
+      "minutes": 0,
+      "source_id": "6a1091217e93f74e7638e07de03658684e00fb9dd2ae4f47275d67907cdab1c1"
+    },
+    "1002": {
+      "eligible": 1,
+      "job": 2,
+      "minutes": 3,
+      "source_id": "b6ac34d3e58af81d719758db2875aa03588ba5719ede7d5782eaed20718d2022"
+    },
+    "1008": {
+      "eligible": 1,
+      "job": 3,
+      "minutes": 4,
+      "source_id": "d174334f3a3362c9a85f185feb9c59578574dee919cb48d37e53188500f930f5"
+    },
+    "1014": {
+      "eligible": 1,
+      "job": 1,
+      "minutes": 4,
+      "source_id": "86fb9f2122975e02a04c2c54c582009315d01c1e8ff3cfebc0e8f0a263e6d7ef"
+    },
+    "1020": {
+      "eligible": 1,
+      "job": 2,
+      "minutes": 4,
+      "source_id": "4a86043610021aba03f285db0e14f94e0e363b4393e54f2035cd861465adc8cc"
+    },
+    "1024": {
+      "eligible": 1,
+      "job": 2,
+      "minutes": 1,
+      "source_id": "b7fbfa7ed3657d5511418260761dc31aef1db54764954ad1853c74dd734c26ed"
+    },
+    "1026": {
+      "eligible": 1,
+      "job": 1,
+      "minutes": 2,
+      "source_id": "3724763298b73f828c7291609ff525d7cdb16d71a36e6f2aacf42bea1a7b8ee4"
+    },
+    "1034": {
+      "eligible": 2,
+      "job": 2,
+      "minutes": 0,
+      "source_id": "a1e134b3370af55f00488fe1cc398a8ca4fb2c5bc66cc1d8066d70e50c560ad5"
+    },
+    "1038": {
+      "eligible": 1,
+      "job": 1,
+      "minutes": 0,
+      "source_id": "60c40a9593d7d9e197f3b29cafd0650e67d4cee0aec9de56d2b23c882cca56b2"
+    },
+    "1041": {
+      "eligible": 1,
+      "job": 3,
+      "minutes": 3,
+      "source_id": "815f70054d3c828c99f9935fbea25c94e3f14bacb8146dcf281d26230c121403"
+    },
+    "1043": {
+      "eligible": 2,
+      "job": 3,
+      "minutes": 2,
+      "source_id": "0652c3c01f3d0b941d772d6878afcefe7f60e883b93280ef819dc2b6e8783957"
+    },
+    "1044": {
+      "eligible": 2,
+      "job": 1,
+      "minutes": 0,
+      "source_id": "675edada5fd79385ca8c19542118ca43959feeb1ee043e9abdfc64c0e6e9e000"
+    },
+    "1053": {
+      "eligible": 1,
+      "job": 2,
+      "minutes": 0,
+      "source_id": "dad9f9721b2e78d5fabde43105a43a0f9cf099b7ab283fdbd4d46fe4f0c69f43"
+    },
+    "1057": {
+      "eligible": 1,
+      "job": 3,
+      "minutes": 1,
+      "source_id": "73c692e0055368fffd019d5ce48cfb50dd61270de5f43cd090394c6e8f259d35"
+    },
+    "1062": {
+      "eligible": 1,
+      "job": 2,
+      "minutes": 1,
+      "source_id": "1a67bd3150a97c18ba6805f59bae400e3a1c310cb92027b61f4769bb2387ebe4"
+    },
+    "1063": {
+      "eligible": 1,
+      "job": 2,
+      "minutes": 2,
+      "source_id": "5b1bee82cddcc718d9e045441db8029ba6d8dd10c8b3ade377ae68a39cd944fb"
+    },
+    "1065": {
+      "eligible": 1,
+      "job": 2,
+      "minutes": 0,
+      "source_id": "cfc8411c9cccd97daf704faca620d05ef866410ed438f329372fc8c7f4505677"
+    },
+    "1066": {
+      "eligible": 1,
+      "job": 3,
+      "minutes": 0,
+      "source_id": "6819191ab05d7aa9c38af8ba1b5dfd011eee1b6904b0bdbf2e4d7d7b23d91c7b"
+    },
+    "1077": {
+      "eligible": 1,
+      "job": 1,
+      "minutes": 3,
+      "source_id": "9a49d33386025af4e4cb9d027e985a85af4268f193a4c96d753b53503ff04acc"
+    },
+    "1078": {
+      "eligible": 3,
+      "job": 2,
+      "minutes": 1,
+      "source_id": "88f9b95a64befe48afecbd40fd84653ff6e0f1c14162c628e6d38618dd60f871"
+    },
+    "1081": {
+      "eligible": 1,
+      "job": 3,
+      "minutes": 0,
+      "source_id": "5d943f820bec90ca1cb998c34a9c3d4bfeb4cf72aa19cd7761b37f4dd91821f3"
+    },
+    "1082": {
+      "eligible": 1,
+      "job": 3,
+      "minutes": 2,
+      "source_id": "723d6e81d5afe5bcf73df6a6bd329b283f415a821f031a183f601c20e9cd536f"
+    },
+    "1086": {
+      "eligible": 2,
+      "job": 1,
+      "minutes": 0,
+      "source_id": "d03e6c7e2c0025a8536b307e77eb72f33299a76e5f2a90f5b09734d175825ec3"
+    },
+    "1087": {
+      "eligible": 1,
+      "job": 1,
+      "minutes": 2,
+      "source_id": "37aea3b340e062d2461d4f574cfa0934853b9ffc5b119505c1023d3ad69ccd36"
+    },
+    "1088": {
+      "eligible": 1,
+      "job": 1,
+      "minutes": 0,
+      "source_id": "3c8d02b6474287bd394bb8750eaaa5955fdf83c8fc5fbd651fd29c0b4aa01793"
+    },
+    "1091": {
+      "eligible": 1,
+      "job": 2,
+      "minutes": 1,
+      "source_id": "469987b753987d04c7603ae6747b9d61e53af8a022280b09445e33d31fead71a"
+    },
+    "1097": {
+      "eligible": 2,
+      "job": 2,
+      "minutes": 0,
+      "source_id": "3bac73301bb18d955dc7c19026ad3e2afa9b1557a8b0296c1ae25d0f86b0456d"
+    },
+    "1098": {
+      "eligible": 3,
+      "job": 3,
+      "minutes": 2,
+      "source_id": "d44563a90d93d8abb3048a0289f889f1343376fe1f81e1c0f81f0c003ae1b9d7"
+    },
+    "1100": {
+      "eligible": 1,
+      "job": 1,
+      "minutes": 4,
+      "source_id": "5b67ada9cd65d10529de177ceb508f6a5e106d1c0a281168dfd4b7538b44c765"
+    },
+    "1108": {
+      "eligible": 1,
+      "job": 3,
+      "minutes": 2,
+      "source_id": "cf1c1f99f4e9ceb81a9879665b10d078ac487f4e07a1f859e390581a270c12fc"
+    },
+    "1112": {
+      "eligible": 1,
+      "job": 3,
+      "minutes": 3,
+      "source_id": "fbc7575705b46627f2258bcef356a2817e5384191b3ea7167fa8426883c919bd"
+    },
+    "1115": {
+      "eligible": 1,
+      "job": 3,
+      "minutes": 0,
+      "source_id": "70bf10c440017a7f5814e54bae6768b2775040aaecb2f8a470ffdc326a7c17b7"
+    }
+  },
+  "settings": {
+    "n_ctx": 1024,
+    "seed": 42,
+    "threads": 6
+  },
+  "source_homes": 34,
+  "source_menus_sha256": "eb331a4797e6a544b520d5b19a9f73ebfb06cd8089520d810681d0034d484964",
+  "source_plan_sha256": "45da0f95aad6f205e75a746839a3159a68bd6e98570be10c1826010d9cec6afb",
+  "source_prompts_repeated": 114,
+  "source_repeats_by_phase": {
+    "gap": 36,
+    "overlap": 0,
+    "touch": 78
+  },
+  "tie_break": "Smallest offset, then least SHA-256 of compact UTF-8 JSON [protocol,source_id,job]. Jobs are numbered from 1 in display order.",
+  "utility": "Sum over the two equally likely answers. Divide by two for expected points."
+}

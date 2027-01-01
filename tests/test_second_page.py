@@ -15,6 +15,7 @@ from unittest.mock import patch
 
 from familycoordbench.analysis import second_cards as cards
 from familycoordbench.analysis import second_page as page
+from familycoordbench.experiments import contact_panel
 from familycoordbench.experiments import second_contact as trial
 from familycoordbench.records import digest, encode, json_bytes, store
 
@@ -207,7 +208,7 @@ class ContactExplorer(unittest.TestCase):
             ),
         )
         options = {"answers": answers, "score": score}
-        with patch.object(trial, "open_runtime", side_effect=AssertionError):
+        with patch.object(contact_panel, "open_runtime", side_effect=AssertionError):
             self.assertEqual(page.process(ROOT, self.out, **options), (34, 2040))
         html = self.out.read_text(encoding="utf-8")
         self.assertNotIn("team-hidden", html)

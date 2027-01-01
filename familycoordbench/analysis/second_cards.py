@@ -23,9 +23,9 @@ def _require(condition, message):
         raise ValueError(message)
 
 
-def _read(root):
+def _read(root, *, plan=PLAN):
     spec = json.loads((root / "plan.json").read_bytes())
-    _require(digest(spec) == PLAN, "expected the published second-contact plan")
+    _require(digest(spec) == plan, "expected the published second-contact plan")
     check(root / "plan.json", json_bytes(spec))
     menus = list(read_log(root / "menus.jsonl.gz"))
     paths = list(read_log(root / "paths.jsonl.gz"))
@@ -87,6 +87,15 @@ def _question(record, answer, menus, tasks, offers, masks, members):
         record[k] for k in ("home", "panel", "value", "timing")
     )
     displayed = [menus[home, panel, value, answer, timing, order] for order in ORDERS]
+    return dict(
+        panel=0 if panel == "low" else 1,
+        value=value,
+        **_choices(record, answer, displayed, tasks, offers, masks, members),
+    )
+
+
+def _choices(record, answer, displayed, tasks, offers, masks, members):
+    """Project an observed first reply into candidates under all six orders."""
     original = displayed[0]
     speaker = original["first"]
     (bit,) = [
@@ -127,13 +136,31 @@ def _question(record, answer, menus, tasks, offers, masks, members):
             "visible text changed",
         )
     return {
-        "panel": 0 if panel == "low" else 1,
-        "value": value,
         "reply": observed,
         "options": choices,
         "tasks": tasks,
         "lines": lines,
     }
+
+
+def _inspect(record, people, translations):
+    """Recheck every branch before exposing its allocation."""
+    card = record["card"]
+    mask_lookup = {
+        name: sum(1 << slot for slot in slots)
+        for slots, name in contacts.PERIODS.items()
+    }
+    checker = Certifier(card)
+    names, _, replies = contacts._projection(card)
+    _require(names == {k: v[0] for k, v in people.items()}, "unknown household names")
+    masks = {
+        m["id"]: [mask_lookup[replies[m["id"], tuple(o)]] for o in m["possibilities"]]
+        for m in card["members"]
+    }
+    for branch in record["branches"].values():
+        checker.verify(branch)
+    tasks, offers = _terms(card, translations)
+    return tasks, offers, masks, checker.index
 
 
 def _household(seed, rows, spec, menus, translations):
@@ -143,10 +170,6 @@ def _household(seed, rows, spec, menus, translations):
     initial_budget = rows[0]["card"]["budget"]
     schedule = spec["support"]["eligible"][str(seed)]["delay"]
     cases = []
-    mask_lookup = {
-        name: sum(1 << slot for slot in slots)
-        for slots, name in contacts.PERIODS.items()
-    }
     for record in rows:
         card = record["card"]
         _require(
@@ -155,22 +178,9 @@ def _household(seed, rows, spec, menus, translations):
             and card["budget"] == initial_budget,
             "unexpected household or budget",
         )
-        checker = Certifier(card)
-        names, _, replies = contacts._projection(card)
-        _require(
-            names == {k: v[0] for k, v in people.items()}, "unknown household names"
-        )
-        masks = {
-            m["id"]: [
-                mask_lookup[replies[m["id"], tuple(o)]] for o in m["possibilities"]
-            ]
-            for m in card["members"]
-        }
-        for branch in record["branches"].values():
-            checker.verify(branch)
-        tasks, offers = _terms(card, translations)
+        tasks, offers, masks, members = _inspect(record, people, translations)
         for answer in record["replies"]:
-            item = _question(record, answer, menus, tasks, offers, masks, checker.index)
+            item = _question(record, answer, menus, tasks, offers, masks, members)
             timing = record["timing"]
             item["moved"] = -1 if timing == "base" else int(schedule[timing][1:])
             cases.append(item)
@@ -224,9 +234,11 @@ def _presentations(homes):
                 yield digest([contacts.SYSTEM, "\n".join(lines[:5] + tail)])
 
 
-def _series(menus, ids, label, choices, score):
+def _series(
+    menus, ids, label, choices, score, *, recount=summarize, extra="timing_correct"
+):
     """Bind each letter to a visible question, never to a position in a file."""
-    report = summarize(menus, choices)
+    report = recount(menus, choices)
     _require(
         all(report[k] == score[k] for k in ("totals", "households")),
         "choices do not reproduce the supplied score",
@@ -238,7 +250,7 @@ def _series(menus, ids, label, choices, score):
         "perfect_homes",
         "stable",
         "all_orders_correct",
-        "timing_correct",
+        extra,
     )
     return {
         "kind": label,
