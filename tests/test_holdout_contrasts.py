@@ -228,12 +228,78 @@ class ReplayTests(unittest.TestCase):
         for secret in (
             str(self.bundle),
             "hidden-pin",
+            "hidden-archive",
             "private-bundle",
             "bad-value",
             "Traceback",
         ):
             self.assertNotIn(secret, output)
         return status, output
+
+    def test_cli_rejects_one_archive_twice_before_replay(self):
+        folder, pin = self.known[BrokenExit]
+        out = self.tmp / "new.json"
+        saved = self.tmp / "saved.json"
+        saved.write_bytes(b"unchanged")
+        with patch.object(
+            effects, "_one", side_effect=AssertionError("unexpected replay")
+        ):
+            for other in (folder, folder / "admin" / ".."):
+                args = ("--other", other, "--other-report-sha256", pin)
+                for option, path in (("--out", out), ("--verify", saved)):
+                    with self.subTest(other=other, option=option):
+                        status, message = self.invoke(folder, pin, *args, option, path)
+                        self.assertEqual(status, 2)
+                        self.assertIn("same directory", message)
+                        self.assertNotIn("Worker failures", message)
+        self.assertFalse(out.exists())
+        self.assertEqual(saved.read_bytes(), b"unchanged")
+
+    def test_cli_distinguishes_missing_archives_and_access_errors(self):
+        folder, pin = self.known[_Silent]
+        out = self.tmp / "new.json"
+        args = (
+            "--other",
+            self.tmp / "hidden-archive",
+            "--other-report-sha256",
+            pin,
+            "--out",
+            out,
+        )
+        with patch.object(
+            effects, "_one", side_effect=AssertionError("unexpected replay")
+        ):
+            status, message = self.invoke(folder, pin, *args)
+            self.assertEqual(status, 2)
+            self.assertIn("missing", message)
+            with patch.object(
+                Path, "samefile", side_effect=PermissionError("hidden-archive")
+            ):
+                status, message = self.invoke(folder, pin, *args)
+            self.assertEqual(status, 2)
+            self.assertIn("permissions", message)
+        self.assertFalse(out.exists())
+
+    def test_cli_accepts_equal_reports_from_separate_runs(self):
+        folder, pin = self.known[_Silent]
+        other = self.tmp / "repeat"
+        with patch.object(world, "Worker", _Silent):
+            report = world.run(
+                self.bundle,
+                folder / "plan.json",
+                other,
+                **self.pins,
+                worker=["test-only"],
+            )
+        self.assertEqual(digest(report), pin)
+        args = ("--other", other, "--other-report-sha256", pin)
+        out = self.tmp / "two.json"
+        status, message = self.invoke(folder, pin, *args, "--out", out)
+        self.assertEqual(status, 0)
+        self.assertIn("Runs 2", message)
+        self.assertEqual(
+            self.invoke(folder, pin, *args, "--verify", out), (status, message)
+        )
 
     def test_cli_no_overwrite_and_only_validated_output(self):
         folder, pin = self.known[_Silent]

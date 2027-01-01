@@ -22,6 +22,8 @@ jobs:
       - run: python -B verify_local.py --scope transfer
       - run: python -B -m study.rehearsal run runs/practice --contrasts
       - run: python -B -m study.rehearsal verify runs/practice --contrasts
+      - run: python -B -m study.amendment_demo run runs/amendments
+      - run: python -B -m study.amendment_demo verify runs/amendments
       - name: Rebuild both 30-day matches from an exported commit
         run: |
           python -B tools/reproduction.py --out runs/reproduction.zip

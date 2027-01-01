@@ -15,6 +15,7 @@ from .review import ReviewParser
 
 PROTOCOL = "fcb-private-contrasts/1"
 POSITIONS_PROTOCOL = "fcb-private-contrasts/2"
+AMENDMENTS_PROTOCOL = "fcb-private-contrasts/3"
 REPS, SEED = 2000, 73
 QUALITY = ("clean", "agreed_clean")
 TRANSITIONS = {
@@ -124,7 +125,8 @@ def _one(bundle, archive, commitment, plan_sha256, report_sha256):
     )
     total, cases = verified["overall"], verified["by_case"]
     protocol = verified["protocol"]
-    conditions, pairs = world._layout(protocol)
+    withdrawals = verified.get("withdrawals")
+    conditions, pairs = world._layout(protocol, withdrawals)
     homes = total["households"]
     if set(cases) != set(conditions) or any(
         row["service"] != (case not in NON_SERVICE)
@@ -149,7 +151,10 @@ def _one(bundle, archive, commitment, plan_sha256, report_sha256):
         ):
             raise ValueError("inconsistent marginal totals")
     within = [_within(rows, homes, *pair) for pair in pairs]
-    within.append(_within(rows, homes, "steady", "amend", same_final=True))
+    final_pairs = [("steady", "amend")]
+    if protocol == world.AMENDMENTS_PROTOCOL:
+        final_pairs = [("steady", rev) for rev in world.REVISIONS] + [world.REVISIONS]
+    within.extend(_within(rows, homes, *pair, same_final=True) for pair in final_pairs)
     # The new analysis must agree with every transition table in the original receipt.
     for row, published in zip(
         within,
@@ -169,17 +174,39 @@ def _one(bundle, archive, commitment, plan_sha256, report_sha256):
         rows,
         homes,
         protocol,
+        withdrawals,
     )
 
 
-def _between(first, second, households, protocol=world.PROTOCOL):
+def _both_revisions(first, second, households):
+    """One success requires that both alternatives succeed for the same initial instruction."""
+    keys = [(h, item) for h, item, case in first if case == world.REVISIONS[0]]
+
+    def joint(rows, home, item, metric):
+        outcomes = (rows[home, item, rev][metric] for rev in world.REVISIONS)
+        return int(any(outcomes) if metric == "worker_failure" else all(outcomes))
+
+    return {
+        metric: _contrast(
+            (
+                (h, joint(first, h, i, metric), joint(second, h, i, metric))
+                for h, i in keys
+            ),
+            households,
+            PER_HOME,
+        )
+        for metric in (*QUALITY, "worker_failure", "served")
+    }
+
+
+def _between(first, second, households, protocol=world.PROTOCOL, withdrawals=None):
     if first.keys() != second.keys() or any(
         first[k]["final"] != second[k]["final"]
         or first[k]["service"] != second[k]["service"]
         for k in first
     ):
         raise ValueError("expected the same trials and service requirements")
-    cases, _ = world._layout(protocol)
+    cases, _ = world._layout(protocol, withdrawals)
     service_cases = set(cases) - NON_SERVICE
     output = {}
     for group in ("all", "service", *cases):
@@ -201,6 +228,8 @@ def _between(first, second, households, protocol=world.PROTOCOL):
             )
             for metric in metrics
         }
+    if protocol == world.AMENDMENTS_PROTOCOL:
+        output["both_revisions"] = _both_revisions(first, second, households)
     return output
 
 
@@ -217,11 +246,15 @@ def analyze(
     """Verify every archive against independent pins before returning any aggregate."""
     if (other is None) != (other_report_sha256 is None):
         raise ValueError("supply both the second archive and its digest")
-    mode, run, first, homes, protocol = _one(
+    mode, run, first, homes, protocol, withdrawals = _one(
         bundle, archive, commitment, plan_sha256, report_sha256
     )
     result = {
-        "protocol": PROTOCOL if protocol == world.PROTOCOL else POSITIONS_PROTOCOL,
+        "protocol": {
+            world.PROTOCOL: PROTOCOL,
+            world.POSITIONS_PROTOCOL: POSITIONS_PROTOCOL,
+            world.AMENDMENTS_PROTOCOL: AMENDMENTS_PROTOCOL,
+        }[protocol],
         "mode": mode,
         "commitment": commitment,
         "plan_sha256": plan_sha256,
@@ -229,14 +262,21 @@ def analyze(
         "bootstrap": {"unit": "household", "draws": REPS, "seed": SEED},
         "runs": [run],
     }
+    if protocol == world.AMENDMENTS_PROTOCOL:
+        result.update(withdrawals=withdrawals, amendments="both")
     if other is not None:
-        alt_mode, other_run, second, n, alt_protocol = _one(
+        alt_mode, other_run, second, n, alt_protocol, alt_withdrawals = _one(
             bundle, other, commitment, plan_sha256, other_report_sha256
         )
-        if (alt_mode, n, alt_protocol) != (mode, homes, protocol):
+        if (alt_mode, n, alt_protocol, alt_withdrawals) != (
+            mode,
+            homes,
+            protocol,
+            withdrawals,
+        ):
             raise ValueError("different plans")
         result["runs"].append(other_run)
-        result["between"] = _between(first, second, homes, protocol)
+        result["between"] = _between(first, second, homes, protocol, withdrawals)
     return result
 
 
@@ -251,13 +291,21 @@ def main(argv=None):
     cli.add_argument("--commit", required=True)
     cli.add_argument("--plan-sha256", required=True)
     cli.add_argument("--report-sha256", required=True)
-    cli.add_argument("--other", type=Path)
+    cli.add_argument(
+        "--other", type=Path, help="second run in a separate archive directory"
+    )
     cli.add_argument("--other-report-sha256")
     target = cli.add_mutually_exclusive_group(required=True)
     target.add_argument("--out", type=Path)
     target.add_argument("--verify", type=Path)
     args = cli.parse_args(argv)
     try:
+        # Two deterministic runs may have identical reports. Check the directories
+        # before either replay, including when verifying a saved comparison.
+        if args.other is not None and args.archive.samefile(args.other):
+            cli.error(
+                "Both archives refer to the same directory. Choose a separate run for --other."
+            )
         data = analyze(
             args.bundle,
             args.archive,
@@ -272,8 +320,13 @@ def main(argv=None):
             store(args.out, data)
         else:
             check(args.verify, json_bytes(data))
+    except (FileNotFoundError, NotADirectoryError):
+        cli.error(
+            "A required file or directory is missing. Check the input and output paths."
+        )
+    except OSError:
+        cli.error("Could not access the files. Check permissions and storage.")
     except (
-        OSError,
         ValueError,
         TypeError,
         LookupError,

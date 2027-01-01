@@ -2,28 +2,41 @@
 from __future__ import annotations
 
 import argparse
+import threading
+import zlib
 from collections import Counter, defaultdict
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
-import threading
-import zlib
 
 from familycoordbench.bridge import Worker, WorkerError
 from familycoordbench.households.catalog import SERVICES, STYLES
-from familycoordbench.records import check, digest, encode, json_bytes, read_log, store, write_log
+from familycoordbench.records import (
+    check,
+    digest,
+    encode,
+    json_bytes,
+    read_log,
+    store,
+    write_log,
+)
 from familycoordbench.world.agenda import CLOSE, REVIEW, Day
 from familycoordbench.world.agreements import outcomes as agreement_outcomes
 from familycoordbench.world.audit import audit
-from familycoordbench.world.environment import HouseholdEnv, PROTOCOL as WORLD
+from familycoordbench.world.environment import PROTOCOL as WORLD
+from familycoordbench.world.environment import HouseholdEnv, validate_action
+from fcb.adapters import _encode as wire
+
 from . import holdout
 from .review import ReviewParser
 
-
 PROTOCOL = "fcb-private-world/1"
 POSITIONS_PROTOCOL = "fcb-private-world/2"
+AMENDMENTS_PROTOCOL = "fcb-private-world/3"
 WITHDRAWALS = {"first": PROTOCOL, "all": POSITIONS_PROTOCOL}
+AMENDMENTS = ("single", "both")
+REVISIONS = ("amend_1", "amend_2")
 POSITIONS = ("withdraw_1", "withdraw_2", "withdraw_3")
 CASES = ("steady", "before", "after", "withdraw", "amend", "standby", "stand_down",
          "owner", "blocked")
@@ -48,17 +61,31 @@ def _require(condition, message):
         raise ValueError(message)
 
 
-def _layout(protocol):
-    """The display position identifies a condition, never a new simulator event."""
-    if protocol == PROTOCOL:
-        return CASES, PAIRS
-    _require(protocol == POSITIONS_PROTOCOL, "unknown trial protocol")
+def _protocol(withdrawals, amendments):
+    _require(type(withdrawals) is str and withdrawals in WITHDRAWALS, "invalid withdrawal selection")
+    _require(type(amendments) is str and amendments in AMENDMENTS, "invalid amendment selection")
+    return AMENDMENTS_PROTOCOL if amendments == "both" else WITHDRAWALS[withdrawals]
+
+
+def _layout(protocol, withdrawals=None):
+    """Condition labels belong to the archive. Agents see ordinary review events."""
+    if protocol == AMENDMENTS_PROTOCOL:
+        _protocol(withdrawals, "both")
+    else:
+        _require(protocol in WITHDRAWALS.values(), "unknown trial protocol")
+        withdrawals = "all" if protocol == POSITIONS_PROTOCOL else "first"
 
     def expand(case):
-        return POSITIONS if case == "withdraw" else (case,)
+        if case == "withdraw" and withdrawals == "all":
+            return POSITIONS
+        if case == "amend" and protocol == AMENDMENTS_PROTOCOL:
+            return REVISIONS
+        return (case,)
 
-    return (tuple(label for case in CASES for label in expand(case)),
-            tuple((first, label) for first, second in PAIRS for label in expand(second)))
+    pairs = tuple((first, label) for first, second in PAIRS for label in expand(second))
+    if protocol == AMENDMENTS_PROTOCOL:
+        pairs += (REVISIONS,)
+    return tuple(label for case in CASES for label in expand(case)), pairs
 
 
 def _frozen(bundle, commitment):
@@ -81,8 +108,8 @@ def _home(group, nonce):
     seed = group["seed"]
     members = []
     for i, name in enumerate(group["members"]):
-        def draw(field, values):
-            key = digest([PROTOCOL, nonce, seed, field, i])
+        def draw(field, values, index=i):
+            key = digest([PROTOCOL, nonce, seed, field, index])
             return values[int(key, 16) % len(values)]
 
         # Keep all candidates available at the service time, including a replacement.
@@ -118,8 +145,17 @@ class Trial:
         return self.day.case if index is None else POSITIONS[index]
 
 
-def _trials(forms, vault, withdrawals="first"):
-    _require(type(withdrawals) is str and withdrawals in WITHDRAWALS, "invalid withdrawal selection")
+@dataclass(frozen=True)
+class AmendmentTrial(Trial):
+    amendment_index: int
+
+    @property
+    def condition(self):
+        return REVISIONS[self.amendment_index]
+
+
+def _trials(forms, vault, withdrawals="first", amendments="single"):
+    _protocol(withdrawals, amendments)
     if withdrawals == "all":
         from familycoordbench.world.agenda import AssignedWithdrawal
 
@@ -151,6 +187,11 @@ def _trials(forms, vault, withdrawals="first"):
                     for i in range(len(POSITIONS)):
                         assigned = AssignedWithdrawal(**asdict(day), withdrawal_index=i)
                         grid.append(Trial(token, home, assigned))
+                elif case == "amend" and amendments == "both":
+                    # Both alternatives retain the original option order and contact roster.
+                    for i in range(len(REVISIONS)):
+                        after = items[(index + i + 1) % 3][1]
+                        grid.append(AmendmentTrial(token, home, replace(day, revision=after), i))
                 else:
                     grid.append(Trial(token, home, day))
     return sorted(grid, key=lambda t: digest([nonce, "order", t.item, t.condition]))
@@ -234,17 +275,47 @@ def _opening_group(trial):
     return trial.item, twin
 
 
-def _design(bundle, commitment, language, timeout, withdrawals="first"):
+def _validate_amendments(grid, items):
+    """Check start, destination and all unchanged day terms before running any worker."""
+    base = {t.item: t for t in grid if t.condition == "steady"}
+    _require(set(base) == set(items), "missing initial instruction")
+    destinations = defaultdict(dict)
+    changes = defaultdict(dict)
+    for trial in grid:
+        if trial.condition not in REVISIONS:
+            continue
+        day, updated = trial.day, trial.day.revision
+        start = base.get(trial.item)
+        _require(start is not None and start.home == trial.home and day.case == "amend"
+                 and replace(day, case="steady", revision=None) == start.day
+                 and updated is not None and updated["choices"] == day.task["choices"]
+                 and updated["detail"] != day.task["detail"], "incompatible amendment")
+        seen = changes[trial.item]
+        _require(trial.condition not in seen, "duplicate amendment")
+        seen[trial.condition] = updated["correct"]
+        key = trial.home["seed"], encode(updated)
+        _require(key not in destinations[trial.condition], "duplicate destination")
+        destinations[trial.condition][key] = trial.item
+    targets = {(t.home["seed"], encode(t.day.task)) for t in base.values()}
+    _require(len(targets) == len(items)
+             and all(destinations[label].keys() == targets for label in REVISIONS)
+             and all(set(changes[item].values()) | {trial.day.task["correct"]} == {0, 1, 2}
+                     for item, trial in base.items()), "incomplete amendment alternatives")
+
+
+def _design(bundle, commitment, language, timeout, withdrawals="first", amendments="single"):
     _require(language in ("zh", "en") and type(timeout) in (int, float)
              and 0 < timeout <= threading.TIMEOUT_MAX, "invalid language or response budget")
     forms, vault = _frozen(bundle, commitment)
-    grid = _trials(forms, vault, withdrawals)
-    protocol = WITHDRAWALS[withdrawals]
-    cases, _ = _layout(protocol)
+    protocol = _protocol(withdrawals, amendments)
+    grid = _trials(forms, vault, withdrawals, amendments)
+    cases, _ = _layout(protocol, withdrawals)
     households = len(vault["source"]["groups"])
     _require(len(grid) == households * 3 * len(cases)
              and {(t.item, t.condition) for t in grid}
              == {(item, case) for item in vault["key"] for case in cases}, "incorrect trial grid")
+    if amendments == "both":
+        _validate_amendments(grid, vault["key"])
     openings = {}
     fingerprints = []
     for trial in grid:
@@ -259,24 +330,26 @@ def _design(bundle, commitment, language, timeout, withdrawals="first"):
                 commitment=commitment, design_sha256=digest([vault["nonce"], fingerprints]),
                 households=households, items=3 * households, episodes=len(grid),
                 cases=list(cases), budget=budget)
-    if protocol == POSITIONS_PROTOCOL:
+    if protocol != PROTOCOL:
         plan["withdrawals"] = withdrawals
+    if protocol == AMENDMENTS_PROTOCOL:
+        plan["amendments"] = amendments
     return plan, grid
 
 
-def plan(bundle, commitment, *, language="zh", timeout=10, withdrawals="first"):
+def plan(bundle, commitment, *, language="zh", timeout=10, withdrawals="first", amendments="single"):
     """Return the aggregate plan to record independently before a worker sees any item."""
-    return _design(bundle, commitment, language, timeout, withdrawals)[0]
+    return _design(bundle, commitment, language, timeout, withdrawals, amendments)[0]
 
 
 def _load_plan(bundle, path, commitment, plan_sha256):
     spec = holdout._read(path)
     _require(type(spec) is dict and digest(spec) == plan_sha256, "plan commitment mismatch")
     withdrawals = spec.get("withdrawals", "first")
-    _require(type(withdrawals) is str and withdrawals in WITHDRAWALS
-             and spec["protocol"] == WITHDRAWALS[withdrawals], "inconsistent withdrawal plan")
+    amendments = spec.get("amendments", "single")
+    _require(spec["protocol"] == _protocol(withdrawals, amendments), "inconsistent trial plan")
     original, grid = _design(bundle, commitment, spec["language"], spec["budget"]["response_seconds"],
-                             withdrawals)
+                             withdrawals, amendments)
     check(path, json_bytes(original))
     return original, grid
 
@@ -293,12 +366,23 @@ def _episode(trial, spec, *, command=None, previous=None):
     env = _env(trial, spec["language"])
     observation = env.reset()
     seen, count, failure = sha256(), 0, None
+    # Include only decisions actually requested before the review, never runner cleanup.
+    current = spec["protocol"] == AMENDMENTS_PROTOCOL
+    paired = trial.condition in REVISIONS
+    prefix, prefix_count = sha256(), 0
 
     def submit(action):
-        nonlocal observation, count
+        nonlocal observation, count, prefix_count
         _require(observation is not None and count < spec["budget"]["max_actions"],
                  "action after deadline")
-        seen.update(encode(observation) + b"\n")
+        packet = (wire(observation) if current else encode(observation)) + b"\n"
+        if paired and observation["minute"] < REVIEW:
+            prefix.update(packet)
+            prefix_count += 1
+        seen.update(packet)
+        # The last action appears in the next observation. Preserve its wire order on replay.
+        if current and validate_action(action):
+            action = dict(sorted(action.items()))
         observation, _ = env.step(action)
         count += 1
 
@@ -326,7 +410,7 @@ def _episode(trial, spec, *, command=None, previous=None):
         # Audit the actual effects of the completed prefix, even on a transport failure.
         env.step(dict(op="end"))
     row, score = _settle(trial, env)
-    if spec["protocol"] == POSITIONS_PROTOCOL:
+    if spec["protocol"] != PROTOCOL:
         # Count accepted requests across the full episode, including replacements.
         invited = _invitations(row)
         score.update(invitations=len(invited), distinct_invitees=len(set(invited)))
@@ -335,6 +419,10 @@ def _episode(trial, spec, *, command=None, previous=None):
                   runner_closed=stopped, observed=seen.hexdigest(), settled=digest(row), score=score)
     if trial.condition in POSITIONS:
         record["withdrawal_index"] = trial.day.withdrawal_index
+    if paired:
+        record["amendment_index"] = trial.amendment_index
+        record["prefix_sha256"] = digest([prefix.hexdigest(), actions[:prefix_count]])
+        record["acted_after_review"] = count > prefix_count
     if previous is not None:
         _require(encode(record) == encode(previous), "private episode differs from replay")
     return record
@@ -406,28 +494,56 @@ def _pairs(clean, contrasts=PAIRS):
     return rows
 
 
-def _same_final(grid, clean):
-    """Align a revised instruction with the steady trial that required it from the start."""
-    contrast = ("steady", "amend")
+def _same_final(grid, clean, revisions=("amend",)):
+    """Compare identical final instructions, including arrivals from different starts."""
+    labels = ("steady", *revisions)
+    pairs = tuple((left, right) for i, left in enumerate(labels) for right in labels[i + 1:])
     matched = defaultdict(dict)
     for trial in grid:
         day = trial.day
-        if day.case not in contrast:
+        if trial.condition not in labels:
             continue
         final = day.revision if day.case == "amend" else day.task
         _require(final is not None, "missing final instruction")
         pair = matched[trial.home["seed"], encode(final)]
-        _require(day.case not in pair, "duplicate final instruction within a household")
-        pair[day.case] = clean[trial.item][day.case]
-    _require(len(matched) == len(clean) and all(len(row) == 2 for row in matched.values()),
+        _require(trial.condition not in pair, "duplicate final instruction within a household")
+        pair[trial.condition] = clean[trial.item][trial.condition]
+    _require(len(matched) == len(clean) and all(set(row) == set(labels) for row in matched.values()),
              "incomplete final-instruction pairing")
-    return _pairs(matched, (contrast,))
+    return _pairs(matched, pairs)
+
+
+def _amendment_pairs(changes, households):
+    """All scheduled pairs count. Failures retain their original booking evidence."""
+    counts = Counter()
+    _require(len(changes) == 3 * households, "missing amendment pairs")
+    for pair in changes.values():
+        _require(set(pair) == set(REVISIONS), "missing amendment")
+        first, second = (pair[k] for k in REVISIONS)
+        both = (first, second)
+        matched = first["prefix_sha256"] == second["prefix_sha256"]
+        acted = all(r["acted_after_review"] for r in both)
+        booked = all(r["score"]["triggers"]["amend_correct_booking"] for r in both)
+        counts["scheduled"] += 1
+        counts["same_prefix"] += int(matched)
+        counts["acted_after_both"] += int(acted)
+        counts["same_correct_booking"] += int(matched and booked)
+        counts["pairs_with_failure"] += int(any(r["failure"] for r in both))
+        for metric in ("served", "clean", "agreed_clean"):
+            success = all(not r["failure"] and r["score"][metric] for r in both)
+            counts["both_" + metric] += int(success)
+            if metric == "clean":
+                counts["adapted_both"] += int(matched and acted and success)
+                counts["repaired_both"] += int(matched and booked and acted and success)
+    return dict(counts)
 
 
 def _report(spec, grid, root, command=None, *, observe=None):
     results, by_case, clean = [], defaultdict(list), defaultdict(dict)
-    cases, pairs = _layout(spec["protocol"])
-    effects = POSITION_EFFECTS if spec["protocol"] == POSITIONS_PROTOCOL else EFFECTS
+    cases, pairs = _layout(spec["protocol"], spec.get("withdrawals"))
+    effects = POSITION_EFFECTS if spec["protocol"] != PROTOCOL else EFFECTS
+    revisions = REVISIONS if spec["protocol"] == AMENDMENTS_PROTOCOL else ("amend",)
+    changes = defaultdict(dict)
     hasher = sha256()
 
     def collect(trial, record):
@@ -435,6 +551,8 @@ def _report(spec, grid, root, command=None, *, observe=None):
         result = (trial.home["seed"], record["score"], record["failure"], len(record["actions"]))
         results.append(result)
         by_case[trial.condition].append(result)
+        if trial.condition in REVISIONS:
+            changes[trial.item][trial.condition] = record
         clean[trial.item][trial.condition] = record["score"]["clean"] if not record["failure"] else 0
         return record
 
@@ -445,10 +563,14 @@ def _report(spec, grid, root, command=None, *, observe=None):
                 observe(trial, record["score"], record["failure"])
     else:
         write_log(root / LOG, (collect(t, _episode(t, spec, command=command)) for t in grid))
-    return dict(protocol=spec["protocol"], scope=spec["scope"], mode=spec["mode"], commitment=spec["commitment"],
-                plan_sha256=digest(spec), records_sha256=hasher.hexdigest(),
-                overall=_totals(results, effects), by_case={c: _totals(by_case[c], effects) for c in cases},
-                paired_clean=_pairs(clean, pairs), paired_clean_same_final=_same_final(grid, clean))
+    report = dict(protocol=spec["protocol"], scope=spec["scope"], mode=spec["mode"],
+                  commitment=spec["commitment"], plan_sha256=digest(spec), records_sha256=hasher.hexdigest(),
+                  overall=_totals(results, effects), by_case={c: _totals(by_case[c], effects) for c in cases},
+                  paired_clean=_pairs(clean, pairs), paired_clean_same_final=_same_final(grid, clean, revisions))
+    if spec["protocol"] == AMENDMENTS_PROTOCOL:
+        report.update(withdrawals=spec["withdrawals"], amendments=spec["amendments"],
+                      amendment_pairs=_amendment_pairs(changes, spec["households"]))
+    return report
 
 
 def run(bundle, plan_path, out, *, commitment, plan_sha256, worker):
@@ -494,6 +616,8 @@ def main(argv=None):
             sub.add_argument("--timeout", type=float, default=10, help="seconds per response")
             sub.add_argument("--withdrawals", choices=tuple(WITHDRAWALS), default="first",
                              help="withdraw the first candidate (default) or each position in a separate trial")
+            sub.add_argument("--amendments", choices=AMENDMENTS, default="single",
+                             help="change to one other instruction (default) or both in separate trials")
         else:
             sub.add_argument("--plan-sha256", required=True)
         if name == "run":
@@ -506,7 +630,7 @@ def main(argv=None):
     try:
         if args.command == "plan":
             spec = plan(args.bundle, args.commit, language=args.language, timeout=args.timeout,
-                        withdrawals=args.withdrawals)
+                        withdrawals=args.withdrawals, amendments=args.amendments)
             args.out.parent.mkdir(parents=True, exist_ok=True)
             store(args.out, spec)
             print("Mode", spec["mode"])

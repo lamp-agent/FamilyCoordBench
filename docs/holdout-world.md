@@ -6,6 +6,8 @@ A frozen [instruction round](holdout.md) can also test whether an assistant gets
 
 This guide uses the default `--withdrawals first`. To measure recovery after a booking, consider [all three withdrawal positions](holdout-positions.md) in both preflight and planning. That design uses 33 trials per home, 27 requiring service. Register and compare the two designs separately.
 
+For changes to the instruction itself, [try both possible revisions](holdout-amendments.md). Before running either system, you can count the households where the agreement distinguishes eligible people. The coverage check also works with the original plans.
+
 ## Rehearse with a known outcome
 
 Use the [two public households](holdout.md#try-the-public-rehearsal) and their printed freeze commitment. Save the following small practice worker as `runs/holdout-demo/end_day.py`. It ends each day immediately.

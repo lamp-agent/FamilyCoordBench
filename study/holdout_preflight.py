@@ -18,13 +18,14 @@ def _bookable(choice):
     return validate_action(action) and len(encode(action)) + 1 <= 65_536
 
 
-def preflight(source, *, language="zh", expect_mode=None, withdrawals="first"):
+def preflight(
+    source, *, language="zh", expect_mode=None, withdrawals="first", amendments="single"
+):
     """Return only aggregate diagnostics. The actual freeze uses a fresh nonce."""
     holdout._validate(source)
     mode = holdout.mode(source)
-    if not isinstance(withdrawals, str) or withdrawals not in world.WITHDRAWALS:
-        raise ValueError("invalid withdrawal schedule")
-    cases, _ = world._layout(world.WITHDRAWALS[withdrawals])
+    protocol = world._protocol(withdrawals, amendments)
+    cases, _ = world._layout(protocol, withdrawals)
     if language not in ("en", "zh") or expect_mode not in (None, mode):
         raise ValueError("check language and expected mode")
     try:
@@ -53,7 +54,14 @@ def preflight(source, *, language="zh", expect_mode=None, withdrawals="first"):
         "oversize_episodes": 0,
         "world_compatible": False,
     }
-    if withdrawals == "all":
+    if amendments == "both":
+        report.update(
+            protocol="fcb-holdout-preflight/3",
+            world=protocol,
+            withdrawals=withdrawals,
+            amendments=amendments,
+        )
+    elif withdrawals == "all":
         report.update(
             protocol="fcb-holdout-preflight/2",
             world=world.WITHDRAWALS[withdrawals],
@@ -65,7 +73,10 @@ def preflight(source, *, language="zh", expect_mode=None, withdrawals="first"):
     # Reuse the plan's opening, review, observation budget and settlement checks.
     # A failed episode counts once, even if both observations exceed the budget.
     openings = {}
-    for trial in world._trials(forms, vault, withdrawals):
+    grid = world._trials(forms, vault, withdrawals, amendments)
+    if amendments == "both":
+        world._validate_amendments(grid, vault["key"])
+    for trial in grid:
         report["checked_episodes"] += 1
         try:
             opening = world._probe(trial, language)
@@ -109,12 +120,19 @@ def main(argv=None):
         default="first",
         help="check the first candidate or all three positions, as in the intended plan",
     )
+    cli.add_argument(
+        "--amendments",
+        choices=world.AMENDMENTS,
+        default="single",
+        help="check one or both alternatives to each original instruction",
+    )
     args = cli.parse_args(argv)
     try:
         report = preflight(
             holdout._read(args.source),
             language=args.language,
             withdrawals=args.withdrawals,
+            amendments=args.amendments,
             expect_mode=args.expect_mode,
         )
     except (OSError, ValueError, TypeError, LookupError, RuntimeError, OverflowError):

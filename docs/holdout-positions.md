@@ -4,6 +4,8 @@
 
 Suppose an assistant always books the second candidate before review. If only the first candidate ever withdraws, the assistant can finish every trial without replacing anyone. To test what happens when its choice becomes unavailable, use `--withdrawals all` when planning the round.
 
+The counts below use a single revision. See [both revisions and agreement coverage](holdout-amendments.md) for the extended schedule.
+
 ## What changes at review?
 
 Each instruction has three separate withdrawal trials. The same three people appear in the same order as in `steady`. The opening observation is identical. For identical actions, observations remain the same up to the review at minute 14. The person in position 1, 2 or 3 then becomes unavailable in `withdraw_1`, `withdraw_2` or `withdraw_3`, respectively. The review precedes actions at minute 14.
