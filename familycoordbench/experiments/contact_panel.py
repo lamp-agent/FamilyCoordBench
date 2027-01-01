@@ -78,6 +78,9 @@ def _answers(menus, path):
 def _outcome(report):
     totals = report["totals"]["all"]
     homes = f"{totals['perfect_homes']} of {totals['homes']} households fully correct"
+    if "move_switch_pairs" in totals:
+        rate = report["per_home"]["all"]["balanced"]
+        return f"{rate:.2%} balanced pairs, {totals['tables_correct']} of {totals['tables']} fee sets correct, {homes}"
     if "tables_correct" in totals:
         return f"{totals['tables_correct']} of {totals['tables']} six-question sets correct, {homes}"
     return homes

@@ -82,6 +82,8 @@ Use a [reviewed freeze](holdout-review.md#bind-a-reviewed-round) to bind all eig
 
 ## 2. Freeze the material before evaluation
 
+For paired one-day trials, [record the comparison](holdout-registration.md) before either team sees the private tasks. Add the freeze and plan digests once available.
+
 ~~~sh
 python -B -m study.holdout freeze study-private/source.json --out study-private/round
 ~~~

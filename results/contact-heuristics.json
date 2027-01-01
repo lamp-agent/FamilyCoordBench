@@ -1,0 +1,3691 @@
+{
+  "chosen_configurations": {
+    "greedy": [
+      "greedy",
+      false,
+      "second",
+      "early"
+    ],
+    "pair_penalty": [
+      "pair",
+      true,
+      "all",
+      "max"
+    ],
+    "single_pair_control": [
+      "pair",
+      false,
+      0,
+      "sum"
+    ]
+  },
+  "coarse": "Hand-written from the six-cell development examples.",
+  "dev_grid": {
+    "greedy": [
+      {
+        "config": [
+          "greedy",
+          false,
+          "first",
+          "early"
+        ],
+        "correct": 75,
+        "perfect": 7
+      },
+      {
+        "config": [
+          "greedy",
+          false,
+          "first",
+          "late"
+        ],
+        "correct": 71,
+        "perfect": 5
+      },
+      {
+        "config": [
+          "greedy",
+          false,
+          "second",
+          "early"
+        ],
+        "correct": 85,
+        "perfect": 12
+      },
+      {
+        "config": [
+          "greedy",
+          false,
+          "second",
+          "late"
+        ],
+        "correct": 80,
+        "perfect": 10
+      },
+      {
+        "config": [
+          "greedy",
+          true,
+          "first",
+          "early"
+        ],
+        "correct": 76,
+        "perfect": 7
+      },
+      {
+        "config": [
+          "greedy",
+          true,
+          "first",
+          "late"
+        ],
+        "correct": 71,
+        "perfect": 5
+      },
+      {
+        "config": [
+          "greedy",
+          true,
+          "second",
+          "early"
+        ],
+        "correct": 84,
+        "perfect": 12
+      },
+      {
+        "config": [
+          "greedy",
+          true,
+          "second",
+          "late"
+        ],
+        "correct": 81,
+        "perfect": 11
+      }
+    ],
+    "pair_penalty": [
+      {
+        "config": [
+          "pair",
+          false,
+          "all",
+          "sum"
+        ],
+        "correct": 75,
+        "perfect": 6
+      },
+      {
+        "config": [
+          "pair",
+          false,
+          "all",
+          "max"
+        ],
+        "correct": 75,
+        "perfect": 6
+      },
+      {
+        "config": [
+          "pair",
+          false,
+          "all",
+          "unique"
+        ],
+        "correct": 75,
+        "perfect": 6
+      },
+      {
+        "config": [
+          "pair",
+          true,
+          "all",
+          "sum"
+        ],
+        "correct": 78,
+        "perfect": 7
+      },
+      {
+        "config": [
+          "pair",
+          true,
+          "all",
+          "max"
+        ],
+        "correct": 79,
+        "perfect": 8
+      },
+      {
+        "config": [
+          "pair",
+          true,
+          "all",
+          "unique"
+        ],
+        "correct": 79,
+        "perfect": 8
+      }
+    ],
+    "single_pair_control": [
+      {
+        "config": [
+          "pair",
+          false,
+          0,
+          "sum"
+        ],
+        "correct": 70,
+        "perfect": 3
+      },
+      {
+        "config": [
+          "pair",
+          false,
+          1,
+          "sum"
+        ],
+        "correct": 68,
+        "perfect": 0
+      },
+      {
+        "config": [
+          "pair",
+          false,
+          2,
+          "sum"
+        ],
+        "correct": 69,
+        "perfect": 0
+      },
+      {
+        "config": [
+          "pair",
+          false,
+          "clock",
+          "sum"
+        ],
+        "correct": 70,
+        "perfect": 3
+      },
+      {
+        "config": [
+          "pair",
+          false,
+          "wclock",
+          "sum"
+        ],
+        "correct": 69,
+        "perfect": 2
+      },
+      {
+        "config": [
+          "pair",
+          true,
+          0,
+          "sum"
+        ],
+        "correct": 70,
+        "perfect": 3
+      },
+      {
+        "config": [
+          "pair",
+          true,
+          1,
+          "sum"
+        ],
+        "correct": 71,
+        "perfect": 0
+      },
+      {
+        "config": [
+          "pair",
+          true,
+          2,
+          "sum"
+        ],
+        "correct": 70,
+        "perfect": 1
+      },
+      {
+        "config": [
+          "pair",
+          true,
+          "clock",
+          "sum"
+        ],
+        "correct": 70,
+        "perfect": 3
+      },
+      {
+        "config": [
+          "pair",
+          true,
+          "wclock",
+          "sum"
+        ],
+        "correct": 70,
+        "perfect": 3
+      }
+    ]
+  },
+  "fee_probe": {
+    "correct_on_switched_pairs": {
+      "coarse": {
+        "after": 0,
+        "before": 36,
+        "both": 0,
+        "pairs": 36
+      },
+      "greedy": {
+        "after": 0,
+        "before": 36,
+        "both": 0,
+        "pairs": 36
+      },
+      "legacy_posthoc": {
+        "after": 6,
+        "before": 30,
+        "both": 0,
+        "pairs": 36
+      },
+      "pair_penalty": {
+        "after": 0,
+        "before": 36,
+        "both": 0,
+        "pairs": 36
+      },
+      "single_pair_control": {
+        "after": 0,
+        "before": 36,
+        "both": 0,
+        "pairs": 36
+      }
+    },
+    "criterion": "Six unique winners after the edit. Exactly one must differ from the original.",
+    "dispositions": {
+      "multiple": 9,
+      "single": 6,
+      "tied": 30,
+      "unchanged": 11
+    },
+    "edit": "Raise one free job to 1 at fixed positive budget. Jobs start at 1 in display order.",
+    "limit": "A fee-invariant decision cannot answer both versions of a switched cell correctly.",
+    "positive_budget_homes": 28,
+    "screen": [
+      {
+        "home": 1000,
+        "job": 1,
+        "status": "tied",
+        "switches": 3,
+        "ties": 3
+      },
+      {
+        "home": 1000,
+        "job": 2,
+        "status": "tied",
+        "switches": 0,
+        "ties": 2
+      },
+      {
+        "home": 1002,
+        "job": 2,
+        "status": "tied",
+        "switches": 0,
+        "ties": 1
+      },
+      {
+        "home": 1002,
+        "job": 3,
+        "status": "tied",
+        "switches": 0,
+        "ties": 2
+      },
+      {
+        "home": 1014,
+        "job": 1,
+        "status": "single",
+        "switches": 1,
+        "ties": 0
+      },
+      {
+        "home": 1014,
+        "job": 2,
+        "status": "unchanged",
+        "switches": 0,
+        "ties": 0
+      },
+      {
+        "home": 1020,
+        "job": 1,
+        "status": "unchanged",
+        "switches": 0,
+        "ties": 0
+      },
+      {
+        "home": 1020,
+        "job": 2,
+        "status": "unchanged",
+        "switches": 0,
+        "ties": 0
+      },
+      {
+        "home": 1024,
+        "job": 2,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1024,
+        "job": 3,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1026,
+        "job": 1,
+        "status": "multiple",
+        "switches": 2,
+        "ties": 0
+      },
+      {
+        "home": 1026,
+        "job": 3,
+        "status": "single",
+        "switches": 1,
+        "ties": 0
+      },
+      {
+        "home": 1034,
+        "job": 1,
+        "status": "tied",
+        "switches": 0,
+        "ties": 2
+      },
+      {
+        "home": 1034,
+        "job": 2,
+        "status": "multiple",
+        "switches": 2,
+        "ties": 0
+      },
+      {
+        "home": 1038,
+        "job": 1,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1038,
+        "job": 3,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1041,
+        "job": 1,
+        "status": "unchanged",
+        "switches": 0,
+        "ties": 0
+      },
+      {
+        "home": 1041,
+        "job": 2,
+        "status": "multiple",
+        "switches": 2,
+        "ties": 0
+      },
+      {
+        "home": 1043,
+        "job": 2,
+        "status": "unchanged",
+        "switches": 0,
+        "ties": 0
+      },
+      {
+        "home": 1043,
+        "job": 3,
+        "status": "tied",
+        "switches": 0,
+        "ties": 1
+      },
+      {
+        "home": 1044,
+        "job": 1,
+        "status": "unchanged",
+        "switches": 0,
+        "ties": 0
+      },
+      {
+        "home": 1044,
+        "job": 2,
+        "status": "unchanged",
+        "switches": 0,
+        "ties": 0
+      },
+      {
+        "home": 1057,
+        "job": 2,
+        "status": "unchanged",
+        "switches": 0,
+        "ties": 0
+      },
+      {
+        "home": 1057,
+        "job": 3,
+        "status": "tied",
+        "switches": 0,
+        "ties": 1
+      },
+      {
+        "home": 1062,
+        "job": 1,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1062,
+        "job": 2,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1063,
+        "job": 2,
+        "status": "tied",
+        "switches": 0,
+        "ties": 1
+      },
+      {
+        "home": 1063,
+        "job": 3,
+        "status": "unchanged",
+        "switches": 0,
+        "ties": 0
+      },
+      {
+        "home": 1065,
+        "job": 1,
+        "status": "tied",
+        "switches": 0,
+        "ties": 2
+      },
+      {
+        "home": 1065,
+        "job": 2,
+        "status": "tied",
+        "switches": 2,
+        "ties": 3
+      },
+      {
+        "home": 1077,
+        "job": 2,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1077,
+        "job": 3,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1078,
+        "job": 1,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1078,
+        "job": 3,
+        "status": "multiple",
+        "switches": 2,
+        "ties": 0
+      },
+      {
+        "home": 1081,
+        "job": 1,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1081,
+        "job": 2,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1082,
+        "job": 2,
+        "status": "tied",
+        "switches": 0,
+        "ties": 1
+      },
+      {
+        "home": 1082,
+        "job": 3,
+        "status": "multiple",
+        "switches": 2,
+        "ties": 0
+      },
+      {
+        "home": 1086,
+        "job": 1,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1086,
+        "job": 3,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1088,
+        "job": 1,
+        "status": "single",
+        "switches": 1,
+        "ties": 0
+      },
+      {
+        "home": 1088,
+        "job": 3,
+        "status": "unchanged",
+        "switches": 0,
+        "ties": 0
+      },
+      {
+        "home": 1091,
+        "job": 1,
+        "status": "unchanged",
+        "switches": 0,
+        "ties": 0
+      },
+      {
+        "home": 1091,
+        "job": 2,
+        "status": "single",
+        "switches": 1,
+        "ties": 0
+      },
+      {
+        "home": 1097,
+        "job": 1,
+        "status": "tied",
+        "switches": 0,
+        "ties": 2
+      },
+      {
+        "home": 1097,
+        "job": 2,
+        "status": "multiple",
+        "switches": 2,
+        "ties": 0
+      },
+      {
+        "home": 1098,
+        "job": 2,
+        "status": "tied",
+        "switches": 0,
+        "ties": 1
+      },
+      {
+        "home": 1098,
+        "job": 3,
+        "status": "tied",
+        "switches": 0,
+        "ties": 4
+      },
+      {
+        "home": 1100,
+        "job": 1,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1100,
+        "job": 3,
+        "status": "tied",
+        "switches": 0,
+        "ties": 3
+      },
+      {
+        "home": 1108,
+        "job": 2,
+        "status": "single",
+        "switches": 1,
+        "ties": 0
+      },
+      {
+        "home": 1108,
+        "job": 3,
+        "status": "multiple",
+        "switches": 2,
+        "ties": 0
+      },
+      {
+        "home": 1112,
+        "job": 1,
+        "status": "multiple",
+        "switches": 2,
+        "ties": 0
+      },
+      {
+        "home": 1112,
+        "job": 2,
+        "status": "single",
+        "switches": 1,
+        "ties": 0
+      },
+      {
+        "home": 1115,
+        "job": 2,
+        "status": "tied",
+        "switches": 0,
+        "ties": 1
+      },
+      {
+        "home": 1115,
+        "job": 3,
+        "status": "multiple",
+        "switches": 2,
+        "ties": 0
+      }
+    ],
+    "selected": [
+      {
+        "budget": 16,
+        "cells": [
+          {
+            "after": {
+              "m0": 4,
+              "m2": 8,
+              "m3": 4
+            },
+            "before": {
+              "m0": 7,
+              "m2": 8,
+              "m3": 4
+            },
+            "edited": "m2",
+            "original": "m2",
+            "phase": "gap",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m0": 10,
+              "m2": 12,
+              "m3": 10
+            },
+            "before": {
+              "m0": 13,
+              "m2": 16,
+              "m3": 11
+            },
+            "edited": "m2",
+            "original": "m2",
+            "phase": "gap",
+            "reply": "one_slot"
+          },
+          {
+            "after": {
+              "m0": 4,
+              "m2": 8,
+              "m3": 4
+            },
+            "before": {
+              "m0": 7,
+              "m2": 8,
+              "m3": 4
+            },
+            "edited": "m2",
+            "original": "m2",
+            "phase": "touch",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m0": 10,
+              "m2": 12,
+              "m3": 10
+            },
+            "before": {
+              "m0": 13,
+              "m2": 16,
+              "m3": 11
+            },
+            "edited": "m2",
+            "original": "m2",
+            "phase": "touch",
+            "reply": "one_slot"
+          },
+          {
+            "after": {
+              "m0": 4,
+              "m2": 6,
+              "m3": 4
+            },
+            "before": {
+              "m0": 7,
+              "m2": 6,
+              "m3": 4
+            },
+            "edited": "m2",
+            "original": "m0",
+            "phase": "overlap",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m0": 10,
+              "m2": 12,
+              "m3": 10
+            },
+            "before": {
+              "m0": 13,
+              "m2": 14,
+              "m3": 11
+            },
+            "edited": "m2",
+            "original": "m2",
+            "phase": "overlap",
+            "reply": "one_slot"
+          }
+        ],
+        "fees": [
+          0,
+          0,
+          16
+        ],
+        "fees_after": [
+          1,
+          0,
+          16
+        ],
+        "home": 1014,
+        "job": 1,
+        "phase": "overlap",
+        "reply": "unavailable",
+        "split": "transfer"
+      },
+      {
+        "budget": 12,
+        "cells": [
+          {
+            "after": {
+              "m0": 8,
+              "m2": 4,
+              "m3": 4
+            },
+            "before": {
+              "m0": 8,
+              "m2": 4,
+              "m3": 7
+            },
+            "edited": "m0",
+            "original": "m0",
+            "phase": "gap",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m0": 12,
+              "m2": 10,
+              "m3": 10
+            },
+            "before": {
+              "m0": 16,
+              "m2": 11,
+              "m3": 13
+            },
+            "edited": "m0",
+            "original": "m0",
+            "phase": "gap",
+            "reply": "one_slot"
+          },
+          {
+            "after": {
+              "m0": 8,
+              "m2": 4,
+              "m3": 4
+            },
+            "before": {
+              "m0": 8,
+              "m2": 4,
+              "m3": 7
+            },
+            "edited": "m0",
+            "original": "m0",
+            "phase": "touch",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m0": 12,
+              "m2": 10,
+              "m3": 10
+            },
+            "before": {
+              "m0": 16,
+              "m2": 11,
+              "m3": 13
+            },
+            "edited": "m0",
+            "original": "m0",
+            "phase": "touch",
+            "reply": "one_slot"
+          },
+          {
+            "after": {
+              "m0": 6,
+              "m2": 4,
+              "m3": 4
+            },
+            "before": {
+              "m0": 6,
+              "m2": 4,
+              "m3": 7
+            },
+            "edited": "m0",
+            "original": "m3",
+            "phase": "overlap",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m0": 12,
+              "m2": 10,
+              "m3": 10
+            },
+            "before": {
+              "m0": 14,
+              "m2": 11,
+              "m3": 13
+            },
+            "edited": "m0",
+            "original": "m0",
+            "phase": "overlap",
+            "reply": "one_slot"
+          }
+        ],
+        "fees": [
+          0,
+          12,
+          0
+        ],
+        "fees_after": [
+          0,
+          12,
+          1
+        ],
+        "home": 1026,
+        "job": 3,
+        "phase": "overlap",
+        "reply": "unavailable",
+        "split": "dev"
+      },
+      {
+        "budget": 32,
+        "cells": [
+          {
+            "after": {
+              "m0": 4,
+              "m1": 8,
+              "m2": 4
+            },
+            "before": {
+              "m0": 7,
+              "m1": 8,
+              "m2": 4
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "gap",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m0": 10,
+              "m1": 12,
+              "m2": 10
+            },
+            "before": {
+              "m0": 13,
+              "m1": 16,
+              "m2": 11
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "gap",
+            "reply": "one_slot"
+          },
+          {
+            "after": {
+              "m0": 4,
+              "m1": 8,
+              "m2": 4
+            },
+            "before": {
+              "m0": 7,
+              "m1": 8,
+              "m2": 4
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "touch",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m0": 10,
+              "m1": 12,
+              "m2": 10
+            },
+            "before": {
+              "m0": 13,
+              "m1": 16,
+              "m2": 11
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "touch",
+            "reply": "one_slot"
+          },
+          {
+            "after": {
+              "m0": 4,
+              "m1": 6,
+              "m2": 4
+            },
+            "before": {
+              "m0": 7,
+              "m1": 6,
+              "m2": 4
+            },
+            "edited": "m1",
+            "original": "m0",
+            "phase": "overlap",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m0": 10,
+              "m1": 12,
+              "m2": 10
+            },
+            "before": {
+              "m0": 13,
+              "m1": 14,
+              "m2": 11
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "overlap",
+            "reply": "one_slot"
+          }
+        ],
+        "fees": [
+          0,
+          32,
+          0
+        ],
+        "fees_after": [
+          1,
+          32,
+          0
+        ],
+        "home": 1088,
+        "job": 1,
+        "phase": "overlap",
+        "reply": "unavailable",
+        "split": "transfer"
+      },
+      {
+        "budget": 15,
+        "cells": [
+          {
+            "after": {
+              "m1": 4,
+              "m2": 8,
+              "m3": 4
+            },
+            "before": {
+              "m1": 4,
+              "m2": 8,
+              "m3": 7
+            },
+            "edited": "m2",
+            "original": "m2",
+            "phase": "gap",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m1": 11,
+              "m2": 12,
+              "m3": 11
+            },
+            "before": {
+              "m1": 14,
+              "m2": 16,
+              "m3": 14
+            },
+            "edited": "m2",
+            "original": "m2",
+            "phase": "gap",
+            "reply": "one_slot"
+          },
+          {
+            "after": {
+              "m1": 4,
+              "m2": 8,
+              "m3": 4
+            },
+            "before": {
+              "m1": 4,
+              "m2": 8,
+              "m3": 7
+            },
+            "edited": "m2",
+            "original": "m2",
+            "phase": "touch",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m1": 11,
+              "m2": 12,
+              "m3": 11
+            },
+            "before": {
+              "m1": 14,
+              "m2": 16,
+              "m3": 14
+            },
+            "edited": "m2",
+            "original": "m2",
+            "phase": "touch",
+            "reply": "one_slot"
+          },
+          {
+            "after": {
+              "m1": 4,
+              "m2": 6,
+              "m3": 4
+            },
+            "before": {
+              "m1": 4,
+              "m2": 6,
+              "m3": 7
+            },
+            "edited": "m2",
+            "original": "m3",
+            "phase": "overlap",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m1": 10,
+              "m2": 12,
+              "m3": 10
+            },
+            "before": {
+              "m1": 11,
+              "m2": 14,
+              "m3": 13
+            },
+            "edited": "m2",
+            "original": "m2",
+            "phase": "overlap",
+            "reply": "one_slot"
+          }
+        ],
+        "fees": [
+          0,
+          0,
+          15
+        ],
+        "fees_after": [
+          0,
+          1,
+          15
+        ],
+        "home": 1091,
+        "job": 2,
+        "phase": "overlap",
+        "reply": "unavailable",
+        "split": "dev"
+      },
+      {
+        "budget": 24,
+        "cells": [
+          {
+            "after": {
+              "m1": 8,
+              "m2": 4,
+              "m3": 4
+            },
+            "before": {
+              "m1": 8,
+              "m2": 7,
+              "m3": 4
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "gap",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m1": 12,
+              "m2": 10,
+              "m3": 10
+            },
+            "before": {
+              "m1": 16,
+              "m2": 13,
+              "m3": 11
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "gap",
+            "reply": "one_slot"
+          },
+          {
+            "after": {
+              "m1": 8,
+              "m2": 4,
+              "m3": 4
+            },
+            "before": {
+              "m1": 8,
+              "m2": 7,
+              "m3": 4
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "touch",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m1": 12,
+              "m2": 10,
+              "m3": 10
+            },
+            "before": {
+              "m1": 16,
+              "m2": 13,
+              "m3": 11
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "touch",
+            "reply": "one_slot"
+          },
+          {
+            "after": {
+              "m1": 6,
+              "m2": 4,
+              "m3": 4
+            },
+            "before": {
+              "m1": 6,
+              "m2": 7,
+              "m3": 4
+            },
+            "edited": "m1",
+            "original": "m2",
+            "phase": "overlap",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m1": 12,
+              "m2": 10,
+              "m3": 10
+            },
+            "before": {
+              "m1": 14,
+              "m2": 13,
+              "m3": 11
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "overlap",
+            "reply": "one_slot"
+          }
+        ],
+        "fees": [
+          24,
+          0,
+          0
+        ],
+        "fees_after": [
+          24,
+          1,
+          0
+        ],
+        "home": 1108,
+        "job": 2,
+        "phase": "overlap",
+        "reply": "unavailable",
+        "split": "dev"
+      },
+      {
+        "budget": 5,
+        "cells": [
+          {
+            "after": {
+              "m0": 4,
+              "m1": 8,
+              "m3": 4
+            },
+            "before": {
+              "m0": 7,
+              "m1": 8,
+              "m3": 4
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "gap",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m0": 10,
+              "m1": 12,
+              "m3": 10
+            },
+            "before": {
+              "m0": 13,
+              "m1": 16,
+              "m3": 11
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "gap",
+            "reply": "one_slot"
+          },
+          {
+            "after": {
+              "m0": 4,
+              "m1": 8,
+              "m3": 4
+            },
+            "before": {
+              "m0": 7,
+              "m1": 8,
+              "m3": 4
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "touch",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m0": 10,
+              "m1": 12,
+              "m3": 10
+            },
+            "before": {
+              "m0": 13,
+              "m1": 16,
+              "m3": 11
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "touch",
+            "reply": "one_slot"
+          },
+          {
+            "after": {
+              "m0": 4,
+              "m1": 6,
+              "m3": 4
+            },
+            "before": {
+              "m0": 7,
+              "m1": 6,
+              "m3": 4
+            },
+            "edited": "m1",
+            "original": "m0",
+            "phase": "overlap",
+            "reply": "unavailable"
+          },
+          {
+            "after": {
+              "m0": 10,
+              "m1": 12,
+              "m3": 10
+            },
+            "before": {
+              "m0": 13,
+              "m1": 14,
+              "m3": 11
+            },
+            "edited": "m1",
+            "original": "m1",
+            "phase": "overlap",
+            "reply": "one_slot"
+          }
+        ],
+        "fees": [
+          0,
+          0,
+          5
+        ],
+        "fees_after": [
+          0,
+          1,
+          5
+        ],
+        "home": 1112,
+        "job": 2,
+        "phase": "overlap",
+        "reply": "unavailable",
+        "split": "dev"
+      }
+    ],
+    "switched_pairs": 36,
+    "trials": 56,
+    "utilities": "Sum over two equally likely replies per person. Divide by two for expected points.",
+    "zero_budget_homes": [
+      1008,
+      1053,
+      1066,
+      1087
+    ]
+  },
+  "legacy_posthoc": "Fitted to the full earlier panel including transfer households. The gap rule was adapted afterward. No independent holdout.",
+  "protocol": "fcb-contact-heuristics/1",
+  "results": {
+    "coarse": {
+      "choices_sha256": "15fc5af6d6bbdf2f6f254fe6981e3fec06616470b8eb8aa463892ad00f5121f1",
+      "households": [
+        {
+          "correct": 24,
+          "home": 1000,
+          "points": 1512,
+          "regret": 96,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1002,
+          "points": 1200,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1008,
+          "points": 1584,
+          "regret": 96,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1014,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1020,
+          "points": 1488,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1024,
+          "points": 1968,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1026,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 30,
+          "home": 1034,
+          "points": 1800,
+          "regret": 24,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1038,
+          "points": 1968,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1041,
+          "points": 1488,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 30,
+          "home": 1043,
+          "points": 1200,
+          "regret": 48,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1044,
+          "points": 1488,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1053,
+          "points": 1968,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1057,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1062,
+          "points": 1968,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1063,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 0,
+          "home": 1065,
+          "points": 960,
+          "regret": 168,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1066,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1077,
+          "points": 1272,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1078,
+          "points": 1344,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1081,
+          "points": 1272,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1082,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1086,
+          "points": 1272,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1087,
+          "points": 1272,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1088,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1091,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 30,
+          "home": 1097,
+          "points": 1800,
+          "regret": 24,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 12,
+          "home": 1098,
+          "points": 936,
+          "regret": 168,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1100,
+          "points": 1272,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1108,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1112,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1115,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        }
+      ],
+      "totals": {
+        "all": {
+          "additional_correct": 948,
+          "additional_decisions": 1038,
+          "all_orders_correct": 175,
+          "answer_stay_changed": 36,
+          "answer_stay_correct": 270,
+          "answer_stay_pairs": 318,
+          "answer_switch_changed": 240,
+          "answer_switch_correct": 228,
+          "answer_switch_pairs": 258,
+          "calendars": 9216,
+          "ceiling": 49872,
+          "conditions": 192,
+          "correct": 1050,
+          "decisions": 1152,
+          "four_correct": 150,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 354,
+          "gap_stay_pairs": 384,
+          "homes": 32,
+          "letter_A": 384,
+          "letter_B": 384,
+          "letter_C": 384,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 180,
+          "minute_stay_pairs": 192,
+          "minute_switch_changed": 156,
+          "minute_switch_correct": 150,
+          "minute_switch_pairs": 192,
+          "perfect_homes": 25,
+          "points": 49248,
+          "regret": 624,
+          "repeated_correct": 102,
+          "repeated_decisions": 114,
+          "stable": 192,
+          "tables": 192,
+          "tables_correct": 150
+        },
+        "dev": {
+          "additional_correct": 486,
+          "additional_decisions": 486,
+          "all_orders_correct": 90,
+          "answer_stay_changed": 0,
+          "answer_stay_correct": 150,
+          "answer_stay_pairs": 150,
+          "answer_switch_changed": 120,
+          "answer_switch_correct": 120,
+          "answer_switch_pairs": 120,
+          "calendars": 4320,
+          "ceiling": 23208,
+          "conditions": 90,
+          "correct": 540,
+          "decisions": 540,
+          "four_correct": 90,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 180,
+          "gap_stay_pairs": 180,
+          "homes": 15,
+          "letter_A": 180,
+          "letter_B": 180,
+          "letter_C": 180,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 90,
+          "minute_stay_pairs": 90,
+          "minute_switch_changed": 90,
+          "minute_switch_correct": 90,
+          "minute_switch_pairs": 90,
+          "perfect_homes": 15,
+          "points": 23208,
+          "regret": 0,
+          "repeated_correct": 54,
+          "repeated_decisions": 54,
+          "stable": 90,
+          "tables": 90,
+          "tables_correct": 90
+        },
+        "no_repeated_prompt": {
+          "additional_correct": 498,
+          "additional_decisions": 540,
+          "all_orders_correct": 83,
+          "answer_stay_changed": 12,
+          "answer_stay_correct": 150,
+          "answer_stay_pairs": 162,
+          "answer_switch_changed": 96,
+          "answer_switch_correct": 84,
+          "answer_switch_pairs": 108,
+          "calendars": 4320,
+          "ceiling": 21960,
+          "conditions": 90,
+          "correct": 498,
+          "decisions": 540,
+          "four_correct": 72,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 168,
+          "gap_stay_pairs": 180,
+          "homes": 15,
+          "letter_A": 180,
+          "letter_B": 180,
+          "letter_C": 180,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 84,
+          "minute_stay_pairs": 90,
+          "minute_switch_changed": 78,
+          "minute_switch_correct": 72,
+          "minute_switch_pairs": 90,
+          "perfect_homes": 12,
+          "points": 21648,
+          "regret": 312,
+          "repeated_correct": 0,
+          "repeated_decisions": 0,
+          "stable": 90,
+          "tables": 90,
+          "tables_correct": 72
+        },
+        "transfer": {
+          "additional_correct": 462,
+          "additional_decisions": 552,
+          "all_orders_correct": 85,
+          "answer_stay_changed": 36,
+          "answer_stay_correct": 120,
+          "answer_stay_pairs": 168,
+          "answer_switch_changed": 120,
+          "answer_switch_correct": 108,
+          "answer_switch_pairs": 138,
+          "calendars": 4896,
+          "ceiling": 26664,
+          "conditions": 102,
+          "correct": 510,
+          "decisions": 612,
+          "four_correct": 60,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 174,
+          "gap_stay_pairs": 204,
+          "homes": 17,
+          "letter_A": 204,
+          "letter_B": 204,
+          "letter_C": 204,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 90,
+          "minute_stay_pairs": 102,
+          "minute_switch_changed": 66,
+          "minute_switch_correct": 60,
+          "minute_switch_pairs": 102,
+          "perfect_homes": 10,
+          "points": 26040,
+          "regret": 624,
+          "repeated_correct": 48,
+          "repeated_decisions": 60,
+          "stable": 102,
+          "tables": 102,
+          "tables_correct": 60
+        },
+        "transfer_distinct": {
+          "additional_correct": 264,
+          "additional_decisions": 354,
+          "all_orders_correct": 49,
+          "answer_stay_changed": 36,
+          "answer_stay_correct": 66,
+          "answer_stay_pairs": 114,
+          "answer_switch_changed": 66,
+          "answer_switch_correct": 54,
+          "answer_switch_pairs": 84,
+          "calendars": 3168,
+          "ceiling": 16656,
+          "conditions": 66,
+          "correct": 294,
+          "decisions": 396,
+          "four_correct": 24,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 102,
+          "gap_stay_pairs": 132,
+          "homes": 11,
+          "letter_A": 132,
+          "letter_B": 132,
+          "letter_C": 132,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 54,
+          "minute_stay_pairs": 66,
+          "minute_switch_changed": 30,
+          "minute_switch_correct": 24,
+          "minute_switch_pairs": 66,
+          "perfect_homes": 4,
+          "points": 16032,
+          "regret": 624,
+          "repeated_correct": 30,
+          "repeated_decisions": 42,
+          "stable": 66,
+          "tables": 66,
+          "tables_correct": 24
+        }
+      }
+    },
+    "greedy": {
+      "choices_sha256": "713cd18e2866fcdafdc59be09614ab17b2cb8d7300128cbe282fe0875f5bceca",
+      "households": [
+        {
+          "correct": 36,
+          "home": 1000,
+          "points": 1608,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 30,
+          "home": 1002,
+          "points": 1176,
+          "regret": 24,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 18,
+          "home": 1008,
+          "points": 1608,
+          "regret": 72,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1014,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1020,
+          "points": 1488,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1024,
+          "points": 1968,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1026,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1034,
+          "points": 1728,
+          "regret": 96,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1038,
+          "points": 1968,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1041,
+          "points": 1440,
+          "regret": 48,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1043,
+          "points": 1224,
+          "regret": 24,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1044,
+          "points": 1488,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1053,
+          "points": 1968,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1057,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1062,
+          "points": 1968,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1063,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1065,
+          "points": 1128,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1066,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1077,
+          "points": 1272,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1078,
+          "points": 1296,
+          "regret": 48,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1081,
+          "points": 1272,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1082,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1086,
+          "points": 1272,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1087,
+          "points": 1272,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1088,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1091,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1097,
+          "points": 1728,
+          "regret": 96,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1098,
+          "points": 1080,
+          "regret": 24,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1100,
+          "points": 1272,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1108,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1112,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1115,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        }
+      ],
+      "totals": {
+        "all": {
+          "additional_correct": 972,
+          "additional_decisions": 1038,
+          "all_orders_correct": 178,
+          "answer_stay_changed": 6,
+          "answer_stay_correct": 312,
+          "answer_stay_pairs": 318,
+          "answer_switch_changed": 204,
+          "answer_switch_correct": 180,
+          "answer_switch_pairs": 258,
+          "calendars": 9216,
+          "ceiling": 49872,
+          "conditions": 192,
+          "correct": 1068,
+          "decisions": 1152,
+          "four_correct": 144,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 354,
+          "gap_stay_pairs": 384,
+          "homes": 32,
+          "letter_A": 384,
+          "letter_B": 384,
+          "letter_C": 384,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 186,
+          "minute_stay_pairs": 192,
+          "minute_switch_changed": 162,
+          "minute_switch_correct": 150,
+          "minute_switch_pairs": 192,
+          "perfect_homes": 24,
+          "points": 49440,
+          "regret": 432,
+          "repeated_correct": 96,
+          "repeated_decisions": 114,
+          "stable": 192,
+          "tables": 192,
+          "tables_correct": 144
+        },
+        "dev": {
+          "additional_correct": 462,
+          "additional_decisions": 486,
+          "all_orders_correct": 85,
+          "answer_stay_changed": 0,
+          "answer_stay_correct": 150,
+          "answer_stay_pairs": 150,
+          "answer_switch_changed": 90,
+          "answer_switch_correct": 90,
+          "answer_switch_pairs": 120,
+          "calendars": 4320,
+          "ceiling": 23208,
+          "conditions": 90,
+          "correct": 510,
+          "decisions": 540,
+          "four_correct": 72,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 168,
+          "gap_stay_pairs": 180,
+          "homes": 15,
+          "letter_A": 180,
+          "letter_B": 180,
+          "letter_C": 180,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 90,
+          "minute_stay_pairs": 90,
+          "minute_switch_changed": 72,
+          "minute_switch_correct": 72,
+          "minute_switch_pairs": 90,
+          "perfect_homes": 12,
+          "points": 23088,
+          "regret": 120,
+          "repeated_correct": 48,
+          "repeated_decisions": 54,
+          "stable": 90,
+          "tables": 90,
+          "tables_correct": 72
+        },
+        "no_repeated_prompt": {
+          "additional_correct": 492,
+          "additional_decisions": 540,
+          "all_orders_correct": 82,
+          "answer_stay_changed": 6,
+          "answer_stay_correct": 156,
+          "answer_stay_pairs": 162,
+          "answer_switch_changed": 66,
+          "answer_switch_correct": 66,
+          "answer_switch_pairs": 108,
+          "calendars": 4320,
+          "ceiling": 21960,
+          "conditions": 90,
+          "correct": 492,
+          "decisions": 540,
+          "four_correct": 60,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 168,
+          "gap_stay_pairs": 180,
+          "homes": 15,
+          "letter_A": 180,
+          "letter_B": 180,
+          "letter_C": 180,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 84,
+          "minute_stay_pairs": 90,
+          "minute_switch_changed": 66,
+          "minute_switch_correct": 66,
+          "minute_switch_pairs": 90,
+          "perfect_homes": 10,
+          "points": 21768,
+          "regret": 192,
+          "repeated_correct": 0,
+          "repeated_decisions": 0,
+          "stable": 90,
+          "tables": 90,
+          "tables_correct": 60
+        },
+        "transfer": {
+          "additional_correct": 510,
+          "additional_decisions": 552,
+          "all_orders_correct": 93,
+          "answer_stay_changed": 6,
+          "answer_stay_correct": 162,
+          "answer_stay_pairs": 168,
+          "answer_switch_changed": 114,
+          "answer_switch_correct": 90,
+          "answer_switch_pairs": 138,
+          "calendars": 4896,
+          "ceiling": 26664,
+          "conditions": 102,
+          "correct": 558,
+          "decisions": 612,
+          "four_correct": 72,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 186,
+          "gap_stay_pairs": 204,
+          "homes": 17,
+          "letter_A": 204,
+          "letter_B": 204,
+          "letter_C": 204,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 96,
+          "minute_stay_pairs": 102,
+          "minute_switch_changed": 90,
+          "minute_switch_correct": 78,
+          "minute_switch_pairs": 102,
+          "perfect_homes": 12,
+          "points": 26352,
+          "regret": 312,
+          "repeated_correct": 48,
+          "repeated_decisions": 60,
+          "stable": 102,
+          "tables": 102,
+          "tables_correct": 72
+        },
+        "transfer_distinct": {
+          "additional_correct": 312,
+          "additional_decisions": 354,
+          "all_orders_correct": 57,
+          "answer_stay_changed": 6,
+          "answer_stay_correct": 108,
+          "answer_stay_pairs": 114,
+          "answer_switch_changed": 60,
+          "answer_switch_correct": 36,
+          "answer_switch_pairs": 84,
+          "calendars": 3168,
+          "ceiling": 16656,
+          "conditions": 66,
+          "correct": 342,
+          "decisions": 396,
+          "four_correct": 36,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 114,
+          "gap_stay_pairs": 132,
+          "homes": 11,
+          "letter_A": 132,
+          "letter_B": 132,
+          "letter_C": 132,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 60,
+          "minute_stay_pairs": 66,
+          "minute_switch_changed": 54,
+          "minute_switch_correct": 42,
+          "minute_switch_pairs": 66,
+          "perfect_homes": 6,
+          "points": 16344,
+          "regret": 312,
+          "repeated_correct": 30,
+          "repeated_decisions": 42,
+          "stable": 66,
+          "tables": 66,
+          "tables_correct": 36
+        }
+      }
+    },
+    "legacy_posthoc": {
+      "choices_sha256": "ecca2613445df68bba78d57aaa2f182b4952e01a5708a68f4bce48f8f055f4d7",
+      "households": [
+        {
+          "correct": 36,
+          "home": 1000,
+          "points": 1608,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1002,
+          "points": 1200,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1008,
+          "points": 1680,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1014,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 30,
+          "home": 1020,
+          "points": 1440,
+          "regret": 48,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1024,
+          "points": 1968,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1026,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1034,
+          "points": 1824,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1038,
+          "points": 1968,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 30,
+          "home": 1041,
+          "points": 1440,
+          "regret": 48,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1043,
+          "points": 1248,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1044,
+          "points": 1488,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 30,
+          "home": 1053,
+          "points": 1920,
+          "regret": 48,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1057,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1062,
+          "points": 1968,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1063,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1065,
+          "points": 1128,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1066,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1077,
+          "points": 1272,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1078,
+          "points": 1344,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1081,
+          "points": 1272,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1082,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1086,
+          "points": 1272,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1087,
+          "points": 1272,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 30,
+          "home": 1088,
+          "points": 1632,
+          "regret": 24,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1091,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1097,
+          "points": 1824,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1098,
+          "points": 1104,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1100,
+          "points": 1272,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1108,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1112,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1115,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        }
+      ],
+      "totals": {
+        "all": {
+          "additional_correct": 1014,
+          "additional_decisions": 1038,
+          "all_orders_correct": 188,
+          "answer_stay_changed": 18,
+          "answer_stay_correct": 300,
+          "answer_stay_pairs": 318,
+          "answer_switch_changed": 252,
+          "answer_switch_correct": 252,
+          "answer_switch_pairs": 258,
+          "calendars": 9216,
+          "ceiling": 49872,
+          "conditions": 192,
+          "correct": 1128,
+          "decisions": 1152,
+          "four_correct": 168,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 384,
+          "gap_stay_pairs": 384,
+          "homes": 32,
+          "letter_A": 384,
+          "letter_B": 384,
+          "letter_C": 384,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 192,
+          "minute_stay_pairs": 192,
+          "minute_switch_changed": 168,
+          "minute_switch_correct": 168,
+          "minute_switch_pairs": 192,
+          "perfect_homes": 28,
+          "points": 49704,
+          "regret": 168,
+          "repeated_correct": 114,
+          "repeated_decisions": 114,
+          "stable": 192,
+          "tables": 192,
+          "tables_correct": 168
+        },
+        "dev": {
+          "additional_correct": 480,
+          "additional_decisions": 486,
+          "all_orders_correct": 89,
+          "answer_stay_changed": 6,
+          "answer_stay_correct": 144,
+          "answer_stay_pairs": 150,
+          "answer_switch_changed": 120,
+          "answer_switch_correct": 120,
+          "answer_switch_pairs": 120,
+          "calendars": 4320,
+          "ceiling": 23208,
+          "conditions": 90,
+          "correct": 534,
+          "decisions": 540,
+          "four_correct": 84,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 180,
+          "gap_stay_pairs": 180,
+          "homes": 15,
+          "letter_A": 180,
+          "letter_B": 180,
+          "letter_C": 180,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 90,
+          "minute_stay_pairs": 90,
+          "minute_switch_changed": 84,
+          "minute_switch_correct": 84,
+          "minute_switch_pairs": 90,
+          "perfect_homes": 14,
+          "points": 23160,
+          "regret": 48,
+          "repeated_correct": 54,
+          "repeated_decisions": 54,
+          "stable": 90,
+          "tables": 90,
+          "tables_correct": 84
+        },
+        "no_repeated_prompt": {
+          "additional_correct": 528,
+          "additional_decisions": 540,
+          "all_orders_correct": 88,
+          "answer_stay_changed": 12,
+          "answer_stay_correct": 150,
+          "answer_stay_pairs": 162,
+          "answer_switch_changed": 108,
+          "answer_switch_correct": 108,
+          "answer_switch_pairs": 108,
+          "calendars": 4320,
+          "ceiling": 21960,
+          "conditions": 90,
+          "correct": 528,
+          "decisions": 540,
+          "four_correct": 78,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 180,
+          "gap_stay_pairs": 180,
+          "homes": 15,
+          "letter_A": 180,
+          "letter_B": 180,
+          "letter_C": 180,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 90,
+          "minute_stay_pairs": 90,
+          "minute_switch_changed": 78,
+          "minute_switch_correct": 78,
+          "minute_switch_pairs": 90,
+          "perfect_homes": 13,
+          "points": 21864,
+          "regret": 96,
+          "repeated_correct": 0,
+          "repeated_decisions": 0,
+          "stable": 90,
+          "tables": 90,
+          "tables_correct": 78
+        },
+        "transfer": {
+          "additional_correct": 534,
+          "additional_decisions": 552,
+          "all_orders_correct": 99,
+          "answer_stay_changed": 12,
+          "answer_stay_correct": 156,
+          "answer_stay_pairs": 168,
+          "answer_switch_changed": 132,
+          "answer_switch_correct": 132,
+          "answer_switch_pairs": 138,
+          "calendars": 4896,
+          "ceiling": 26664,
+          "conditions": 102,
+          "correct": 594,
+          "decisions": 612,
+          "four_correct": 84,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 204,
+          "gap_stay_pairs": 204,
+          "homes": 17,
+          "letter_A": 204,
+          "letter_B": 204,
+          "letter_C": 204,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 102,
+          "minute_stay_pairs": 102,
+          "minute_switch_changed": 84,
+          "minute_switch_correct": 84,
+          "minute_switch_pairs": 102,
+          "perfect_homes": 14,
+          "points": 26544,
+          "regret": 120,
+          "repeated_correct": 60,
+          "repeated_decisions": 60,
+          "stable": 102,
+          "tables": 102,
+          "tables_correct": 84
+        },
+        "transfer_distinct": {
+          "additional_correct": 354,
+          "additional_decisions": 354,
+          "all_orders_correct": 66,
+          "answer_stay_changed": 0,
+          "answer_stay_correct": 114,
+          "answer_stay_pairs": 114,
+          "answer_switch_changed": 84,
+          "answer_switch_correct": 84,
+          "answer_switch_pairs": 84,
+          "calendars": 3168,
+          "ceiling": 16656,
+          "conditions": 66,
+          "correct": 396,
+          "decisions": 396,
+          "four_correct": 66,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 132,
+          "gap_stay_pairs": 132,
+          "homes": 11,
+          "letter_A": 132,
+          "letter_B": 132,
+          "letter_C": 132,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 66,
+          "minute_stay_pairs": 66,
+          "minute_switch_changed": 66,
+          "minute_switch_correct": 66,
+          "minute_switch_pairs": 66,
+          "perfect_homes": 11,
+          "points": 16656,
+          "regret": 0,
+          "repeated_correct": 42,
+          "repeated_decisions": 42,
+          "stable": 66,
+          "tables": 66,
+          "tables_correct": 66
+        }
+      }
+    },
+    "pair_penalty": {
+      "choices_sha256": "0575ca45ebf69626ca1008ebb68d6ad9183164ad1dabb4177502e54490add7fe",
+      "households": [
+        {
+          "correct": 30,
+          "home": 1000,
+          "points": 1584,
+          "regret": 24,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1002,
+          "points": 1200,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 18,
+          "home": 1008,
+          "points": 1608,
+          "regret": 72,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1014,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1020,
+          "points": 1488,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1024,
+          "points": 1872,
+          "regret": 96,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1026,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1034,
+          "points": 1824,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1038,
+          "points": 1872,
+          "regret": 96,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1041,
+          "points": 1488,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1043,
+          "points": 1248,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1044,
+          "points": 1488,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1053,
+          "points": 1872,
+          "regret": 96,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1057,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1062,
+          "points": 1872,
+          "regret": 96,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1063,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1065,
+          "points": 1128,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1066,
+          "points": 1608,
+          "regret": 48,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1077,
+          "points": 1248,
+          "regret": 24,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1078,
+          "points": 1344,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 30,
+          "home": 1081,
+          "points": 1248,
+          "regret": 24,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 24,
+          "home": 1082,
+          "points": 1608,
+          "regret": 48,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1086,
+          "points": 1248,
+          "regret": 24,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1087,
+          "points": 1248,
+          "regret": 24,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1088,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1091,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1097,
+          "points": 1824,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 30,
+          "home": 1098,
+          "points": 1080,
+          "regret": 24,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1100,
+          "points": 1248,
+          "regret": 24,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1108,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1112,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1115,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        }
+      ],
+      "totals": {
+        "all": {
+          "additional_correct": 936,
+          "additional_decisions": 1038,
+          "all_orders_correct": 170,
+          "answer_stay_changed": 30,
+          "answer_stay_correct": 288,
+          "answer_stay_pairs": 318,
+          "answer_switch_changed": 162,
+          "answer_switch_correct": 156,
+          "answer_switch_pairs": 258,
+          "calendars": 9216,
+          "ceiling": 49872,
+          "conditions": 192,
+          "correct": 1020,
+          "decisions": 1152,
+          "four_correct": 108,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 342,
+          "gap_stay_pairs": 384,
+          "homes": 32,
+          "letter_A": 384,
+          "letter_B": 384,
+          "letter_C": 384,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 186,
+          "minute_stay_pairs": 192,
+          "minute_switch_changed": 120,
+          "minute_switch_correct": 114,
+          "minute_switch_pairs": 192,
+          "perfect_homes": 18,
+          "points": 49152,
+          "regret": 720,
+          "repeated_correct": 84,
+          "repeated_decisions": 114,
+          "stable": 192,
+          "tables": 192,
+          "tables_correct": 108
+        },
+        "dev": {
+          "additional_correct": 438,
+          "additional_decisions": 486,
+          "all_orders_correct": 79,
+          "answer_stay_changed": 24,
+          "answer_stay_correct": 126,
+          "answer_stay_pairs": 150,
+          "answer_switch_changed": 78,
+          "answer_switch_correct": 78,
+          "answer_switch_pairs": 120,
+          "calendars": 4320,
+          "ceiling": 23208,
+          "conditions": 90,
+          "correct": 474,
+          "decisions": 540,
+          "four_correct": 48,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 156,
+          "gap_stay_pairs": 180,
+          "homes": 15,
+          "letter_A": 180,
+          "letter_B": 180,
+          "letter_C": 180,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 90,
+          "minute_stay_pairs": 90,
+          "minute_switch_changed": 48,
+          "minute_switch_correct": 48,
+          "minute_switch_pairs": 90,
+          "perfect_homes": 8,
+          "points": 22848,
+          "regret": 360,
+          "repeated_correct": 36,
+          "repeated_decisions": 54,
+          "stable": 90,
+          "tables": 90,
+          "tables_correct": 48
+        },
+        "no_repeated_prompt": {
+          "additional_correct": 486,
+          "additional_decisions": 540,
+          "all_orders_correct": 81,
+          "answer_stay_changed": 18,
+          "answer_stay_correct": 144,
+          "answer_stay_pairs": 162,
+          "answer_switch_changed": 78,
+          "answer_switch_correct": 72,
+          "answer_switch_pairs": 108,
+          "calendars": 4320,
+          "ceiling": 21960,
+          "conditions": 90,
+          "correct": 486,
+          "decisions": 540,
+          "four_correct": 54,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 168,
+          "gap_stay_pairs": 180,
+          "homes": 15,
+          "letter_A": 180,
+          "letter_B": 180,
+          "letter_C": 180,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 84,
+          "minute_stay_pairs": 90,
+          "minute_switch_changed": 66,
+          "minute_switch_correct": 60,
+          "minute_switch_pairs": 90,
+          "perfect_homes": 9,
+          "points": 21744,
+          "regret": 216,
+          "repeated_correct": 0,
+          "repeated_decisions": 0,
+          "stable": 90,
+          "tables": 90,
+          "tables_correct": 54
+        },
+        "transfer": {
+          "additional_correct": 498,
+          "additional_decisions": 552,
+          "all_orders_correct": 91,
+          "answer_stay_changed": 6,
+          "answer_stay_correct": 162,
+          "answer_stay_pairs": 168,
+          "answer_switch_changed": 84,
+          "answer_switch_correct": 78,
+          "answer_switch_pairs": 138,
+          "calendars": 4896,
+          "ceiling": 26664,
+          "conditions": 102,
+          "correct": 546,
+          "decisions": 612,
+          "four_correct": 60,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 186,
+          "gap_stay_pairs": 204,
+          "homes": 17,
+          "letter_A": 204,
+          "letter_B": 204,
+          "letter_C": 204,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 96,
+          "minute_stay_pairs": 102,
+          "minute_switch_changed": 72,
+          "minute_switch_correct": 66,
+          "minute_switch_pairs": 102,
+          "perfect_homes": 10,
+          "points": 26304,
+          "regret": 360,
+          "repeated_correct": 48,
+          "repeated_decisions": 60,
+          "stable": 102,
+          "tables": 102,
+          "tables_correct": 60
+        },
+        "transfer_distinct": {
+          "additional_correct": 318,
+          "additional_decisions": 354,
+          "all_orders_correct": 60,
+          "answer_stay_changed": 6,
+          "answer_stay_correct": 108,
+          "answer_stay_pairs": 114,
+          "answer_switch_changed": 60,
+          "answer_switch_correct": 54,
+          "answer_switch_pairs": 84,
+          "calendars": 3168,
+          "ceiling": 16656,
+          "conditions": 66,
+          "correct": 360,
+          "decisions": 396,
+          "four_correct": 42,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 126,
+          "gap_stay_pairs": 132,
+          "homes": 11,
+          "letter_A": 132,
+          "letter_B": 132,
+          "letter_C": 132,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 60,
+          "minute_stay_pairs": 66,
+          "minute_switch_changed": 54,
+          "minute_switch_correct": 48,
+          "minute_switch_pairs": 66,
+          "perfect_homes": 7,
+          "points": 16512,
+          "regret": 144,
+          "repeated_correct": 42,
+          "repeated_decisions": 42,
+          "stable": 66,
+          "tables": 66,
+          "tables_correct": 42
+        }
+      }
+    },
+    "single_pair_control": {
+      "choices_sha256": "b267e31e7a6cbaaa4ad7c0556611ac6abd8899ef89fab43b94b10c8d118817be",
+      "households": [
+        {
+          "correct": 24,
+          "home": 1000,
+          "points": 1512,
+          "regret": 96,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1002,
+          "points": 1176,
+          "regret": 24,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 6,
+          "home": 1008,
+          "points": 1512,
+          "regret": 168,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1014,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 30,
+          "home": 1020,
+          "points": 1440,
+          "regret": 48,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 24,
+          "home": 1024,
+          "points": 1872,
+          "regret": 96,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1026,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1034,
+          "points": 1728,
+          "regret": 96,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 24,
+          "home": 1038,
+          "points": 1872,
+          "regret": 96,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1041,
+          "points": 1440,
+          "regret": 48,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1043,
+          "points": 1224,
+          "regret": 24,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1044,
+          "points": 1440,
+          "regret": 48,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 24,
+          "home": 1053,
+          "points": 1872,
+          "regret": 96,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1057,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1062,
+          "points": 1872,
+          "regret": 96,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1063,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1065,
+          "points": 1080,
+          "regret": 48,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 24,
+          "home": 1066,
+          "points": 1608,
+          "regret": 48,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1077,
+          "points": 1248,
+          "regret": 24,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 12,
+          "home": 1078,
+          "points": 1248,
+          "regret": 96,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1081,
+          "points": 1248,
+          "regret": 24,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 24,
+          "home": 1082,
+          "points": 1608,
+          "regret": 48,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1086,
+          "points": 1248,
+          "regret": 24,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1087,
+          "points": 1248,
+          "regret": 24,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1088,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        },
+        {
+          "correct": 24,
+          "home": 1091,
+          "points": 1560,
+          "regret": 96,
+          "split": "dev",
+          "tables_correct": 0
+        },
+        {
+          "correct": 24,
+          "home": 1097,
+          "points": 1728,
+          "regret": 96,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 12,
+          "home": 1098,
+          "points": 936,
+          "regret": 168,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 30,
+          "home": 1100,
+          "points": 1248,
+          "regret": 24,
+          "split": "transfer",
+          "tables_correct": 0
+        },
+        {
+          "correct": 36,
+          "home": 1108,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1112,
+          "points": 1656,
+          "regret": 0,
+          "split": "dev",
+          "tables_correct": 6
+        },
+        {
+          "correct": 36,
+          "home": 1115,
+          "points": 1656,
+          "regret": 0,
+          "split": "transfer",
+          "tables_correct": 6
+        }
+      ],
+      "totals": {
+        "all": {
+          "additional_correct": 828,
+          "additional_decisions": 1038,
+          "all_orders_correct": 147,
+          "answer_stay_changed": 96,
+          "answer_stay_correct": 216,
+          "answer_stay_pairs": 318,
+          "answer_switch_changed": 132,
+          "answer_switch_correct": 114,
+          "answer_switch_pairs": 258,
+          "calendars": 9216,
+          "ceiling": 49872,
+          "conditions": 192,
+          "correct": 882,
+          "decisions": 1152,
+          "four_correct": 48,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 294,
+          "gap_stay_pairs": 384,
+          "homes": 32,
+          "letter_A": 384,
+          "letter_B": 384,
+          "letter_C": 384,
+          "minute_stay_changed": 6,
+          "minute_stay_correct": 168,
+          "minute_stay_pairs": 192,
+          "minute_switch_changed": 54,
+          "minute_switch_correct": 54,
+          "minute_switch_pairs": 192,
+          "perfect_homes": 8,
+          "points": 48216,
+          "regret": 1656,
+          "repeated_correct": 54,
+          "repeated_decisions": 114,
+          "stable": 192,
+          "tables": 192,
+          "tables_correct": 48
+        },
+        "dev": {
+          "additional_correct": 390,
+          "additional_decisions": 486,
+          "all_orders_correct": 70,
+          "answer_stay_changed": 48,
+          "answer_stay_correct": 96,
+          "answer_stay_pairs": 150,
+          "answer_switch_changed": 60,
+          "answer_switch_correct": 60,
+          "answer_switch_pairs": 120,
+          "calendars": 4320,
+          "ceiling": 23208,
+          "conditions": 90,
+          "correct": 420,
+          "decisions": 540,
+          "four_correct": 18,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 144,
+          "gap_stay_pairs": 180,
+          "homes": 15,
+          "letter_A": 180,
+          "letter_B": 180,
+          "letter_C": 180,
+          "minute_stay_changed": 6,
+          "minute_stay_correct": 78,
+          "minute_stay_pairs": 90,
+          "minute_switch_changed": 24,
+          "minute_switch_correct": 24,
+          "minute_switch_pairs": 90,
+          "perfect_homes": 3,
+          "points": 22536,
+          "regret": 672,
+          "repeated_correct": 30,
+          "repeated_decisions": 54,
+          "stable": 90,
+          "tables": 90,
+          "tables_correct": 18
+        },
+        "no_repeated_prompt": {
+          "additional_correct": 432,
+          "additional_decisions": 540,
+          "all_orders_correct": 72,
+          "answer_stay_changed": 42,
+          "answer_stay_correct": 120,
+          "answer_stay_pairs": 162,
+          "answer_switch_changed": 78,
+          "answer_switch_correct": 60,
+          "answer_switch_pairs": 108,
+          "calendars": 4320,
+          "ceiling": 21960,
+          "conditions": 90,
+          "correct": 432,
+          "decisions": 540,
+          "four_correct": 30,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 156,
+          "gap_stay_pairs": 180,
+          "homes": 15,
+          "letter_A": 180,
+          "letter_B": 180,
+          "letter_C": 180,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 78,
+          "minute_stay_pairs": 90,
+          "minute_switch_changed": 30,
+          "minute_switch_correct": 30,
+          "minute_switch_pairs": 90,
+          "perfect_homes": 5,
+          "points": 21360,
+          "regret": 600,
+          "repeated_correct": 0,
+          "repeated_decisions": 0,
+          "stable": 90,
+          "tables": 90,
+          "tables_correct": 30
+        },
+        "transfer": {
+          "additional_correct": 438,
+          "additional_decisions": 552,
+          "all_orders_correct": 77,
+          "answer_stay_changed": 48,
+          "answer_stay_correct": 120,
+          "answer_stay_pairs": 168,
+          "answer_switch_changed": 72,
+          "answer_switch_correct": 54,
+          "answer_switch_pairs": 138,
+          "calendars": 4896,
+          "ceiling": 26664,
+          "conditions": 102,
+          "correct": 462,
+          "decisions": 612,
+          "four_correct": 30,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 150,
+          "gap_stay_pairs": 204,
+          "homes": 17,
+          "letter_A": 204,
+          "letter_B": 204,
+          "letter_C": 204,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 90,
+          "minute_stay_pairs": 102,
+          "minute_switch_changed": 30,
+          "minute_switch_correct": 30,
+          "minute_switch_pairs": 102,
+          "perfect_homes": 5,
+          "points": 25680,
+          "regret": 984,
+          "repeated_correct": 24,
+          "repeated_decisions": 60,
+          "stable": 102,
+          "tables": 102,
+          "tables_correct": 30
+        },
+        "transfer_distinct": {
+          "additional_correct": 264,
+          "additional_decisions": 354,
+          "all_orders_correct": 47,
+          "answer_stay_changed": 42,
+          "answer_stay_correct": 72,
+          "answer_stay_pairs": 114,
+          "answer_switch_changed": 48,
+          "answer_switch_correct": 30,
+          "answer_switch_pairs": 84,
+          "calendars": 3168,
+          "ceiling": 16656,
+          "conditions": 66,
+          "correct": 282,
+          "decisions": 396,
+          "four_correct": 18,
+          "gap_stay_changed": 0,
+          "gap_stay_correct": 90,
+          "gap_stay_pairs": 132,
+          "homes": 11,
+          "letter_A": 132,
+          "letter_B": 132,
+          "letter_C": 132,
+          "minute_stay_changed": 0,
+          "minute_stay_correct": 54,
+          "minute_stay_pairs": 66,
+          "minute_switch_changed": 18,
+          "minute_switch_correct": 18,
+          "minute_switch_pairs": 66,
+          "perfect_homes": 3,
+          "points": 15936,
+          "regret": 720,
+          "repeated_correct": 18,
+          "repeated_decisions": 42,
+          "stable": 66,
+          "tables": 66,
+          "tables_correct": 18
+        }
+      }
+    }
+  },
+  "selection": "Maximize complete development homes, then correct ABC cells, then grid priority.",
+  "source_menus_sha256": "7f7df74bb495926f47c8dd1725e7284fef5e92d9511d082845b848c2f1effe6e",
+  "source_paths_sha256": "7228642a1217482b602c91ba1ae1668c2a200ccf18564009ee790f040536402e",
+  "source_plan_sha256": "ff0683dc190d16505100aaea3c258a6ad6f08678372697e8210be13f8c1cb672",
+  "source_protocol": "fcb-contact-boundary/1",
+  "status": "Exploratory analysis after inspecting the earlier public four-cell panel."
+}

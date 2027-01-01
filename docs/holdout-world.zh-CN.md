@@ -29,6 +29,8 @@ python -B -m study.holdout_world verify runs/holdout-demo/round runs/holdout-dem
 
 ## 安排正式试验
 
+比较两套系统时，可先复制[预登记表](holdout-registration.zh-CN.md)。双方接触试题前填写第一部分，封存材料后、运行前填写第二部分。
+
 由独立出题方准备新家庭和新任务，经过[双人试答](holdout-review.zh-CN.md)和[封存](holdout.zh-CN.md#试答和封存)。每轮用一种语言。`--language` 可选 `zh` 或 `en`，影响模拟回复和家庭约定。题面、选项和指令按原文呈现。每个选项最多 200 个字符，写题时核对以下固定条件。服务从 20:00 开始，出发时间要往前扣除路程。
 
 | 服务 | 路程分钟 | 服务分钟 | 模拟费用 | 占用资源 |

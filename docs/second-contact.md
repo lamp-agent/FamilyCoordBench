@@ -58,7 +58,7 @@ The fixed reference knows both possible first replies in advance and maximizes t
 
 ## How much can a shortcut explain?
 
-A [supplementary check](../results/contact-patterns.json) adds one clue to the owner rule. If the starts of the two-point task differ by more than 25 minutes, favor the owner of the one- or four-point job. Even without end times, this rule gets 1,698/2,040 choices right and passes 12/34 homes. The rule came from inspecting the public design. The [one-minute study](contact-boundary.md) holds starts fixed and changes only duration and the first reply.
+A [supplementary check](../results/contact-patterns.json) adds one clue to the owner rule. If the starts of the two-point task differ by more than 25 minutes, favor the owner of the one- or four-point job. Even without end times, this rule gets 1,698/2,040 choices right and passes 12/34 homes. The rule came from inspecting the public design. The [one-minute study](contact-boundary.md) holds starts fixed and changes only duration and the first reply. [Fees and timing](contact-fees.md) tests the same surcharge on two schedules.
 
 Some homes have the same scores when candidates are aligned by which task they own. The eight base conditions give only ten distinct payoff patterns over 34 homes. Fourteen of the 17 transfer homes share a pattern with development. Including the two delayed schedules gives 20 patterns and reduces the overlap to four transfer homes.
 

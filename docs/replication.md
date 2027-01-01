@@ -50,7 +50,7 @@ The attachment contains digests and coordinates. It omits messages, action text 
 | --- | --- |
 | `world` (default) | Chinese and English household matches plus interpretation |
 | `members` | Cooperation, member voices and recall |
-| `design` | Model inputs, confirmation plan, [second contacts](second-contact.md), [one-minute changes](contact-boundary.md), both offline explorers and a separate solution from the Chinese questions |
+| `design` | Model inputs, confirmation plan, [second contacts](second-contact.md), [one-minute changes](contact-boundary.md), [fees and timing](contact-fees.md), offline examples and separate solutions from the Chinese questions |
 | `models` | Recorded model choices, handoffs, paired comparisons and [published reports](model-results.md) |
 | `month` | The [30-day follow-up](carryover.md), an independent recount of daily records and the household calendar |
 | `all` | Every offline check listed by this release, including earlier studies |

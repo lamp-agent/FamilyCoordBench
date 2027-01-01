@@ -27,6 +27,8 @@ Check `mode: rehearsal` in both plan and report. With no worker failures the rep
 
 ## Prepare the round
 
+For a comparison of two systems, copy the [blank preregistration form](holdout-registration.md). Complete the first part before either team sees the tasks and the second part before running either system.
+
 Use a source checkout with Python 3.10 or later. An independent administrator should write new synthetic households and tasks, check them with reviewers, then follow the [freeze instructions](holdout.md). Keep all private material outside version control. Use fictional names and errands only. No real requests, accounts or payments are involved.
 
 Use a single source language per round. The language setting changes simulated replies and household agreements. The original brief, menu and instructions appear verbatim. Check that each choice fits 200 characters and the task makes sense under these fixed service terms.

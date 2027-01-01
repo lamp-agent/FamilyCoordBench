@@ -117,7 +117,7 @@ class VerifyLocalTests(unittest.TestCase):
             "joint", "joint-practice", "cohort-comparison", "model-inputs",
             "confirmation-plan", "second-contact-plan", "second-contact-recount", "second-contact-text",
             "second-contact-page", "contact-patterns", "contact-boundary-plan", "contact-boundary-text",
-            "contact-boundary-page",
+            "contact-boundary-page", "contact-heuristics", "contact-fees-plan", "contact-fees-text",
             "visibility", "contingency", "withdrawal-demo", "shortcuts",
             "instructions", "instruction-repeat", "intentions", "recovery", "contacts", "forecast",
             "pipeline", "crossed", "reader-effects", "calendar-conflict",
@@ -134,6 +134,9 @@ class VerifyLocalTests(unittest.TestCase):
             elif name == "second-contact-text":
                 self.assertEqual(args, ["-I", "-S", "tools/read_contact_menus.py",
                                         "results/second-contact/menus.jsonl.gz"])
+            elif name == "contact-fees-text":
+                self.assertEqual(args, ["-I", "-S", "tools/check_contact_fees.py",
+                                        "results/second-contact/menus.jsonl.gz", "results/contact-fees"])
             elif name == "contact-boundary-text":
                 self.assertEqual(args, ["-I", "-S", "tools/check_contact_boundary.py",
                                         "results/second-contact/menus.jsonl.gz", "results/contact-boundary"])

@@ -19,6 +19,8 @@ In the [earlier study](second-contact.md), a [simple rule](../familycoordbench/a
 
 Even the two columns for touching and overlapping times leave a clue. Replace each end time by the exact set of other jobs and slots starting at that time. Retain all remaining text. These 768 inputs are all distinct, so a lookup with access to the labels can get every answer right. Now include the gap. The gap and overlap have identical equality relations yet require different choices for one of the two first replies. **Even with all labels available, a fixed answer for each such input can earn at most 960/1,152 correct answers and zero complete sets.** This bound applies only to that representation. Other shortcuts and memorization of the full public prompts remain possible.
 
+Even a perfect set can come from a rule that never reads fees. A rule using ownership, broad availability and selected time conflicts passes 25 whole households. [Fees and timing](contact-fees.md) reports five such diagnostics and tests the same surcharge on different tasks.
+
 ## Selecting 32 households
 
 Keep the household, both first replies, candidate calendars, budget, points and resources from the source study. Change the duration of one job in both slots. Leave all starts fixed.

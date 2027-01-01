@@ -1,0 +1,755 @@
+{
+  "axes": "Within each option order, compare base to both charges in each row. For each price compare original/start and end/both for start changes, original/end and start/both for end changes, and original/shifted for translations.",
+  "bound": "A fixed choice per masked prompt keeps all non-time text. The most frequent correct letter maximizes accuracy. Ties go to the earliest letter. total_only solves each base and picks one person maximizing summed payoffs over both price increases in that row, ties by internal person ID.",
+  "by_panel": {
+    "high": 19,
+    "low": 1
+  },
+  "by_reply": {
+    "one_slot": 2,
+    "unavailable": 18
+  },
+  "by_split": {
+    "dev": 12,
+    "transfer": 8
+  },
+  "by_value": {
+    "1": 1,
+    "4": 19
+  },
+  "comparison": "Model minus total_only for balanced pair rate, complete sets and expected points. Resample matched households within each split 2000 times, seed 73. Descriptive percentile intervals.",
+  "controls_sha256": "dfa49975d53140a86818b5fc1649bb0b22c0e8b4fc2c6288214677505afa0131",
+  "cross": "For two different jobs, add d to both ends of one job and subtract d from both starts of the other, separately and together. Here d is a signed offset of 1 to 20 minutes. Keep all travel-inclusive intervals within 5 to 75 minutes and preserve cross-task endpoint equalities. In order original, end, start, both require (X,X,X,Y) or (X,Y,Y,Y), with X=(a,b,a) and Y=(b,b,a) or (b,b,b). Minimize absolute d then digest of [protocol,source_id,end_job,start_job,d]. Jobs start at one, slots at zero. Keep all sources passing both screens.",
+  "cross_counts": {
+    "eligible": 238,
+    "endpoint": 1213,
+    "invalid": 1998,
+    "other": 3937,
+    "tied": 294
+  },
+  "decision": "Run all 1800 questions independently in order of prompt digest, including 120 repeated prompts. Reset context and choose the largest next-token logit, ties to earliest letter. No retries or shared scores.",
+  "dispositions": {
+    "both_stay": 154,
+    "eligible": 32,
+    "no_budget": 50,
+    "tied": 104
+  },
+  "households": 12,
+  "labels": "ABC",
+  "language": "zh",
+  "limits": "Public synthetic cases selected after inspecting schedule answers. pilot_rule and spacing_rule used transfer answers in earlier designs. Repeated observations share households, prompts and decision patterns.",
+  "menus": 1800,
+  "menus_sha256": "e4cf948eb78d958d3325cf9f12172b166cfd28ce1b4d9c9f1c9066d9286af2b2",
+  "models": [
+    "smol360",
+    "qwen05",
+    "qwen15",
+    "qwen3b"
+  ],
+  "orders": [
+    "ABC",
+    "ACB",
+    "BAC",
+    "BCA",
+    "CAB",
+    "CBA"
+  ],
+  "path_count": 14400,
+  "paths_sha256": "0233c98bb986f3632b4a5895b9dedd0f318c32daff95aeb54abbb50f4feb9cb2",
+  "pilot": {
+    "charged_correct": 384,
+    "choices_sha256": "899c6e62f692564827f06b7075533863c4edf3189baace31b4d01a3e81668c3f",
+    "correct": 552,
+    "description": "Retrospective rule fitted to all original triples including transfer. Uses roles, prices and replies, no clock readings. No model decisions.",
+    "homes": 16,
+    "maximum_without_clocks": 552,
+    "per_home_complete": 0.9166666666666666,
+    "questions": 576,
+    "triples_correct": 168
+  },
+  "primary": "A pair passes when both answers are correct. Within each household, group pairs by four axes and whether the correct person changes. Average the eight cell rates equally, then average households equally.",
+  "prompts": "fcb-contact-selection/0.21.0-draft.1",
+  "protocol": "fcb-contact-fees/1",
+  "question": "Can changing appointment times remove the need to switch contacts after raising the fee on one task?",
+  "screen": "At positive budget raise each free job from zero to one separately. Require unique winners (a,b,a) for prices base, change and same, with a different from b. Keep the first reply fixed. Use one source per original ABC case.",
+  "screened": {
+    "122c38bca4c5bf88ad4349befd786f3268cac2e1cb2d1b978540f217f9314b56": {
+      "change": 2,
+      "home": 1065,
+      "same": 1
+    },
+    "137adb4bb35f9c338bc53cefae95b4f8a68d8b70e86273b5720074f003eb076e": {
+      "change": 3,
+      "home": 1080,
+      "same": 2
+    },
+    "221866049f2df4916f380de05ef60e0ee2f9d710ab1218fd8669fec01cbb14d2": {
+      "change": 2,
+      "home": 1063,
+      "same": 3
+    },
+    "23960c87821fc51084321e5cfd08892a6f8abc7efe7f399bb706bbb69eb98fb2": {
+      "change": 1,
+      "home": 1065,
+      "same": 2
+    },
+    "31d8d286bef2161c32abb8cd63d8d311e3c03363868ea8712069915bb8a5d248": {
+      "change": 2,
+      "home": 1041,
+      "same": 1
+    },
+    "3724763298b73f828c7291609ff525d7cdb16d71a36e6f2aacf42bea1a7b8ee4": {
+      "change": 1,
+      "home": 1026,
+      "same": 3
+    },
+    "42b52256ff1b202ff57701fce11569a289427aa55e1968eb2e5667a978ca7e50": {
+      "change": 2,
+      "home": 1091,
+      "same": 1
+    },
+    "50612173c7a70e430d214207eb9bdf629c9a777e41729879ffe5191f595b46dc": {
+      "change": 1,
+      "home": 1088,
+      "same": 3
+    },
+    "5137ea05104274944ab723ea4784c9bd0fffd5d98dbdc6934f695f3043a47c90": {
+      "change": 3,
+      "home": 1026,
+      "same": 1
+    },
+    "55c66415a8d7c22e8db1225cd4949384b5bf320e5f55189fcb1bd9544f363c97": {
+      "change": 2,
+      "home": 1091,
+      "same": 1
+    },
+    "6bd9d6762bd2df96479e3e401e88f4bd62ff5d7a4105802af64d9a8ba5527659": {
+      "change": 1,
+      "home": 1034,
+      "same": 2
+    },
+    "70bf10c440017a7f5814e54bae6768b2775040aaecb2f8a470ffdc326a7c17b7": {
+      "change": 3,
+      "home": 1115,
+      "same": 2
+    },
+    "7102a61689c277ad8d14b6a6a0ddd81d3b5fbbb75374eca0cadfd73c62c404a9": {
+      "change": 1,
+      "home": 1041,
+      "same": 2
+    },
+    "723d6e81d5afe5bcf73df6a6bd329b283f415a821f031a183f601c20e9cd536f": {
+      "change": 3,
+      "home": 1082,
+      "same": 2
+    },
+    "7a8185e8ca7f2c40687fcbe702840273651d0fe17f549689619459cc3b310d74": {
+      "change": 2,
+      "home": 1112,
+      "same": 1
+    },
+    "7d78cd2b777f7c58f6081a44825002529972c76ff708260286175961a787493b": {
+      "change": 1,
+      "home": 1097,
+      "same": 2
+    },
+    "815f70054d3c828c99f9935fbea25c94e3f14bacb8146dcf281d26230c121403": {
+      "change": 2,
+      "home": 1041,
+      "same": 1
+    },
+    "88f9b95a64befe48afecbd40fd84653ff6e0f1c14162c628e6d38618dd60f871": {
+      "change": 3,
+      "home": 1078,
+      "same": 1
+    },
+    "9c675cc9837b577ea18c85426aed8c14d56ad3d44efd08e27fce1ccfd4f7c94e": {
+      "change": 3,
+      "home": 1026,
+      "same": 1
+    },
+    "9f869be3293c787ec06f7817097fc1446546c630259be2ce405f4435a5a656fc": {
+      "change": 3,
+      "home": 1078,
+      "same": 1
+    },
+    "af7fbd39240b1a49d904d3d038615acb12885eac10a56ca013f8066e03ba77c4": {
+      "change": 1,
+      "home": 1000,
+      "same": 2
+    },
+    "b2588b7cfc6cc83af1edc0a477b2da6d1a8fd9f892917190eefe3066309c5398": {
+      "change": 3,
+      "home": 1078,
+      "same": 1
+    },
+    "b5fcad98654548dd13dabb55396b3edd0168f002ea95174be6c6a52446c1bcc6": {
+      "change": 2,
+      "home": 1108,
+      "same": 3
+    },
+    "c2b44a049187478c1a5f80d0234c785035a7e3816e37423c2cec7d2890b9bf9f": {
+      "change": 1,
+      "home": 1014,
+      "same": 2
+    },
+    "c4f915d65fc0ab9968e4d03d6a7b787e376507e4992cf704c05467784f8d7a87": {
+      "change": 2,
+      "home": 1108,
+      "same": 3
+    },
+    "c6e7301aef6dac59ce3805817e42af5d46d595866158482acfa7ec715877b4db": {
+      "change": 1,
+      "home": 1014,
+      "same": 2
+    },
+    "cf1c1f99f4e9ceb81a9879665b10d078ac487f4e07a1f859e390581a270c12fc": {
+      "change": 3,
+      "home": 1108,
+      "same": 2
+    },
+    "cf36f4420b9f08288e43fa199ef1d45c62c4024d415123be9543c16a08a7ccd1": {
+      "change": 3,
+      "home": 1078,
+      "same": 1
+    },
+    "d8299758625ff1ce392d38d3ca17d71b5f7aebd5aa0142ba8b1558aa0fd77aec": {
+      "change": 2,
+      "home": 1063,
+      "same": 3
+    },
+    "e5b7f5fb976f50079467bcfb6cb173a0860615290fc3b693945a5938c140b288": {
+      "change": 2,
+      "home": 1112,
+      "same": 1
+    },
+    "f8d0e0516e6cfee136840c47567eb4011c966474a31cad9616732e68b941021b": {
+      "change": 1,
+      "home": 1088,
+      "same": 3
+    },
+    "fbc7575705b46627f2258bcef356a2817e5384191b3ea7167fa8426883c919bd": {
+      "change": 1,
+      "home": 1112,
+      "same": 2
+    }
+  },
+  "secondary": "Complete 15-choice sets, answer and triple counts, observed switches, stability across permutations, perfect households and expected points. Report overall, development and transfer.",
+  "selection": {
+    "137adb4bb35f9c338bc53cefae95b4f8a68d8b70e86273b5720074f003eb076e": {
+      "change": 3,
+      "eligible": 4,
+      "end_job": 1,
+      "home": 1080,
+      "minutes": 5,
+      "same": 2,
+      "start_job": 3
+    },
+    "221866049f2df4916f380de05ef60e0ee2f9d710ab1218fd8669fec01cbb14d2": {
+      "change": 2,
+      "eligible": 5,
+      "end_job": 2,
+      "home": 1063,
+      "minutes": -8,
+      "same": 3,
+      "start_job": 3
+    },
+    "31d8d286bef2161c32abb8cd63d8d311e3c03363868ea8712069915bb8a5d248": {
+      "change": 2,
+      "eligible": 15,
+      "end_job": 1,
+      "home": 1041,
+      "minutes": -7,
+      "same": 1,
+      "start_job": 3
+    },
+    "3724763298b73f828c7291609ff525d7cdb16d71a36e6f2aacf42bea1a7b8ee4": {
+      "change": 1,
+      "eligible": 16,
+      "end_job": 1,
+      "home": 1026,
+      "minutes": 3,
+      "same": 3,
+      "start_job": 2
+    },
+    "50612173c7a70e430d214207eb9bdf629c9a777e41729879ffe5191f595b46dc": {
+      "change": 1,
+      "eligible": 2,
+      "end_job": 1,
+      "home": 1088,
+      "minutes": -8,
+      "same": 3,
+      "start_job": 3
+    },
+    "6bd9d6762bd2df96479e3e401e88f4bd62ff5d7a4105802af64d9a8ba5527659": {
+      "change": 1,
+      "eligible": 4,
+      "end_job": 3,
+      "home": 1034,
+      "minutes": 2,
+      "same": 2,
+      "start_job": 1
+    },
+    "723d6e81d5afe5bcf73df6a6bd329b283f415a821f031a183f601c20e9cd536f": {
+      "change": 3,
+      "eligible": 8,
+      "end_job": 2,
+      "home": 1082,
+      "minutes": -7,
+      "same": 2,
+      "start_job": 3
+    },
+    "7a8185e8ca7f2c40687fcbe702840273651d0fe17f549689619459cc3b310d74": {
+      "change": 2,
+      "eligible": 7,
+      "end_job": 1,
+      "home": 1112,
+      "minutes": -3,
+      "same": 1,
+      "start_job": 3
+    },
+    "7d78cd2b777f7c58f6081a44825002529972c76ff708260286175961a787493b": {
+      "change": 1,
+      "eligible": 4,
+      "end_job": 3,
+      "home": 1097,
+      "minutes": 2,
+      "same": 2,
+      "start_job": 1
+    },
+    "815f70054d3c828c99f9935fbea25c94e3f14bacb8146dcf281d26230c121403": {
+      "change": 2,
+      "eligible": 24,
+      "end_job": 3,
+      "home": 1041,
+      "minutes": 2,
+      "same": 1,
+      "start_job": 2
+    },
+    "88f9b95a64befe48afecbd40fd84653ff6e0f1c14162c628e6d38618dd60f871": {
+      "change": 3,
+      "eligible": 18,
+      "end_job": 2,
+      "home": 1078,
+      "minutes": 2,
+      "same": 1,
+      "start_job": 3
+    },
+    "9f869be3293c787ec06f7817097fc1446546c630259be2ce405f4435a5a656fc": {
+      "change": 3,
+      "eligible": 18,
+      "end_job": 2,
+      "home": 1078,
+      "minutes": 2,
+      "same": 1,
+      "start_job": 3
+    },
+    "b2588b7cfc6cc83af1edc0a477b2da6d1a8fd9f892917190eefe3066309c5398": {
+      "change": 3,
+      "eligible": 29,
+      "end_job": 1,
+      "home": 1078,
+      "minutes": -5,
+      "same": 1,
+      "start_job": 3
+    },
+    "c2b44a049187478c1a5f80d0234c785035a7e3816e37423c2cec7d2890b9bf9f": {
+      "change": 1,
+      "eligible": 4,
+      "end_job": 1,
+      "home": 1014,
+      "minutes": -6,
+      "same": 2,
+      "start_job": 2
+    },
+    "c6e7301aef6dac59ce3805817e42af5d46d595866158482acfa7ec715877b4db": {
+      "change": 1,
+      "eligible": 7,
+      "end_job": 1,
+      "home": 1014,
+      "minutes": -6,
+      "same": 2,
+      "start_job": 2
+    },
+    "cf1c1f99f4e9ceb81a9879665b10d078ac487f4e07a1f859e390581a270c12fc": {
+      "change": 3,
+      "eligible": 16,
+      "end_job": 3,
+      "home": 1108,
+      "minutes": 3,
+      "same": 2,
+      "start_job": 1
+    },
+    "cf36f4420b9f08288e43fa199ef1d45c62c4024d415123be9543c16a08a7ccd1": {
+      "change": 3,
+      "eligible": 34,
+      "end_job": 3,
+      "home": 1078,
+      "minutes": 5,
+      "same": 1,
+      "start_job": 1
+    },
+    "d8299758625ff1ce392d38d3ca17d71b5f7aebd5aa0142ba8b1558aa0fd77aec": {
+      "change": 2,
+      "eligible": 5,
+      "end_job": 2,
+      "home": 1063,
+      "minutes": -8,
+      "same": 3,
+      "start_job": 3
+    },
+    "f8d0e0516e6cfee136840c47567eb4011c966474a31cad9616732e68b941021b": {
+      "change": 1,
+      "eligible": 2,
+      "end_job": 1,
+      "home": 1088,
+      "minutes": -8,
+      "same": 3,
+      "start_job": 3
+    },
+    "fbc7575705b46627f2258bcef356a2817e5384191b3ea7167fa8426883c919bd": {
+      "change": 1,
+      "eligible": 16,
+      "end_job": 3,
+      "home": 1112,
+      "minutes": 2,
+      "same": 2,
+      "start_job": 1
+    }
+  },
+  "settings": {
+    "n_ctx": 1024,
+    "seed": 42,
+    "threads": 6
+  },
+  "shift": "Translate both ends of a single early or late slot by 1 to 20 minutes in either direction. Preserve early/late order and all cross-task endpoint equalities. Reject repeated base prompts. Require unique winners from the same two people, at least one unchanged choice across times and no change between the first two prices. Minimize absolute shift then digest of [protocol,source_id,job,slot,signed minutes].",
+  "shift_counts": {
+    "eligible": 885,
+    "endpoint": 1245,
+    "reused": 20,
+    "still_switches": 5208,
+    "third_person": 58,
+    "tied": 264
+  },
+  "shifts": {
+    "137adb4bb35f9c338bc53cefae95b4f8a68d8b70e86273b5720074f003eb076e": {
+      "change": 3,
+      "eligible": 13,
+      "home": 1080,
+      "minutes": 9,
+      "same": 2,
+      "shift_job": 1,
+      "slot": 0
+    },
+    "221866049f2df4916f380de05ef60e0ee2f9d710ab1218fd8669fec01cbb14d2": {
+      "change": 2,
+      "eligible": 27,
+      "home": 1063,
+      "minutes": 14,
+      "same": 3,
+      "shift_job": 3,
+      "slot": 1
+    },
+    "31d8d286bef2161c32abb8cd63d8d311e3c03363868ea8712069915bb8a5d248": {
+      "change": 2,
+      "eligible": 20,
+      "home": 1041,
+      "minutes": -13,
+      "same": 1,
+      "shift_job": 1,
+      "slot": 1
+    },
+    "3724763298b73f828c7291609ff525d7cdb16d71a36e6f2aacf42bea1a7b8ee4": {
+      "change": 1,
+      "eligible": 34,
+      "home": 1026,
+      "minutes": -3,
+      "same": 3,
+      "shift_job": 2,
+      "slot": 1
+    },
+    "42b52256ff1b202ff57701fce11569a289427aa55e1968eb2e5667a978ca7e50": {
+      "change": 2,
+      "eligible": 44,
+      "home": 1091,
+      "minutes": 15,
+      "same": 1,
+      "shift_job": 1,
+      "slot": 1
+    },
+    "50612173c7a70e430d214207eb9bdf629c9a777e41729879ffe5191f595b46dc": {
+      "change": 1,
+      "eligible": 18,
+      "home": 1088,
+      "minutes": -16,
+      "same": 3,
+      "shift_job": 1,
+      "slot": 0
+    },
+    "5137ea05104274944ab723ea4784c9bd0fffd5d98dbdc6934f695f3043a47c90": {
+      "change": 3,
+      "eligible": 35,
+      "home": 1026,
+      "minutes": -9,
+      "same": 1,
+      "shift_job": 1,
+      "slot": 0
+    },
+    "55c66415a8d7c22e8db1225cd4949384b5bf320e5f55189fcb1bd9544f363c97": {
+      "change": 2,
+      "eligible": 44,
+      "home": 1091,
+      "minutes": 15,
+      "same": 1,
+      "shift_job": 2,
+      "slot": 1
+    },
+    "6bd9d6762bd2df96479e3e401e88f4bd62ff5d7a4105802af64d9a8ba5527659": {
+      "change": 1,
+      "eligible": 21,
+      "home": 1034,
+      "minutes": -2,
+      "same": 2,
+      "shift_job": 1,
+      "slot": 1
+    },
+    "7102a61689c277ad8d14b6a6a0ddd81d3b5fbbb75374eca0cadfd73c62c404a9": {
+      "change": 1,
+      "eligible": 67,
+      "home": 1041,
+      "minutes": -3,
+      "same": 2,
+      "shift_job": 1,
+      "slot": 1
+    },
+    "723d6e81d5afe5bcf73df6a6bd329b283f415a821f031a183f601c20e9cd536f": {
+      "change": 3,
+      "eligible": 20,
+      "home": 1082,
+      "minutes": -13,
+      "same": 2,
+      "shift_job": 2,
+      "slot": 0
+    },
+    "7a8185e8ca7f2c40687fcbe702840273651d0fe17f549689619459cc3b310d74": {
+      "change": 2,
+      "eligible": 30,
+      "home": 1112,
+      "minutes": 6,
+      "same": 1,
+      "shift_job": 3,
+      "slot": 1
+    },
+    "7d78cd2b777f7c58f6081a44825002529972c76ff708260286175961a787493b": {
+      "change": 1,
+      "eligible": 7,
+      "home": 1097,
+      "minutes": 2,
+      "same": 2,
+      "shift_job": 3,
+      "slot": 0
+    },
+    "815f70054d3c828c99f9935fbea25c94e3f14bacb8146dcf281d26230c121403": {
+      "change": 2,
+      "eligible": 39,
+      "home": 1041,
+      "minutes": 4,
+      "same": 1,
+      "shift_job": 3,
+      "slot": 0
+    },
+    "88f9b95a64befe48afecbd40fd84653ff6e0f1c14162c628e6d38618dd60f871": {
+      "change": 3,
+      "eligible": 36,
+      "home": 1078,
+      "minutes": -2,
+      "same": 1,
+      "shift_job": 3,
+      "slot": 1
+    },
+    "9c675cc9837b577ea18c85426aed8c14d56ad3d44efd08e27fce1ccfd4f7c94e": {
+      "change": 3,
+      "eligible": 33,
+      "home": 1026,
+      "minutes": -9,
+      "same": 1,
+      "shift_job": 1,
+      "slot": 1
+    },
+    "9f869be3293c787ec06f7817097fc1446546c630259be2ce405f4435a5a656fc": {
+      "change": 3,
+      "eligible": 64,
+      "home": 1078,
+      "minutes": -2,
+      "same": 1,
+      "shift_job": 3,
+      "slot": 1
+    },
+    "b2588b7cfc6cc83af1edc0a477b2da6d1a8fd9f892917190eefe3066309c5398": {
+      "change": 3,
+      "eligible": 34,
+      "home": 1078,
+      "minutes": -9,
+      "same": 1,
+      "shift_job": 1,
+      "slot": 0
+    },
+    "b5fcad98654548dd13dabb55396b3edd0168f002ea95174be6c6a52446c1bcc6": {
+      "change": 2,
+      "eligible": 38,
+      "home": 1108,
+      "minutes": 9,
+      "same": 3,
+      "shift_job": 1,
+      "slot": 0
+    },
+    "c2b44a049187478c1a5f80d0234c785035a7e3816e37423c2cec7d2890b9bf9f": {
+      "change": 1,
+      "eligible": 33,
+      "home": 1014,
+      "minutes": 12,
+      "same": 2,
+      "shift_job": 2,
+      "slot": 0
+    },
+    "c4f915d65fc0ab9968e4d03d6a7b787e376507e4992cf704c05467784f8d7a87": {
+      "change": 2,
+      "eligible": 36,
+      "home": 1108,
+      "minutes": -9,
+      "same": 3,
+      "shift_job": 3,
+      "slot": 0
+    },
+    "c6e7301aef6dac59ce3805817e42af5d46d595866158482acfa7ec715877b4db": {
+      "change": 1,
+      "eligible": 30,
+      "home": 1014,
+      "minutes": -12,
+      "same": 2,
+      "shift_job": 1,
+      "slot": 0
+    },
+    "cf1c1f99f4e9ceb81a9879665b10d078ac487f4e07a1f859e390581a270c12fc": {
+      "change": 3,
+      "eligible": 34,
+      "home": 1108,
+      "minutes": 3,
+      "same": 2,
+      "shift_job": 3,
+      "slot": 1
+    },
+    "cf36f4420b9f08288e43fa199ef1d45c62c4024d415123be9543c16a08a7ccd1": {
+      "change": 3,
+      "eligible": 53,
+      "home": 1078,
+      "minutes": -7,
+      "same": 1,
+      "shift_job": 1,
+      "slot": 1
+    },
+    "d8299758625ff1ce392d38d3ca17d71b5f7aebd5aa0142ba8b1558aa0fd77aec": {
+      "change": 2,
+      "eligible": 25,
+      "home": 1063,
+      "minutes": -14,
+      "same": 3,
+      "shift_job": 2,
+      "slot": 1
+    },
+    "f8d0e0516e6cfee136840c47567eb4011c966474a31cad9616732e68b941021b": {
+      "change": 1,
+      "eligible": 18,
+      "home": 1088,
+      "minutes": -11,
+      "same": 3,
+      "shift_job": 3,
+      "slot": 1
+    },
+    "fbc7575705b46627f2258bcef356a2817e5384191b3ea7167fa8426883c919bd": {
+      "change": 1,
+      "eligible": 32,
+      "home": 1112,
+      "minutes": 4,
+      "same": 2,
+      "shift_job": 3,
+      "slot": 1
+    }
+  },
+  "source_menus_sha256": "eb331a4797e6a544b520d5b19a9f73ebfb06cd8089520d810681d0034d484964",
+  "source_plan_sha256": "45da0f95aad6f205e75a746839a3159a68bd6e98570be10c1826010d9cec6afb",
+  "source_prompts_repeated": 120,
+  "tables": 20,
+  "timing_masks": {
+    "ends": {
+      "conflicts": 204,
+      "distinct_inputs": 1080,
+      "maximum_correct": 1596,
+      "tables_with_conflicting_labels": 120
+    },
+    "gaps": {
+      "conflicts": 204,
+      "distinct_inputs": 720,
+      "maximum_correct": 1596,
+      "tables_with_conflicting_labels": 120
+    },
+    "lengths": {
+      "conflicts": 144,
+      "distinct_inputs": 1170,
+      "maximum_correct": 1596,
+      "tables_with_conflicting_labels": 120
+    },
+    "mod10": {
+      "conflicts": 0,
+      "distinct_inputs": 1764,
+      "maximum_correct": 1800,
+      "tables_with_conflicting_labels": 0
+    },
+    "mod15": {
+      "conflicts": 0,
+      "distinct_inputs": 1584,
+      "maximum_correct": 1800,
+      "tables_with_conflicting_labels": 0
+    },
+    "mod5": {
+      "conflicts": 30,
+      "distinct_inputs": 1368,
+      "maximum_correct": 1758,
+      "tables_with_conflicting_labels": 18
+    },
+    "none": {
+      "conflicts": 144,
+      "distinct_inputs": 252,
+      "maximum_correct": 1446,
+      "tables_with_conflicting_labels": 120
+    },
+    "starts": {
+      "conflicts": 204,
+      "distinct_inputs": 1080,
+      "maximum_correct": 1596,
+      "tables_with_conflicting_labels": 120
+    },
+    "total": {
+      "conflicts": 144,
+      "distinct_inputs": 864,
+      "maximum_correct": 1596,
+      "tables_with_conflicting_labels": 120
+    }
+  },
+  "translation_pilot": {
+    "description": "A single moved slot and three prices. Rules fitted to all 27 pairs, including transfer, before adding independent start and end changes.",
+    "menus_sha256": "a7935ea5e46648b18ff343d14016f229a6033de2d30c9030d9cda745a1776109",
+    "questions": 972,
+    "spacing": {
+      "choices_sha256": "1bfa0eba944156aa463fa5f05a0e93fed34b89a5e9cdcef11e26ee0ba134b5ab",
+      "complete": 156,
+      "correct": 954
+    },
+    "spacing_and_first_reply": {
+      "choices_sha256": "75ae22f7c58dc8c8b9ec7231f8f7c156c25c3bf714e7f5dff54ed0345d723514",
+      "complete": 162,
+      "correct": 972
+    }
+  },
+  "utility": "Sum of optimal scores for both equally likely second replies. Divide by two for expected points."
+}

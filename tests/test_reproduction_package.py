@@ -146,14 +146,18 @@ class ReproductionPackageTests(unittest.TestCase):
                      "second-contact/controls.json", "second-contact/paths.jsonl.gz",
                      "second-contact/plan.json", "contact-patterns.json", "contact-boundary.html",
                      "contact-boundary/plan.json", "contact-boundary/menus.jsonl.gz",
-                     "contact-boundary/controls.json", "contact-boundary/paths.jsonl.gz"):
+                     "contact-boundary/controls.json", "contact-boundary/paths.jsonl.gz",
+                     "contact-heuristics.json", "contact-fees/plan.json", "contact-fees/menus.jsonl.gz",
+                     "contact-fees/controls.json", "contact-fees/paths.jsonl.gz"):
             self.assertTrue(package._public("results/" + path))
         for path in ("confirmation/report.json", "confirmation-current.json", "confirmations.json",
                      "second-contact/local.json", "second-contact/answers.jsonl", "second-contact-local.html",
                      "linux-cpu/second-contact/plan.json", "contact-boundary/local.json",
                      "contact-boundary/answers.jsonl", "contact-boundary/responses.jsonl.gz",
                      "contact-boundary-local.html", "contact-patterns-copy.json",
-                     "linux-cpu/contact-boundary/plan.json"):
+                     "linux-cpu/contact-boundary/plan.json", "contact-heuristics-local.json",
+                     "contact-fees/local.json", "contact-fees/answers.jsonl", "contact-fees/report.json",
+                     "linux-cpu/contact-fees/plan.json", "contact-fees/local/plan.json"):
             self.assertFalse(package._public("results/" + path))
 
     def test_private_data_weights_and_unsafe_names_are_excluded_even_when_tracked(self):
