@@ -87,6 +87,58 @@ class ResidentReview(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ballot version"):
             r._key(1, "demo", None, "0"*32, groups[1], version="other")
 
+    def test_member_judge_order_uses_batch_not_the_direction_of_votes(self):
+        for group, cells in r.groups().items():
+            layouts = set()
+            for number in range(8):
+                key = r._key(group, "demo", None, f"{number:032x}", cells)
+                a, b = (r.packet(key, role, cells) for role in "AB")
+                j = r.packet(key, "J", cells, "votes")
+                changed = r.packet(key, "J", reversed(cells), "swapped")
+                original = r.packet(key, "J", cells, "votes", original_member_order=True)
+                self.assertEqual(original["options"], a["options"])
+                self.assertEqual(j["options"], changed["options"])
+                self.assertEqual(len({p["code"] for p in (a, b, j, changed, original)}), 5)
+                self.assertEqual(len({c["code"] for p in (j, changed, original)
+                                      for c in p["cards"]}), 3 * len(cells))
+                texts = [c["text"] for c in j["cards"]]
+                layouts.add(tuple(texts))
+                self.assertEqual(texts, [c["text"] for c in changed["cards"]])
+                fewer = r.packet(key, "J", list(cells)[::2], "partial")
+                self.assertEqual([t for t in texts if t in list(cells)[::2]],
+                                 [c["text"] for c in fewer["cards"]])
+                for field, choices in j["options"].items():
+                    self.assertEqual(dict(choices), r.OPTIONS[field])
+                    self.assertEqual(len({p["options"][field][0][0] for p in (a, b, j)}), 3)
+            self.assertGreater(len(layouts), 1)
+
+    def test_changing_members_votes_invalidates_return_but_preserves_presentation(self):
+        answers = {role: ballot(self.root, role) for role in "AB"}
+        texts = list(r.groups()[1])[:5]
+
+        def prepare(folder, reverse):
+            for role, path in zip("AB", (self.a, self.b), strict=True):
+                for text in texts:
+                    update(answers[role], text, reading="stop" if (role == "A") == reverse else "ask")
+                save(path, answers[role])
+            summary = r.score(self.root, self.a, self.b, folder)
+            self.assertEqual(summary["member_judge_order"], r.JUDGE_ORDER)
+            self.assertEqual(summary["judge_items"], len(texts))
+            return ballot(folder, "J")
+
+        first = prepare(self.out, False)
+        later = prepare(self.root / "later", True)
+        left, right = first["form"], later["form"]
+        self.assertEqual([c["text"] for c in left["cards"]], [c["text"] for c in right["cards"]])
+        self.assertEqual(left["options"], right["options"])
+        self.assertNotEqual(left["code"], right["code"])
+        reply = self.root / "judge.json"
+        save(reply, first)
+        with self.assertRaisesRegex(ValueError, "wrong form"):
+            r.score(self.root, self.a, self.b, self.root / "wrong", judge=reply)
+        save(reply, later)
+        self.assertTrue(r.score(self.root, self.a, self.b, self.root / "valid", judge=reply)["judge_returned"])
+
     def test_existing_originals_keep_their_identity(self):
         old = self.root / "old"
         old.mkdir()

@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "results" / "member-voices"
 LEGACY_VERSION = "fcb-resident-review/1"
 VERSION = "fcb-resident-review/2"
+JUDGE_ORDER = "fcb-member-judge-order/2"
 MATERIAL = "713263f788b5598dbb107fdc75b19c04fe542b9a723b1866afb6a43ec6f40aaa"
 SOURCES = ("script", "qwen05", "qwen3b")
 GROUPS = (1, 2, 3, 4)
@@ -92,15 +93,34 @@ def _key(group, mode, until, nonce, cells, *, version=VERSION):
                 design=digest([cells, QUESTION, _options(version), EXPECTED, _PAGE]))
 
 
-def packet(key, role, texts, previous=None):
+def _third_order(key, field, primary):
+    """A and B see reverse lists. Give the third reader a distinct first choice."""
+    if len(primary) < 3:
+        raise ValueError("need at least three member options")
+    order = sorted(primary, key=lambda item: digest([key, JUDGE_ORDER, field, item]))
+    first = next(item for item in order if item not in (primary[0], primary[-1]))
+    order.remove(first)
+    return [first, *order]
+
+
+def packet(key, role, texts, previous=None, *, original_member_order=False):
     """Whitelist only the common question, wording, ballot labels and opaque codes."""
     if role not in ("A", "B", "J") or (role == "J") != (previous is not None):
         raise ValueError("invalid reviewer")
-    code = digest([key, role, previous])[:16]
+    independent = role == "J" and not original_member_order
+    binding = [key, role, previous]
+    if independent:
+        binding.append(JUDGE_ORDER)
+    code = digest(binding)[:16]
     cards = [dict(code=digest([code, text])[:20], text=text) for text in texts]
-    cards.sort(key=lambda card: card["code"])
     options = {field: sorted(values.items(), key=lambda item: digest([key, field, item]),
                              reverse=role == "B") for field, values in _options(key["version"]).items()}
+    if independent:
+        # Votes bind the return, but never decide the order of the disputed texts.
+        cards.sort(key=lambda card: digest([key, JUDGE_ORDER, "text", card["text"]]))
+        options = {field: _third_order(key, field, pairs) for field, pairs in options.items()}
+    else:
+        cards.sort(key=lambda card: card["code"])
     return dict(version=key["version"], mode=key["mode"], keep_until=key["keep_until"], role=role,
                 code=code, question=QUESTION, cards=cards,
                 options={k: [list(pair) for pair in v] for k, v in options.items()})
@@ -202,7 +222,7 @@ def _calibration(rows, source, *, initial):
                 reading_by_prompt=matrix)
 
 
-def score(root, a, b, out, *, mode="demo", judge=None, archive=ARCHIVE):
+def score(root, a, b, out, *, mode="demo", judge=None, archive=ARCHIVE, original_member_order=False):
     _private(mode, root, a, b, judge, out)
     key = _load(Path(root) / "admin.json")
     group = key.get("group")
@@ -218,7 +238,8 @@ def score(root, a, b, out, *, mode="demo", judge=None, archive=ARCHIVE):
         _resolve(left[t][k], right[t][k], None)["status"] == "unresolved" for k in OPTIONS)]
     if judge and not disputes:
         raise ValueError("no definite disagreements to adjudicate")
-    third = packet(key, "J", disputes, digest([left, right])) if disputes else None
+    third = (packet(key, "J", disputes, digest([left, right]), original_member_order=original_member_order)
+             if disputes else None)
     decisions = _read(judge, third) if judge else {}
     items = []
     for text, slots in cells.items():
@@ -257,6 +278,8 @@ def score(root, a, b, out, *, mode="demo", judge=None, archive=ARCHIVE):
                    judge_returned=bool(judge), review_needed=sum(bool(r["review"]) for r in items),
                    by_source={stage: {s: _calibration(items, s, initial=stage == "initial")
                                       for s in SOURCES} for stage in ("initial", "current")})
+    if third and not original_member_order:
+        summary["member_judge_order"] = JUDGE_ORDER
     out = Path(out)
     out.mkdir(parents=True, exist_ok=False)
     _save(out / "summary.json", summary)
@@ -277,6 +300,8 @@ def main(argv=None):
     for arg in ("root", "a", "b", "out"):
         assess.add_argument(arg, type=Path)
     assess.add_argument("--judge", type=Path)
+    assess.add_argument("--original-member-order", action="store_true",
+                        help="continue a round whose member judge pages used the original order")
     for cmd in (build, assess):
         cmd.add_argument("--mode", choices=MODES, default="demo")
         cmd.add_argument("--archive", type=Path, default=ARCHIVE)

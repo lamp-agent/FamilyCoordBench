@@ -64,13 +64,14 @@ def _judge_page(tool, path):
     return form, public, page
 
 
-def _evaluate(source, stage, group, mode, submissions, dispatch):
+def _evaluate(source, stage, group, mode, submissions, dispatch, original_member_order):
     tool = TOOLS[group.split("-")[0]]
+    order = dict(original_member_order=original_member_order) if tool is members else {}
     admin = stage / "admin"
     forms = admin / "restored" / group
     origin = (source / group, forms / "A.json", forms / "B.json")
     initial = admin / "initial" / group
-    summary = tool.score(*origin, initial, mode=mode)
+    summary = tool.score(*origin, initial, mode=mode, **order)
     _require(summary["mode"] == mode and summary["verified_human_participation"] is False,
              "unexpected study mode")
     if not summary["judge_items"]:
@@ -92,7 +93,7 @@ def _evaluate(source, stage, group, mode, submissions, dispatch):
     judge = forms / "J.json"
     create(judge, json_bytes(dict(response, form=original)))
     current = admin / "adjudicated" / group
-    final = tool.score(*origin, current, mode=mode, judge=judge)
+    final = tool.score(*origin, current, mode=mode, judge=judge, **order)
     _require(final["judge_returned"] and final["pre_adjudication"] == summary["pre_adjudication"],
              "initial reader agreement changed")
     return final, current
@@ -205,7 +206,7 @@ def _report(results, dispatch, mode):
                                  awaiting=len(dispatch) - adjudicated))
 
 
-def _build(stage, source, package, inbox, mode, expected_digest, judges):
+def _build(stage, source, package, inbox, mode, expected_digest, judges, *, original_member_order=False):
     admin = stage / "admin"
     admin.mkdir(mode=0o700, parents=True)
     restored = distribution.restore(source, package, inbox, admin / "restored",
@@ -213,7 +214,8 @@ def _build(stage, source, package, inbox, mode, expected_digest, judges):
     _require(distribution.FORMAT == 2 and restored["restored"] == 12
              and restored["complete_pairs"] == 6, "need all twelve bound primary forms")
     submissions, dispatch = _judge_files(judges), {}
-    studies = {kind: [_evaluate(source, stage, group, mode, submissions, dispatch) for group in groups]
+    studies = {kind: [_evaluate(source, stage, group, mode, submissions, dispatch, original_member_order)
+                      for group in groups]
                for kind, groups in STUDIES.items()}
     _require(not submissions, "unknown or unnecessary adjudication")
     report = _report(studies, dispatch, mode)
@@ -221,7 +223,10 @@ def _build(stage, source, package, inbox, mode, expected_digest, judges):
     create(admin / "dispatch.json", json_bytes(dispatch))
     files = {p.relative_to(stage).as_posix(): sha256(p.read_bytes()).hexdigest()
              for p in stage.rglob("*") if p.is_file()}
-    manifest = json_bytes(dict(version=VERSION, distribution_digest=expected_digest, files=files))
+    record = dict(version=VERSION, distribution_digest=expected_digest, files=files)
+    if not original_member_order:
+        record["member_judge_order"] = members.JUDGE_ORDER
+    manifest = json_bytes(record)
     create(admin / "manifest.json", manifest)
     return report, sha256(manifest).hexdigest()
 
@@ -243,14 +248,28 @@ def _compare(expected, actual):
             check(path, entry.read_bytes())
 
 
-def _process(source, package, inbox, out, mode, expected_digest, judges, replay, expected_round_digest):
+def _original_order(archive):
+    """Select only a known presentation order. Rebuild and check the entire archive afterwards."""
+    _require(archive.is_dir() and not archive.is_symlink(), "missing round archive")
+    path = distribution._file(archive, "admin/manifest.json")
+    _require(path.stat().st_size <= 1_048_576, "unexpected round manifest")
+    saved = timing._load(path)
+    _require(saved.get("version") == VERSION, "unknown round format")
+    if "member_judge_order" not in saved:
+        return True
+    _require(saved["member_judge_order"] == members.JUDGE_ORDER, "unknown member judge order")
+    return False
+
+
+def _process(source, package, inbox, out, mode, expected_digest, judges, replay, expected_round_digest,
+             *, original_member_order=False):
     members._private(mode, source, package, inbox, out, judges)
     _require(isinstance(expected_digest, str) and re.fullmatch("[a-f0-9]{64}", expected_digest),
              "record the distribution digest first")
     out = Path(out)
     inputs = [source, package, inbox] + ([] if judges is None else [judges])
     if replay:
-        _require(out.is_dir() and not out.is_symlink(), "missing round archive")
+        original_member_order = _original_order(out)
     else:
         distribution._new(out, *inputs)
         out.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
@@ -260,7 +279,7 @@ def _process(source, package, inbox, out, mode, expected_digest, judges, replay,
     with TemporaryDirectory(prefix=".review-", dir=out.parent) as work:
         stage = Path(work) / "round"
         report, receipt = _build(stage, Path(source), Path(package), Path(inbox), mode,
-                                 expected_digest, judges)
+                                 expected_digest, judges, original_member_order=original_member_order)
         if replay:
             _require(expected_round_digest is None or receipt == expected_round_digest,
                      "saved round digest differs from replay")
@@ -271,9 +290,11 @@ def _process(source, package, inbox, out, mode, expected_digest, judges, replay,
     return report
 
 
-def score(source, package, inbox, out, *, expected_digest, mode="demo", judges=None):
+def score(source, package, inbox, out, *, expected_digest, mode="demo", judges=None,
+          original_member_order=False):
     """Write a complete reconstruction to a new local directory."""
-    return _process(source, package, inbox, out, mode, expected_digest, judges, False, None)
+    return _process(source, package, inbox, out, mode, expected_digest, judges, False, None,
+                    original_member_order=original_member_order)
 
 
 def verify(source, package, inbox, out, *, expected_digest, mode="demo", judges=None,
@@ -297,6 +318,9 @@ def main(argv=None):
         if name == "verify":
             sub.add_argument("--round-digest", dest="expected_round_digest",
                              help="independently recorded digest of this round")
+        else:
+            sub.add_argument("--original-member-order", action="store_true",
+                             help="continue a round whose member judge pages used the original order")
     options = vars(cli.parse_args(argv))
     task = options.pop("task")
     try:

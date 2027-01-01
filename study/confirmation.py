@@ -167,7 +167,8 @@ def analyze(
     with TemporaryDirectory(prefix=".confirmation-", dir=out.parent) as work:
         fresh = Path(work) / "round"
         report, receipt = review_round._build(
-            fresh, *inputs[:3], mode, expected_digest, judges
+            fresh, *inputs[:3], mode, expected_digest, judges,
+            original_member_order=review_round._original_order(inputs[3]),
         )
         _require(receipt == expected_round_digest, "round digest mismatch")
         review_round._compare(fresh, inputs[3])

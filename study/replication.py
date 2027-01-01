@@ -255,7 +255,7 @@ def _issues(record):
     return dict(differences=differences, hints=sorted(hints))
 
 
-def run(out, *, scope="world", progress=False, exit_codes=None):
+def run(out, *, scope="world", progress=False, exit_codes=None, trace_diff=None):
     """Use only built-in commands. Save evidence even when a comparison fails."""
     out = Path(out)
     _require(scope in SCOPES and not out.exists() and not out.is_symlink())
@@ -266,6 +266,16 @@ def run(out, *, scope="world", progress=False, exit_codes=None):
         first, second = out.resolve(), exit_codes.resolve()
         _require(not first.is_relative_to(second) and not second.is_relative_to(first))
         codes = {"protocol": CODES_PROTOCOL, "verifier": None, "checks": {}, "matches": {}}
+    if trace_diff is not None:
+        from . import replication_diff
+        trace_diff = Path(trace_diff)
+        _require(not trace_diff.exists() and not trace_diff.is_symlink())
+        target_path = trace_diff.resolve()
+        for output in (out, exit_codes):
+            if output is not None:
+                prior = output.resolve()
+                _require(not prior.is_relative_to(target_path) and not target_path.is_relative_to(prior))
+        comparisons = {}
     package, runnable = _package()
     receipt = dict(protocol=PROTOCOL, scope=scope, **package, matches={})
     with TemporaryDirectory() as scratch:
@@ -283,8 +293,11 @@ def run(out, *, scope="world", progress=False, exit_codes=None):
                 status = "generated" if code == 0 else "failed"
             if codes is not None:
                 codes["matches"][lang] = code
-            receipt["matches"][lang] = dict(status=status, published=_snapshot(ROOT / "results" / archive),
-                                             rebuilt=_snapshot(target))
+            published = ROOT / "results" / archive
+            match = dict(status=status, published=_snapshot(published), rebuilt=_snapshot(target))
+            receipt["matches"][lang] = match
+            if trace_diff is not None:
+                comparisons[lang] = replication_diff.capture(match, published, target)
     receipt["diagnosis"] = _issues(receipt)
     raw = _encoded(receipt)
     if codes is not None:
@@ -297,6 +310,8 @@ def run(out, *, scope="world", progress=False, exit_codes=None):
     if codes is not None:
         with exit_codes.open("xb") as stream:
             stream.write(_encoded(codes))
+    if trace_diff is not None:
+        replication_diff.write(trace_diff, raw, comparisons)
     return receipt
 
 
@@ -415,6 +430,8 @@ def main(argv=None):
     collect.add_argument("--out", type=Path, required=True)
     collect.add_argument("--exit-codes", type=Path, metavar="PATH",
                          help="save process exit codes in a separate new file")
+    collect.add_argument("--trace-diff", type=Path, metavar="PATH",
+                         help="save first trace differences without action text in a new file")
     diff = commands.add_parser("compare", help="compare two local receipts")
     diff.add_argument("first", type=Path)
     diff.add_argument("second", type=Path)
@@ -426,7 +443,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "run":
-            result = _summary(run(args.out, scope=args.scope, progress=args.progress, exit_codes=args.exit_codes))
+            result = _summary(run(args.out, scope=args.scope, progress=args.progress,
+                                  exit_codes=args.exit_codes, trace_diff=args.trace_diff))
+            if args.trace_diff is not None:
+                result["trace_diff_sha256"] = _hash(args.trace_diff)
+                _require(result["trace_diff_sha256"] is not None)
         elif args.command == "details":
             result = details(args.receipt, args.codes)
         else:
@@ -436,7 +457,7 @@ def main(argv=None):
                      "Compare complete receipts with the same release of the evaluation tools.")
     except (OSError, ValueError, KeyError, TypeError, RuntimeError):
         if args.command == "run":
-            if args.exit_codes is not None:
+            if args.exit_codes is not None or args.trace_diff is not None:
                 parser.error("use a fresh source ZIP containing REPRODUCTION.json and distinct new output files")
             parser.error("use a fresh source ZIP containing REPRODUCTION.json and a new output file")
         if args.command == "details":

@@ -92,6 +92,49 @@ class ReviewRoundTests(unittest.TestCase):
                 self.assertNotIn(card["text"], text)
                 self.assertNotIn(card["code"], text)
 
+    def test_recorded_judge_order_controls_replay_and_mixing_is_rejected(self):
+        def manifest(folder):
+            return d.timing._load(folder / "admin/manifest.json")
+
+        base = dict(expected_digest=self.digest)
+        legacy = self.folder / "original"
+        report = rr.score(*self.args, legacy, **base, original_member_order=True)
+        self.assertEqual(report, self.summary)
+        self.assertNotIn("member_judge_order", manifest(legacy))
+        self.assertEqual(manifest(self.first)["member_judge_order"], d.members.JUDGE_ORDER)
+        self.assertEqual(rr.verify(*self.args, legacy, **base), report)
+        dispatch = d.timing._load(legacy / "admin/dispatch.json")
+        for code, row in dispatch.items():
+            group = row["group"]
+            path = legacy / "judges" / code / "J.html"
+            if not group.startswith("members-"):
+                self.assertEqual(path.read_bytes(), self.judges[group].read_bytes())
+                continue
+            self.assertNotEqual(self.judges[group].parent.name, code)
+            save(self.replies / (code + ".json"), _answer(page_form(path.read_text("utf-8"))))
+        with self.assertRaisesRegex(ValueError, "unnecessary adjudication"):
+            rr.score(*self.args, self.final, **base, judges=self.replies)
+        self.assertFalse(self.final.exists())
+        with redirect_stdout(StringIO()):
+            rr.main(["score", *map(str, self.args), str(self.final), "--digest", self.digest,
+                     "--judges", str(self.replies), "--original-member-order"])
+        verified = rr.verify(*self.args, self.final, **base, judges=self.replies)
+        self.assertEqual(verified["judge_forms"]["returned"], 4)
+        self.assertEqual(verified["studies"]["members"]["comparison"]["initial"],
+                         self.summary["studies"]["members"]["comparison"]["initial"])
+
+    def test_unrecognized_or_removed_order_is_not_a_valid_round(self):
+        shutil.copytree(self.first, self.final)
+        path = self.final / "admin/manifest.json"
+        record = d.timing._load(path)
+        save(path, dict(record, member_judge_order="next"))
+        with self.assertRaisesRegex(ValueError, "unknown member judge order"):
+            rr.verify(*self.args, self.final, expected_digest=self.digest)
+        del record["member_judge_order"]
+        path.write_bytes(rr.json_bytes(record))
+        with self.assertRaises(ValueError):
+            rr.verify(*self.args, self.final, expected_digest=self.digest)
+
     def test_selective_judgments_and_read_only_verification(self):
         selected = ("timing-01", "members-02", "world-01")
         for name, path in self.judges.items():

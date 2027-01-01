@@ -29,6 +29,21 @@ python -B -m study.replication details runs/repeat.json runs/codes.json
 
 Record the outer command's own exit code on the [attempt form](replication-record.md). Keep the receipt and attachment together without reformatting. The `compare` command still uses two receipts. Two failed runs may have different codes, so inspect their attachments separately. The operator and execution history need separate evidence.
 
+### Locate the first trace difference
+
+Request `--trace-diff` before a run. The tool compares both 30-day traces with the published ones before discarding the rebuilt files. Save the printed `trace_diff_sha256` in the [attempt record](replication-record.md). Replace `SHA256` in the second command with that digest.
+
+~~~sh
+python -B -m study.replication run --scope world --out runs/check.json --exit-codes runs/exits.json --trace-diff runs/trace.json
+python -B -m study.replication_diff runs/check.json runs/trace.json --sha256 SHA256
+~~~
+
+Check `matches.zh` and `matches.en`. The status `identical` means the trace bytes match. For `compression_only` the decoded traces agree. If the status is `different`, look at `first`. The tool visits `agreement`, `reactive`, `immediate` and `no_repair` in that order, then days and actions within each rule. Both indices start at 1. For example, `{"kind":"action","rule":"reactive","day":4,"action":2}` points to the second action on day four for the reactive rule. Observation and settlement digests cover an entire day. An action difference takes precedence over a changed daily observation digest. These coordinates identify a place to investigate. They cannot establish the cause.
+
+A difference in `serialization` means the parsed content agrees. A `structure` or `unreadable` result means that the comparison could not locate a change in a valid trace. Other statuses cover a rebuild that failed (`failed`), a run that did not start (`skipped`) and missing trace information (`unavailable`).
+
+The attachment contains digests and coordinates. It omits messages, action text and local paths. The second command checks the attachment digest, the link to the receipt and the coordinate format. Independently checking the location requires another reconstruction. The command returns 1 for any difference in the receipt, including compression. It returns 2 for invalid files or a mismatched digest.
+
 ### Choose the archives
 
 | Scope | Archives replayed by [verify_local.py](../verify_local.py) |

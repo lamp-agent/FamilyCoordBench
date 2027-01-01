@@ -16,6 +16,8 @@ python -B -m study.confirmation plan --verify results/confirmation-plan.json
 
 ## Count each exact reply once
 
+Record the [presentation order](review-round.zh-CN.md) when interpreting `current`. Starting with 0.24.0.dev6, each of the three readers sees a different first option on each member question. The batch and the disputed text determine item order. Earlier adjudicators saw the first reader's option order. Both layouts use the same initial forms, model decisions and comparison rules.
+
 The four sets contain 64 distinct Chinese replies from 72 writing prompts. One reply has conflicting intended attitudes. Exclude it before collapsing the three attitudes into a binary judgment, leaving at most 63 comparisons.
 
 - The primary analysis, `initial`, requires agreement on the same definite attitude. “Undecided” and “declines this time” are different judgments even though neither indicates a commitment.

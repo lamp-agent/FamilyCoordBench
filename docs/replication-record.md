@@ -27,6 +27,7 @@ Save a copy outside version control. Complete the first table before running the
 | Command exit code, scope and receipt filename | Include failed attempts and missing outputs. Record the optional [exit-code attachment](replication.md#keep-process-exit-codes) and the receipt SHA-256 it references |
 | Manifest digest and file count | Read from the receipt. The manifest digest differs from the ZIP digest |
 | Differences against the published run | Identify the first affected item, expected value, observed value and denominator |
+| First trace difference, if requested | Record the [attachment](replication.md#locate-the-first-trace-difference), its separately saved SHA-256 and the language, status, rule, day or action where available |
 | Comparisons with another run | If applicable, specify the second receipt and scope |
 | New model decisions, if applicable | List changed choices, changes to tokenization, menu paths that diverged and effects on tasks |
 | Resource use | Record durations, local compute and any approved charges separately |

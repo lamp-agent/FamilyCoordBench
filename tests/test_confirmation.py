@@ -174,6 +174,29 @@ class ConfirmationTests(unittest.TestCase):
         self.assertEqual(report["initial"]["confirmed"], 47)
         self.assertEqual(report["current"]["confirmed"], 48)
 
+    def test_original_judge_order_replays_against_the_same_frozen_plan(self):
+        legacy = self.out.with_name("original-order")
+        rr.score(
+            *self.inputs,
+            legacy,
+            expected_digest=self.options["expected_digest"],
+            original_member_order=True,
+        )
+        legacy_result = c.analyze(
+            *self.inputs, legacy, self.out,
+            **dict(self.before, expected_round_digest=self.round_digest(legacy)),
+        )
+        current_result = c.analyze(
+            *self.inputs, self.first, self.out.with_name("current-order"), **self.before,
+        )
+        self.assertNotEqual(
+            legacy_result.pop("binding_sha256"), current_result.pop("binding_sha256")
+        )
+        self.assertEqual(legacy_result, current_result)
+        self.assertEqual(
+            c.plan(), "9bba10badf88651395fe046d7b295cbd66474bbf85595d0955360f7ddac75aa8",
+        )
+
     def test_no_references_and_judge_only_are_explicit(self):
         stats = {"initial": {"compared": 0}, "current": {"compared": 0}}
         self.assertEqual(c._status("human", stats), "no_comparable_readings")

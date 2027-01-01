@@ -30,6 +30,21 @@ python -B -m study.replication details runs/repeat.json runs/codes.json
 
 在[记录表](replication-record.zh-CN.md)另记外层命令的退出码。回执与附件要成对保留，编辑回执的缩进或换行也会改变摘要。附件只用于排查，`compare` 仍比较两份回执。同为失败的两次运行可能有不同退出码，需分别查看附件。出具者和执行过程仍需独立核对。
 
+## 找到第一处轨迹差异
+
+如果需要解释两次 30 天实验的差异，请在运行前加上 `--trace-diff`。程序会在删除临时重建文件之前比较已发布的轨迹和本次重建的轨迹。把屏幕输出中的 `trace_diff_sha256` 另存到[记录表](replication-record.zh-CN.md)。将第二条命令中的 `SHA256` 替换为该值。
+
+~~~sh
+python -B -m study.replication run --scope world --out runs/check.json --exit-codes runs/exits.json --trace-diff runs/trace.json
+python -B -m study.replication_diff runs/check.json runs/trace.json --sha256 SHA256
+~~~
+
+查看 `matches.zh` 和 `matches.en`。状态 `identical` 表示轨迹文件逐字节一致，`compression_only` 表示解压后相同。`different` 时，看 `first` 里的规则、天数与动作序号。程序依次查看 `agreement`、`reactive`、`immediate`、`no_repair`，在每条规则里按日检查，序号从 1 开始。例如 `{"kind":"action","rule":"reactive","day":4,"action":2}` 指第二条规则第 4 天的第 2 次动作。当天观察和结算只留有按日摘要，因此只能定位到天。动作与当天的观察摘要同时变化时，优先报告动作。这些位置供排查使用，无法直接确定原因。
+
+`serialization` 表示解析后内容相同，但文字编码方式有别。`structure` 或 `unreadable` 表示无法按正常轨迹定位。`failed`、`skipped`、`unavailable` 各指重建失败、未执行或所需记录不全。
+
+附件只保留摘要和位置，不含家庭消息、动作正文或本机路径。第二条命令检查附件摘要、回执绑定和位置格式。要独立验证位置，需重新生成对照。退出码 1 保留整份回执中的任何差异，包括压缩差异。文件或摘要不匹配时返回 2。
+
 ## 单独复核实验设计或一项模型结论
 
 选择 `design` 可以核对模型输入、承诺判断计划和[第二位联系人](second-contact.zh-CN.md)的设计。程序从中文原题独立求解，并检查公开的离线试做页。
