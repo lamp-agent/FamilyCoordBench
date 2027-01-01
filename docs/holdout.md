@@ -11,9 +11,11 @@ The repository ships a blank form. The [public catalog](household-catalog.md), b
 For a complete example with predetermined choices, run the following two commands in a fresh source checkout. They create and replay the original forms, six answers and 54 one-day trials. The first command starts the built-in practice worker once per trial. The second reads its saved decisions. The first available choice scores 2 of 6 and no complete group. Ending every day immediately produces 0 of 42 required services and six correct cancellations.
 
 ~~~sh
-python -B -m study.rehearsal run runs/practice
-python -B -m study.rehearsal verify runs/practice
+python -B -m study.rehearsal run runs/practice --contrasts
+python -B -m study.rehearsal verify runs/practice --contrasts
 ~~~
+
+Open `runs/practice/contrasts.json`. For `standby` against `stand_down`, all six instructions succeed only after cancellation. The assistant delivered no service. The optional `--contrasts` writes these [paired counts](holdout-world.md#compare-households) and requires them on verification.
 
 For step-by-step practice, prepare a separate round.
 
@@ -21,6 +23,7 @@ Run these commands from the repository root with Python 3.10 or later. Use new o
 
 ~~~sh
 python -B -m study.holdout rehearsal --out runs/holdout-demo/source.json
+python -B -m study.holdout_preflight runs/holdout-demo/source.json --expect-mode rehearsal
 python -B -m study.holdout audit runs/holdout-demo/source.json --out runs/holdout-demo/check.json
 python -B -m study.holdout freeze runs/holdout-demo/source.json --out runs/holdout-demo/round
 ~~~
@@ -47,9 +50,14 @@ Copy the blank group in `groups` as needed. Write each group in one language. Us
 | `task`, `choices` | A shared public brief and three distinct options. All three should be plausible from the brief alone |
 | `variants` | Three objects, each with `detail` and `correct`. Supply the decisive private instruction and its zero-based choice index. Each of 0, 1 and 2 must occur once |
 
+If you intend to use the same draft for household trials, check it before recruiting reviewers. Select the language of the simulated replies with `--language zh` or `--language en`.
+
 ~~~sh
+python -B -m study.holdout_preflight study-private/source.json --language zh --expect-mode private
 python -B -m study.holdout audit study-private/source.json --out study-private/overlap.json
 ~~~
+
+Read the preflight line before continuing. For example, a 201-character option can appear on a form (`choice_compatible`) but cannot be booked (`world_compatible` is false). Check `overlap_groups` and `invalid_options` first. Either issue stops the day checks. For each household, expect 27 checked episodes and zero failures. An opening or review above 256 KiB counts once per episode. The preflight prints counts only, writes no files and starts no assistant. Exit 0 indicates compatibility, 1 an overlap or failed check, and 2 an input error. Its fixed rehearsal order cannot predict every effect of the fresh randomization used at freeze. Run the [actual plan](holdout-world.md) again after freezing.
 
 For a private round, check `mode: private` and `rehearsal_groups_checked: 2` in the review. The screen compares every group with the 120 public households, all 25 errands and 75 instruction variants in Chinese and English across `dev` and `transfer`, both [public rehearsal groups](../study/holdout.py) and earlier groups in the same file. The rehearsal groups add two rosters, two errands and six instructions to the catalog coverage. The report records separate catalog and rehearsal digests.
 

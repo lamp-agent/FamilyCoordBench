@@ -1,7 +1,6 @@
 """Collect two readers' judgments on a synthetic holdout before freezing it."""
 from __future__ import annotations
 
-import argparse
 import json
 from pathlib import Path
 import re
@@ -9,6 +8,7 @@ import secrets
 
 from familycoordbench.records import create, digest, encode, store
 from . import holdout
+from .review import ReviewParser
 
 
 PROTOCOL = "fcb-holdout-review/1"
@@ -202,7 +202,7 @@ def advance(source, root, review, *, verify=False):
 
 
 def main(argv=None):
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = ReviewParser(description=__doc__)
     tasks = cli.add_subparsers(dest="command", required=True)
     for name in ("start", "advance", "verify"):
         sub = tasks.add_parser(name)
@@ -225,8 +225,8 @@ def main(argv=None):
         print("Private report in admin/report.json")
         print("Flagged cases", result["flagged_cases"], "Disagreements", result["disagreements"])
         return int(bool(result["flagged_cases"]))
-    except (ValueError, TypeError, KeyError, OSError) as error:
-        cli.error(str(error))
+    except (ValueError, TypeError, OSError, LookupError, AttributeError, RuntimeError, OverflowError):
+        cli.error("Check the synthetic inputs, recorded digests and output. Input values are hidden.")
 
 
 if __name__ == "__main__":

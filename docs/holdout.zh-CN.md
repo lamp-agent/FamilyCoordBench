@@ -13,16 +13,19 @@
 只想检查流程时，运行下面两条命令。第一条用两户虚构家庭生成试卷、填写 6 道题并运行 54 场单日试验。每场单独启动一次内置演练程序。第二条读取已保存的决定重新核验。
 
 ~~~sh
-python -B -m study.rehearsal run runs/practice
-python -B -m study.rehearsal verify runs/practice
+python -B -m study.rehearsal run runs/practice --contrasts
+python -B -m study.rehearsal verify runs/practice --contrasts
 ~~~
 
 查看 `runs/practice/practice.json`。每题都选第一项，应答对 2 题，没有一户三题全对。每天一开始就结束，应有 42 场需要服务，实际交付 0 场，正确处理取消 6 场。
+
+加上可选的 `--contrasts`，第一条命令会生成 `runs/practice/contrasts.json`，第二条会要求核对这份[分户比较](holdout-world.zh-CN.md#按户比较)。查看 `standby` 和 `stand_down` 这一行，6 对指令都只有取消的一侧达标。
 
 想逐步练习发卷和判分，可另起一轮。
 
 ~~~sh
 python -B -m study.holdout rehearsal --out runs/holdout-demo/source.json
+python -B -m study.holdout_preflight runs/holdout-demo/source.json --expect-mode rehearsal
 python -B -m study.holdout audit runs/holdout-demo/source.json --out runs/holdout-demo/check.json
 python -B -m study.holdout freeze runs/holdout-demo/source.json --out runs/holdout-demo/round
 ~~~
@@ -47,9 +50,16 @@ python -B -m study.holdout template --out study-private/source.json
 | `task`、`choices` | 共同题面和三个不同选项。只看题面时三项都应说得通 |
 | `variants` | 写三个对象。每个对象的 `detail` 给出决定答案的条件，`correct` 填源题选项的下标。整数 0、1、2 各出现一次 |
 
+若要用同一批题做单日试验，招募读者前先预检。模拟回复的语言可选 `--language zh` 或 `--language en`。
+
 ~~~sh
+python -B -m study.holdout_preflight study-private/source.json --language zh --expect-mode private
 python -B -m study.holdout audit study-private/source.json --out study-private/overlap.json
 ~~~
+
+先看第一条命令的汇总。例如 201 个字符的选项能放进问卷（`choice_compatible`），但预约接口只接受 200 个字符，`world_compatible` 会显示为假。重叠题组数 `overlap_groups` 或不兼容选项数 `invalid_options` 非零时，预检会跳过全部单日试验。正常时每户应核对 27 场，失败 0 场。开场或复核观察超过 256 KiB，每场只计一次超限。
+
+预检只显示汇总，不写文件，不启动助手。退出码 0 表示两项兼容，1 表示有重叠或不兼容，2 表示输入有误。预检使用固定的模拟顺序，封存时会重新随机分配，仍需按封存摘要执行[正式计划](holdout-world.zh-CN.md#安排正式试验)。
 
 正式轮次在 `overlap.json` 中核对 `mode` 为 `private`，`rehearsal_groups_checked` 为 2。每户都会和以下材料比对。
 

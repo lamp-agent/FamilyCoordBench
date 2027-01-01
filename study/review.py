@@ -278,8 +278,8 @@ def score(cases, a, b, out, mode="demo", judge=None, key=None):
     return report
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None):
+    parser = ReviewParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for command in ("prepare", "score"):
         sub = commands.add_parser(command)
@@ -291,7 +291,7 @@ def main():
             sub.add_argument("--key", type=Path, help="administrator's program labels, never shared with raters")
         sub.add_argument("out", type=Path, help="new output directory")
         sub.add_argument("--mode", choices=MODES, default="demo")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         cases = read_cases(args.cases)
         if args.command == "prepare":
@@ -300,8 +300,8 @@ def main():
         else:
             result = score(cases, args.a, args.b, args.out, args.mode, args.judge, args.key)
             print(json.dumps({"mode": args.mode, **result["cell_counts"]}))
-    except (ValueError, OSError) as error:
-        parser.error(str(error))
+    except (ValueError, TypeError, OSError, LookupError, AttributeError, RuntimeError, OverflowError):
+        parser.error("Check the review inputs, mode and output directory. Input values are hidden.")
 
 
 if __name__ == "__main__":

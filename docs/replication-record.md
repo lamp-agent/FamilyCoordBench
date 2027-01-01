@@ -24,7 +24,7 @@ Save a copy outside version control. Complete the first table before running the
 | --- | --- |
 | Attempt number and date | |
 | Commands used | Generalize personal paths. Omit credentials |
-| Exit codes, scope and receipt filename | Include failed attempts and missing outputs |
+| Command exit code, scope and receipt filename | Include failed attempts and missing outputs. Record the optional [exit-code attachment](replication.md#keep-process-exit-codes) and the receipt SHA-256 it references |
 | Manifest digest and file count | Read from the receipt. The manifest digest differs from the ZIP digest |
 | Differences against the published run | Identify the first affected item, expected value, observed value and denominator |
 | Comparisons with another run | If applicable, specify the second receipt and scope |

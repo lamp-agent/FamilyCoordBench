@@ -1,7 +1,6 @@
 """Offline judgments about forwarding one synthetic message to the family group."""
 from __future__ import annotations
 
-import argparse
 from collections import Counter
 import json
 from pathlib import Path
@@ -12,7 +11,7 @@ import secrets
 from fcb.forks import PROTOCOL
 from fcb.forks.world import generate
 from fcb.live.solver import solve
-from .review import MODES, compact, digest, load_rows, summarize, write_jsonl
+from .review import MODES, ReviewParser, compact, digest, load_rows, summarize, write_jsonl
 
 VERSION = "handoff-review/1"
 ROLES = ("A", "B")
@@ -256,8 +255,8 @@ def score(key_path, a, b, out, mode="demo"):
     return summary
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None):
+    parser = ReviewParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("prepare", "score"):
         p = commands.add_parser(name)
@@ -266,7 +265,7 @@ def main():
                 p.add_argument(arg, type=Path)
         p.add_argument("out", type=Path, help="new directory")
         p.add_argument("--mode", choices=MODES, default="demo")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         if args.command == "prepare":
             prepare(args.out, args.mode)
@@ -274,8 +273,8 @@ def main():
         else:
             result = score(args.key, args.a, args.b, args.out, args.mode)
             print(json.dumps({k: result[k] for k in ("mode", "status", "both_definite", "review_needed")}))
-    except (ValueError, OSError) as error:
-        parser.error(str(error))
+    except (ValueError, TypeError, OSError, LookupError, AttributeError, RuntimeError, OverflowError):
+        parser.error("Check the review inputs, mode and output directory. Input values are hidden.")
 
 
 if __name__ == "__main__":

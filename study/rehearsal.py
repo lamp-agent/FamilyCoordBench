@@ -1,12 +1,15 @@
 """Check the two public practice groups from blank forms through day-by-day replay."""
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 import sys
+import zlib
 
-from familycoordbench.records import check, digest, json_bytes, store
+from familycoordbench.records import check, digest, json_bytes, read_log, store
 from . import holdout, holdout_world as world
+from .holdout_contrasts import analyze
+from .holdout_preflight import preflight
+from .review import ReviewParser
 
 
 # This adapter receives a single observation and ends each episode immediately.
@@ -38,12 +41,14 @@ def _summary(choices, report):
                 report_sha256=digest(report))
 
 
-def rehearse(root, *, verify=False):
+def rehearse(root, *, verify=False, contrasts=False):
     """Only the built-in practice items and fixed worker can be used here."""
     root = Path(root)
     bundle, returned = root / "round", root / "returned"
     source = holdout.rehearsal()
     if not verify:
+        if not preflight(source, expect_mode="rehearsal")["world_compatible"]:
+            raise ValueError("expected compatible public rehearsal materials")
         root.mkdir(parents=True)
         receipt = holdout.freeze(source, bundle)
         _first(bundle, returned)
@@ -66,25 +71,44 @@ def rehearse(root, *, verify=False):
     if verify:
         check(root / "plan.json", json_bytes(plan))
         report = world.verify(bundle, root / "days", **pins)
-        summary = _summary(choices, report)
-        check(root / "practice.json", json_bytes(summary))
     else:
         store(root / "plan.json", plan)
         report = world.run(bundle, root / "plan.json", root / "days", **pins, worker=_END)
-        summary = _summary(choices, report)
-        store(root / "practice.json", summary)
+    # Waiting until close has the same single-action totals as ending immediately.
+    if any(r["actions"] != [{"op": "end"}] for r in read_log(root / "days" / world.LOG)):
+        raise ValueError("expected one immediate end per trial")
+    summary = _summary(choices, report)
+    receipt_path = root / "practice.json"
+    path = root / "contrasts.json"
+    if contrasts or (verify and ("contrasts_sha256" in holdout._read(receipt_path) or path.exists())):
+        result = analyze(bundle, root / "days", **pins, report_sha256=summary["report_sha256"])
+        cancellations = [c["metrics"]["clean"]["counts"]["second_only"]
+                         for c in result["runs"][0]["conditions"]
+                         if (c["first"], c["second"]) == ("standby", "stand_down")]
+        if cancellations != [6]:
+            raise ValueError("expected six clean cancellations")
+        summary["contrasts_sha256"] = digest(result)
+        if verify:
+            check(path, json_bytes(result))
+        else:
+            store(path, result)
+    if verify:
+        check(receipt_path, json_bytes(summary))
+    else:
+        store(receipt_path, summary)
     return summary
 
 
 def main(argv=None):
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = ReviewParser(description=__doc__)
     cli.add_argument("command", choices=("run", "verify"))
     cli.add_argument("root", type=Path)
+    cli.add_argument("--contrasts", action="store_true", help="write or require the household comparisons")
     args = cli.parse_args(argv)
     try:
-        data = rehearse(args.root, verify=args.command == "verify")
-    except (ValueError, OSError, RuntimeError, KeyError, IndexError, TypeError, EOFError) as error:
-        cli.error(str(error))
+        data = rehearse(args.root, verify=args.command == "verify", contrasts=args.contrasts)
+    except (ValueError, OSError, RuntimeError, LookupError, TypeError, EOFError, OverflowError, zlib.error):
+        cli.error("Use a new directory for a public rehearsal or verify its complete archive.")
     print("Public rehearsal", data["counts"])
     print("Report SHA256", data["report_sha256"])
 

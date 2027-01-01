@@ -16,6 +16,21 @@ python -B -m study.replication run --scope world --out runs/receipt.json
 
 The tool creates the output directory if needed. Keep the receipt locally and review it before deciding whether to share it. No step sends it anywhere. The file omits operator names, contact details, machine identifiers, filesystem paths, timings, process output and interaction transcripts.
 
+### Keep process exit codes
+
+For a record of every process exit, add `--exit-codes` to the same run. Choose new filenames for both outputs. For example, on another clean copy run the following commands.
+
+~~~sh
+python -B -m study.replication run --scope world --out runs/repeat.json --exit-codes runs/codes.json
+python -B -m study.replication details runs/repeat.json runs/codes.json
+~~~
+
+`details` reads the two files offline. It checks the SHA-256 of the exact receipt bytes and checks each process name and code against the recorded status. The output covers the verifier (`verifier`), individual archive checks (`checks`) and the two language runs (`matches`). A null code indicates that a process did not run or its exit code is unknown. Consult the associated status. A recorded discrepancy returns 1. Invalid or mismatched files return 2.
+
+Record the outer command's own exit code on the [attempt form](replication-record.md). Keep the receipt and attachment together without reformatting. The `compare` command still uses two receipts. Two failed runs may have different codes, so inspect their attachments separately. The operator and execution history need separate evidence.
+
+### Choose the archives
+
 | Scope | Archives replayed by [verify_local.py](../verify_local.py) |
 | --- | --- |
 | `world` (default) | Chinese and English household matches plus interpretation |

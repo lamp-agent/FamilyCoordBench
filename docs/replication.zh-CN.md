@@ -17,6 +17,19 @@ python -B -m study.replication run --scope world --out runs/first.json
 - `en.trace` 不同而 `en.decoded_trace` 一致时，先查压缩环境。如果某项服务计数也不同，先核对配置和解压后的交接记录。差异都应保留。
 - 退出码 0 表示所选核对全部一致，1 表示发现差异，2 表示无法进行这次核对。每次重跑请另选输出路径。
 
+## 查看每一步的退出码
+
+希望保留失败原因的线索时，在运行前加上 `--exit-codes`，将每项检查的退出码另存为附件。回执和附件都使用新文件名。例如，另解压一份后执行下面的命令。
+
+~~~sh
+python -B -m study.replication run --scope world --out runs/repeat.json --exit-codes runs/codes.json
+python -B -m study.replication details runs/repeat.json runs/codes.json
+~~~
+
+`details` 不会重跑实验。它先按回执文件的原始字节核对 SHA-256，再检查附件中的名称、退出码与回执状态是否相符。结果列出核验程序 `verifier`、各项检查 `checks` 和中英文重建 `matches` 的退出码。进程没有运行或无法确定退出码时记为 `null`。启动失败和正常通过要分开看。回执有差异时返回 1，文件不匹配或格式有误返回 2。
+
+在[记录表](replication-record.zh-CN.md)另记外层命令的退出码。回执与附件要成对保留，编辑回执的缩进或换行也会改变摘要。附件只用于排查，`compare` 仍比较两份回执。同为失败的两次运行可能有不同退出码，需分别查看附件。出具者和执行过程仍需独立核对。
+
 ## 只复核一项模型结论
 
 要核对[模型怎么影响当天交接](model-results.zh-CN.md)，可以选 `models`。要检查[第一周的误判对后续三周的影响](carryover.zh-CN.md)，可以选 `month`。每条命令单独生成回执。

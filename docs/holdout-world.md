@@ -127,3 +127,21 @@ The overlap changes even though the policy ignores every revision. Read both row
 The review happens before actions at minute 14. Event rows can overlap and depend on the assistant's earlier actions. A policy may achieve three clean withdrawals by choosing another person from the start, with zero affected bookings. Use `withdraw_booked` to describe replacement after a real booking and `amend_correct_booking` for correction of a previously valid reservation. Keep full-grid results alongside these diagnostics when comparing policies.
 
 Exit 0 means the archive verified without transport failures. Exit 1 retains a verified report with worker failures. Exit 2 indicates a setup, input or verification error. Synthetic test fixtures and rehearsals are for checking the procedure. Reserve independent evaluation claims for documented rounds administered on fresh material.
+
+## Compare households
+
+The same total can arise when every household ties or when gains in some households offset losses in others. To distinguish them, replay the complete archive locally. Record the main comparison, metric and direction before inspecting outcomes. Save each report digest separately.
+
+~~~sh
+python -B -m study.holdout_contrasts study-private/round study-private/run1 --commit FREEZE_SHA --plan-sha256 PLAN_SHA --report-sha256 REPORT_SHA --out study-private/one.json
+python -B -m study.holdout_contrasts study-private/round study-private/run1 --commit FREEZE_SHA --plan-sha256 PLAN_SHA --report-sha256 REPORT_SHA --other study-private/run2 --other-report-sha256 OTHER_REPORT_SHA --out study-private/two.json
+~~~
+
+The first command reads one run. The second compares two runs from the same freeze and plan. Substitute `--verify` for `--out` to check an existing file. Both commands replay recorded actions and check every ledger, report and digest before writing an aggregate. No worker runs. Exit 1 indicates verified archives with worker failures. Failed trials stay in the denominator with zero success credit. Input or verification errors return 2.
+
+- `runs[].conditions` lists six initial-instruction comparisons and one final-instruction comparison of steady versus amended requests. Each uses three pairs per household for both `clean` and `agreed_clean`.
+- `between` matches the same household, item and condition across runs. Each household contributes 27 pairs to `all`, 21 to `service` and three per condition. Only groups requiring service have `served`. Higher `worker_failure` means more failures.
+- `difference` averages each household's first rate minus its second rate, with equal weight per household. Across two runs, `run1` comes first. `higher`, `tied` and `lower` count homes by the direction of this difference. `discordance` measures the fraction of pairs whose outcomes differ. A gain and a loss cancel in the difference and still count as two changes here.
+- `ci95` gives the 2.5th and 97.5th percentiles from 2,000 resamples of whole households with replacement using seed 73. Every draw retains all pairs within the sampled home. One household yields a null interval. Intervals can be narrow with few homes. The two practice homes cannot support population claims. Intervals are descriptive for each comparison and do not account for selecting findings across comparisons.
+
+The aggregate includes the freeze, plan and report digests for matching archives. It omits item text, item and household identifiers, and per-household records. Small counts and differences across reports may still reveal particular results. Restrict the files to the authorized team and review disclosures before publication.

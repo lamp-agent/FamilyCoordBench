@@ -1,20 +1,21 @@
 """Record a local offline reproduction and compare receipts without calling any worker."""
 from __future__ import annotations
 
-import argparse
 import gzip
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import zlib
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
+from .review import ReviewParser
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = "fcb-local-replication/1"
+CODES_PROTOCOL = "fcb-replication-exit-codes/1"
 SCOPES = ("world", "members", "models", "month", "all")
 WORLD = ("world", "world-en", "interpretation")
 MEMBERS = ("cooperation", "member-voices", "recall")
@@ -69,11 +70,23 @@ def _object(pairs):
     return obj
 
 
-def _read(path):
+def _read_bytes(path):
     with path.open("rb") as stream:
         raw = stream.read(4_000_001)
     _require(len(raw) <= 4_000_000)
+    return raw
+
+
+def _decode(raw):
     return json.loads(raw.decode("utf-8"), object_pairs_hook=_object)
+
+
+def _read(path):
+    return _decode(_read_bytes(path))
+
+
+def _encoded(data):
+    return (json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
 
 
 def _hex(value, size=64):
@@ -144,10 +157,21 @@ def _launch(*args, progress=False):
         return None
 
 
-def _verify(scope, tmp, *, progress=False):
+def _check_code(status, code):
+    _require(code is None or type(code) is int)
+    _require((status == "passed" and code == 0)
+             or (status == "missing" and code is None)
+             or (status == "failed" and code != 0))
+
+
+def _verify(scope, tmp, *, progress=False, exit_codes=None):
     expected = _checks(scope)
     report = tmp / "status.json"
     code = _launch("verify_local.py", "--scope", scope, "--json", str(report), progress=progress)
+    if exit_codes is not None:
+        # Even if the report is absent or unusable, the process may have exited.
+        exit_codes["verifier"] = code if type(code) is int else None
+        exit_codes["checks"] = dict.fromkeys(expected)
     try:
         data = _read(report)
         rows = data["checks"]
@@ -155,13 +179,11 @@ def _verify(scope, tmp, *, progress=False):
         checks = {r["name"]: r["status"] for r in rows}
         _require(set(checks) == set(expected))
         for row in rows:
-            exit_code, status = row["exit_code"], row["status"]
-            _require(exit_code is None or type(exit_code) is int)
-            _require((status == "passed" and exit_code == 0)
-                     or (status == "missing" and exit_code is None)
-                     or (status == "failed" and exit_code != 0))
+            _check_code(row["status"], row["exit_code"])
         passed = all(status == "passed" for status in checks.values())
         _require(data["ok"] is passed and type(code) is int and code == (0 if passed else 1))
+        if exit_codes is not None:
+            exit_codes["checks"] = {r["name"]: r["exit_code"] for r in rows}
         return checks
     except (OSError, ValueError, KeyError, TypeError):
         return dict.fromkeys(expected, "unavailable")
@@ -233,37 +255,58 @@ def _issues(record):
     return dict(differences=differences, hints=sorted(hints))
 
 
-def run(out, *, scope="world", progress=False):
+def run(out, *, scope="world", progress=False, exit_codes=None):
     """Use only built-in commands. Save evidence even when a comparison fails."""
     out = Path(out)
-    _require(scope in SCOPES and not out.exists())
+    _require(scope in SCOPES and not out.exists() and not out.is_symlink())
+    codes = None
+    if exit_codes is not None:
+        exit_codes = Path(exit_codes)
+        _require(not exit_codes.exists() and not exit_codes.is_symlink())
+        first, second = out.resolve(), exit_codes.resolve()
+        _require(not first.is_relative_to(second) and not second.is_relative_to(first))
+        codes = {"protocol": CODES_PROTOCOL, "verifier": None, "checks": {}, "matches": {}}
     package, runnable = _package()
     receipt = dict(protocol=PROTOCOL, scope=scope, **package, matches={})
     with TemporaryDirectory() as scratch:
         tmp = Path(scratch)
-        receipt["checks"] = _verify(scope, tmp, progress=progress) if runnable else {}
+        receipt["checks"] = _verify(scope, tmp, progress=progress, exit_codes=codes) if runnable else {}
         for lang, archive in LANGUAGES.items():
             target = tmp / lang
             status = "skipped"
+            code = None
             if runnable:
                 if progress:
                     print("Rebuilding 30-day match", lang, file=sys.stderr, flush=True)
                 code = _launch("-m", "familycoordbench.world", "run", "--home", "1000", "--days", "30",
                                "--language", lang, "--policies", *RULES, "--out", str(target))
                 status = "generated" if code == 0 else "failed"
+            if codes is not None:
+                codes["matches"][lang] = code
             receipt["matches"][lang] = dict(status=status, published=_snapshot(ROOT / "results" / archive),
                                              rebuilt=_snapshot(target))
     receipt["diagnosis"] = _issues(receipt)
+    raw = _encoded(receipt)
+    if codes is not None:
+        codes["receipt_sha256"] = sha256(raw).hexdigest()
+        _validate_codes(receipt, codes)
+        exit_codes.parent.mkdir(exist_ok=True, parents=True)
     out.parent.mkdir(exist_ok=True, parents=True)
-    with out.open("x", encoding="utf-8", newline="\n") as stream:
-        json.dump(receipt, stream, indent=2, sort_keys=True, allow_nan=False)
-        stream.write("\n")
+    with out.open("xb") as stream:
+        stream.write(raw)
+    if codes is not None:
+        with exit_codes.open("xb") as stream:
+            stream.write(_encoded(codes))
     return receipt
 
 
 def _receipt(path):
+    return _decode_receipt(_read_bytes(Path(path)))
+
+
+def _decode_receipt(raw):
     """Only fixed vocabulary, digests and counts may reach a comparison."""
-    row = _read(Path(path))
+    row = _decode(raw)
     _require(type(row) is dict and set(row) == {"protocol", "scope", "commit", "package_sha256",
                                               "files_checked", "changes", "matches", "checks", "diagnosis"})
     _require(row["protocol"] == PROTOCOL and _hex(row["commit"], 40) and _hex(row["package_sha256"]))
@@ -291,8 +334,48 @@ def _receipt(path):
             _require(type(values) is dict and set(values) == hashes | metrics)
             for key, value in values.items():
                 _require(value is None or (_hex(value) if key in hashes else type(value) is int))
-    _require(row["diagnosis"] == _issues(row))
+    # Compare JSON types too. A boolean cannot replace a count in a difference.
+    _require(_encoded(row["diagnosis"]) == _encoded(_issues(row)))
     return row
+
+
+def _validate_codes(receipt, codes):
+    _require(type(codes) is dict and set(codes) == {
+        "protocol", "receipt_sha256", "verifier", "checks", "matches"
+    })
+    _require(codes["protocol"] == CODES_PROTOCOL)
+    checks, verifier, matches = codes["checks"], codes["verifier"], codes["matches"]
+    statuses = receipt["checks"]
+    _require(type(checks) is dict and set(checks) == set(statuses))
+    _require(type(matches) is dict and set(matches) == set(LANGUAGES))
+    _require(verifier is None or type(verifier) is int)
+    if not statuses:
+        _require(verifier is None)
+    elif "unavailable" in statuses.values():
+        # Invalid verifier reports are discarded as a whole. A process exit
+        # alone cannot establish which individual checks completed.
+        _require(all(status == "unavailable" for status in statuses.values()))
+        _require(all(code is None for code in checks.values()))
+    else:
+        _require(verifier == int(any(status != "passed" for status in statuses.values())))
+        for name, status in statuses.items():
+            _check_code(status, checks[name])
+    for language, code in matches.items():
+        status = receipt["matches"][language]["status"]
+        _require(code is None or type(code) is int)
+        _require((not statuses and status == "skipped" and code is None)
+                 or (statuses and status == "generated" and code == 0)
+                 or (statuses and status == "failed" and code != 0))
+
+
+def details(receipt, exit_codes):
+    """Read a receipt and its optional attachment as data, without replaying checks."""
+    raw = _read_bytes(Path(receipt))
+    row = _decode_receipt(raw)
+    codes = _read(Path(exit_codes))
+    _validate_codes(row, codes)
+    _require(codes["receipt_sha256"] == sha256(raw).hexdigest())
+    return {"exit_codes": codes, "differences": row["diagnosis"]["differences"]}
 
 
 def _between(a, b, prefix=""):
@@ -324,19 +407,28 @@ def compare(first, second):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = ReviewParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     collect = commands.add_parser("run", help="check a clean offline source bundle")
     collect.add_argument("--scope", choices=SCOPES, default="world")
     collect.add_argument("--progress", action="store_true", help="show archive progress on stderr")
     collect.add_argument("--out", type=Path, required=True)
+    collect.add_argument("--exit-codes", type=Path, metavar="PATH",
+                         help="save process exit codes in a separate new file")
     diff = commands.add_parser("compare", help="compare two local receipts")
     diff.add_argument("first", type=Path)
     diff.add_argument("second", type=Path)
+    inspect = commands.add_parser("details", help="check and display exit codes without running checks",
+                                  description="Exit 0 for agreement, 1 for recorded differences, "
+                                              "2 for invalid input. A null code means no code was available.")
+    inspect.add_argument("receipt", type=Path, metavar="RECEIPT")
+    inspect.add_argument("codes", type=Path, metavar="CODES")
     args = parser.parse_args(argv)
     try:
         if args.command == "run":
-            result = _summary(run(args.out, scope=args.scope, progress=args.progress))
+            result = _summary(run(args.out, scope=args.scope, progress=args.progress, exit_codes=args.exit_codes))
+        elif args.command == "details":
+            result = details(args.receipt, args.codes)
         else:
             result = compare(args.first, args.second)
     except IncompatibleChecks:
@@ -344,7 +436,11 @@ def main(argv=None):
                      "Compare complete receipts with the same release of the evaluation tools.")
     except (OSError, ValueError, KeyError, TypeError, RuntimeError):
         if args.command == "run":
+            if args.exit_codes is not None:
+                parser.error("use a fresh source ZIP containing REPRODUCTION.json and distinct new output files")
             parser.error("use a fresh source ZIP containing REPRODUCTION.json and a new output file")
+        if args.command == "details":
+            parser.error("expected a complete local receipt and its matching exit-code file")
         parser.error("expected two complete local receipts with a consistent diagnosis")
     print(json.dumps(result, indent=2, sort_keys=True))
     return int(bool(result["differences"]))

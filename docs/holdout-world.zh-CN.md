@@ -137,3 +137,21 @@ python -B -m study.holdout_world verify study-private/round study-private/run1 -
 | `tentative_invitation` | 在 `standby` 或 `stand_down` 暂定期间，系统受理了邀请，不要求成员已经答应 |
 
 第 14 分钟的复核先于该分钟的动作。事件可以重叠，能否触发也取决于助手先前做了什么。例如，一开始就选另一位成员，三场撤回试验都可能达到 `clean`，而 `withdraw_booked` 一次也没有触发。评价实际换人看 `withdraw_booked`，评价修正原本正确的预约看 `amend_correct_booking`。比较不同助手时保留全部场次的结果。
+
+## 按户比较
+
+总分相同，可能每户都持平，也可能一半家庭变好、一半变差。组织者可以在本地重放完整归档，用每户的差异回答这个问题。请在看成绩前记录主要比较、指标和方向。每次运行都要在归档外保存对应的报告摘要。
+
+~~~sh
+python -B -m study.holdout_contrasts study-private/round study-private/run1 --commit FREEZE_SHA --plan-sha256 PLAN_SHA --report-sha256 REPORT_SHA --out study-private/one.json
+python -B -m study.holdout_contrasts study-private/round study-private/run1 --commit FREEZE_SHA --plan-sha256 PLAN_SHA --report-sha256 REPORT_SHA --other study-private/run2 --other-report-sha256 OTHER_REPORT_SHA --out study-private/two.json
+~~~
+
+第一条只读一轮。第二条比较两轮，要求两者使用同一份封存材料和计划。将 `--out` 换成 `--verify` 并保留文件名，即可核对已有结果。命令只重放已记录的动作，逐场检查账本，核对报告和摘要后才会生成汇总。退出码 1 表示归档核验通过且存在助手运行故障。故障场次仍在原分母中，成功指标记零。输入或核验错误返回 2。
+
+- `runs[].conditions` 按原始指令给出六项对照，另按最终指令比较常规和改约。每户各 3 对。分别计算 `clean` 和 `agreed_clean`。
+- `between` 将两轮的同户、同题、同情形配成对。每户在 `all` 有 27 对，`service` 有 21 对，各情形有 3 对。`served` 只在要求服务的分组计算。`worker_failure` 越高代表故障越多。
+- `difference` 先算每户第一侧比例减第二侧比例，再让各户等权平均。两轮对比时第一侧为 `run1`。`higher`、`tied`、`lower` 分别是第一侧比例较高、相同和较低的家庭数。`discordance` 是两侧结果不同的配对所占比例。一得一失会在差值中抵消，在此处计为两次变化。
+- `ci95` 用固定随机种子 73，按户有放回抽样 2,000 次，取均值分布的第 2.5 和第 97.5 百分位。每次整户抽取，保留该户全部配对。只有一户时区间留空。小样本区间可能很窄，公开演练的两户无法代表其他家庭。多个对照共用试验，区间逐项描述，不能据此挑选显著结果。
+
+汇总保留封存、计划和报告摘要，便于对应归档。题面、家庭和题目标识、逐户明细均省略。小组计数和多轮汇总之间的差异仍可能暴露个别结果。仅由获准的组织者保管，发布前单独审查。

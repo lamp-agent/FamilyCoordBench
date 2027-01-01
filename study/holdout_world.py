@@ -18,6 +18,7 @@ from familycoordbench.world.agreements import outcomes as agreement_outcomes
 from familycoordbench.world.audit import audit
 from familycoordbench.world.environment import HouseholdEnv, PROTOCOL as WORLD
 from . import holdout
+from .review import ReviewParser
 
 
 PROTOCOL = "fcb-private-world/1"
@@ -156,6 +157,10 @@ def _settle(trial, env):
     return row, dict(score, **agreement_outcomes(env)[0], triggers=_triggers(trial.day, row, score))
 
 
+class ObservationTooLarge(ValueError):
+    """The opening or review leaves insufficient room for later receipts."""
+
+
 def _probe(trial, language):
     """Check terms, review and settlement locally. Discard this unscored dry run."""
     env = _env(trial, language)
@@ -172,14 +177,20 @@ def _probe(trial, language):
              and (not day.revision or current["correct"] != task["correct"]),
              "invalid service, instruction or review")
     # Reserve ample space for subsequent events and action receipts on the wire.
-    _require(max(len(encode(x)) for x in (opening, after)) <= 262144,
-             "private observation exceeds the planning allowance")
+    if max(len(encode(x)) for x in (opening, after)) > 262144:
+        raise ObservationTooLarge("private observation exceeds the planning allowance")
     env.step(dict(op="end"))
     row, result = _settle(trial, env)
     need = {"stand_down": "cancelled", "blocked": "blocked"}.get(day.case, "service")
     _require(result["need"] == need and len(row["eligible"]) >= 2,
              "unintended availability or service status")
     return digest(opening)
+
+
+def _opening_group(trial):
+    case = trial.day.case
+    twin = "standby" if trial.day.watch else case if case in ("owner", "blocked") else "steady"
+    return trial.item, twin
 
 
 def _design(bundle, commitment, language, timeout):
@@ -193,9 +204,7 @@ def _design(bundle, commitment, language, timeout):
     fingerprints = []
     for trial in grid:
         opening = _probe(trial, language)
-        case = trial.day.case
-        twin = "standby" if trial.day.watch else case if case in ("owner", "blocked") else "steady"
-        _require(openings.setdefault((trial.item, twin), opening) == opening,
+        _require(openings.setdefault(_opening_group(trial), opening) == opening,
                  "matched opening observations differ")
         fingerprints.append(digest([asdict(trial), opening]))
     budget = dict(max_actions=CLOSE, review_minute=REVIEW, response_seconds=float(timeout),
@@ -358,7 +367,7 @@ def _same_final(grid, clean):
     return _pairs(matched, (contrast,))
 
 
-def _report(spec, grid, root, command=None):
+def _report(spec, grid, root, command=None, *, observe=None):
     results, by_case, clean = [], defaultdict(list), defaultdict(dict)
     hasher = sha256()
 
@@ -372,7 +381,9 @@ def _report(spec, grid, root, command=None):
 
     if command is None:
         for trial, previous in zip(grid, read_log(root / LOG), strict=True):
-            collect(trial, _episode(trial, spec, previous=previous))
+            record = collect(trial, _episode(trial, spec, previous=previous))
+            if observe is not None:
+                observe(trial, record["score"], record["failure"])
     else:
         write_log(root / LOG, (collect(t, _episode(t, spec, command=command)) for t in grid))
     return dict(protocol=PROTOCOL, scope=spec["scope"], mode=spec["mode"], commitment=spec["commitment"],
@@ -397,16 +408,21 @@ def run(bundle, plan_path, out, *, commitment, plan_sha256, worker):
 
 def verify(bundle, out, *, commitment, plan_sha256, report_sha256=None):
     """Rebuild every trial and its aggregate without constructing a worker."""
+    return _replay(bundle, out, commitment, plan_sha256, report_sha256)
+
+
+def _replay(bundle, out, commitment, plan_sha256, report_sha256, *, observe=None):
+    """Use a single replay for all metrics. Discard observations if verification fails."""
     root = Path(out)
     spec, grid = _load_plan(bundle, root / "plan.json", commitment, plan_sha256)
-    report = _report(spec, grid, root)
+    report = _report(spec, grid, root, observe=observe)
     check(root / "report.json", json_bytes(report))
     _require(report_sha256 is None or digest(report) == report_sha256, "report commitment mismatch")
     return report
 
 
 def main(argv=None):
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = ReviewParser(description=__doc__)
     tasks = cli.add_subparsers(dest="command", required=True)
     for name in ("plan", "run", "verify"):
         sub = tasks.add_parser(name)

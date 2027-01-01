@@ -1,7 +1,6 @@
 """Prepare and score an administrator's private three-variant instruction test."""
 from __future__ import annotations
 
-import argparse
 from difflib import SequenceMatcher
 import json
 from pathlib import Path
@@ -11,7 +10,7 @@ import unicodedata
 
 from familycoordbench.households import catalog
 from familycoordbench.records import digest, encode, store
-from .review import object_pairs
+from .review import ReviewParser, object_pairs
 
 
 PROTOCOL = "fcb-private-instructions/1"
@@ -255,7 +254,7 @@ def score(root, submissions, commitment):
 
 
 def main(argv=None):
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = ReviewParser(description=__doc__)
     tasks = cli.add_subparsers(dest="command", required=True)
     for name in ("template", "rehearsal", "audit", "freeze", "score"):
         sub = tasks.add_parser(name)
@@ -290,8 +289,8 @@ def main(argv=None):
         if args.command == "score":
             print("Correct", data["correct"], "/", data["questions"],
                   "Complete groups", data["all_three"], "/", data["groups"])
-    except (ValueError, TypeError, KeyError, OSError) as exc:
-        cli.error(str(exc))
+    except (ValueError, TypeError, OSError, LookupError, AttributeError, RuntimeError, OverflowError):
+        cli.error("Check the synthetic inputs, recorded digests and output. Input values are hidden.")
 
 
 if __name__ == "__main__":
