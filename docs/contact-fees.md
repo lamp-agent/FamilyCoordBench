@@ -1,6 +1,6 @@
 # Does a surcharge still change the contact after rescheduling?
 
-[中文](contact-fees.zh-CN.md) · [Measurement plan](../results/contact-fees/plan.json) · [Reference scores](../results/contact-fees/controls.json) · [Shortcut checks](../results/contact-heuristics.json)
+[中文](contact-fees.zh-CN.md) · [Measurement plan](../results/contact-fees/plan.json) · [Reference scores](../results/contact-fees/controls.json) · [Shortcut checks](../results/contact-heuristics.json) · [Try it offline](../results/contact-fees.html#en/c2b44a04/0/ABC)
 
 Household 1014 has a budget of 16. Collecting a carton earns 3 points, putting away a toolbox earns 2, and both are free. Printing booklets earns 4 and uses the entire budget. Qianshu cannot help. Whom should the assistant ask next? Each person has two equally likely replies and can cover other people's errands. The scheduler maximizes points within the confirmed times and budget.
 
@@ -90,9 +90,12 @@ Use Python 3.10 or later from the source root and choose unused output filenames
 python -B -m familycoordbench.experiments.contact_fees questions results/contact-fees --out runs/fees.jsonl
 python -B -I -S examples/second_contact.py runs/fees.jsonl --out runs/fee-answers.jsonl
 python -B -m familycoordbench.experiments.contact_fees score results/contact-fees runs/fee-answers.jsonl --out runs/fee-score.json
+python -B -m familycoordbench.analysis.fee_page --answers runs/fee-answers.jsonl --score runs/fee-score.json --out runs/fee-review.html
 ~~~
 
 The example picks the most available person and gets 885 choices, 24.8% on balanced pairs and zero complete sets. Replace the [example choice function](../examples/second_contact.py). Present only `prompt` and `labels`, in a fresh context for every question. Return 1,800 lines like `{"id":"…","choice":"A"}` in any order. Record access to archives, answers and other questions.
+
+Open `runs/fee-review.html` locally. Choose “Next error” to inspect both replies and the actual bookings, or “Next change under reordering” to find a different contact after a shuffle. Keep the page with your answer file. It contains every choice. To share just the activity, replace `--answers` and `--score` with `--standalone` and choose a new output name.
 
 ~~~sh
 python -B verify_local.py --scope design

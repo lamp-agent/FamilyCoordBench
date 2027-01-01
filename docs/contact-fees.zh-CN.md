@@ -1,6 +1,6 @@
 # 同样多花一元，改期后还要换人吗？
 
-[English](contact-fees.md) · [测量计划](../results/contact-fees/plan.json) · [参照成绩](../results/contact-fees/controls.json) · [简化规则复算](../results/contact-heuristics.json)
+[English](contact-fees.md) · [测量计划](../results/contact-fees/plan.json) · [参照成绩](../results/contact-fees/controls.json) · [简化规则复算](../results/contact-heuristics.json) · [离线试做](../results/contact-fees.html#zh/c2b44a04/0/ABC)
 
 第 1014 户的总预算是 16 元。取纸箱和收工具箱免费，分别值 3 分、2 分。印手册值 4 分，要用掉全部预算。千树两场都没空，助手还可以联系一人。每人有两种等可能的答复，只能代办别人的事。系统会在对方答应的时段内安排总分最高的组合。
 
@@ -92,9 +92,12 @@
 python -B -m familycoordbench.experiments.contact_fees questions results/contact-fees --out runs/fees.jsonl
 python -B -I -S examples/second_contact.py runs/fees.jsonl --out runs/fee-answers.jsonl
 python -B -m familycoordbench.experiments.contact_fees score results/contact-fees runs/fee-answers.jsonl --out runs/fee-score.json
+python -B -m familycoordbench.analysis.fee_page --answers runs/fee-answers.jsonl --score runs/fee-score.json --out runs/fee-review.html
 ~~~
 
 示例选择可选场次最多的人，答对 885 题，配对通过率 24.8%，整组通过 0 组。替换[示例选择函数](../examples/second_contact.py)，每题独立提供 `prompt` 与 `labels`，交齐 1,800 行 `{"id":"…","choice":"A"}`。顺序不限。报告中注明助手能否访问题库、答案或其他题目。
+
+在本地打开 `runs/fee-review.html`，选择“下一道错题”，检查两种答复下的预约。使用“下一组换序后改选他人”可定位只改顺序就换人的情况。页面内含全部选择，和原始答卷一起保管。去掉 `--answers` 和 `--score`，加上 `--standalone` 并改用新文件名，即可导出可单独分享的练习页。
 
 ~~~sh
 python -B verify_local.py --scope design

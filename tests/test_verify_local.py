@@ -118,6 +118,7 @@ class VerifyLocalTests(unittest.TestCase):
             "confirmation-plan", "second-contact-plan", "second-contact-recount", "second-contact-text",
             "second-contact-page", "contact-patterns", "contact-boundary-plan", "contact-boundary-text",
             "contact-boundary-page", "contact-heuristics", "contact-fees-plan", "contact-fees-text",
+            "contact-fees-page",
             "visibility", "contingency", "withdrawal-demo", "shortcuts",
             "instructions", "instruction-repeat", "intentions", "recovery", "contacts", "forecast",
             "pipeline", "crossed", "reader-effects", "calendar-conflict",

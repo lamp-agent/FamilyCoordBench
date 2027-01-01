@@ -1,4 +1,4 @@
-"""Single-file browser shell shared by the two contact studies."""
+"""Single-file browser shell shared by the contact studies."""
 
 from __future__ import annotations
 
@@ -161,7 +161,7 @@ def process(
     data = build(Path(root), answers=answers, score=score)
     page = render(data, standalone=standalone or answers is not None)
     (check if verify else create)(path, page.encode("utf-8"))
-    return len(data["homes"]), data["questions"]
+    return len({h["id"] for h in data["homes"]}), data["questions"]
 
 
 def main(argv, description, process, count):

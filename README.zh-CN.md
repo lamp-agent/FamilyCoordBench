@@ -32,7 +32,8 @@ python -B -m familycoordbench verify runs/week
 | 问题 | 实验材料 | 离线复算 |
 | --- | --- | --- |
 | 收到第一人的回复，接下来该联系谁？ | [试试两次推迟 5 分钟](results/second-contact.html#zh/1000/7/ABC)，或[复盘自己的助手](docs/second-contact.zh-CN.md#查看自己的答题记录)在 34 户的选择 | `python -B verify_local.py --scope design` |
-| 多用一分钟，哪种答复下该换人？ | [试做同一户的六种情形](results/contact-boundary.html#zh/1014/2/ABC)，[一分钟对照](docs/contact-boundary.zh-CN.md)和[费用与改期](docs/contact-fees.zh-CN.md) | `python -B verify_local.py --scope design` |
+| 多用一分钟，哪种答复下该换人？ | [试做同一户的六种情形](results/contact-boundary.html#zh/1014/2/ABC)，查看[一分钟对照](docs/contact-boundary.zh-CN.md) | `python -B verify_local.py --scope design` |
+| 同一笔加价，放在哪件事上才会改变人选？ | [试做五种日程与三种收费](results/contact-fees.html#zh/c2b44a04/0/ABC)，查看[费用与改期](docs/contact-fees.zh-CN.md) | `python -B verify_local.py --scope design` |
 | 家人改变优先级，什么时候必须调整安排？ | [三件事同时竞争](docs/joint.zh-CN.md)，只能联系两三个人，穷举 16 种日程 | `python -B verify_local.py --scope joint` |
 | 办成了，是否也守住授权和当周约定？ | [四组对照](docs/household-studies.zh-CN.md)，共 13,320 条轨迹 | `python -B verify_local.py --scope studies` |
 | 助手能记住谁收到过哪个版本吗？ | [成员仿真](docs/members.md)、[授权与回执](docs/household-memory.md)、[配对历史](docs/recall.zh-CN.md) | `python -B verify_local.py --scope members` |

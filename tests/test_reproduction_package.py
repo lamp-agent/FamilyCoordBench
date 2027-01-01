@@ -147,7 +147,7 @@ class ReproductionPackageTests(unittest.TestCase):
                      "second-contact/plan.json", "contact-patterns.json", "contact-boundary.html",
                      "contact-boundary/plan.json", "contact-boundary/menus.jsonl.gz",
                      "contact-boundary/controls.json", "contact-boundary/paths.jsonl.gz",
-                     "contact-heuristics.json", "contact-fees/plan.json", "contact-fees/menus.jsonl.gz",
+                     "contact-heuristics.json", "contact-fees.html", "contact-fees/plan.json", "contact-fees/menus.jsonl.gz",
                      "contact-fees/controls.json", "contact-fees/paths.jsonl.gz"):
             self.assertTrue(package._public("results/" + path))
         for path in ("confirmation/report.json", "confirmation-current.json", "confirmations.json",

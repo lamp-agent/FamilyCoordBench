@@ -141,6 +141,11 @@ DESIGN = (
           ("tools/check_contact_fees.py", "tools/read_contact_menus.py",
            "results/second-contact/menus.jsonl.gz", "results/contact-fees/plan.json",
            "results/contact-fees/menus.jsonl.gz")),
+    Check("contact-fees-page",
+          ("-m", "familycoordbench.analysis.fee_page", "--verify", "results/contact-fees.html"),
+          ("results/contact-fees.html", "results/contact-fees/plan.json",
+           "results/contact-fees/controls.json", "results/contact-fees/menus.jsonl.gz",
+           "results/contact-fees/paths.jsonl.gz")),
 )
 MODELS = (
     _trial("familycoordbench.experiments.instructions", "instructions"),
