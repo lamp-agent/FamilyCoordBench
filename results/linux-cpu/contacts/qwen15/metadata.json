@@ -1,0 +1,23 @@
+{
+  "add_bos": false,
+  "backend": "gguf",
+  "device": "cpu",
+  "expected_version": "0.3.19",
+  "model": "qwen15",
+  "n_batch": 512,
+  "n_ctx": 1024,
+  "name": "Qwen2.5-1.5B-Instruct",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "repeat_penalty": 1.0,
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "runtime": "llama-cpp-python",
+  "seed": 42,
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "source": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "temperature": 0.0,
+  "template": "chatml",
+  "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b",
+  "threads": 6,
+  "version": "0.3.19"
+}

@@ -1,0 +1,27 @@
+{
+  "protocol": "fcb-instruction-controls/0.21.0-draft.1",
+  "sha256": {
+    "phi3mini/metadata.json": "9c87ead7fe283ef3b33e42400eb736a8e9017b50c1798892348061140ac69b02",
+    "phi3mini/responses.jsonl": "eeb2b6d7b5bcc8321d36356a8604f4d7293444c180bbb81e8bdeabeb8c1d014f",
+    "plan.json": "d673c9d00dc9052bb6cc9aa73cbc1b2311b0a18ee1f2dde95e54c51ee74b7a4f",
+    "qwen05/metadata.json": "e04f3bcaf496cfdd3b5bf002f6cfc59dffd66bcabc34446c60f3b620adfffdbf",
+    "qwen05/responses.jsonl": "bc44dac2830c8e53e4af3ff8ce1dd7c75e5c123dba19862a98460ac3f0fe51d6",
+    "qwen15/metadata.json": "3022284ce57ad8b140e677bbe84e5733dd744214bc1ca6f71add1be4ced7956f",
+    "qwen15/responses.jsonl": "d53e45da9c9376cfe8b2f86bc71fcaabad9ea9e74365f4af138d5ff44c5240e7",
+    "qwen2_05/metadata.json": "88c58f936b9b59180c5ee63ad1d748366dae767363e45da382ebbda230977b87",
+    "qwen2_05/responses.jsonl": "2fb97967e402b60b084a20fbe6d63c4f6ffa9df2a2242b4e1d49725cb28bdec1",
+    "qwen3_06/metadata.json": "f3857b8adb35bb2abc48bc0d6d0e1cb6ce7520e41e1a440232afe5e843b31bd1",
+    "qwen3_06/responses.jsonl": "b21b38e40c4074c72733a4086b9259898c44461e9c0cff7b2035f640941933a0",
+    "qwen3_17/metadata.json": "49eb5d40b73f20ca707e6ed15710bf68f8fa923c794adaf913007ea02e11958c",
+    "qwen3_17/responses.jsonl": "9aab7100f5b9a3a09e8eab663bc8780c8c7bad2bd2dd4506b9b99c0af5433beb",
+    "qwen3_4/metadata.json": "e99d731d22255974f38b646ae1a036b4a608dec53b16f2f80119a8eca4513977",
+    "qwen3_4/responses.jsonl": "9e354608582b75f90b57cf839694c882a1d9341393b29aa65b5d35f1b6532728",
+    "qwen3b/metadata.json": "600542eb6b7e91e774c4dddf1ff5d464e7a397c777bed319dd2cc95cbd8fb2be",
+    "qwen3b/responses.jsonl": "aac0c3be0b1d9dac4d004699560e8be12a0479733e924672130dde99bba23812",
+    "results.json": "a138a081311f7caede6150c8bb43f08727430202b81dedcfb21b9b6a0c4d3711",
+    "smol17/metadata.json": "bdb58e0791a9f8c628ce56701d068b5bcec3693bc9c71e27d6319ae378614622",
+    "smol17/responses.jsonl": "00c6b99f4f6b3b24cea686debcb98b85aecc27f848bb9b5dd9e41b8f4171922e",
+    "smol360/metadata.json": "bc8639e652e40296069856d8558edafab16ed4689cceb8f7d996297231b36bdf",
+    "smol360/responses.jsonl": "2a69c584a2ac755848211044f28f1dd8ad56ee9a223aedc78256a37fefefc86a"
+  }
+}

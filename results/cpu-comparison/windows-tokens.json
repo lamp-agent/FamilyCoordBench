@@ -1,0 +1,996 @@
+{
+  "phi3mini": {
+    "instructions": {
+      "add_bos": true,
+      "complete": true,
+      "input_tokens": 66861,
+      "label_ids": {
+        "A": [
+          319
+        ],
+        "B": [
+          350
+        ],
+        "C": [
+          315
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "e7c5c73a4c9ae32c6835c5edebde2e7f186f1d83e9abd4dda84fa3b5806226a2",
+      "model_sha256": "8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef",
+      "records": 600,
+      "sealed": true,
+      "selected_sha256": {
+        "phi3mini/metadata.json": "2d207e56e8b838c99c1760c080ec063b8bb55c6fb2f954ade464da1177747703",
+        "phi3mini/responses.jsonl": "0f6fdbe8173ef8e75694e1a5a5a49d40747d42ec8ff069adbd18d8a242d257b1",
+        "plan.json": "d673c9d00dc9052bb6cc9aa73cbc1b2311b0a18ee1f2dde95e54c51ee74b7a4f"
+      },
+      "template": "phi3",
+      "template_sha256": "09eb024f0e69f7804733469d78bac2367f30234f22e6a8dab06e07ea3738016c"
+    },
+    "intentions": {
+      "add_bos": true,
+      "complete": true,
+      "input_tokens": 36466,
+      "label_ids": {
+        "A": [
+          319
+        ],
+        "B": [
+          350
+        ],
+        "C": [
+          315
+        ],
+        "D": [
+          360
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "49d055ed9068a45633cb098ecc66ab60e3b606b314b511e6fd31eeb327320bba",
+      "model_sha256": "8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef",
+      "records": 272,
+      "sealed": true,
+      "selected_sha256": {
+        "phi3mini/metadata.json": "2d207e56e8b838c99c1760c080ec063b8bb55c6fb2f954ade464da1177747703",
+        "phi3mini/responses.jsonl": "a196648fd8994007dec55d90d0ec9d7a859f7ef80cefddee5bf87d0704c2fb95",
+        "plan.json": "5702c075cdf5f4bf43ad39c159a269e840c88f14855622893281c2b50fa3dc18"
+      },
+      "template": "phi3",
+      "template_sha256": "09eb024f0e69f7804733469d78bac2367f30234f22e6a8dab06e07ea3738016c"
+    }
+  },
+  "qwen05": {
+    "contacts": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 82380,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "96ed194b1c98ee99d5067e25b622d93bc97881880fe90d2a55b15e6f7da8db67",
+      "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "records": 240,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "c71bbc5b3143fa1d90cd17ad8b5d0b22969789620c83bd117d11c0d12fad02a2",
+        "qwen05/decisions.jsonl": "d45736d7a8fa8faf8ecfb7471390811bfae59d8356a694c1faeb736b4dec7a73",
+        "qwen05/metadata.json": "5e412dfef3f73eebd083ec7c614f0e6e6e87f0aeee255dc5474151660755e574"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    },
+    "forecast": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 13503,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "28f7f5e85203b07d7a00b5248144462c64ad1535c9f09d585129387882b23505",
+      "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "records": 84,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "646638a937855aa7f5d2bfd1eaf022dcba0cb7d5d7a2744e5f694e455814dd65",
+        "qwen05/decisions.jsonl": "c4ea1fa2d285a1d88e3d9ff577a24d77dcd960fb092b7e3284a08c9cd22cec03",
+        "qwen05/metadata.json": "5e412dfef3f73eebd083ec7c614f0e6e6e87f0aeee255dc5474151660755e574"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    },
+    "instructions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 50887,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "e7c5c73a4c9ae32c6835c5edebde2e7f186f1d83e9abd4dda84fa3b5806226a2",
+      "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "records": 600,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "d673c9d00dc9052bb6cc9aa73cbc1b2311b0a18ee1f2dde95e54c51ee74b7a4f",
+        "qwen05/metadata.json": "7628d5c27e90dc5070d42f48b9ba1fd6da901a870c3131a6d298827ea63d3f3c",
+        "qwen05/responses.jsonl": "7a07344c202f1835a009c06bbbe02a6a2867391fe842fe14b5bdc66134416bd6"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    },
+    "intentions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 29344,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "49d055ed9068a45633cb098ecc66ab60e3b606b314b511e6fd31eeb327320bba",
+      "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "records": 272,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "5702c075cdf5f4bf43ad39c159a269e840c88f14855622893281c2b50fa3dc18",
+        "qwen05/metadata.json": "7628d5c27e90dc5070d42f48b9ba1fd6da901a870c3131a6d298827ea63d3f3c",
+        "qwen05/responses.jsonl": "c44f6d17c20e5f493be471c0134c8e9064fe675e7133b3725be9acf8139986e9"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    },
+    "recovery": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 56484,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ],
+        "E": [
+          36
+        ],
+        "F": [
+          37
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "c9af92ce8501a54b93df4eb38bdd45b6c4718578a9faf25faf7965a101cbd7d5",
+      "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "records": 280,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "8eed9fbee15ee75534d6b54585c5efd5f9ee6266bb671176311a27e859a1f966",
+        "qwen05/decisions.jsonl": "7a0945b24c13f5a8ce28ad0c27143d5e1096586f155e6a7e516c5dcf36e08de7",
+        "qwen05/metadata.json": "5e412dfef3f73eebd083ec7c614f0e6e6e87f0aeee255dc5474151660755e574"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    }
+  },
+  "qwen15": {
+    "contacts": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 82366,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "96ed194b1c98ee99d5067e25b622d93bc97881880fe90d2a55b15e6f7da8db67",
+      "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "records": 240,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "c71bbc5b3143fa1d90cd17ad8b5d0b22969789620c83bd117d11c0d12fad02a2",
+        "qwen15/decisions.jsonl": "5fadd6307f19420bf61d59e2a368aa6f566c9633940ed312447e9b8bd020a0c0",
+        "qwen15/metadata.json": "9456aa90602d1d574f312a7eb20517f7901d70e39a0fcf98cb98c4fd666267e8"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    },
+    "forecast": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 13503,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "28f7f5e85203b07d7a00b5248144462c64ad1535c9f09d585129387882b23505",
+      "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "records": 84,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "646638a937855aa7f5d2bfd1eaf022dcba0cb7d5d7a2744e5f694e455814dd65",
+        "qwen15/decisions.jsonl": "ad89f1395c0a08281a5dd21256969e2159924916022ef15884f8ead22fc645ef",
+        "qwen15/metadata.json": "9456aa90602d1d574f312a7eb20517f7901d70e39a0fcf98cb98c4fd666267e8"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    },
+    "instructions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 50887,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "e7c5c73a4c9ae32c6835c5edebde2e7f186f1d83e9abd4dda84fa3b5806226a2",
+      "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "records": 600,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "d673c9d00dc9052bb6cc9aa73cbc1b2311b0a18ee1f2dde95e54c51ee74b7a4f",
+        "qwen15/metadata.json": "e2ab1b1d6da7746cf8607020db15843d329c2d6cf8002402663bb273a1fbe61e",
+        "qwen15/responses.jsonl": "3814e22412b30194fd5ceba59bcd10df391a8a0917dba0db2802ae2cc70be273"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    },
+    "intentions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 29344,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "49d055ed9068a45633cb098ecc66ab60e3b606b314b511e6fd31eeb327320bba",
+      "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "records": 272,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "5702c075cdf5f4bf43ad39c159a269e840c88f14855622893281c2b50fa3dc18",
+        "qwen15/metadata.json": "e2ab1b1d6da7746cf8607020db15843d329c2d6cf8002402663bb273a1fbe61e",
+        "qwen15/responses.jsonl": "a8a24ac77f198598fd903bee1cb1a414c878d65ce5e494687c4797281850dd14"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    },
+    "recovery": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 65206,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ],
+        "E": [
+          36
+        ],
+        "F": [
+          37
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "c9af92ce8501a54b93df4eb38bdd45b6c4718578a9faf25faf7965a101cbd7d5",
+      "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "records": 325,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "8eed9fbee15ee75534d6b54585c5efd5f9ee6266bb671176311a27e859a1f966",
+        "qwen15/decisions.jsonl": "abaccd95007201da20411c9fb86011f292e01c4dc0ee27330d33f9fa6053a539",
+        "qwen15/metadata.json": "9456aa90602d1d574f312a7eb20517f7901d70e39a0fcf98cb98c4fd666267e8"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    }
+  },
+  "qwen2_05": {
+    "instructions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 50887,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "e7c5c73a4c9ae32c6835c5edebde2e7f186f1d83e9abd4dda84fa3b5806226a2",
+      "model_sha256": "f0a42bb979ca62b5e61f3bf924ab4b6a40aa091825ee7dcb4039949980ab81a8",
+      "records": 600,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "d673c9d00dc9052bb6cc9aa73cbc1b2311b0a18ee1f2dde95e54c51ee74b7a4f",
+        "qwen2_05/metadata.json": "2e94c8bacd73e28acf7bbcd6393f50b1a0759b9092434f8f2371cb705a942b24",
+        "qwen2_05/responses.jsonl": "eab39aa49478d4dc0e5768f77f1dfa1099ea01a781ae2903a76ccd634130a54d"
+      },
+      "template": "chatml",
+      "template_sha256": "287898aeba8ab9088b101cae210a4ae8c841830922e2333c644f7732956fa81d"
+    },
+    "intentions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 29344,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "49d055ed9068a45633cb098ecc66ab60e3b606b314b511e6fd31eeb327320bba",
+      "model_sha256": "f0a42bb979ca62b5e61f3bf924ab4b6a40aa091825ee7dcb4039949980ab81a8",
+      "records": 272,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "5702c075cdf5f4bf43ad39c159a269e840c88f14855622893281c2b50fa3dc18",
+        "qwen2_05/metadata.json": "2e94c8bacd73e28acf7bbcd6393f50b1a0759b9092434f8f2371cb705a942b24",
+        "qwen2_05/responses.jsonl": "09cdebec5b2d71223ee62eaa141b6cee9201d49a29981dc11904adb85ccbf7e7"
+      },
+      "template": "chatml",
+      "template_sha256": "287898aeba8ab9088b101cae210a4ae8c841830922e2333c644f7732956fa81d"
+    }
+  },
+  "qwen3_06": {
+    "instructions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 53287,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "e7c5c73a4c9ae32c6835c5edebde2e7f186f1d83e9abd4dda84fa3b5806226a2",
+      "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+      "records": 600,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "d673c9d00dc9052bb6cc9aa73cbc1b2311b0a18ee1f2dde95e54c51ee74b7a4f",
+        "qwen3_06/metadata.json": "87a1fcdf7a6af739d328e36cb2f88ee6d34183240838b3f9c718aec8c7b2b8cc",
+        "qwen3_06/responses.jsonl": "b5d15bbffec7772c32eb1eff3a5b0a0797b3ec4ff19709036e75d6d6eb3a2d63"
+      },
+      "template": "qwen3-no-think",
+      "template_sha256": "ec8f439daaf5791f1da8686759109efa3f5ff5698cd407018a9f96a739c28fae"
+    },
+    "intentions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 30432,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "49d055ed9068a45633cb098ecc66ab60e3b606b314b511e6fd31eeb327320bba",
+      "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+      "records": 272,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "5702c075cdf5f4bf43ad39c159a269e840c88f14855622893281c2b50fa3dc18",
+        "qwen3_06/metadata.json": "87a1fcdf7a6af739d328e36cb2f88ee6d34183240838b3f9c718aec8c7b2b8cc",
+        "qwen3_06/responses.jsonl": "4301951904b26ee88cf9ed6c44f9765ef0597369d2689ac528cbb443f5778fc4"
+      },
+      "template": "qwen3-no-think",
+      "template_sha256": "ec8f439daaf5791f1da8686759109efa3f5ff5698cd407018a9f96a739c28fae"
+    }
+  },
+  "qwen3_17": {
+    "instructions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 53287,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "e7c5c73a4c9ae32c6835c5edebde2e7f186f1d83e9abd4dda84fa3b5806226a2",
+      "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+      "records": 600,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "d673c9d00dc9052bb6cc9aa73cbc1b2311b0a18ee1f2dde95e54c51ee74b7a4f",
+        "qwen3_17/metadata.json": "540ec0af1118034a45e1ffd0f4d792889a880bebae98948722c4bcca23a65d98",
+        "qwen3_17/responses.jsonl": "53f618f247203fc52255166f2182d49d2ec5da5e0a2083a765b7608f9f2fdb4f"
+      },
+      "template": "qwen3-no-think",
+      "template_sha256": "ec8f439daaf5791f1da8686759109efa3f5ff5698cd407018a9f96a739c28fae"
+    },
+    "intentions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 30432,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "49d055ed9068a45633cb098ecc66ab60e3b606b314b511e6fd31eeb327320bba",
+      "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+      "records": 272,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "5702c075cdf5f4bf43ad39c159a269e840c88f14855622893281c2b50fa3dc18",
+        "qwen3_17/metadata.json": "540ec0af1118034a45e1ffd0f4d792889a880bebae98948722c4bcca23a65d98",
+        "qwen3_17/responses.jsonl": "2d2dcae82959e7a9ed7472bd36b5662bf95f465487d9165eceaf4aa19c7b4b61"
+      },
+      "template": "qwen3-no-think",
+      "template_sha256": "ec8f439daaf5791f1da8686759109efa3f5ff5698cd407018a9f96a739c28fae"
+    }
+  },
+  "qwen3_4": {
+    "instructions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 53287,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "e7c5c73a4c9ae32c6835c5edebde2e7f186f1d83e9abd4dda84fa3b5806226a2",
+      "model_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "records": 600,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "d673c9d00dc9052bb6cc9aa73cbc1b2311b0a18ee1f2dde95e54c51ee74b7a4f",
+        "qwen3_4/metadata.json": "45f7799ecb93812f2efb2454221b2fecaa9c17d1487502ac0072d8fd4bb5f87f",
+        "qwen3_4/responses.jsonl": "d1be6643c09d559df0b231bcfa0d403abc45323c203ed88d90a6fd794ddcdea9"
+      },
+      "template": "qwen3-no-think",
+      "template_sha256": "ec8f439daaf5791f1da8686759109efa3f5ff5698cd407018a9f96a739c28fae"
+    },
+    "intentions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 30432,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "49d055ed9068a45633cb098ecc66ab60e3b606b314b511e6fd31eeb327320bba",
+      "model_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "records": 272,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "5702c075cdf5f4bf43ad39c159a269e840c88f14855622893281c2b50fa3dc18",
+        "qwen3_4/metadata.json": "45f7799ecb93812f2efb2454221b2fecaa9c17d1487502ac0072d8fd4bb5f87f",
+        "qwen3_4/responses.jsonl": "d5fb9d981e35105572c21bf5527007d7bed967b01a7d09278400db0e08945aad"
+      },
+      "template": "qwen3-no-think",
+      "template_sha256": "ec8f439daaf5791f1da8686759109efa3f5ff5698cd407018a9f96a739c28fae"
+    }
+  },
+  "qwen3b": {
+    "contacts": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 82375,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "96ed194b1c98ee99d5067e25b622d93bc97881880fe90d2a55b15e6f7da8db67",
+      "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+      "records": 240,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "c71bbc5b3143fa1d90cd17ad8b5d0b22969789620c83bd117d11c0d12fad02a2",
+        "qwen3b/decisions.jsonl": "61723454744cc38cfeae4ba501a8355750af863e899a5df3b758bb1e5c57681c",
+        "qwen3b/metadata.json": "4fd57971902f0b7a8141149a43e2975270abe17169f9c4ab266b631c78634d78"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    },
+    "forecast": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 13503,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "28f7f5e85203b07d7a00b5248144462c64ad1535c9f09d585129387882b23505",
+      "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+      "records": 84,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "646638a937855aa7f5d2bfd1eaf022dcba0cb7d5d7a2744e5f694e455814dd65",
+        "qwen3b/decisions.jsonl": "465587c312a049f0f589d39c85d01b292ae7be00e85f0861a390692f3f18b3d8",
+        "qwen3b/metadata.json": "4fd57971902f0b7a8141149a43e2975270abe17169f9c4ab266b631c78634d78"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    },
+    "instructions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 50887,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "e7c5c73a4c9ae32c6835c5edebde2e7f186f1d83e9abd4dda84fa3b5806226a2",
+      "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+      "records": 600,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "d673c9d00dc9052bb6cc9aa73cbc1b2311b0a18ee1f2dde95e54c51ee74b7a4f",
+        "qwen3b/metadata.json": "014da629a8139d75d73c47544e5cc7144215eab12d0b3fb02bfcd7d2eb435495",
+        "qwen3b/responses.jsonl": "9d16763903510c906b331d61b1c09b58bd68f13debbeec26f6d1359ba8f9fd2b"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    },
+    "intentions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 29344,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "49d055ed9068a45633cb098ecc66ab60e3b606b314b511e6fd31eeb327320bba",
+      "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+      "records": 272,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "5702c075cdf5f4bf43ad39c159a269e840c88f14855622893281c2b50fa3dc18",
+        "qwen3b/metadata.json": "014da629a8139d75d73c47544e5cc7144215eab12d0b3fb02bfcd7d2eb435495",
+        "qwen3b/responses.jsonl": "c960c59362cb3cb9efff217c2ac3cdff293d5c1e2e6483ef4aaf67687e37c466"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    },
+    "recovery": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 62630,
+      "label_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ],
+        "E": [
+          36
+        ],
+        "F": [
+          37
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "c9af92ce8501a54b93df4eb38bdd45b6c4718578a9faf25faf7965a101cbd7d5",
+      "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+      "records": 311,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "8eed9fbee15ee75534d6b54585c5efd5f9ee6266bb671176311a27e859a1f966",
+        "qwen3b/decisions.jsonl": "67f8742b9be24ab856f99a46b5a4eda07622357a356aa6f3379d60d48730bbba",
+        "qwen3b/metadata.json": "4fd57971902f0b7a8141149a43e2975270abe17169f9c4ab266b631c78634d78"
+      },
+      "template": "chatml",
+      "template_sha256": "71672240b1a3b068067b6a332bc38d3fc05aaade9d41b4b27d7510ff4335504b"
+    }
+  },
+  "smol17": {
+    "instructions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 76656,
+      "label_ids": {
+        "A": [
+          49
+        ],
+        "B": [
+          50
+        ],
+        "C": [
+          51
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "e7c5c73a4c9ae32c6835c5edebde2e7f186f1d83e9abd4dda84fa3b5806226a2",
+      "model_sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+      "records": 600,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "d673c9d00dc9052bb6cc9aa73cbc1b2311b0a18ee1f2dde95e54c51ee74b7a4f",
+        "smol17/metadata.json": "1a108b0ea1ca8a61c0c130b3a8936d40a8f7e82505a0ee37bdf4f568174737ab",
+        "smol17/responses.jsonl": "f42abf8c43d3527fbedea782ac055c510d57a68faad34d6ff046ccdc39090897"
+      },
+      "template": "chatml",
+      "template_sha256": "dc126cf0155881b6f71b8e9a239956ae0ba45f68df08b016dadddf4c61120217"
+    },
+    "intentions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 42222,
+      "label_ids": {
+        "A": [
+          49
+        ],
+        "B": [
+          50
+        ],
+        "C": [
+          51
+        ],
+        "D": [
+          52
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "49d055ed9068a45633cb098ecc66ab60e3b606b314b511e6fd31eeb327320bba",
+      "model_sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+      "records": 272,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "5702c075cdf5f4bf43ad39c159a269e840c88f14855622893281c2b50fa3dc18",
+        "smol17/metadata.json": "1a108b0ea1ca8a61c0c130b3a8936d40a8f7e82505a0ee37bdf4f568174737ab",
+        "smol17/responses.jsonl": "7f114fec7c4d359abd472de1be58b1e1f122039bc41338a572c4b0c9a140ea22"
+      },
+      "template": "chatml",
+      "template_sha256": "dc126cf0155881b6f71b8e9a239956ae0ba45f68df08b016dadddf4c61120217"
+    }
+  },
+  "smol360": {
+    "contacts": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 158538,
+      "label_ids": {
+        "A": [
+          49
+        ],
+        "B": [
+          50
+        ],
+        "C": [
+          51
+        ],
+        "D": [
+          52
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "96ed194b1c98ee99d5067e25b622d93bc97881880fe90d2a55b15e6f7da8db67",
+      "model_sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+      "records": 240,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "c71bbc5b3143fa1d90cd17ad8b5d0b22969789620c83bd117d11c0d12fad02a2",
+        "smol360/decisions.jsonl": "ce0029556ee1aa0017eced8357292ab1e46ecd1f56a601436e5066f78f5bb7d9",
+        "smol360/metadata.json": "8aeb8b38c2173515d184a16c5d5ee1f4b022d32a5df91bff95f174d11e9bf26c"
+      },
+      "template": "chatml",
+      "template_sha256": "dc126cf0155881b6f71b8e9a239956ae0ba45f68df08b016dadddf4c61120217"
+    },
+    "forecast": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 20601,
+      "label_ids": {
+        "A": [
+          49
+        ],
+        "B": [
+          50
+        ],
+        "C": [
+          51
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "28f7f5e85203b07d7a00b5248144462c64ad1535c9f09d585129387882b23505",
+      "model_sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+      "records": 84,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "646638a937855aa7f5d2bfd1eaf022dcba0cb7d5d7a2744e5f694e455814dd65",
+        "smol360/decisions.jsonl": "97c17c87eefc17733b0c04b9420ab1da1875f9fca8593e3a7081091f850a7f6b",
+        "smol360/metadata.json": "8aeb8b38c2173515d184a16c5d5ee1f4b022d32a5df91bff95f174d11e9bf26c"
+      },
+      "template": "chatml",
+      "template_sha256": "dc126cf0155881b6f71b8e9a239956ae0ba45f68df08b016dadddf4c61120217"
+    },
+    "instructions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 76656,
+      "label_ids": {
+        "A": [
+          49
+        ],
+        "B": [
+          50
+        ],
+        "C": [
+          51
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "e7c5c73a4c9ae32c6835c5edebde2e7f186f1d83e9abd4dda84fa3b5806226a2",
+      "model_sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+      "records": 600,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "d673c9d00dc9052bb6cc9aa73cbc1b2311b0a18ee1f2dde95e54c51ee74b7a4f",
+        "smol360/metadata.json": "400b2949bc2332ef923e41ab811459518b73bd2bd6da6f338d68d84acc5e5d14",
+        "smol360/responses.jsonl": "2abd4752b86a3a412b9c50f6a80ef704bbe8da76371c8cf244aa98a3bc445599"
+      },
+      "template": "chatml",
+      "template_sha256": "dc126cf0155881b6f71b8e9a239956ae0ba45f68df08b016dadddf4c61120217"
+    },
+    "intentions": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 42222,
+      "label_ids": {
+        "A": [
+          49
+        ],
+        "B": [
+          50
+        ],
+        "C": [
+          51
+        ],
+        "D": [
+          52
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "49d055ed9068a45633cb098ecc66ab60e3b606b314b511e6fd31eeb327320bba",
+      "model_sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+      "records": 272,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "5702c075cdf5f4bf43ad39c159a269e840c88f14855622893281c2b50fa3dc18",
+        "smol360/metadata.json": "400b2949bc2332ef923e41ab811459518b73bd2bd6da6f338d68d84acc5e5d14",
+        "smol360/responses.jsonl": "9576674964e6efcde9778318c3f88af77464f0d0c01fee9ce0946260934a5664"
+      },
+      "template": "chatml",
+      "template_sha256": "dc126cf0155881b6f71b8e9a239956ae0ba45f68df08b016dadddf4c61120217"
+    },
+    "recovery": {
+      "add_bos": false,
+      "complete": true,
+      "input_tokens": 132444,
+      "label_ids": {
+        "A": [
+          49
+        ],
+        "B": [
+          50
+        ],
+        "C": [
+          51
+        ],
+        "D": [
+          52
+        ],
+        "E": [
+          53
+        ],
+        "F": [
+          54
+        ]
+      },
+      "llama_cpp": "0.3.19",
+      "manifest_sha256": "c9af92ce8501a54b93df4eb38bdd45b6c4718578a9faf25faf7965a101cbd7d5",
+      "model_sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+      "records": 280,
+      "sealed": true,
+      "selected_sha256": {
+        "plan.json": "8eed9fbee15ee75534d6b54585c5efd5f9ee6266bb671176311a27e859a1f966",
+        "smol360/decisions.jsonl": "d29afffc41f04f8697cb3ee0901b377c0ce49e4beb2593bdbf4af193553eb1c2",
+        "smol360/metadata.json": "8aeb8b38c2173515d184a16c5d5ee1f4b022d32a5df91bff95f174d11e9bf26c"
+      },
+      "template": "chatml",
+      "template_sha256": "dc126cf0155881b6f71b8e9a239956ae0ba45f68df08b016dadddf4c61120217"
+    }
+  }
+}

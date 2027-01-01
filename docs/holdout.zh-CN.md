@@ -57,7 +57,7 @@ python -B -m study.holdout_preflight study-private/source.json --language zh --e
 python -B -m study.holdout audit study-private/source.json --out study-private/overlap.json
 ~~~
 
-先看第一条命令的汇总。例如 201 个字符的选项能放进问卷（`choice_compatible`），但预约接口只接受 200 个字符，`world_compatible` 会显示为假。重叠题组数 `overlap_groups` 或不兼容选项数 `invalid_options` 非零时，预检会跳过全部单日试验。正常时每户应核对 27 场，失败 0 场。开场或复核观察超过 256 KiB，每场只计一次超限。
+先看第一条命令的汇总。例如 201 个字符的选项能放进问卷（`choice_compatible`），但预约接口只接受 200 个字符，`world_compatible` 会显示为假。重叠题组数 `overlap_groups` 或不兼容选项数 `invalid_options` 非零时，预检会跳过全部单日试验。默认每户核对 27 场。采用[三人分别退出](holdout-positions.zh-CN.md)的方案时，在预检和制订计划时都加上 `--withdrawals all`，每户核对 33 场。两种方案均应失败 0 场。开场或复核观察超过 256 KiB，每场只计一次超限。
 
 预检只显示汇总，不写文件，不启动助手。退出码 0 表示两项兼容，1 表示有重叠或不兼容，2 表示输入有误。预检使用固定的模拟顺序，封存时会重新随机分配，仍需按封存摘要执行[正式计划](holdout-world.zh-CN.md#安排正式试验)。
 

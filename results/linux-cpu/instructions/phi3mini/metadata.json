@@ -1,0 +1,23 @@
+{
+  "add_bos": true,
+  "backend": "gguf",
+  "device": "cpu",
+  "expected_version": "0.3.19",
+  "model": "phi3mini",
+  "n_batch": 512,
+  "n_ctx": 512,
+  "name": "Phi-3-mini-4k-instruct",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "repeat_penalty": 1.0,
+  "revision": "a64113399c2f6b8ad3e11c394733a2ddadaa7f33",
+  "runtime": "llama-cpp-python",
+  "seed": 42,
+  "sha256": "8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef",
+  "source": "microsoft/Phi-3-mini-4k-instruct-gguf",
+  "temperature": 0.0,
+  "template": "phi3",
+  "template_sha256": "09eb024f0e69f7804733469d78bac2367f30234f22e6a8dab06e07ea3738016c",
+  "threads": 6,
+  "version": "0.3.19"
+}

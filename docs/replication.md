@@ -56,6 +56,7 @@ The attachment contains digests and coordinates. It omits messages, action text 
 | `design` | Model inputs, confirmation plan, [second contacts](second-contact.md), [one-minute changes](contact-boundary.md), [fees and timing](contact-fees.md), offline examples and separate solutions from the Chinese questions |
 | `models` | Recorded model choices, handoffs, paired comparisons and [published reports](model-results.md) |
 | `month` | The [30-day follow-up](carryover.md), an independent recount of daily records and the household calendar |
+| `portability` | [Two CPU measurements](cpu-results.md), vocabulary receipts, paired calls, household outcomes and bilingual tables |
 | `all` | Every offline check listed by this release, including earlier studies |
 
 Every scope also rebuilds **both matches** in a temporary directory. Each starts from household 1000, runs for 30 simulated days and uses the four built-in rules `agreement`, `reactive`, `immediate` and `no_repair`. The runner uses fixed commands. A manifest or receipt cannot specify a worker or a command. The archive checks replay existing evidence. Only the two household matches are generated from scratch.
@@ -67,6 +68,7 @@ python -B -m study.replication run --scope design --progress --out runs/design.j
 python -B -m study.replication run --scope transfer --progress --out runs/transfer.json
 python -B -m study.replication run --scope models --progress --out runs/models.json
 python -B -m study.replication run --scope month --progress --out runs/month.json
+python -B -m study.replication run --scope portability --progress --out runs/portability.json
 ~~~
 
 ## Read a receipt

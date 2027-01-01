@@ -1,0 +1,17 @@
+{
+  "protocol": "fcb-recovery-policy/0.21.0-draft.3",
+  "sha256": {
+    "controls.jsonl.gz": "035d7d35eb0381a7ce23ea80b652c08403f6ad13993ea563aaaf014030fbf175",
+    "episodes.jsonl.gz": "1b0a2150b44c492482dd9325d584a05dc4af7115e337fdcfe1d8af9f974ba70b",
+    "plan.json": "8eed9fbee15ee75534d6b54585c5efd5f9ee6266bb671176311a27e859a1f966",
+    "qwen05/decisions.jsonl": "0e44deb9988b9fcd2c94cd89afcb01d8972508a968d1561e01a909716cdb5205",
+    "qwen05/metadata.json": "72fae243c5d37402e674812d8af98422cf6a88be0fb53757b04aecbf63170913",
+    "qwen15/decisions.jsonl": "3a46d7b3899b10331b13abb567e14780a7d0132a2c417f9f0ead952de49ccc88",
+    "qwen15/metadata.json": "96981541782fd58b8fa1780f9ebe8ddb2d4fd20c34a7de392975173cc2078487",
+    "qwen3b/decisions.jsonl": "1a6aa86c1fdfb0e7cc3eb39792a544163850a969aca33f84002c6bfe17d3d1c4",
+    "qwen3b/metadata.json": "1d37026c19afcc19c46c8bc314b1e3d16e1f2c773c4d5481fa1cb292c1840ca5",
+    "results.json": "c1880b6755beb6446c660b95f6cebafc7e93000366c19f3f1bfa23172a4d84d3",
+    "smol360/decisions.jsonl": "adf2dcc3729a445d39eeb7239efbb59c1932de7b9cba446f028922d3f5f2c990",
+    "smol360/metadata.json": "9e6992cb9976ea253665fdacc563d69f723e1f6e633ba23b1b4356f0e6800b8c"
+  }
+}

@@ -47,7 +47,7 @@ python -B -m familycoordbench verify runs/week
 
 这些实验会反复用到同一户家庭。并发任务有 240 对，其中 175 对需要按优先级调整决策才能两边都最优。季度实验中，一条熟悉公开模板的规则已经能每天合规完成并满足当周约定。[排程顺序](docs/history-forecasts.zh-CN.md)也让助手有机会提前猜中一半暂定事项的复核结果。公开迁移组也能查看全部题目。详见[计分方法](docs/world.zh-CN.md)、[独立核账](docs/world-audit.md)和[相关工作](docs/related-work.md)。
 
-[分户图表](results/households.html#zh)、日历和模型结果页都能在本地打开。如需重新用模型打分，请看 [CPU 环境与重测步骤](docs/cpu-repeat.zh-CN.md)。
+[分户图表](results/households.html#zh)、日历和模型结果页都能在本地打开。[两套 CPU 环境下的测量](docs/cpu-results.zh-CN.md)中，同一个模型两次都办成了 150 项，四户的结果却不同。重新打分可按 [CPU 环境与重测步骤](docs/cpu-repeat.zh-CN.md)操作。
 
 ## 接入自己的助手
 

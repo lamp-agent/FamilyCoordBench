@@ -1,0 +1,16 @@
+{
+  "protocol": "fcb-contact-selection/0.21.0-draft.1",
+  "sha256": {
+    "episodes.jsonl.gz": "b73989244b3c776921a1f52694e677a33c3d08d296e268eef30cb137b86f4f9f",
+    "plan.json": "c71bbc5b3143fa1d90cd17ad8b5d0b22969789620c83bd117d11c0d12fad02a2",
+    "qwen05/decisions.jsonl": "70bde8b2db9d219dbe6507c1d1767262cdb31ac63d488285a2aeaa81e2b566df",
+    "qwen05/metadata.json": "72fae243c5d37402e674812d8af98422cf6a88be0fb53757b04aecbf63170913",
+    "qwen15/decisions.jsonl": "aef5752a57e031c6fd9a53b9e5b08633a1762dcc0f8914e464a948cd54c8d147",
+    "qwen15/metadata.json": "96981541782fd58b8fa1780f9ebe8ddb2d4fd20c34a7de392975173cc2078487",
+    "qwen3b/decisions.jsonl": "7a96a7995e591772aeff4654bf5ea4facc74084bd44245ac05a0d39ff2982373",
+    "qwen3b/metadata.json": "1d37026c19afcc19c46c8bc314b1e3d16e1f2c773c4d5481fa1cb292c1840ca5",
+    "results.json": "df771ccdbd96b5ea0c68b8af58c37ec1d3cd299ed4518bb8b859d1cfb1acb4f7",
+    "smol360/decisions.jsonl": "139f75d2da17e50f0a3aafeb74b77e63de2b74afce7d2bb34ca6594bef42fb12",
+    "smol360/metadata.json": "9e6992cb9976ea253665fdacc563d69f723e1f6e633ba23b1b4356f0e6800b8c"
+  }
+}

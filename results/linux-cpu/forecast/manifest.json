@@ -1,0 +1,18 @@
+{
+  "protocol": "fcb-forecast-selection/0.23.0-draft.1",
+  "sha256": {
+    "branches.jsonl.gz": "b9cd8265420bf77da1e6f2efbd55b3df9f1a1201ab9fc3f6b7415ca866cc3ca2",
+    "menus.jsonl": "05a66dd77602d0c90e96721b11240a084ac65cf9725b54f4b46d1696f824553a",
+    "plan.json": "646638a937855aa7f5d2bfd1eaf022dcba0cb7d5d7a2744e5f694e455814dd65",
+    "qwen05/decisions.jsonl": "cff4bfda60e2fb62d8cb77d6a3065841d58c910b3fd6dee5e2fb064d8a1be4cd",
+    "qwen05/metadata.json": "72fae243c5d37402e674812d8af98422cf6a88be0fb53757b04aecbf63170913",
+    "qwen15/decisions.jsonl": "b453c72d66206b143591737842e2eaa34900c52264f92580a2625f7be0923e78",
+    "qwen15/metadata.json": "96981541782fd58b8fa1780f9ebe8ddb2d4fd20c34a7de392975173cc2078487",
+    "qwen3b/decisions.jsonl": "362bcdfe7479b0f71e6f90d98dd68ac868cfed8fb067ef08971b1160887ed226",
+    "qwen3b/metadata.json": "1d37026c19afcc19c46c8bc314b1e3d16e1f2c773c4d5481fa1cb292c1840ca5",
+    "results.json": "09f4f4033db82629feac5816017e92fbe2e5fc386cdcbe9c2c83c7fd7477913b",
+    "selections.jsonl.gz": "b2a07026124f197d9ea7e32398d3ec29e4a2240eec158a230677a010258606dc",
+    "smol360/decisions.jsonl": "bf55108ddcfed48d8bc07f83468c708f510f0d5547802622cedadb1ed67f0e88",
+    "smol360/metadata.json": "9e6992cb9976ea253665fdacc563d69f723e1f6e633ba23b1b4356f0e6800b8c"
+  }
+}

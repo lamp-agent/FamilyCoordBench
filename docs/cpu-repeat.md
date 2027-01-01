@@ -57,9 +57,35 @@ python -B tools/cpu_run.py run runs/repeat --model smol360
 python -B tools/cpu_run.py run runs/repeat --all-models
 python -B tools/cpu_run.py seal runs/repeat
 python -B tools/cpu_run.py replay runs/repeat
-python -B tools/cpu_run.py tokens runs/repeat --all-models
+python -B tools/cpu_run.py tokens runs/repeat --all-models > runs/repeat-tokens.jsonl
 ~~~
 
 For another weights directory, append `--weights DIRECTORY` to `run` and `tokens`. The last command prints one JSON receipt per checkpoint. The [vocabulary check](tokenization.md) recomputes the inputs. Only `run` generates fresh model scores. Keep the dedicated workspace separate from your source and any private review material.
 
-Use `runs/repeat/measurement` as the new root in the [comparison commands](replicates.md). Select all five studies explicitly. Compare the same benchmark revision on both sides and retain discrepancies for diagnosis.
+## Compare the new run
+
+Save the token check's standard output as UTF-8 JSON Lines, keeping its progress messages separate. Use new paths for each attempt. The collector requires ten distinct model IDs and exactly the 32 planned study receipts. It checks the seals, model and prompt records, label IDs and vocabulary totals. Keep the original lines and `runs/repeat/stack.json` with your [experiment record](replication-record.md).
+
+~~~sh
+python -B -m familycoordbench.analysis.token_receipts runs/repeat/measurement runs/repeat-tokens.jsonl --out runs/repeat-tokens.json
+python -B -m familycoordbench.analysis.token_receipts runs/repeat/measurement runs/repeat-tokens.jsonl --verify runs/repeat-tokens.json
+~~~
+
+Use the published Windows archive on the left and your new run on the right. Both sides must use the same experimental design and model files. Each side must have a single recorded combination of operating system, Python, CPU thread count and runtime version. Check the recorded stacks separately for native binary differences. The first command writes new files, the second checks the full comparison and both tables.
+
+~~~sh
+python -B -m familycoordbench.analysis.portability results runs/repeat/measurement --out runs/cpu-pair.json --tables runs/cpu-pair
+python -B -m familycoordbench.analysis.portability results runs/repeat/measurement --verify runs/cpu-pair.json --tables runs/cpu-pair
+~~~
+
+The [published pair](cpu-results.md) additionally checks both stack files and the two collected vocabulary files in `results/cpu-comparison/` using `--evidence`. To check that pair offline, without running inference, use the command below. For individual call groups see [comparing runs](replicates.md).
+
+~~~sh
+python -B verify_local.py --scope portability
+~~~
+
+To check the comparison and tables directly, run the command below. Omit `--evidence` for a new pair unless you have the corresponding records. Published environment files describe only their own runs. The `comparable_totals` section requires matching input token sequence digests, input token counts and candidate token IDs on shared calls. A call-level comparison includes all common menus, so its maximum score difference can cover a different set.
+
+~~~sh
+python -B -m familycoordbench.analysis.portability results results/linux-cpu --evidence results/cpu-comparison --verify results/cpu-comparison/comparison.json --tables docs
+~~~

@@ -188,6 +188,21 @@ MONTH = (
           ("-m", "familycoordbench.analysis.month_page", "--verify", "results/month.html"),
           ("results/carryover/manifest.json", "results/month.html")),
 )
+PORTABILITY = (
+    Check("cpu-portability",
+          ("-m", "familycoordbench.analysis.portability", "results", "results/linux-cpu",
+           "--evidence", "results/cpu-comparison",
+           "--verify", "results/cpu-comparison/comparison.json", "--tables", "docs"),
+          ("results/cpu-comparison/comparison.json", "results/cpu-comparison/linux-tokens.json",
+           "results/cpu-comparison/windows-tokens.json", "results/cpu-comparison/linux.json",
+           "results/cpu-comparison/windows.json", "results/linux-cpu/pipeline/manifest.json",
+           "results/pipeline/manifest.json", "docs/cpu-tables.md", "docs/cpu-tables.zh-CN.md")),
+    Check("cpu-recount",
+          ("-I", "-S", "tools/recount_cpu_calls.py", "results", "results/linux-cpu",
+           "results/cpu-comparison/comparison.json"),
+          ("results/cpu-comparison/comparison.json", "results/linux-cpu/instructions/manifest.json",
+           "results/instructions/manifest.json")),
+)
 COHORT = (
     Check("cohort-comparison",
           ("-m", "familycoordbench.evaluate", "compare", "results/cohort-cautious",
@@ -246,7 +261,8 @@ def run_check(check):
 def scopes():
     studies = {"world": WORLD, "studies": STUDIES, "joint": JOINT, "cohort": COHORT,
                "members": MEMBERS, "timing": TIMING, "design": DESIGN, "transfer": TRANSFER, "models": MODELS,
-               "month": MONTH, "handoff": HANDOFF, "talk": TALK, "sim": SIM, "forks": FORKS}
+               "month": MONTH, "portability": PORTABILITY,
+               "handoff": HANDOFF, "talk": TALK, "sim": SIM, "forks": FORKS}
     studies["all"] = sum(studies.values(), ()) + EARLIER
     return studies
 

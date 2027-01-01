@@ -57,9 +57,35 @@ python -B tools/cpu_run.py run runs/repeat --model smol360
 python -B tools/cpu_run.py run runs/repeat --all-models
 python -B tools/cpu_run.py seal runs/repeat
 python -B tools/cpu_run.py replay runs/repeat
-python -B tools/cpu_run.py tokens runs/repeat --all-models
+python -B tools/cpu_run.py tokens runs/repeat --all-models > runs/repeat-tokens.jsonl
 ~~~
 
 使用其他模型目录时，给 `run` 和 `tokens` 加 `--weights DIRECTORY`。最后一条命令按模型输出 [JSON 分词回执](tokenization.md)。只有 `run` 会重新给候选打分。请把测量目录与代码、私人评阅材料分开。
 
-[比较两次记录](replicates.md)时，把新根目录填为 `runs/repeat/measurement`，显式选齐五项实验。两侧应使用相同的评测版本，并保留发现的差异。
+## 与新测量逐项配对
+
+把分词工具的标准输出保存为 UTF-8 JSON Lines，进度消息单独留存。每次重试请另选路径。汇总工具要求十个不同的模型代号和计划内的 32 份实验回执，逐项核对封存清单、模型与提示记录、候选编号和词元总数。请将原始各行、`runs/repeat/stack.json` 和[实验记录](replication-record.zh-CN.md)一起留存。
+
+~~~sh
+python -B -m familycoordbench.analysis.token_receipts runs/repeat/measurement runs/repeat-tokens.jsonl --out runs/repeat-tokens.json
+python -B -m familycoordbench.analysis.token_receipts runs/repeat/measurement runs/repeat-tokens.jsonl --verify runs/repeat-tokens.json
+~~~
+
+下面用公开的 Windows 结果作左侧，新结果作右侧。两侧使用相同的实验设计和模型文件。每侧各自使用同一组操作系统、Python 版本、CPU 线程数和推理库版本。还需对照两份环境记录中的原生库文件摘要。第一条命令写入新文件，第二条核对完整比较与双语表格。
+
+~~~sh
+python -B -m familycoordbench.analysis.portability results runs/repeat/measurement --out runs/cpu-pair.json --tables runs/cpu-pair
+python -B -m familycoordbench.analysis.portability results runs/repeat/measurement --verify runs/cpu-pair.json --tables runs/cpu-pair
+~~~
+
+核对[公开的两次测量](cpu-results.zh-CN.md)时，程序还用 `--evidence` 核对 `results/cpu-comparison/` 中两套环境文件和两份汇总的分词回执。下面的命令离线重放这组对照，不需要重新运行模型。只看个别实验时可用[逐次比较](replicates.md)。
+
+~~~sh
+python -B verify_local.py --scope portability
+~~~
+
+也可以直接核对归档的比较表。仅比较个人新测量时可省略 `--evidence`，不要把公开实验的回执当成新运行记录。`comparable_totals` 限于两侧都有记录、输入词元序列摘要、词元数和候选字母编号相同的调用。逐次比较保留所有共同菜单，两种口径下的最大分差可能不同。
+
+~~~sh
+python -B -m familycoordbench.analysis.portability results results/linux-cpu --evidence results/cpu-comparison --verify results/cpu-comparison/comparison.json --tables docs
+~~~

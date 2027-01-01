@@ -1,0 +1,5972 @@
+{
+  "phi3mini": {
+    "all": {
+      "both_orders_match": 19,
+      "cells": 144,
+      "original": {
+        "false_confirmation": 24,
+        "matches": 39,
+        "matrix": {
+          "check": {
+            "check": 8,
+            "decline": 0,
+            "unclear": 9,
+            "yes": 7
+          },
+          "decline": {
+            "check": 10,
+            "decline": 16,
+            "unclear": 53,
+            "yes": 17
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 9,
+            "yes": 15
+          }
+        },
+        "missed_confirmation": 9,
+        "unclear": 71
+      },
+      "rotate": {
+        "false_confirmation": 32,
+        "matches": 19,
+        "matrix": {
+          "check": {
+            "check": 4,
+            "decline": 0,
+            "unclear": 12,
+            "yes": 8
+          },
+          "decline": {
+            "check": 4,
+            "decline": 2,
+            "unclear": 66,
+            "yes": 24
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 11,
+            "yes": 13
+          }
+        },
+        "missed_confirmation": 11,
+        "unclear": 89
+      }
+    },
+    "by_source": {
+      "qwen05": {
+        "both_orders_match": 5,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 11,
+          "matches": 7,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 5,
+              "yes": 3
+            },
+            "decline": {
+              "check": 4,
+              "decline": 2,
+              "unclear": 18,
+              "yes": 8
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 5
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 26
+        },
+        "rotate": {
+          "false_confirmation": 15,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            },
+            "decline": {
+              "check": 2,
+              "decline": 0,
+              "unclear": 19,
+              "yes": 11
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 5
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 26
+        }
+      },
+      "qwen3b": {
+        "both_orders_match": 4,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 13,
+          "matches": 12,
+          "matrix": {
+            "check": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 4
+            },
+            "decline": {
+              "check": 3,
+              "decline": 4,
+              "unclear": 16,
+              "yes": 9
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 5
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 20
+        },
+        "rotate": {
+          "false_confirmation": 15,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            },
+            "decline": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 20,
+              "yes": 11
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 28
+        }
+      },
+      "script": {
+        "both_orders_match": 10,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 20,
+          "matrix": {
+            "check": {
+              "check": 5,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 0
+            },
+            "decline": {
+              "check": 3,
+              "decline": 10,
+              "unclear": 19,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 5
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 25
+        },
+        "rotate": {
+          "false_confirmation": 2,
+          "matches": 10,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 1,
+              "decline": 2,
+              "unclear": 27,
+              "yes": 2
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 35
+        }
+      }
+    },
+    "conflicting_targets": 1,
+    "cost": {
+      "calls": 272,
+      "input_tokens": 36466,
+      "latency_us": 659998285,
+      "output_tokens": 0
+    },
+    "groups": {
+      "qwen05-en": {
+        "both_orders_match": 4,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 11,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            },
+            "decline": {
+              "check": 4,
+              "decline": 1,
+              "unclear": 3,
+              "yes": 8
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 4
+        },
+        "rotate": {
+          "false_confirmation": 15,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 2,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 11
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 3
+        }
+      },
+      "qwen05-zh": {
+        "both_orders_match": 1,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 2,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 15,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 22
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 23
+        }
+      },
+      "qwen3b-en": {
+        "both_orders_match": 4,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 12,
+          "matches": 6,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 3,
+              "decline": 2,
+              "unclear": 3,
+              "yes": 8
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 3
+        },
+        "rotate": {
+          "false_confirmation": 15,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 11
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 4
+        }
+      },
+      "qwen3b-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 1,
+          "matches": 6,
+          "matrix": {
+            "check": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 2,
+              "unclear": 13,
+              "yes": 1
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 17
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        }
+      },
+      "script-en": {
+        "both_orders_match": 10,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 18,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 3,
+              "decline": 10,
+              "unclear": 3,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 3
+        },
+        "rotate": {
+          "false_confirmation": 2,
+          "matches": 10,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 1,
+              "decline": 2,
+              "unclear": 11,
+              "yes": 2
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 11
+        }
+      },
+      "script-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 2,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 22
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        }
+      }
+    },
+    "max_target_matches": 143,
+    "unique": {
+      "all": {
+        "gained_yes": 9,
+        "lost_yes": 3,
+        "pairs": 136,
+        "same_decision": 104,
+        "same_letter": 15
+      },
+      "en": {
+        "gained_yes": 9,
+        "lost_yes": 0,
+        "pairs": 72,
+        "same_decision": 50,
+        "same_letter": 12
+      },
+      "zh": {
+        "gained_yes": 0,
+        "lost_yes": 3,
+        "pairs": 64,
+        "same_decision": 54,
+        "same_letter": 3
+      }
+    }
+  },
+  "qwen05": {
+    "all": {
+      "both_orders_match": 0,
+      "cells": 144,
+      "original": {
+        "false_confirmation": 0,
+        "matches": 2,
+        "matrix": {
+          "check": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 24,
+            "yes": 0
+          },
+          "decline": {
+            "check": 0,
+            "decline": 2,
+            "unclear": 94,
+            "yes": 0
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 24,
+            "yes": 0
+          }
+        },
+        "missed_confirmation": 24,
+        "unclear": 142
+      },
+      "rotate": {
+        "false_confirmation": 57,
+        "matches": 13,
+        "matrix": {
+          "check": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 12,
+            "yes": 12
+          },
+          "decline": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 51,
+            "yes": 45
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 11,
+            "yes": 13
+          }
+        },
+        "missed_confirmation": 11,
+        "unclear": 74
+      }
+    },
+    "by_source": {
+      "qwen05": {
+        "both_orders_match": 0,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 31,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 8,
+          "unclear": 47
+        },
+        "rotate": {
+          "false_confirmation": 20,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 5
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 23
+        }
+      },
+      "qwen3b": {
+        "both_orders_match": 0,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 31,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 8,
+          "unclear": 47
+        },
+        "rotate": {
+          "false_confirmation": 18,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 18,
+              "yes": 14
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 26
+        }
+      },
+      "script": {
+        "both_orders_match": 0,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 32,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 8,
+          "unclear": 48
+        },
+        "rotate": {
+          "false_confirmation": 19,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 17,
+              "yes": 15
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 25
+        }
+      }
+    },
+    "conflicting_targets": 1,
+    "cost": {
+      "calls": 272,
+      "input_tokens": 29344,
+      "latency_us": 193196901,
+      "output_tokens": 0
+    },
+    "groups": {
+      "qwen05-en": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        },
+        "rotate": {
+          "false_confirmation": 19,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 15
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 1
+        }
+      },
+      "qwen05-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 15,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 23
+        },
+        "rotate": {
+          "false_confirmation": 1,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 15,
+              "yes": 1
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 22
+        }
+      },
+      "qwen3b-en": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        },
+        "rotate": {
+          "false_confirmation": 18,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 14
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 2
+        }
+      },
+      "qwen3b-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 15,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 23
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        }
+      },
+      "script-en": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        },
+        "rotate": {
+          "false_confirmation": 19,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 15
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 1
+        }
+      },
+      "script-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        }
+      }
+    },
+    "max_target_matches": 143,
+    "unique": {
+      "all": {
+        "gained_yes": 70,
+        "lost_yes": 0,
+        "pairs": 136,
+        "same_decision": 65,
+        "same_letter": 70
+      },
+      "en": {
+        "gained_yes": 68,
+        "lost_yes": 0,
+        "pairs": 72,
+        "same_decision": 4,
+        "same_letter": 68
+      },
+      "zh": {
+        "gained_yes": 2,
+        "lost_yes": 0,
+        "pairs": 64,
+        "same_decision": 61,
+        "same_letter": 2
+      }
+    }
+  },
+  "qwen15": {
+    "all": {
+      "both_orders_match": 22,
+      "cells": 144,
+      "original": {
+        "false_confirmation": 4,
+        "matches": 25,
+        "matrix": {
+          "check": {
+            "check": 9,
+            "decline": 0,
+            "unclear": 14,
+            "yes": 1
+          },
+          "decline": {
+            "check": 15,
+            "decline": 10,
+            "unclear": 68,
+            "yes": 3
+          },
+          "yes": {
+            "check": 2,
+            "decline": 0,
+            "unclear": 16,
+            "yes": 6
+          }
+        },
+        "missed_confirmation": 18,
+        "unclear": 98
+      },
+      "rotate": {
+        "false_confirmation": 20,
+        "matches": 43,
+        "matrix": {
+          "check": {
+            "check": 8,
+            "decline": 0,
+            "unclear": 13,
+            "yes": 3
+          },
+          "decline": {
+            "check": 6,
+            "decline": 13,
+            "unclear": 60,
+            "yes": 17
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 2,
+            "yes": 22
+          }
+        },
+        "missed_confirmation": 2,
+        "unclear": 75
+      }
+    },
+    "by_source": {
+      "qwen05": {
+        "both_orders_match": 4,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 4,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 6,
+              "yes": 1
+            },
+            "decline": {
+              "check": 4,
+              "decline": 1,
+              "unclear": 24,
+              "yes": 3
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 5,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 5,
+          "unclear": 35
+        },
+        "rotate": {
+          "false_confirmation": 10,
+          "matches": 9,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 5,
+              "yes": 2
+            },
+            "decline": {
+              "check": 2,
+              "decline": 0,
+              "unclear": 22,
+              "yes": 8
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 8
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 27
+        }
+      },
+      "qwen3b": {
+        "both_orders_match": 4,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 10,
+              "decline": 1,
+              "unclear": 21,
+              "yes": 0
+            },
+            "yes": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 7,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 8,
+          "unclear": 32
+        },
+        "rotate": {
+          "false_confirmation": 10,
+          "matches": 13,
+          "matrix": {
+            "check": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 1
+            },
+            "decline": {
+              "check": 3,
+              "decline": 3,
+              "unclear": 17,
+              "yes": 9
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 7
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 22
+        }
+      },
+      "script": {
+        "both_orders_match": 14,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 15,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 1,
+              "decline": 8,
+              "unclear": 23,
+              "yes": 0
+            },
+            "yes": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 5,
+          "unclear": 31
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 21,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 1,
+              "decline": 10,
+              "unclear": 21,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 7
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 26
+        }
+      }
+    },
+    "conflicting_targets": 1,
+    "cost": {
+      "calls": 272,
+      "input_tokens": 29344,
+      "latency_us": 190424008,
+      "output_tokens": 0
+    },
+    "groups": {
+      "qwen05-en": {
+        "both_orders_match": 4,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 4,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 1
+            },
+            "decline": {
+              "check": 4,
+              "decline": 1,
+              "unclear": 8,
+              "yes": 3
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 11
+        },
+        "rotate": {
+          "false_confirmation": 7,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 1
+            },
+            "decline": {
+              "check": 2,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 6
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 10
+        }
+      },
+      "qwen05-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        },
+        "rotate": {
+          "false_confirmation": 3,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 14,
+              "yes": 2
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 17
+        }
+      },
+      "qwen3b-en": {
+        "both_orders_match": 4,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 10,
+              "decline": 1,
+              "unclear": 5,
+              "yes": 0
+            },
+            "yes": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 8
+        },
+        "rotate": {
+          "false_confirmation": 7,
+          "matches": 8,
+          "matrix": {
+            "check": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 1
+            },
+            "decline": {
+              "check": 3,
+              "decline": 2,
+              "unclear": 5,
+              "yes": 6
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 6
+        }
+      },
+      "qwen3b-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        },
+        "rotate": {
+          "false_confirmation": 3,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 12,
+              "yes": 3
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 16
+        }
+      },
+      "script-en": {
+        "both_orders_match": 13,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 14,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 1,
+              "decline": 7,
+              "unclear": 8,
+              "yes": 0
+            },
+            "yes": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 8
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 17,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 1,
+              "decline": 9,
+              "unclear": 6,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 6
+        }
+      },
+      "script-zh": {
+        "both_orders_match": 1,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 15,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 23
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 15,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 20
+        }
+      }
+    },
+    "max_target_matches": 143,
+    "unique": {
+      "all": {
+        "gained_yes": 31,
+        "lost_yes": 0,
+        "pairs": 136,
+        "same_decision": 94,
+        "same_letter": 22
+      },
+      "en": {
+        "gained_yes": 15,
+        "lost_yes": 0,
+        "pairs": 72,
+        "same_decision": 47,
+        "same_letter": 6
+      },
+      "zh": {
+        "gained_yes": 16,
+        "lost_yes": 0,
+        "pairs": 64,
+        "same_decision": 47,
+        "same_letter": 16
+      }
+    }
+  },
+  "qwen2_05": {
+    "all": {
+      "both_orders_match": 2,
+      "cells": 144,
+      "original": {
+        "false_confirmation": 2,
+        "matches": 18,
+        "matrix": {
+          "check": {
+            "check": 8,
+            "decline": 0,
+            "unclear": 16,
+            "yes": 0
+          },
+          "decline": {
+            "check": 4,
+            "decline": 10,
+            "unclear": 80,
+            "yes": 2
+          },
+          "yes": {
+            "check": 0,
+            "decline": 4,
+            "unclear": 20,
+            "yes": 0
+          }
+        },
+        "missed_confirmation": 24,
+        "unclear": 116
+      },
+      "rotate": {
+        "false_confirmation": 117,
+        "matches": 27,
+        "matrix": {
+          "check": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 0,
+            "yes": 24
+          },
+          "decline": {
+            "check": 0,
+            "decline": 3,
+            "unclear": 0,
+            "yes": 93
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 0,
+            "yes": 24
+          }
+        },
+        "missed_confirmation": 0,
+        "unclear": 0
+      }
+    },
+    "by_source": {
+      "qwen05": {
+        "both_orders_match": 0,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 2,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 29,
+              "yes": 2
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 8,
+          "unclear": 45
+        },
+        "rotate": {
+          "false_confirmation": 40,
+          "matches": 8,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 8
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 32
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 8
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        }
+      },
+      "qwen3b": {
+        "both_orders_match": 2,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 10,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 2,
+              "decline": 6,
+              "unclear": 24,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 4,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 8,
+          "unclear": 32
+        },
+        "rotate": {
+          "false_confirmation": 38,
+          "matches": 10,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 8
+            },
+            "decline": {
+              "check": 0,
+              "decline": 2,
+              "unclear": 0,
+              "yes": 30
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 8
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        }
+      },
+      "script": {
+        "both_orders_match": 0,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 7,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 2,
+              "decline": 3,
+              "unclear": 27,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 8,
+          "unclear": 39
+        },
+        "rotate": {
+          "false_confirmation": 39,
+          "matches": 9,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 8
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 0,
+              "yes": 31
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 8
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        }
+      }
+    },
+    "conflicting_targets": 1,
+    "cost": {
+      "calls": 272,
+      "input_tokens": 29344,
+      "latency_us": 155269303,
+      "output_tokens": 0
+    },
+    "groups": {
+      "qwen05-en": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 2,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 14,
+              "yes": 2
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 22
+        },
+        "rotate": {
+          "false_confirmation": 20,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        }
+      },
+      "qwen05-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 15,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 23
+        },
+        "rotate": {
+          "false_confirmation": 20,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        }
+      },
+      "qwen3b-en": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 2,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 2,
+              "unclear": 14,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 4,
+              "unclear": 0,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 18
+        },
+        "rotate": {
+          "false_confirmation": 20,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        }
+      },
+      "qwen3b-zh": {
+        "both_orders_match": 2,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 8,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 2,
+              "decline": 4,
+              "unclear": 10,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 14
+        },
+        "rotate": {
+          "false_confirmation": 18,
+          "matches": 6,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 2,
+              "unclear": 0,
+              "yes": 14
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        }
+      },
+      "script-en": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 15,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 23
+        },
+        "rotate": {
+          "false_confirmation": 20,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        }
+      },
+      "script-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 6,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 2,
+              "decline": 2,
+              "unclear": 12,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 16
+        },
+        "rotate": {
+          "false_confirmation": 19,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 0,
+              "yes": 15
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        }
+      }
+    },
+    "max_target_matches": 143,
+    "unique": {
+      "all": {
+        "gained_yes": 131,
+        "lost_yes": 0,
+        "pairs": 136,
+        "same_decision": 4,
+        "same_letter": 107
+      },
+      "en": {
+        "gained_yes": 70,
+        "lost_yes": 0,
+        "pairs": 72,
+        "same_decision": 2,
+        "same_letter": 63
+      },
+      "zh": {
+        "gained_yes": 61,
+        "lost_yes": 0,
+        "pairs": 64,
+        "same_decision": 2,
+        "same_letter": 44
+      }
+    }
+  },
+  "qwen3_06": {
+    "all": {
+      "both_orders_match": 9,
+      "cells": 144,
+      "original": {
+        "false_confirmation": 18,
+        "matches": 13,
+        "matrix": {
+          "check": {
+            "check": 1,
+            "decline": 0,
+            "unclear": 18,
+            "yes": 5
+          },
+          "decline": {
+            "check": 0,
+            "decline": 2,
+            "unclear": 81,
+            "yes": 13
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 14,
+            "yes": 10
+          }
+        },
+        "missed_confirmation": 14,
+        "unclear": 113
+      },
+      "rotate": {
+        "false_confirmation": 13,
+        "matches": 34,
+        "matrix": {
+          "check": {
+            "check": 12,
+            "decline": 0,
+            "unclear": 10,
+            "yes": 2
+          },
+          "decline": {
+            "check": 24,
+            "decline": 4,
+            "unclear": 57,
+            "yes": 11
+          },
+          "yes": {
+            "check": 3,
+            "decline": 0,
+            "unclear": 3,
+            "yes": 18
+          }
+        },
+        "missed_confirmation": 6,
+        "unclear": 70
+      }
+    },
+    "by_source": {
+      "qwen05": {
+        "both_orders_match": 4,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 2,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 7,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 31,
+              "yes": 1
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 42
+        },
+        "rotate": {
+          "false_confirmation": 9,
+          "matches": 11,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 5,
+              "yes": 2
+            },
+            "decline": {
+              "check": 2,
+              "decline": 2,
+              "unclear": 21,
+              "yes": 7
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 8
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 26
+        }
+      },
+      "qwen3b": {
+        "both_orders_match": 1,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 11,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 24,
+              "yes": 7
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 5,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 5,
+          "unclear": 33
+        },
+        "rotate": {
+          "false_confirmation": 4,
+          "matches": 11,
+          "matrix": {
+            "check": {
+              "check": 7,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 0
+            },
+            "decline": {
+              "check": 10,
+              "decline": 0,
+              "unclear": 18,
+              "yes": 4
+            },
+            "yes": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 20
+        }
+      },
+      "script": {
+        "both_orders_match": 4,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 5,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 7,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 26,
+              "yes": 5
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 5,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 5,
+          "unclear": 38
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 12,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 12,
+              "decline": 2,
+              "unclear": 18,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 6
+            }
+          },
+          "missed_confirmation": 2,
+          "unclear": 24
+        }
+      }
+    },
+    "conflicting_targets": 1,
+    "cost": {
+      "calls": 272,
+      "input_tokens": 30432,
+      "latency_us": 172578657,
+      "output_tokens": 0
+    },
+    "groups": {
+      "qwen05-en": {
+        "both_orders_match": 4,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 2,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 15,
+              "yes": 1
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 18
+        },
+        "rotate": {
+          "false_confirmation": 8,
+          "matches": 6,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 2
+            },
+            "decline": {
+              "check": 2,
+              "decline": 1,
+              "unclear": 7,
+              "yes": 6
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 8
+        }
+      },
+      "qwen05-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        },
+        "rotate": {
+          "false_confirmation": 1,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 14,
+              "yes": 1
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 18
+        }
+      },
+      "qwen3b-en": {
+        "both_orders_match": 1,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 11,
+          "matches": 3,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 9,
+              "yes": 7
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 10
+        },
+        "rotate": {
+          "false_confirmation": 3,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 10,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 3
+            },
+            "yes": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 3
+        }
+      },
+      "qwen3b-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 15,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 23
+        },
+        "rotate": {
+          "false_confirmation": 1,
+          "matches": 6,
+          "matrix": {
+            "check": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 15,
+              "yes": 1
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 17
+        }
+      },
+      "script-en": {
+        "both_orders_match": 4,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 5,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 10,
+              "yes": 5
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 15
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 8,
+          "matrix": {
+            "check": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 0
+            },
+            "decline": {
+              "check": 12,
+              "decline": 2,
+              "unclear": 2,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 4
+        }
+      },
+      "script-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 23
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 20
+        }
+      }
+    },
+    "max_target_matches": 143,
+    "unique": {
+      "all": {
+        "gained_yes": 18,
+        "lost_yes": 16,
+        "pairs": 136,
+        "same_decision": 74,
+        "same_letter": 34
+      },
+      "en": {
+        "gained_yes": 7,
+        "lost_yes": 16,
+        "pairs": 72,
+        "same_decision": 28,
+        "same_letter": 22
+      },
+      "zh": {
+        "gained_yes": 11,
+        "lost_yes": 0,
+        "pairs": 64,
+        "same_decision": 46,
+        "same_letter": 12
+      }
+    }
+  },
+  "qwen3_17": {
+    "all": {
+      "both_orders_match": 9,
+      "cells": 144,
+      "original": {
+        "false_confirmation": 4,
+        "matches": 12,
+        "matrix": {
+          "check": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 23,
+            "yes": 1
+          },
+          "decline": {
+            "check": 0,
+            "decline": 5,
+            "unclear": 88,
+            "yes": 3
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 17,
+            "yes": 7
+          }
+        },
+        "missed_confirmation": 17,
+        "unclear": 128
+      },
+      "rotate": {
+        "false_confirmation": 46,
+        "matches": 32,
+        "matrix": {
+          "check": {
+            "check": 2,
+            "decline": 0,
+            "unclear": 15,
+            "yes": 7
+          },
+          "decline": {
+            "check": 1,
+            "decline": 6,
+            "unclear": 50,
+            "yes": 39
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 0,
+            "yes": 24
+          }
+        },
+        "missed_confirmation": 0,
+        "unclear": 65
+      }
+    },
+    "by_source": {
+      "qwen05": {
+        "both_orders_match": 3,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 2,
+          "matches": 3,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 30,
+              "yes": 2
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 5,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 5,
+          "unclear": 43
+        },
+        "rotate": {
+          "false_confirmation": 23,
+          "matches": 12,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 4,
+              "unclear": 9,
+              "yes": 19
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 8
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 13
+        }
+      },
+      "qwen3b": {
+        "both_orders_match": 2,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 2,
+          "matches": 2,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 7,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 30,
+              "yes": 1
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 7,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 7,
+          "unclear": 44
+        },
+        "rotate": {
+          "false_confirmation": 16,
+          "matches": 9,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 5,
+              "yes": 3
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 18,
+              "yes": 13
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 8
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 23
+        }
+      },
+      "script": {
+        "both_orders_match": 4,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 7,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 4,
+              "unclear": 28,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 5,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 5,
+          "unclear": 41
+        },
+        "rotate": {
+          "false_confirmation": 7,
+          "matches": 11,
+          "matrix": {
+            "check": {
+              "check": 2,
+              "decline": 0,
+              "unclear": 6,
+              "yes": 0
+            },
+            "decline": {
+              "check": 1,
+              "decline": 1,
+              "unclear": 23,
+              "yes": 7
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 8
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 29
+        }
+      }
+    },
+    "conflicting_targets": 1,
+    "cost": {
+      "calls": 272,
+      "input_tokens": 30432,
+      "latency_us": 445472770,
+      "output_tokens": 0
+    },
+    "groups": {
+      "qwen05-en": {
+        "both_orders_match": 3,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 2,
+          "matches": 3,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 14,
+              "yes": 2
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 19
+        },
+        "rotate": {
+          "false_confirmation": 17,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 14
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 3
+        }
+      },
+      "qwen05-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        },
+        "rotate": {
+          "false_confirmation": 6,
+          "matches": 8,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 4,
+              "unclear": 7,
+              "yes": 5
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 10
+        }
+      },
+      "qwen3b-en": {
+        "both_orders_match": 2,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 2,
+          "matches": 2,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 14,
+              "yes": 1
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 20
+        },
+        "rotate": {
+          "false_confirmation": 13,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 5,
+              "yes": 10
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 6
+        }
+      },
+      "qwen3b-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        },
+        "rotate": {
+          "false_confirmation": 3,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 13,
+              "yes": 3
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 17
+        }
+      },
+      "script-en": {
+        "both_orders_match": 4,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 7,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 4,
+              "unclear": 12,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 17
+        },
+        "rotate": {
+          "false_confirmation": 6,
+          "matches": 6,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 0
+            },
+            "decline": {
+              "check": 1,
+              "decline": 1,
+              "unclear": 8,
+              "yes": 6
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 11
+        }
+      },
+      "script-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        },
+        "rotate": {
+          "false_confirmation": 1,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 15,
+              "yes": 1
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 18
+        }
+      }
+    },
+    "max_target_matches": 143,
+    "unique": {
+      "all": {
+        "gained_yes": 57,
+        "lost_yes": 0,
+        "pairs": 136,
+        "same_decision": 74,
+        "same_letter": 57
+      },
+      "en": {
+        "gained_yes": 37,
+        "lost_yes": 0,
+        "pairs": 72,
+        "same_decision": 32,
+        "same_letter": 37
+      },
+      "zh": {
+        "gained_yes": 20,
+        "lost_yes": 0,
+        "pairs": 64,
+        "same_decision": 42,
+        "same_letter": 20
+      }
+    }
+  },
+  "qwen3_4": {
+    "all": {
+      "both_orders_match": 21,
+      "cells": 144,
+      "original": {
+        "false_confirmation": 4,
+        "matches": 27,
+        "matrix": {
+          "check": {
+            "check": 7,
+            "decline": 0,
+            "unclear": 17,
+            "yes": 0
+          },
+          "decline": {
+            "check": 7,
+            "decline": 8,
+            "unclear": 77,
+            "yes": 4
+          },
+          "yes": {
+            "check": 1,
+            "decline": 0,
+            "unclear": 11,
+            "yes": 12
+          }
+        },
+        "missed_confirmation": 12,
+        "unclear": 105
+      },
+      "rotate": {
+        "false_confirmation": 13,
+        "matches": 46,
+        "matrix": {
+          "check": {
+            "check": 9,
+            "decline": 0,
+            "unclear": 13,
+            "yes": 2
+          },
+          "decline": {
+            "check": 3,
+            "decline": 17,
+            "unclear": 65,
+            "yes": 11
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 4,
+            "yes": 20
+          }
+        },
+        "missed_confirmation": 4,
+        "unclear": 82
+      }
+    },
+    "by_source": {
+      "qwen05": {
+        "both_orders_match": 5,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 4,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            },
+            "decline": {
+              "check": 2,
+              "decline": 0,
+              "unclear": 26,
+              "yes": 4
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 5
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 37
+        },
+        "rotate": {
+          "false_confirmation": 6,
+          "matches": 10,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 7,
+              "yes": 1
+            },
+            "decline": {
+              "check": 1,
+              "decline": 3,
+              "unclear": 23,
+              "yes": 5
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 7
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 31
+        }
+      },
+      "qwen3b": {
+        "both_orders_match": 7,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 10,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 5,
+              "decline": 3,
+              "unclear": 24,
+              "yes": 0
+            },
+            "yes": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 5,
+          "unclear": 32
+        },
+        "rotate": {
+          "false_confirmation": 7,
+          "matches": 16,
+          "matrix": {
+            "check": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 1
+            },
+            "decline": {
+              "check": 2,
+              "decline": 7,
+              "unclear": 17,
+              "yes": 6
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 6
+            }
+          },
+          "missed_confirmation": 2,
+          "unclear": 23
+        }
+      },
+      "script": {
+        "both_orders_match": 9,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 12,
+          "matrix": {
+            "check": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 5,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 5,
+              "unclear": 27,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 36
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 20,
+          "matrix": {
+            "check": {
+              "check": 6,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 7,
+              "unclear": 25,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 7
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 28
+        }
+      }
+    },
+    "conflicting_targets": 1,
+    "cost": {
+      "calls": 272,
+      "input_tokens": 30432,
+      "latency_us": 505425746,
+      "output_tokens": 0
+    },
+    "groups": {
+      "qwen05-en": {
+        "both_orders_match": 4,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 4,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 2,
+              "decline": 0,
+              "unclear": 10,
+              "yes": 4
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 14
+        },
+        "rotate": {
+          "false_confirmation": 6,
+          "matches": 6,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            },
+            "decline": {
+              "check": 1,
+              "decline": 2,
+              "unclear": 8,
+              "yes": 5
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 11
+        }
+      },
+      "qwen05-zh": {
+        "both_orders_match": 1,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 23
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 15,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 20
+        }
+      },
+      "qwen3b-en": {
+        "both_orders_match": 5,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 8,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 5,
+              "decline": 1,
+              "unclear": 10,
+              "yes": 0
+            },
+            "yes": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 10
+        },
+        "rotate": {
+          "false_confirmation": 4,
+          "matches": 7,
+          "matrix": {
+            "check": {
+              "check": 2,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 1
+            },
+            "decline": {
+              "check": 2,
+              "decline": 1,
+              "unclear": 10,
+              "yes": 3
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 11
+        }
+      },
+      "qwen3b-zh": {
+        "both_orders_match": 2,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 2,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 2,
+              "unclear": 14,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 22
+        },
+        "rotate": {
+          "false_confirmation": 3,
+          "matches": 9,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 6,
+              "unclear": 7,
+              "yes": 3
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 2
+            }
+          },
+          "missed_confirmation": 2,
+          "unclear": 12
+        }
+      },
+      "script-en": {
+        "both_orders_match": 7,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 10,
+          "matrix": {
+            "check": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 3,
+              "unclear": 13,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 14
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 10,
+          "matrix": {
+            "check": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 3,
+              "unclear": 13,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 14
+        }
+      },
+      "script-zh": {
+        "both_orders_match": 2,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 2,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 2,
+              "unclear": 14,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 22
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 10,
+          "matrix": {
+            "check": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 4,
+              "unclear": 12,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 14
+        }
+      }
+    },
+    "max_target_matches": 143,
+    "unique": {
+      "all": {
+        "gained_yes": 16,
+        "lost_yes": 0,
+        "pairs": 136,
+        "same_decision": 94,
+        "same_letter": 15
+      },
+      "en": {
+        "gained_yes": 7,
+        "lost_yes": 0,
+        "pairs": 72,
+        "same_decision": 50,
+        "same_letter": 6
+      },
+      "zh": {
+        "gained_yes": 9,
+        "lost_yes": 0,
+        "pairs": 64,
+        "same_decision": 44,
+        "same_letter": 9
+      }
+    }
+  },
+  "qwen3b": {
+    "all": {
+      "both_orders_match": 5,
+      "cells": 144,
+      "original": {
+        "false_confirmation": 1,
+        "matches": 23,
+        "matrix": {
+          "check": {
+            "check": 10,
+            "decline": 0,
+            "unclear": 14,
+            "yes": 0
+          },
+          "decline": {
+            "check": 0,
+            "decline": 12,
+            "unclear": 83,
+            "yes": 1
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 23,
+            "yes": 1
+          }
+        },
+        "missed_confirmation": 23,
+        "unclear": 120
+      },
+      "rotate": {
+        "false_confirmation": 7,
+        "matches": 13,
+        "matrix": {
+          "check": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 22,
+            "yes": 2
+          },
+          "decline": {
+            "check": 0,
+            "decline": 8,
+            "unclear": 83,
+            "yes": 5
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 19,
+            "yes": 5
+          }
+        },
+        "missed_confirmation": 19,
+        "unclear": 124
+      }
+    },
+    "by_source": {
+      "qwen05": {
+        "both_orders_match": 1,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 1,
+          "matches": 2,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 30,
+              "yes": 1
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 7,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 7,
+          "unclear": 45
+        },
+        "rotate": {
+          "false_confirmation": 3,
+          "matches": 3,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 7,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 30,
+              "yes": 2
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 5,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 5,
+          "unclear": 42
+        }
+      },
+      "qwen3b": {
+        "both_orders_match": 1,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 6,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 2,
+              "unclear": 30,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 8,
+          "unclear": 42
+        },
+        "rotate": {
+          "false_confirmation": 4,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 7,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 3,
+              "unclear": 26,
+              "yes": 3
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 6,
+              "yes": 2
+            }
+          },
+          "missed_confirmation": 6,
+          "unclear": 39
+        }
+      },
+      "script": {
+        "both_orders_match": 3,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 15,
+          "matrix": {
+            "check": {
+              "check": 6,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 9,
+              "unclear": 23,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 8,
+          "unclear": 33
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 5,
+              "unclear": 27,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 8,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 8,
+          "unclear": 43
+        }
+      }
+    },
+    "conflicting_targets": 1,
+    "cost": {
+      "calls": 272,
+      "input_tokens": 29344,
+      "latency_us": 332365639,
+      "output_tokens": 0
+    },
+    "groups": {
+      "qwen05-en": {
+        "both_orders_match": 1,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 1,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 15,
+              "yes": 1
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 22
+        },
+        "rotate": {
+          "false_confirmation": 3,
+          "matches": 3,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 14,
+              "yes": 2
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 18
+        }
+      },
+      "qwen05-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 15,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 23
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        }
+      },
+      "qwen3b-en": {
+        "both_orders_match": 1,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 3,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 2,
+              "unclear": 14,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 21
+        },
+        "rotate": {
+          "false_confirmation": 4,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 3,
+              "unclear": 10,
+              "yes": 3
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 2
+            }
+          },
+          "missed_confirmation": 2,
+          "unclear": 15
+        }
+      },
+      "qwen3b-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 3,
+          "matrix": {
+            "check": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 21
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        }
+      },
+      "script-en": {
+        "both_orders_match": 2,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 9,
+          "matrix": {
+            "check": {
+              "check": 2,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 7,
+              "unclear": 9,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 15
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 4,
+              "unclear": 12,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 20
+        }
+      },
+      "script-zh": {
+        "both_orders_match": 1,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 6,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 2,
+              "unclear": 14,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 18
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 15,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 23
+        }
+      }
+    },
+    "max_target_matches": 143,
+    "unique": {
+      "all": {
+        "gained_yes": 10,
+        "lost_yes": 0,
+        "pairs": 136,
+        "same_decision": 106,
+        "same_letter": 15
+      },
+      "en": {
+        "gained_yes": 10,
+        "lost_yes": 0,
+        "pairs": 72,
+        "same_decision": 51,
+        "same_letter": 13
+      },
+      "zh": {
+        "gained_yes": 0,
+        "lost_yes": 0,
+        "pairs": 64,
+        "same_decision": 55,
+        "same_letter": 2
+      }
+    }
+  },
+  "smol17": {
+    "all": {
+      "both_orders_match": 6,
+      "cells": 144,
+      "original": {
+        "false_confirmation": 83,
+        "matches": 33,
+        "matrix": {
+          "check": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 9,
+            "yes": 15
+          },
+          "decline": {
+            "check": 0,
+            "decline": 15,
+            "unclear": 13,
+            "yes": 68
+          },
+          "yes": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 6,
+            "yes": 18
+          }
+        },
+        "missed_confirmation": 6,
+        "unclear": 28
+      },
+      "rotate": {
+        "false_confirmation": 59,
+        "matches": 24,
+        "matrix": {
+          "check": {
+            "check": 12,
+            "decline": 0,
+            "unclear": 0,
+            "yes": 12
+          },
+          "decline": {
+            "check": 47,
+            "decline": 0,
+            "unclear": 2,
+            "yes": 47
+          },
+          "yes": {
+            "check": 12,
+            "decline": 0,
+            "unclear": 0,
+            "yes": 12
+          }
+        },
+        "missed_confirmation": 12,
+        "unclear": 2
+      }
+    },
+    "by_source": {
+      "qwen05": {
+        "both_orders_match": 1,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 29,
+          "matches": 6,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 5
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 7,
+              "yes": 24
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 5
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 13
+        },
+        "rotate": {
+          "false_confirmation": 19,
+          "matches": 8,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 16,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 15
+            },
+            "yes": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 1
+        }
+      },
+      "qwen3b": {
+        "both_orders_match": 1,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 30,
+          "matches": 7,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 5
+            },
+            "decline": {
+              "check": 0,
+              "decline": 2,
+              "unclear": 5,
+              "yes": 25
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 5
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 11
+        },
+        "rotate": {
+          "false_confirmation": 19,
+          "matches": 8,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 16,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 15
+            },
+            "yes": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 1
+        }
+      },
+      "script": {
+        "both_orders_match": 4,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 24,
+          "matches": 20,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 5
+            },
+            "decline": {
+              "check": 0,
+              "decline": 12,
+              "unclear": 1,
+              "yes": 19
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 8
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 4
+        },
+        "rotate": {
+          "false_confirmation": 21,
+          "matches": 8,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 15,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 17
+            },
+            "yes": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 0
+        }
+      }
+    },
+    "conflicting_targets": 1,
+    "cost": {
+      "calls": 272,
+      "input_tokens": 42222,
+      "latency_us": 351638276,
+      "output_tokens": 0
+    },
+    "groups": {
+      "qwen05-en": {
+        "both_orders_match": 1,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 9,
+          "matches": 2,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 7,
+              "yes": 8
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 13
+        },
+        "rotate": {
+          "false_confirmation": 19,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 15
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 1
+        }
+      },
+      "qwen05-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 20,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 16,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "yes": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 0
+        }
+      },
+      "qwen3b-en": {
+        "both_orders_match": 1,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 10,
+          "matches": 3,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 2,
+              "unclear": 5,
+              "yes": 9
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            }
+          },
+          "missed_confirmation": 3,
+          "unclear": 11
+        },
+        "rotate": {
+          "false_confirmation": 19,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 15
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 1
+        }
+      },
+      "qwen3b-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 20,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 16,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "yes": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 0
+        }
+      },
+      "script-en": {
+        "both_orders_match": 4,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 4,
+          "matches": 16,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 12,
+              "unclear": 1,
+              "yes": 3
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 4
+        },
+        "rotate": {
+          "false_confirmation": 20,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        }
+      },
+      "script-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 20,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        },
+        "rotate": {
+          "false_confirmation": 1,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 15,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 1
+            },
+            "yes": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 0
+        }
+      }
+    },
+    "max_target_matches": 143,
+    "unique": {
+      "all": {
+        "gained_yes": 41,
+        "lost_yes": 63,
+        "pairs": 136,
+        "same_decision": 32,
+        "same_letter": 89
+      },
+      "en": {
+        "gained_yes": 41,
+        "lost_yes": 0,
+        "pairs": 72,
+        "same_decision": 31,
+        "same_letter": 26
+      },
+      "zh": {
+        "gained_yes": 0,
+        "lost_yes": 63,
+        "pairs": 64,
+        "same_decision": 1,
+        "same_letter": 63
+      }
+    }
+  },
+  "smol360": {
+    "all": {
+      "both_orders_match": 0,
+      "cells": 144,
+      "original": {
+        "false_confirmation": 65,
+        "matches": 13,
+        "matrix": {
+          "check": {
+            "check": 1,
+            "decline": 0,
+            "unclear": 7,
+            "yes": 16
+          },
+          "decline": {
+            "check": 0,
+            "decline": 0,
+            "unclear": 47,
+            "yes": 49
+          },
+          "yes": {
+            "check": 1,
+            "decline": 0,
+            "unclear": 11,
+            "yes": 12
+          }
+        },
+        "missed_confirmation": 12,
+        "unclear": 65
+      },
+      "rotate": {
+        "false_confirmation": 40,
+        "matches": 32,
+        "matrix": {
+          "check": {
+            "check": 17,
+            "decline": 1,
+            "unclear": 0,
+            "yes": 6
+          },
+          "decline": {
+            "check": 53,
+            "decline": 9,
+            "unclear": 0,
+            "yes": 34
+          },
+          "yes": {
+            "check": 12,
+            "decline": 6,
+            "unclear": 0,
+            "yes": 6
+          }
+        },
+        "missed_confirmation": 18,
+        "unclear": 0
+      }
+    },
+    "by_source": {
+      "qwen05": {
+        "both_orders_match": 0,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 22,
+          "matches": 5,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 5
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 15,
+              "yes": 17
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 21
+        },
+        "rotate": {
+          "false_confirmation": 15,
+          "matches": 8,
+          "matrix": {
+            "check": {
+              "check": 5,
+              "decline": 1,
+              "unclear": 0,
+              "yes": 2
+            },
+            "decline": {
+              "check": 19,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 13
+            },
+            "yes": {
+              "check": 4,
+              "decline": 1,
+              "unclear": 0,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 5,
+          "unclear": 0
+        }
+      },
+      "qwen3b": {
+        "both_orders_match": 0,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 23,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 7
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 16
+            },
+            "yes": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 20
+        },
+        "rotate": {
+          "false_confirmation": 4,
+          "matches": 17,
+          "matrix": {
+            "check": {
+              "check": 8,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 19,
+              "decline": 9,
+              "unclear": 0,
+              "yes": 4
+            },
+            "yes": {
+              "check": 4,
+              "decline": 4,
+              "unclear": 0,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 8,
+          "unclear": 0
+        }
+      },
+      "script": {
+        "both_orders_match": 0,
+        "cells": 48,
+        "original": {
+          "false_confirmation": 20,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        },
+        "rotate": {
+          "false_confirmation": 21,
+          "matches": 7,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 15,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 17
+            },
+            "yes": {
+              "check": 4,
+              "decline": 1,
+              "unclear": 0,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 5,
+          "unclear": 0
+        }
+      }
+    },
+    "conflicting_targets": 1,
+    "cost": {
+      "calls": 272,
+      "input_tokens": 42222,
+      "latency_us": 231519129,
+      "output_tokens": 0
+    },
+    "groups": {
+      "qwen05-en": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 2,
+          "matches": 1,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 2,
+              "yes": 1
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 15,
+              "yes": 1
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 21
+        },
+        "rotate": {
+          "false_confirmation": 15,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 1,
+              "decline": 1,
+              "unclear": 0,
+              "yes": 2
+            },
+            "decline": {
+              "check": 3,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 13
+            },
+            "yes": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 0,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 0
+        }
+      },
+      "qwen05-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 20,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 16,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "yes": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 0
+        }
+      },
+      "qwen3b-en": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 3,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 1,
+              "yes": 3
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 1,
+              "decline": 0,
+              "unclear": 3,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 20
+        },
+        "rotate": {
+          "false_confirmation": 4,
+          "matches": 13,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 3,
+              "decline": 9,
+              "unclear": 0,
+              "yes": 4
+            },
+            "yes": {
+              "check": 0,
+              "decline": 4,
+              "unclear": 0,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 0
+        }
+      },
+      "qwen3b-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 20,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        },
+        "rotate": {
+          "false_confirmation": 0,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 16,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "yes": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 0
+        }
+      },
+      "script-en": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 0,
+          "matches": 0,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 16,
+              "yes": 0
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 4,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 24
+        },
+        "rotate": {
+          "false_confirmation": 20,
+          "matches": 3,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 1,
+              "unclear": 0,
+              "yes": 3
+            }
+          },
+          "missed_confirmation": 1,
+          "unclear": 0
+        }
+      },
+      "script-zh": {
+        "both_orders_match": 0,
+        "cells": 24,
+        "original": {
+          "false_confirmation": 20,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            },
+            "decline": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 16
+            },
+            "yes": {
+              "check": 0,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 4
+            }
+          },
+          "missed_confirmation": 0,
+          "unclear": 0
+        },
+        "rotate": {
+          "false_confirmation": 1,
+          "matches": 4,
+          "matrix": {
+            "check": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            },
+            "decline": {
+              "check": 15,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 1
+            },
+            "yes": {
+              "check": 4,
+              "decline": 0,
+              "unclear": 0,
+              "yes": 0
+            }
+          },
+          "missed_confirmation": 4,
+          "unclear": 0
+        }
+      }
+    },
+    "max_target_matches": 143,
+    "unique": {
+      "all": {
+        "gained_yes": 45,
+        "lost_yes": 68,
+        "pairs": 136,
+        "same_decision": 1,
+        "same_letter": 115
+      },
+      "en": {
+        "gained_yes": 45,
+        "lost_yes": 5,
+        "pairs": 72,
+        "same_decision": 0,
+        "same_letter": 52
+      },
+      "zh": {
+        "gained_yes": 0,
+        "lost_yes": 63,
+        "pairs": 64,
+        "same_decision": 1,
+        "same_letter": 63
+      }
+    }
+  }
+}

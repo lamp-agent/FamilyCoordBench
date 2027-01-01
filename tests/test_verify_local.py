@@ -85,6 +85,16 @@ class VerifyLocalTests(unittest.TestCase):
                                      "--verify", "results/recovery.html"])
         self.assertTrue(all("run" not in cmd and "seal" not in cmd for cmd in calls))
 
+    def test_portability_compares_two_full_runs_and_their_published_tables(self):
+        self.assertEqual(local.main(["--scope", "portability"]), 0)
+        self.assertEqual([c.args[0][2:] for c in self.launch.call_args_list], [
+            ["-m", "familycoordbench.analysis.portability", "results", "results/linux-cpu",
+             "--evidence", "results/cpu-comparison",
+             "--verify", "results/cpu-comparison/comparison.json", "--tables", "docs"],
+            ["-I", "-S", "tools/recount_cpu_calls.py", "results", "results/linux-cpu",
+             "results/cpu-comparison/comparison.json"],
+        ])
+
     def test_month_checks_ledger_independent_counts_and_view(self):
         self.assertEqual(local.main(["--scope", "month"]), 0)
         self.assertEqual([c.args[0][2:] for c in self.launch.call_args_list], [
@@ -123,12 +133,15 @@ class VerifyLocalTests(unittest.TestCase):
             "instructions", "instruction-repeat", "intentions", "recovery", "contacts", "forecast",
             "pipeline", "crossed", "reader-effects", "calendar-conflict",
             "study-tables", "model-report", "recovery-demo",
-            "carryover", "carryover-recount", "carryover-calendar",
+            "carryover", "carryover-recount", "carryover-calendar", "cpu-portability", "cpu-recount",
         })
         for name, call in zip(names, self.launch.call_args_list, strict=True):
             args = call.args[0][2:]
             if name == "carryover-recount":
                 self.assertEqual(args, ["tools/recount_carryover.py", "results/carryover"])
+            elif name == "cpu-recount":
+                self.assertEqual(args, ["-I", "-S", "tools/recount_cpu_calls.py", "results",
+                                        "results/linux-cpu", "results/cpu-comparison/comparison.json"])
             elif name == "second-contact-recount":
                 self.assertEqual(args, ["tools/recount_second_contact.py", "--verify",
                                         "results/second-contact/plan.json"])

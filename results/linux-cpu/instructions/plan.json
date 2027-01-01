@@ -1,0 +1,36 @@
+{
+  "arms": [
+    "original",
+    "rotate",
+    "rewrite"
+  ],
+  "control": "One masked response per template, arm and language scored on all three variants.",
+  "inputs_sha256": "f263200289297d76c3f0b36ca5a04642c9aa03607d43b873f7144ebbbebd53b1",
+  "labels": "ABC",
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "models": [
+    "qwen05",
+    "smol17",
+    "qwen3b",
+    "qwen2_05",
+    "smol360",
+    "qwen15",
+    "phi3mini",
+    "qwen3_06",
+    "qwen3_17",
+    "qwen3_4"
+  ],
+  "n_ctx": 512,
+  "no_retries": true,
+  "primary": "All three private instructions answered correctly under both original and rotated options.",
+  "protocol": "fcb-instruction-controls/0.21.0-draft.1",
+  "rule": "Greedy choice between three distinct next-token logits.",
+  "seed": 42,
+  "state_reset": true,
+  "threads": 6,
+  "trials": 600,
+  "unit": "Service template within each language. No household or free-form tool-use inference."
+}

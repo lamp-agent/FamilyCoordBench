@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scope: [models, month]
+        scope: [models, month, portability]
     steps:
       - uses: actions/checkout@v6
         with:

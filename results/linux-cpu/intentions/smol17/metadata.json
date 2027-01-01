@@ -1,0 +1,23 @@
+{
+  "add_bos": false,
+  "backend": "gguf",
+  "device": "cpu",
+  "expected_version": "0.3.19",
+  "model": "smol17",
+  "n_batch": 512,
+  "n_ctx": 512,
+  "name": "SmolLM2-1.7B-Instruct",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "repeat_penalty": 1.0,
+  "revision": "2d4a76a30b4af41ecd395c35725ac11688d4cfe4",
+  "runtime": "llama-cpp-python",
+  "seed": 42,
+  "sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+  "source": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
+  "temperature": 0.0,
+  "template": "chatml",
+  "template_sha256": "dc126cf0155881b6f71b8e9a239956ae0ba45f68df08b016dadddf4c61120217",
+  "threads": 6,
+  "version": "0.3.19"
+}
