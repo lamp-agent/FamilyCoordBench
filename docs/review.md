@@ -14,7 +14,7 @@ Each pair uses different orders. In total there are 12 initial readers and 162 q
 
 The rehearsal and the study contain the same questions. Reserve the demonstration packets for staff who will neither rate nor adjudicate the material. Prospective readers can [check their device](../study/device-check.zh-CN.html) with an unrelated shapes and colors exercise. The exercise file contains no selections. It cannot enter the response inbox.
 
-For a live study, prepare a separate [participant information sheet](briefing.zh-CN.md) with the actual organizer, contact and data handling details, compensation, expected time, return and withdrawal instructions. The script checks those dates against the verified envelopes. Give each reader the applicable notice and a single ZIP. The reply file contains an opaque code, the questionnaire, the consent marker and the choices. Store contact details separately as the return channel may identify a participant.
+For a live study, prepare a separate [participant information sheet](briefing.zh-CN.md) with the actual organizer, contact and data handling details, compensation, expected time, return and withdrawal instructions. Organizers can use the [offline Chinese editor](../study/briefing-editor.zh-CN.html) to save the settings and [check all missing fields](briefing.zh-CN.md#一次查出全部缺项) in one step. The check compares dates against the verified envelopes. Keep the configuration with the organizer. Give each reader the applicable notice and a single ZIP. The reply file contains an opaque code, the questionnaire, the consent marker and the choices. Store contact details separately as the return channel may identify a participant.
 
 ## Rehearse the handoff
 

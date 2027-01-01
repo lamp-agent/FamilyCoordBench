@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>评阅安排 · FamilyCoordBench</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143633;--soft:#48645f;--line:#cedbd6;--brand:#00675a;--link:#00584d;--error:#923b1e;--mint:#e4f3ed;--paper:#fff;--bg:#f4f7f4}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+main,header,footer{width:min(1136px,calc(100% - 56px));margin:auto}
+header,.cap,.controls,.sectionTitle,.stage,.cluster{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:1.15rem 0}
+header b{letter-spacing:-.02em;font-size:1.16rem}
+header span{display:inline-flex;align-items:center;gap:.5rem;color:var(--brand);font-weight:620;font-size:.9rem}
+header i{width:.6rem;height:.6rem;border-radius:50%;background:#208770}
+main{padding:2rem 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.75rem,4vw,2.4rem);line-height:1.32;letter-spacing:-.02em}
+h2{font-size:1.45rem;line-height:1.4}
+h3{font-size:1.03rem}
+p,small,footer{color:var(--soft)}
+p{margin-top:.45rem}
+small{display:block;font-size:.89rem}
+button,textarea,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:43px;padding:.48rem 1.05rem;border:1px solid #b0c9c3;border-radius:.65rem;background:white;color:var(--link);font-size:.94rem;font-weight:620;cursor:pointer}
+button:hover{background:var(--mint)}
+button.primary{background:var(--brand);color:white;border-color:var(--brand)}
+button.primary:hover{background:#004f46}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #2169b7;outline-offset:4px}
+.cap{padding-bottom:1.25rem;align-items:center}
+.cap p{max-width:740px}
+.cluster{justify-content:start}
+#fileStatus,#saveNote{font-size:.93rem;margin:0;color:var(--link)}
+#fileStatus:not(:empty),#saveNote:not(:empty){margin-bottom:1em}
+.dash{display:grid;grid-template-columns:minmax(220px,270px) minmax(0,1fr);align-items:start;gap:1.7rem}
+aside,section{min-width:0}
+aside{position:sticky;top:1rem;padding:.85rem 0}
+nav{display:grid;gap:.42rem}
+.stage{text-align:left;width:100%;color:var(--ink);border-color:transparent;background:transparent;font-weight:560;padding:.82rem;flex-wrap:nowrap;min-height:52px}
+.stage span{flex:1}
+.stage b{color:var(--soft);font-weight:550;font-size:.84rem;white-space:nowrap}
+.stage[aria-current]{background:#d9ede6;color:#09594e;font-weight:680}
+.stage[aria-current] b{color:var(--brand)}
+.stage i{font-style:normal;font-size:.85rem;font-variant-numeric:tabular-nums}
+aside .status{padding:1.1rem .8rem 0;margin-top:.9rem;border-top:1px solid var(--line)}
+progress{display:block;width:100%;height:.6rem;margin:.65rem 0 .8rem;accent-color:var(--brand)}
+progress::-webkit-progress-bar{background:#dce6e2;border-radius:1em}
+progress::-webkit-progress-value{background:var(--brand);border-radius:1em}
+article{min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:1.3rem;padding:clamp(1.2rem,3.2vw,2.15rem)}
+section>p{font-size:.97rem}
+.sectionTitle{align-items:baseline}
+.sectionTitle b{font-size:.82rem;font-weight:590;color:var(--brand)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.4rem;margin:1.4rem 0}
+.field{min-width:0}
+.wide{grid-column:1/-1}
+label{display:block;font-size:.965rem;font-weight:640}
+.field small{margin:.22rem 0 0;min-height:1.5rem}
+input,textarea{display:block;width:100%;min-width:0;border:1px solid #afc4be;border-radius:.6rem;background:#fcfefc;padding:.6rem .78rem;margin:.42rem 0 0;line-height:1.55}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#b34721;background:#fffbf6}
+textarea{resize:vertical}
+code,.code{font: .92rem/1.55 ui-monospace,Consolas,"Microsoft Yahei",monospace}
+.warning{font-size:.9rem;color:var(--error);margin-top:.25rem}
+fieldset{border:0;margin:1.2rem 0 0;padding:0;min-inline-size:0}
+fieldset .fields{margin-top:.7rem}
+legend{padding-top:.75rem;border-top:1px solid var(--line);width:100%;font-weight:690}
+legend small{font-weight:460;display:inline;margin-left:.65rem}
+select.time{display:block;max-width:100%;color:var(--brand);background:#f7fbf9;border:1px solid #adc9c2;border-radius:.5rem;padding:.38rem .55rem;font:inherit;font-variant-numeric:tabular-nums;margin-top:.5rem;font-size:.92rem}
+select:disabled{opacity:1}
+#saveNote{margin-top:1rem}
+#saveNote:not(:empty){padding:.5rem .7rem;background:#eff7f5;border-radius:.6rem}
+:where(button, input, textarea, select, h2){scroll-margin-block:1rem}
+.note{margin:1.18rem 0;padding:1rem 1.1rem;background:#edf5f1;border-radius:.8rem;color:var(--ink)}
+.note p{font-size:.94rem}
+.note.warn{background:#fff2df;color:#6c3c13}
+#problems{padding:0;list-style:none;margin:1rem 0}
+#problems li{border-bottom:1px solid #d9e6e0}
+#problems button{padding:.52rem .2rem;background:none;border:none;text-align:left;justify-content:flex-start;width:100%;font-weight:520}
+#problems button:hover{text-decoration:underline}
+.controls{border-top:1px solid var(--line);padding-top:1.3rem;margin-top:1.35rem}
+#content{white-space:pre;font: .88rem/1.58 ui-monospace,Consolas,monospace}
+#manual{margin-top:1rem}
+#manual button{margin-top:.6rem}
+#copyDates{margin-top:.8rem;white-space:normal}
+#completion{font-weight:680;color:#134840}
+footer{font-size:.89rem;border-top:1px solid var(--line);padding:1rem 0 1.6rem}
+@media(max-width:855px){
+ header,main,footer{width:calc(100% - 32px)}
+ main{padding:1.5rem 0}
+ .dash{grid-template-columns:minmax(0,1fr);gap:1rem}
+ aside{position:relative;top:auto;padding:0}
+ aside .status{margin-top:.7rem;padding:.6rem 0 0}
+ .status small{display:none}
+ progress{margin:.3rem 0 0}
+ nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem}
+ .stage{min-width:0;flex-direction:column;align-items:center;justify-content:start;gap:.12rem;padding:.5rem .12rem;font-size:.92rem}
+ .stage i{display:none}
+}
+@media(max-width:590px){
+ body{font-size:15px}
+ header,main,footer{width:calc(100% - 24px)}
+ header{padding:.9rem 0}
+ header b{font-size:1.05rem}
+ header span{font-size:.82rem}
+ .fields{grid-template-columns:minmax(0,1fr);gap:.92rem;margin-top:1rem}
+ article{border-radius:.95rem;padding:1rem}
+ input,textarea{font-size:16px}
+ .sectionTitle{gap:.2rem}
+ .sectionTitle b{display:none}
+ .stage{font-size:.86rem}
+ .controls{gap:.5rem}
+ .controls button{padding:.5rem .78rem}
+ .cap{padding-bottom:.8rem}
+ button{font-size:.9rem;min-height:44px}
+ legend small{margin-left:.3rem}
+}
+</style>
+</head>
+<body>
+<header>
+ <b lang="en">FamilyCoordBench</b>
+ <span><i></i>组织者使用 · 本地填写</span>
+</header>
+<main>
+ <div class="cap">
+  <div>
+   <h1>安排一次双人盲评</h1>
+   <p>6 组材料，每组由 2 位成年人独立阅读。填好配置后可制作知情说明。<br>配置只交给组织者保管。请勿填写参与者信息、题目或答案。</p>
+  </div>
+  <div class="cluster"><button id="chooseFile" type="button">打开已有配置</button>
+   <input type="file" hidden id="file" accept=".json,application/json" aria-label="选择本地配置">
+  </div>
+ </div>
+ <p id="fileStatus" role="status"></p>
+ <noscript>本地填写页面需要 JavaScript。也可按仓库中的知情说明指南直接编辑 JSON 配置。</noscript>
+ <div class="dash" hidden id="dash">
+  <aside>
+   <nav aria-label="填写步骤" id="steps"></nav>
+   <div class="status">
+    <div id="completion"></div>
+    <progress max="37" value="0" aria-label="填写进度"></progress>
+    <small>页面不会自动保存或上传。离开前可在“核对保存”里另存草稿。</small>
+   </div>
+  </aside>
+  <article>
+   <section aria-labelledby="title-0">
+    <div class="sectionTitle"><h2 id="title-0" tabindex="-1">谁负责这次评阅？</h2><b>第 1 步 / 4</b></div>
+    <p>请按真实安排填写。说明涵盖读者参加前、作答时和交回后的选择。</p>
+    <div class="fields" id="roles"></div>
+   </section>
+   <section hidden aria-labelledby="title-1">
+    <div class="sectionTitle"><h2 id="title-1" tabindex="-1">交回、退出和补偿</h2><b>第 2 步 / 4</b></div>
+    <p>说明如何自愿交回、联系谁撤回，以及不同选择下的补偿。没有补偿时也请写明。</p>
+    <div class="fields" id="returns"></div>
+   </section>
+   <section hidden aria-labelledby="title-2">
+    <div class="sectionTitle"><h2 id="title-2" tabindex="-1">每一组怎样安排？</h2><b>第 3 步 / 4</b></div>
+    <p>原问卷已写明删除日。撤回应覆盖删除日前的最后一天。请在运行核对命令的管理机上确认时区和交回时间。</p>
+    <div class="note"><b id="zone"></b><p>交回时间按所选日期换算。若当地时间重复出现，请在“UTC 偏移”中选定一次。不存在的当地时间需要重选。</p></div>
+    <div id="schedules"></div>
+   </section>
+   <section hidden aria-labelledby="title-3">
+    <div class="sectionTitle"><h2 id="title-3" tabindex="-1">核对并保存到本机</h2><b>第 4 步 / 4</b></div>
+    <div id="assessment" class="note" role="status"></div>
+    <ul id="problems"></ul>
+    <h3>仅保存组织者配置</h3>
+    <p>选择受限目录和新文件名。请单独保管，切勿放入要发给读者的文件夹。本页只检查填写格式。保存后还需要用 Python 核对原表和分发包。</p>
+    <p id="saveNote" role="status"></p>
+    <div class="cluster">
+     <button type="button" id="save" class="primary">另存配置</button>
+     <button type="button" id="reveal" aria-expanded="false" aria-controls="manual">查看配置文本</button>
+    </div>
+    <div hidden id="manual">
+     <label for="content">请把以下内容保存为新的 UTF-8 JSON 文件</label>
+     <small>这里含联络方式等资料。请留意剪贴板同步或屏幕共享。</small>
+     <textarea id="content" rows="10" readonly autocomplete="off" spellcheck="false" wrap="off"></textarea>
+     <button id="selectAll" type="button">全选文本</button>
+    </div>
+    <div class="note">
+     <b>下一步核对配置</b>
+     <p>保存后，用仓库的 <code>study.briefing_check</code> 核对材料和日期。回到本页打开保存的配置，可以继续填写。制作说明和单人材料的步骤见 <code>docs/briefing.zh-CN.md</code>。</p>
+    </div>
+   </section>
+   <div class="controls">
+    <button id="back" type="button">上一步</button>
+    <button id="next" type="button" class="primary">下一步</button>
+   </div>
+  </article>
+ </div>
+</main>
+<footer>FamilyCoordBench · 中文初评 · 仅供组织者安排工作。代码采用 MIT，文档采用 CC BY 4.0。</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const keyVersion='fcb-review-briefing/1';
+const groupNames={
+ 'timing-01':'联系时限','members-01':'家人回复 1','members-02':'家人回复 2',
+ 'members-03':'家人回复 3','members-04':'家人回复 4','world-01':'家庭安排'
+};
+const groups=Object.keys(groupNames);
+const items=[
+ ['distribution_digest','分发包摘要','打包时独立保存的 SHA-256，共 64 个小写十六进制字符。',true],
+ ['organizer','组织者','负责的组织或负责人。'],
+ ['contact','联络方式','读者可以实际使用的联系方式。'],
+ ['purpose','评阅用途','用中性语言说明为什么收集这些判断。',true],
+ ['custodian','资料保管人','由谁负责保管和清理资料。'],
+ ['access','谁能查阅','说明各方能看到哪些资料。'],
+ ['storage','保管、备份与清理','写明保管范围、如何分开联络资料和回表，以及备份和清理安排。',true],
+ ['return_channel','交回方式','读者如何自愿交回 JSON 文件。',true],
+ ['withdrawal_method','撤回方式','读者如何凭表格代号，通过原发件渠道申请撤回。',true],
+ ['compensation.participate','参加或跳过部分问题','补偿条件、金额、方式和时间。',true],
+ ['compensation.decline','不参加','不参加时的安排。'],
+ ['compensation.stop','中途退出或不交回','明确中途停止有什么影响。'],
+ ['compensation.withdraw','交回后申请撤回','已经交回再撤回时的安排。',true]
+];
+const fields=new Map(), stages=['组织与保管','交回与补偿','时间安排','核对保存'];
+let step=0, dirty=false, confirmLoad=false;
+function el(tag,cls='',text=''){
+ const node=document.createElement(tag);node.className=cls;node.textContent=text;return node;
+}
+function field(parent,stage,key,label,hint,wide=false,type='text'){
+ const id='entry-'+key.replaceAll('.','-');
+ const cell=el('div',wide?'field wide':'field');
+ const cap=el('label','',label),note=el('small','',hint);
+ cap.htmlFor=id;note.id=id+'-note';note.hidden=!hint;
+ const input=(wide&&key!=='distribution_digest')?el('textarea'):el('input');
+ input.id=id;
+ if(input.tagName==='INPUT')input.type=type;
+ else input.rows=2;
+ if(key==='distribution_digest')input.className='code';
+ if(type==='number'){input.min='1';input.step='1';input.inputMode='numeric'}
+ input.spellcheck=false;input.autocomplete='off';input.autocapitalize='off';
+ const warning=el('p','warning');warning.hidden=true;warning.id=id+'-error';
+ input.setAttribute('aria-describedby',note.id+' '+warning.id);
+ input.addEventListener('input',()=>{
+  if(key.endsWith('.return_by'))updateOffset(key.split('.')[1]);
+  touched(key);
+ });
+ cell.append(cap,note,input,warning);parent.append(cell);
+ fields.set(key,{key,input,cell,warning,stage,label});return input;
+}
+function val(key){return fields.get(key).input.value}
+function groupKey(name,part){return 'groups.'+name+'.'+part}
+function valueOf(name,part){return val(groupKey(name,part))}
+const pad=(v,n=2)=>String(v).padStart(n,'0');
+function wall(t){
+ return pad(t.getFullYear(),4)+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())+'T'+pad(t.getHours())+':'+pad(t.getMinutes());
+}
+function offset(n){
+ const v=Math.abs(n);return (n<0?'-':'+')+pad(Math.floor(v/60))+':'+pad(v%60);
+}
+function optionsFor(w){
+ if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(w))return [];
+ const base=Date.parse(w+'Z');
+ if(!Number.isFinite(base))return [];
+ const options=new Set();
+ for(const delta of [-48,-24,0,24,48]){
+  const n=-new Date(base+delta*3600000).getTimezoneOffset();
+  if(wall(new Date(base-n*60000))===w)options.add(offset(n));
+ }
+ return [...options];
+}
+function updateOffset(name,fromFile){
+ const w=valueOf(name,'return_by'),select=$('zone-'+name);
+ const values=optionsFor(w);
+ select.replaceChildren();
+ if(!values.length||values.length>1)select.add(new Option(values.length?'选择重复时刻':'填写有效时间后显示',''));
+ for(const v of values)select.add(new Option('UTC'+v,v));
+ if(fromFile&&!values.includes(fromFile)){
+  select.add(new Option('原配置 UTC'+fromFile,fromFile));
+ }
+ if(fromFile)select.value=fromFile;
+ select.disabled=select.options.length===1;
+}
+function buildSchedule(name,n){
+ const fs=el('fieldset'),title=el('legend','',groupNames[name]);
+ title.append(el('small','',name+' · 2 人'));fs.append(title);
+ const grid=el('div','fields');fs.append(grid);
+ field(grid,2,groupKey(name,'minutes'),'预计用时（分钟）','每人预计需要的整分钟数。',false,'number');
+ const due=field(grid,2,groupKey(name,'return_by'),'交回截止时间','按管理机的当地时间填写。',false,'datetime-local');
+ const zone=el('select');
+ zone.id='zone-'+name;zone.className='time';zone.setAttribute('aria-label',groupNames[name]+' UTC 偏移');
+ zone.addEventListener('change',()=>touched(groupKey(name,'return_by')));
+ due.after(zone);
+ field(grid,2,groupKey(name,'delete_on'),'删除日','须与两份原问卷一致。',false,'date');
+ field(grid,2,groupKey(name,'withdraw_through'),'撤回截止日','含删除日前的一整天。',false,'date');
+ if(!n){
+  const btn=el('button','','将本组日期和截止时间填入其他空白项');
+  btn.id='copyDates';btn.type='button';
+  btn.addEventListener('click',copyDates);
+  const feedback=el('p');feedback.id='copyResult';feedback.setAttribute('role','status');
+  fs.append(btn,feedback);
+ }
+ $('schedules').append(fs);
+ updateOffset(name);
+}
+function copyDates(){
+ let copied=0;
+ for(const name of groups.slice(1)){
+  for(const part of ['return_by','delete_on','withdraw_through']){
+   const field=fields.get(groupKey(name,part)).input;
+   if(field.value||!valueOf(groups[0],part))continue;
+   field.value=valueOf(groups[0],part);copied++;
+   if(part==='return_by')updateOffset(name,$('zone-'+groups[0]).value);
+  }
+ }
+ if(copied)touched();
+ $('copyResult').textContent='已填入 '+copied+' 个空白项，保留了已有设置。请逐组核对。';
+}
+function briefError(key,s){
+ const simple=s.trim();
+ if(!simple)return '尚未填写';
+ if(key==='distribution_digest')return /^[0-9a-f]{64}$/.test(s)?'':'请填写 64 个小写十六进制字符';
+ if([...s].length>600)return '请控制在 600 字以内';
+ if(/[\p{C}\u2028\u2029]/u.test(s))return '请只用单行文字，不含控制字符';
+ if(['待定','待填','待填写','未定','请填写','todo','tbd','n/a','...','…','-','?'].includes(simple.toLowerCase())||
+  (!key.startsWith('compensation.')&&['无','同上','未提供'].includes(simple))||/〔|〕|演练专用|仅供演练/.test(s))return '请填写真实安排，去掉占位或演练文字';
+ return '';
+}
+function issue(key){
+ const v=val(key);
+ if(!key.startsWith('groups.'))return briefError(key,v);
+ if(!v)return '尚未填写';
+ const [,name,part]=key.split('.');
+ if(part==='minutes')return /^\d+$/.test(v)&&Number.isSafeInteger(Number(v))&&Number(v)>0?'':'请填写正整数';
+ const del=valueOf(name,'delete_on');
+ if(part==='return_by'){
+  const z=$('zone-'+name).value,options=optionsFor(v);
+  if(!options.length)return '该当地时刻不存在或格式不正确';
+  if(!options.includes(z))return '请确认管理机时区并选择偏移量';
+  if(Date.parse(v+z)<=Date.now())return '请选择将来的时间';
+  if(del&&v.slice(0,10)>=del)return '请安排在删除日之前';
+ }else{
+  if(!/^\d{4}-\d\d-\d\d$/.test(v))return '请检查日期';
+  if(part==='delete_on'&&v<=wall(new Date()).slice(0,10))return '删除日已到，请先核对原问卷';
+  if(part==='withdraw_through'&&del&&Date.parse(del)-Date.parse(v)!==86400000)return '应为删除日的前一天';
+ }
+ return '';
+}
+const tabs=stages.map((title,n)=>{
+ const btn=el('button','stage');btn.type='button';
+ btn.append(el('i','',pad(n+1)),el('span','',title),el('b'));
+ btn.addEventListener('click',()=>move(n));
+ $('steps').append(btn);return btn;
+});
+items.forEach((spec,i)=>field(i<7?$('roles'):$('returns'),i<7?0:1,...spec));
+groups.forEach(buildSchedule);
+$('zone').textContent='当前时区 · '+(Intl.DateTimeFormat().resolvedOptions().timeZone||'本地');
+const missing=()=>[...fields.keys()].filter(key=>issue(key));
+const progress=document.querySelector('progress');
+const parts=[...document.querySelectorAll('article>section')];
+function inspect(){
+ const errors=missing();
+ for(const [key,f] of fields){
+  const warning=issue(key);
+  f.warning.textContent=warning;
+  f.warning.hidden=!warning||(!f.input.value&&step!==3&&!f.input.hasAttribute('data-visited'));
+  if(f.warning.hidden)f.input.removeAttribute('aria-invalid');
+  else f.input.setAttribute('aria-invalid','true');
+ }
+ for(let n=0;n<3;n++){
+  const bucket=[...fields.values()].filter(f=>f.stage===n);
+  tabs[n].lastElementChild.textContent=(bucket.length-bucket.filter(f=>errors.includes(f.key)).length)+' / '+bucket.length;
+ }
+ tabs[3].lastElementChild.textContent=errors.length?'余 '+errors.length:'已填完';
+ const done=fields.size-errors.length;
+ $('completion').textContent='已填妥 '+done+' / '+fields.size+' 项';
+ progress.max=fields.size;progress.value=done;
+ if(step!==3)return;
+ let note=$('assessment');
+ note.classList.toggle('warn',!!errors.length);
+ note.replaceChildren(el('b','',errors.length?'还有 '+errors.length+' 项需要确认':'填写格式检查通过'),
+  el('p','',errors.length?'选中下方任一项即可返回填写。也可以先另存草稿。':'请确认组织者信息、联络方式、补偿与时间符合实际承诺。'));
+ $('problems').replaceChildren(...errors.map(key=>{
+  const f=fields.get(key);
+  const label=f.stage===2?groupNames[key.split('.')[1]]+' · '+f.label:f.label;
+  const line=el('li'),btn=el('button','',label+'　'+issue(key));
+  btn.type='button';btn.addEventListener('click',()=>{
+   f.input.dataset.visited='true';move(f.stage);f.input.focus();
+  });line.append(btn);return line;
+ }));
+ $('save').textContent=errors.length?'另存草稿':'另存配置';
+}
+function conceal(){
+ $('manual').hidden=true;$('content').value='';
+ $('reveal').textContent='查看配置文本';$('reveal').setAttribute('aria-expanded','false');
+}
+function touched(key){
+ dirty=true;confirmLoad=false;$('fileStatus').textContent='';$('saveNote').textContent='';
+ $('chooseFile').textContent='打开已有配置';
+ if(key)fields.get(key).input.dataset.visited='true';
+ conceal();inspect();
+}
+function move(n,focus=true){
+ step=n;
+ parts.forEach((part,i)=>{
+  part.hidden=i!==step;
+  if(i===step)tabs[i].setAttribute('aria-current','step');else tabs[i].removeAttribute('aria-current');
+ });
+ $('back').disabled=!n;
+ $('next').hidden=n===3;
+ $('next').textContent=n===2?'核对保存':'下一步';
+ inspect();conceal();
+ if(focus){
+  $('title-'+n).focus({preventScroll:true});
+  const section=parts[n];
+  if(section.getBoundingClientRect().top<0||window.innerWidth<856)document.querySelector('article').scrollIntoView({block:'start'});
+ }
+}
+$('next').addEventListener('click',()=>move(Math.min(3,step+1)));
+$('back').addEventListener('click',()=>move(Math.max(0,step-1)));
+function config(){
+ const result={version:keyVersion,compensation:{},groups:{}};
+ for(const [k] of items){
+  if(k.startsWith('compensation.'))result.compensation[k.split('.')[1]]=val(k);
+  else result[k]=val(k);
+ }
+ for(const g of groups){
+  const v=part=>valueOf(g,part);
+  const minutes=v('minutes'),date=v('return_by'),zone=$('zone-'+g).value;
+  if((minutes&&(!/^\d+$/.test(minutes)||!Number.isSafeInteger(Number(minutes))))||
+     (date&&!zone)||['minutes','return_by','delete_on','withdraw_through'].some(part=>fields.get(groupKey(g,part)).input.validity.badInput))
+   throw Error('invalid control');
+  result.groups[g]={
+   minutes:minutes?Number(minutes):null,return_by:date?date+zone:'',
+   withdraw_through:v('withdraw_through'),delete_on:v('delete_on')
+  };
+ }
+ return result;
+}
+function encoded(){
+ const text=JSON.stringify(config(),null,2)+'\n';
+ if(new TextEncoder().encode(text).length>65536)throw Error('template too large');
+ return text;
+}
+function check(test){if(!test)throw Error('check')}
+function exact(obj,list){
+ check(obj&&typeof obj==='object'&&!Array.isArray(obj));
+ check(Object.keys(obj).length===list.length&&list.every(k=>Object.hasOwn(obj,k)));
+}
+function imported(obj){
+ exact(obj,['version','compensation','groups',...items.map(x=>x[0]).filter(k=>!k.includes('.'))]);
+ check(obj.version===keyVersion);
+ exact(obj.compensation,['participate','decline','stop','withdraw']);
+ exact(obj.groups,groups);
+ const loaded=new Map();
+ for(const [k] of items){
+  const x=k.includes('.')?obj.compensation[k.split('.')[1]]:obj[k];
+  check(typeof x==='string'&&!/[\r\n]/.test(x));
+  loaded.set(k,x);
+ }
+ for(const g of groups){
+  const row=obj.groups[g];exact(row,['minutes','return_by','withdraw_through','delete_on']);
+  check(row.minutes===null||Number.isSafeInteger(row.minutes)&&row.minutes>=0);
+  check(typeof row.return_by==='string'&&(!row.return_by||/^\d{4}-\d\d-\d\dT\d\d:\d\d[-+]\d\d:\d\d$/.test(row.return_by)));
+  for(const key of ['minutes','return_by','delete_on','withdraw_through']){
+   const value=key==='minutes'?String(row.minutes??''):key==='return_by'?row.return_by.slice(0,16):row[key];
+   const name=groupKey(g,key);
+   const test=fields.get(name).input.cloneNode();test.value=value;
+   check(typeof value==='string'&&test.value===value);
+   loaded.set(name,value);
+  }
+ }
+ for(const [k,s] of loaded){
+  const f=fields.get(k);f.input.value=s;
+  delete f.input.dataset.visited;
+ }
+ for(const g of groups)updateOffset(g,obj.groups[g].return_by.slice(16));
+ $('saveNote').textContent='';$('copyResult').textContent='';
+ dirty=false;confirmLoad=false;$('chooseFile').textContent='打开已有配置';move(0,false);
+}
+$('chooseFile').addEventListener('click',()=>{
+ if(dirty&&!confirmLoad){
+  $('fileStatus').textContent='打开配置会替换当前填写内容。未保存时请先另存，或再次点击确认替换。';
+  confirmLoad=true;$('chooseFile').textContent='确认并选择文件';return;
+ }
+ confirmLoad=false;$('chooseFile').textContent='打开已有配置';
+ $('file').value='';$('file').click();
+});
+$('file').addEventListener('change',async()=>{
+ const file=$('file').files[0];if(!file)return;
+ try{
+  check(file.size<=65536);
+  const source=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+  const obj=JSON.parse(source);
+  // Count object fields outside quoted values to reject duplicate keys.
+  const keys=t=>t.replace(/"(?:\\.|[^"\\])*"/g,'').split(':').length;
+  check(keys(source)===keys(JSON.stringify(obj)));
+  imported(obj);
+  $('fileStatus').textContent='已打开配置。请查看填写进度并核对本机时区。';
+ }catch(e){
+  $('fileStatus').textContent='无法打开。请选择当前版本的 UTF-8 配置文件，大小不超过 64 KiB。';
+ }
+ $('file').value='';
+});
+function visibleText(){
+ try{
+  $('content').value=encoded();$('manual').hidden=false;
+  $('reveal').textContent='收起配置文本';$('reveal').setAttribute('aria-expanded','true');
+  $('content').focus();return true;
+ }catch(e){
+  $('saveNote').textContent='请检查用时、日期和 UTC 偏移，删除填了一半的时间或过长的文字。';return false;
+ }
+}
+$('selectAll').addEventListener('click',()=>{$('content').focus();$('content').select()});
+$('reveal').addEventListener('click',()=>{if($('manual').hidden)visibleText();else conceal()});
+$('save').addEventListener('click',async()=>{
+ inspect();
+ const note=$('saveNote');note.textContent='';
+ let text;
+ try{text=encoded()}catch(e){visibleText();return}
+ if(typeof window.showSaveFilePicker!=='function'){
+  note.textContent='此浏览器无法选择保存位置。请用“查看配置文本”在受限目录手动另存。';return;
+ }
+ const btn=$('save');btn.disabled=true;
+ try{
+  const handle=await window.showSaveFilePicker({
+   suggestedName:missing().length?'briefing-draft.json':'briefing-settings.json',
+   types:[{description:'JSON',accept:{'application/json':['.json']}}]
+  });
+  if((await handle.getFile()).size!==0){
+   note.textContent='所选文件已有内容，请另选新文件名。';return;
+  }
+  const stream=await handle.createWritable();await stream.write(text);await stream.close();
+  check(await (await handle.getFile()).text()===text);
+  dirty=encoded()!==text;
+  note.textContent=dirty?'已保存之前的内容，页面的新修改还未保存。':'已保存并核对文件内容。请妥善保管。';
+ }catch(e){
+  note.textContent=e.name==='AbortError'?'已取消保存。':'未能确认保存。请核对本地文件或另存配置文本。';
+ }finally{btn.disabled=false}
+});
+window.addEventListener('beforeunload',event=>{
+ if(dirty){event.preventDefault();event.returnValue=''}
+});
+$('dash').hidden=false;move(0,false);
+</script>
+</body>
+</html>

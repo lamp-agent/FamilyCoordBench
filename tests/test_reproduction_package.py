@@ -145,6 +145,12 @@ class ReproductionPackageTests(unittest.TestCase):
                      "cpu-comparison/home.json", "instruction-pilot/qwen3b/metadata.json"):
             self.assertFalse(package._public("results/" + name), name)
 
+    def test_only_the_blank_briefing_editor_is_part_of_the_source(self):
+        self.assertTrue(package._public("study/briefing-editor.zh-CN.html"))
+        for name in ("briefing-draft.json", "briefing-settings.json", "briefing.html",
+                     "briefing-editor-local.html", "briefing-editor.zh-CN.json"):
+            self.assertFalse(package._public("study/" + name))
+
     def test_design_files_exclude_local_comparisons_and_submission_data(self):
         for path in ("confirmation-plan.json", "second-contact.html", "second-contact/menus.jsonl.gz",
                      "second-contact/controls.json", "second-contact/paths.jsonl.gz",

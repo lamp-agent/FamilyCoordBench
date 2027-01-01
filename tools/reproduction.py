@@ -40,7 +40,7 @@ results/cpu-replies/episodes.jsonl.gz results/cpu-replies.html
 docs/overview-en.png docs/overview-zh.png
 examples/README.md examples/core-summary.json examples/extended-summary.json examples/forgetful-seed3.json
 study/form.html study/handoff-form.html study/language-form.html study/practice.jsonl study/practice-key.jsonl
-study/device-check.zh-CN.html
+study/device-check.zh-CN.html study/briefing-editor.zh-CN.html
 results/handoff-demo/A.html results/language-demo/A.html results/review-demo/review-A.html
 results/review-demo/review-B.html results/review-demo/blank-A.jsonl results/review-demo/blank-B.jsonl
 """.split())

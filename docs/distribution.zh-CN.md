@@ -72,7 +72,7 @@ python -B -m study.world_review score study-private/demo-forms/world-01 study-pr
 
 ## 正式评阅
 
-请在邀请前填好[组织者记录表](review-plan.zh-CN.md)，生成[单独的知情说明](briefing.zh-CN.md)。交给每个人的材料只包括对应说明和一份 ZIP。返回文件含题面、代号、同意标记和选择。代号仍可能通过收件渠道关联至本人，请分开保管联系记录与回表。
+请在邀请前填好[组织者记录表](review-plan.zh-CN.md)，用[离线填写页](../study/briefing-editor.zh-CN.html)或本地文本编辑器填写实际安排，再[检查缺项并制作知情说明](briefing.zh-CN.md#一次查出全部缺项)。交给每个人的材料只包括对应说明和一份 ZIP。返回文件含题面、代号、同意标记和选择。代号仍可能通过收件渠道关联至本人，请分开保管联系记录与回表。
 
 整轮评阅请使用[整轮复核](review-round.zh-CN.md)，包括其中单独生成的裁决页。同一轮需收齐 12 份首次回表。若有退出，不要把原代号转交给另一位读者。单组工具可单独处理资料完整且同意有效的其他组。
 
