@@ -32,6 +32,7 @@ Dockerfile CITATION.cff archive.html docs/FamilyTalk.html docs/familytalk-previe
 results/try-joint.html results/model-results.html results/withdrawal.html results/recovery.html results/month.html
 results/confirmation-plan.json results/second-contact.html results/contact-patterns.json results/contact-boundary.html
 results/contact-heuristics.json results/contact-fees.html
+results/history-forecasts.json results/review-window/plan.json
 docs/overview-en.png docs/overview-zh.png
 examples/README.md examples/core-summary.json examples/extended-summary.json examples/forgetful-seed3.json
 study/form.html study/handoff-form.html study/language-form.html study/practice.jsonl study/practice-key.jsonl
@@ -89,6 +90,8 @@ def _public(name):
     if top in SOURCES:
         return name.endswith(".py")
     if top == "results":
+        if parts[0].startswith(("review-window", "history-forecasts")):
+            return False  # Only the exact files in PUBLIC are distributed.
         if parts[0] in {"second-contact", "contact-boundary", "contact-fees"}:
             return len(parts) == 2 and parts[1] in {
                 "plan.json", "menus.jsonl.gz", "paths.jsonl.gz", "controls.json"}

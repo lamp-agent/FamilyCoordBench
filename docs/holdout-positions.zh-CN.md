@@ -15,6 +15,8 @@
 
 两种计划都使用每户 3 条指令，保留其余 8 种情形，即 `steady`、`before`、`after`、`amend`、`standby`、`stand_down`、`owner` 和 `blocked`。每户有 3 场取消（`stand_down`）和 3 场需要上报的受阻请求（`blocked`）。所有退出场次仍需服务。扩展计划中退出情形在总分里占比更高，比较助手时要使用同一份计划。
 
+[换人示例](replace-booking.zh-CN.md)会实际邀请、预约，在需要时撤单并联系替补。它总选菜单第一项，便于核对换对了人却订错了内容的情形。
+
 ## 制定计划、运行和重放
 
 [初稿预检](holdout.zh-CN.md)和正式计划都要加上 `--withdrawals all`。两次都应覆盖每户 33 场。

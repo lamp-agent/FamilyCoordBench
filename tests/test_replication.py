@@ -149,7 +149,8 @@ class ReceiptTests(unittest.TestCase):
 
     def test_focused_scopes_replay_only_the_selected_checks_and_rebuild_both_matches(self):
         paths = {}
-        for scope, checks in (("design", verify_local.DESIGN), ("models", verify_local.MODELS),
+        for scope, checks in (("design", verify_local.DESIGN), ("transfer", verify_local.TRANSFER),
+                              ("models", verify_local.MODELS),
                               ("month", verify_local.MONTH)):
             path = self.out.with_name(scope + ".json")
             paths[scope] = str(path)

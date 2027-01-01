@@ -4,7 +4,7 @@ On the way to work, someone volunteers to pick up a package. A few minutes later
 
 These are examples of separate changes a household can face across the study. Each morning has one focal errand, a review, and sometimes an existing reservation. A household of four keeps its calendar, cash balance, workload, contact history and private receipts for the duration of an episode. Time, permissions and resource conflicts are enforced by the environment.
 
-[Replay in English](../results/world-en/report.html) · [中文回放](../results/world/report.html) · [中文说明](world.zh-CN.md) · [Catalog](household-catalog.md) · [Independent audit](world-audit.md)
+[Replay in English](../results/world-en/report.html) · [中文回放](../results/world/report.html) · [中文说明](world.zh-CN.md) · [Catalog](household-catalog.md) · [Independent audit](world-audit.md) · [Predictable calendar patterns](history-forecasts.md)
 
 ## First run
 

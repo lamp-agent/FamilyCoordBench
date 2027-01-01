@@ -2,7 +2,7 @@
 
 家人已经答应，助手去登记，办事处却没有回音。可能是登记根本没写进去，也可能是款已经扣了，回执没有送到。助手在两种情况下看到同样的余额和日历。先查账，再决定是否补办，才能知道最后该给谁发通知。
 
-[中文交互回放](../results/world/report.html) · [动作与判分协议](world.md) · [独立核账](world-audit.md) · [家庭与任务](household-catalog.md) · [私信判读](interpretation.md)
+[中文交互回放](../results/world/report.html) · [动作与判分协议](world.md) · [独立核账](world-audit.md) · [家庭与任务](household-catalog.md) · [私信判读](interpretation.md) · [历史中的排程规律](history-forecasts.zh-CN.md)
 
 ## 用一户人家试跑
 

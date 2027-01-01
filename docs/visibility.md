@@ -4,6 +4,8 @@ When a booking reply goes missing, the service may have made the reservation or 
 
 The other comparisons exercise changes at the household review, a permission granted days earlier, and two different private decisions expressed in identical words. These are checks of the [assistant interface](world.md#assistant-interface). They produce no assistant scores.
 
+Matching observations on the same day leaves another question. Does a prior event predict today's outcome? In the [90-day history check](history-forecasts.md), a rule that saw the first tentative outcome in each block correctly predicted the second on 720 occasions per language. The paired study gives the same history alternative endings.
+
 ## Reproduce offline
 
 Use Python 3.10 or later in the repository root. Verification reconstructs the worlds from the public catalog and checks the entire JSON report byte for byte. To save a new report, choose a fresh filename.

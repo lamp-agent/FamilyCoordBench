@@ -16,7 +16,7 @@ from .review import ReviewParser
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = "fcb-local-replication/1"
 CODES_PROTOCOL = "fcb-replication-exit-codes/1"
-SCOPES = ("world", "members", "design", "models", "month", "all")
+SCOPES = ("world", "members", "design", "transfer", "models", "month", "all")
 WORLD = ("world", "world-en", "interpretation")
 MEMBERS = ("cooperation", "member-voices", "recall")
 LANGUAGES = {"zh": "world", "en": "world-en"}

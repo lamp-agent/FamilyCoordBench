@@ -52,6 +52,7 @@ The attachment contains digests and coordinates. It omits messages, action text 
 | --- | --- |
 | `world` (default) | Chinese and English household matches plus interpretation |
 | `members` | Cooperation, member voices and recall |
+| `transfer` | [Public history forecasts](history-forecasts.md), the paired review design, observation checks and the [pickup experiment](contingency.md) |
 | `design` | Model inputs, confirmation plan, [second contacts](second-contact.md), [one-minute changes](contact-boundary.md), [fees and timing](contact-fees.md), offline examples and separate solutions from the Chinese questions |
 | `models` | Recorded model choices, handoffs, paired comparisons and [published reports](model-results.md) |
 | `month` | The [30-day follow-up](carryover.md), an independent recount of daily records and the household calendar |
@@ -63,6 +64,7 @@ For a focused check, choose a command below. All work offline without loading a 
 
 ~~~sh
 python -B -m study.replication run --scope design --progress --out runs/design.json
+python -B -m study.replication run --scope transfer --progress --out runs/transfer.json
 python -B -m study.replication run --scope models --progress --out runs/models.json
 python -B -m study.replication run --scope month --progress --out runs/month.json
 ~~~

@@ -15,6 +15,8 @@ Each instruction has three separate withdrawal trials. The same three people app
 
 Both plans use three instructions per household and keep the other eight conditions, `steady`, `before`, `after`, `amend`, `standby`, `stand_down`, `owner` and `blocked`. Each household has three cancellations under `stand_down` and three blocked requests requiring escalation. Every withdrawal trial requires service. The expanded plan gives withdrawals more weight in the overall result. Compare systems on the same plan.
 
+The [booking replacement example](replace-booking.md) runs a worker that asks, books and cancels when needed. It always uses the first option, so a successful replacement can still yield an incorrect booking.
+
 ## Run and replay
 
 Include `--withdrawals all` in the [draft checks](holdout.md) and repeat that setting when making the plan. Both stages should cover 33 trials per household.
