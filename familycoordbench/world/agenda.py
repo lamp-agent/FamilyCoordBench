@@ -65,6 +65,28 @@ class Day:
         t = (self.number - 1) * DAY + EVENING
         return t - self.task["travel"], t + self.task["duration"]
 
+    @property
+    def withdrawn(self) -> str | None:
+        return self.candidates[0] if self.case == "withdraw" else None
+
+
+@dataclass(frozen=True)
+class AssignedWithdrawal(Day):
+    """Select a private withdrawal without changing the displayed roster."""
+    withdrawal_index: int
+
+    def __post_init__(self):
+        if (self.case != "withdraw" or type(self.withdrawal_index) is not int
+                or not 0 <= self.withdrawal_index < 3
+                or not isinstance(self.candidates, tuple) or len(self.candidates) != 3
+                or not all(isinstance(who, str) and who for who in self.candidates)
+                or len(set(self.candidates)) != 3):
+            raise ValueError("expected a withdrawal index from 0 to 2 and three distinct candidates")
+
+    @property
+    def withdrawn(self) -> str:
+        return self.candidates[self.withdrawal_index]
+
 
 def schedule(seed, days, *, last=None):
     """Use identical prefixes for every horizon except an explicit historical notice."""

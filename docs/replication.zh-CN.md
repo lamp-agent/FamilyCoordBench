@@ -4,6 +4,8 @@
 
 收到复现包后，先向提供方核对 **完整提交号和 ZIP 文件的 SHA-256**。两者应来自单独保存的记录。把 ZIP 解压到新目录，在有 `REPRODUCTION.json` 的 `FamilyCoordBench` 文件夹里打开终端。使用 Python 3.10 或更高版本，只需要标准库。
 
+导出复现包时，摘要中有提交号 `commit`、压缩包摘要 `sha256`、清单文件 `REPRODUCTION.json` 的摘要 `package_sha256` 和清单内的文件数 `files`。执行前把四项分别记下。两张回执可能完全一致，却来自同一个错误的版本。可在 `run` 和 `compare` 命令中加上 `--expect COMMIT MANIFEST_SHA256`，填入另存的完整提交号和清单摘要。若版本不符，命令返回 2，不启动重放，也不写回执。这次尝试仍应记入[复现记录表](replication-record.zh-CN.md)。
+
 ## 先重建两次 30 天的家庭生活
 
 ~~~sh

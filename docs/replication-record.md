@@ -10,7 +10,7 @@ Save a copy outside version control. Complete the first table before running the
 | --- | --- |
 | Date, time zone and agreed team identifier | |
 | Scope of independence | Prior involvement in design, implementation, scoring, curation or review, if any |
-| Materials received | Source, date, exact 40-character commit, version, ZIP SHA-256 and how the reference was obtained |
+| Materials received | Source, date, exact 40-character commit, version, SHA-256 of both the ZIP and its `REPRODUCTION.json`, and how each reference was obtained |
 | Check to perform | Choose archive replay, reconstruction of both matches, a new model measurement, or a defined combination |
 | Primary comparisons and units | Record exact studies, policies, household or template grouping, success criteria and numerical tolerances |
 | Environment | OS family, architecture, Python version and relevant compression or inference runtime. Omit machine names |
@@ -25,7 +25,7 @@ Save a copy outside version control. Complete the first table before running the
 | Attempt number and date | |
 | Commands used | Generalize personal paths. Omit credentials |
 | Command exit code, scope and receipt filename | Include failed attempts and missing outputs. Record the optional [exit-code attachment](replication.md#keep-process-exit-codes) and the receipt SHA-256 it references |
-| Manifest digest and file count | Read from the receipt. The manifest digest differs from the ZIP digest |
+| Manifest digest and file count | Compare `package_sha256` to the recorded manifest hash and `files_checked` to the expected count |
 | Differences against the published run | Identify the first affected item, expected value, observed value and denominator |
 | First trace difference, if requested | Record the [attachment](replication.md#locate-the-first-trace-difference), its separately saved SHA-256 and the language, status, rule, day or action where available |
 | Comparisons with another run | If applicable, specify the second receipt and scope |

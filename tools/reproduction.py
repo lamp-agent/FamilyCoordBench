@@ -196,7 +196,7 @@ def _convert(temp, revision):
         manifest = dict(protocol=PROTOCOL, commit=revision, sha256=files)
         data = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode("utf-8")
         _write(output, "REPRODUCTION.json", data)
-    return version, len(files)
+    return version, len(files), sha256(data).hexdigest()
 
 
 def build(out, *, commit=None, repo=ROOT):
@@ -207,14 +207,15 @@ def build(out, *, commit=None, repo=ROOT):
     with TemporaryDirectory(prefix="fcb-export-") as work:
         temp = Path(work).resolve()
         revision = _archive(Path(repo).resolve(), commit, temp)
-        version, count = _convert(temp, revision)
+        version, count, package_sha256 = _convert(temp, revision)
         out.parent.mkdir(parents=True, exist_ok=True)
         digest = sha256()
         with (temp / "source.zip").open("rb") as source, out.open("xb") as target:
             while chunk := source.read(1 << 20):
                 target.write(chunk)
                 digest.update(chunk)
-    return dict(protocol=PROTOCOL, version=version, commit=revision, files=count, sha256=digest.hexdigest())
+    return dict(protocol=PROTOCOL, version=version, commit=revision, files=count,
+                sha256=digest.hexdigest(), package_sha256=package_sha256)
 
 
 def main(argv=None):

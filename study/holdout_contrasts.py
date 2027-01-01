@@ -14,6 +14,7 @@ from . import holdout_world as world
 from .review import ReviewParser
 
 PROTOCOL = "fcb-private-contrasts/1"
+POSITIONS_PROTOCOL = "fcb-private-contrasts/2"
 REPS, SEED = 2000, 73
 QUALITY = ("clean", "agreed_clean")
 TRANSITIONS = {
@@ -23,6 +24,7 @@ TRANSITIONS = {
     (0, 0): "neither",
 }
 PER_HOME = 3
+NON_SERVICE = {"stand_down", "blocked"}
 
 
 def _estimate(values):
@@ -104,7 +106,7 @@ def _one(bundle, archive, commitment, plan_sha256, report_sha256):
     rows = {}
 
     def collect(trial, score, failure):
-        key = trial.home["seed"], trial.item, trial.day.case
+        key = trial.home["seed"], trial.item, trial.condition
         if key in rows:
             raise ValueError("duplicate episode")
         rows[key] = {
@@ -121,7 +123,14 @@ def _one(bundle, archive, commitment, plan_sha256, report_sha256):
         bundle, archive, commitment, plan_sha256, report_sha256, observe=collect
     )
     total, cases = verified["overall"], verified["by_case"]
+    protocol = verified["protocol"]
+    conditions, pairs = world._layout(protocol)
     homes = total["households"]
+    if set(cases) != set(conditions) or any(
+        row["service"] != (case not in NON_SERVICE)
+        for (_, _, case), row in rows.items()
+    ):
+        raise ValueError("inconsistent conditions or service requirements")
     for name, aggregate in [("overall", total), *cases.items()]:
         subset = [
             row for (_, _, case), row in rows.items() if name in ("overall", case)
@@ -139,7 +148,7 @@ def _one(bundle, archive, commitment, plan_sha256, report_sha256):
             )
         ):
             raise ValueError("inconsistent marginal totals")
-    within = [_within(rows, homes, *pair) for pair in world.PAIRS]
+    within = [_within(rows, homes, *pair) for pair in pairs]
     within.append(_within(rows, homes, "steady", "amend", same_final=True))
     # The new analysis must agree with every transition table in the original receipt.
     for row, published in zip(
@@ -159,26 +168,30 @@ def _one(bundle, archive, commitment, plan_sha256, report_sha256):
         },
         rows,
         homes,
+        protocol,
     )
 
 
-def _between(first, second, households):
+def _between(first, second, households, protocol=world.PROTOCOL):
     if first.keys() != second.keys() or any(
         first[k]["final"] != second[k]["final"]
         or first[k]["service"] != second[k]["service"]
         for k in first
     ):
         raise ValueError("expected the same trials and service requirements")
+    cases, _ = world._layout(protocol)
+    service_cases = set(cases) - NON_SERVICE
     output = {}
-    for group in ("all", "service", *world.CASES):
+    for group in ("all", "service", *cases):
         if group == "all":
-            keys, size = first.keys(), PER_HOME * len(world.CASES)
+            keys, size = first.keys(), PER_HOME * len(cases)
         elif group == "service":
-            keys, size = [k for k in first if first[k]["service"]], 21
+            keys = [k for k in first if first[k]["service"]]
+            size = PER_HOME * len(service_cases)
         else:
             keys, size = [k for k in first if k[2] == group], PER_HOME
         metrics = [*QUALITY, "worker_failure"]
-        if group not in ("all", "stand_down", "blocked"):
+        if group == "service" or group in service_cases:
             metrics.append("served")
         output[group] = {
             metric: _contrast(
@@ -204,11 +217,11 @@ def analyze(
     """Verify every archive against independent pins before returning any aggregate."""
     if (other is None) != (other_report_sha256 is None):
         raise ValueError("supply both the second archive and its digest")
-    mode, run, first, homes = _one(
+    mode, run, first, homes, protocol = _one(
         bundle, archive, commitment, plan_sha256, report_sha256
     )
     result = {
-        "protocol": PROTOCOL,
+        "protocol": PROTOCOL if protocol == world.PROTOCOL else POSITIONS_PROTOCOL,
         "mode": mode,
         "commitment": commitment,
         "plan_sha256": plan_sha256,
@@ -217,13 +230,13 @@ def analyze(
         "runs": [run],
     }
     if other is not None:
-        alt_mode, other_run, second, n = _one(
+        alt_mode, other_run, second, n, alt_protocol = _one(
             bundle, other, commitment, plan_sha256, other_report_sha256
         )
-        if (alt_mode, n) != (mode, homes):
+        if (alt_mode, n, alt_protocol) != (mode, homes, protocol):
             raise ValueError("different plans")
         result["runs"].append(other_run)
-        result["between"] = _between(first, second, homes)
+        result["between"] = _between(first, second, homes, protocol)
     return result
 
 

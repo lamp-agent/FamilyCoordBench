@@ -104,6 +104,35 @@ class ReceiptTests(unittest.TestCase):
                        "commands", "hostname", "email", "identity", "external_verified"):
             self.assertNotIn(marker, self.out.read_text() + printed.getvalue())
 
+    def test_check_reference_before_launch_and_again_for_each_receipt(self):
+        correct = self.package["commit"], sha256(self.manifest.read_bytes()).hexdigest()
+        wrong = ("b" * 40, correct[1])
+        for bad in (wrong, (correct[0], "0" * 64), [correct[0]], ("A", 23)):
+            with self.subTest(bad=bad), self.assertRaises(rep.WrongRelease):
+                rep.run(self.out, expect=bad)
+        with redirect_stderr(StringIO()) as err, self.assertRaises(SystemExit) as exc:
+            rep.main(["run", "--expect", *wrong, "--out", str(self.out)])
+        self.assertIn("REPRODUCTION.json", err.getvalue())
+        self.assertEqual(exc.exception.code, 2)
+        self.launches.assert_not_called()
+        self.assertFalse(self.out.exists())
+        with redirect_stdout(StringIO()):
+            self.assertEqual(rep.main(["run", "--expect", *correct, "--out", str(self.out)]), 0)
+        first = self.out
+        second = self.out.with_name("other.json")
+        self.assertEqual(rep.run(second, expect=[s.upper() for s in correct]), json.loads(first.read_bytes()))
+        self.launches.reset_mock()
+        self.assertFalse(rep.compare(first, second, expect=correct)["differences"])
+        # Two matching receipts can both be for the wrong release.
+        with self.assertRaises(rep.WrongRelease):
+            rep.compare(first, second, expect=wrong)
+        write(second, dict(json.loads(first.read_bytes()), package_sha256="0" * 64))
+        for paths in ((first, second), (second, first)):
+            with redirect_stderr(StringIO()), self.assertRaises(SystemExit) as exc:
+                rep.main(["compare", *map(str, paths), "--expect", *correct])
+            self.assertEqual(exc.exception.code, 2)
+        self.launches.assert_not_called()
+
     def test_scope_and_commit_differences_use_the_approved_local_scope(self):
         rep.run(self.out, scope="members")
         self.package["commit"] = "b"*40

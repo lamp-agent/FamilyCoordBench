@@ -6,6 +6,8 @@ Can a fresh copy of the benchmark produce the published Chinese and English matc
 
 ## Run on a clean copy
 
+The export summary records `commit`, `sha256` for the ZIP, `package_sha256` for the bytes of `REPRODUCTION.json`, and `files` for the number of listed files. Record them together before the first attempt. To require a match even if two receipts happen to agree with one another, add `--expect COMMIT MANIFEST_SHA256` to `run` and `compare`. Supply the full revision and the manifest digest from that record. With a mismatch the command exits with code 2 before launching any replay or writing a receipt. Log that attempt separately.
+
 1. Obtain the reproduction ZIP for the revision you intend to check, or build it from a local commit as described below. Confirm the full commit and ZIP checksum against a separate trusted record before running the code. An archive and a manifest received together can both be replaced.
 2. Extract the ZIP into an empty directory. Open a terminal in the extracted `FamilyCoordBench/` folder containing `REPRODUCTION.json` and `verify_local.py`. The ordinary GitHub source snapshot lacks the reproduction manifest.
 3. Run the following command. Use a new output filename for each attempt.

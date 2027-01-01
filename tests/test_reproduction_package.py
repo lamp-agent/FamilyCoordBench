@@ -104,6 +104,10 @@ class ReproductionPackageTests(unittest.TestCase):
         self.assertTrue(runnable)
         self.assertEqual(observed["changes"], {})
         self.assertEqual(observed["files_checked"], first["files"])
+        manifest_sha = sha256((extracted / "REPRODUCTION.json").read_bytes()).hexdigest()
+        self.assertEqual(first["package_sha256"], manifest_sha)
+        self.assertEqual(observed["package_sha256"], manifest_sha)
+        self.assertNotEqual(first["sha256"], manifest_sha)
 
     def test_cli_can_pin_an_older_commit_from_another_working_directory(self):
         put(self.repo, "familycoordbench/__init__.py", "__version__ = '0.19.0'\n")

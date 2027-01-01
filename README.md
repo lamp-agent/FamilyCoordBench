@@ -51,7 +51,7 @@ The [household charts](results/households.html), calendar and model explorer wor
 
 ## Connect your own assistant
 
-Independent evaluators can use the [private instruction kit](docs/holdout.md) and [one-day trials](docs/holdout-world.md) to write fresh cases, check overlap and keep the answer key separate. Practice with the two public households first.
+Independent evaluators can use the [private instruction kit](docs/holdout.md) and [one-day trials](docs/holdout-world.md) to write fresh cases, check overlap and keep the answer key separate. Practice with the two public households first. [All three withdrawal positions](docs/holdout-positions.md) let you trace bookings that actually need a replacement.
 
 Start with the [example](examples/world_assistant.py). The runner sends a JSON observation on each line. The worker returns one action. One process can retain memory across a whole episode. Offline verification rebuilds the consequences of recorded actions without starting the worker.
 

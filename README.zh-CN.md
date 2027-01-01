@@ -51,7 +51,7 @@ python -B -m familycoordbench verify runs/week
 
 ## 接入自己的助手
 
-独立评测团队可先用两户公开样题熟悉流程，再按[出题与封存手册](docs/holdout.zh-CN.md)编写新家庭和新任务。[单日家庭试验](docs/holdout-world.zh-CN.md)会用同一批封存题检验授权、预约、改约、送达和补救。
+独立评测团队可先用两户公开样题熟悉流程，再按[出题与封存手册](docs/holdout.zh-CN.md)编写新家庭和新任务。[单日家庭试验](docs/holdout-world.zh-CN.md)会用同一批封存题检验授权、预约、改约、送达和补救。让[三位候选人分别退出](docs/holdout-positions.zh-CN.md)，就能检查真正需要换人的预约。
 
 从[示例程序](examples/world_assistant.py)开始。一行读取一次 JSON 观察，回传一个动作。同一次委托里的进程可以保留跨天记忆。复核时只重放记录，不会再次启动助手。
 

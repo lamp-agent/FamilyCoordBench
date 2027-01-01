@@ -4,6 +4,8 @@
 
 A frozen [instruction round](holdout.md) can also test whether an assistant gets consent, books the right service, sends the current instruction to the right person and recovers from a failed reply. Each household contributes three instructions under nine conditions, for 27 separate one-day interactions. Each interaction starts with an empty calendar. This design measures responses to events within a day. Long-term memory and sustained workload need separate trials.
 
+This guide uses the default `--withdrawals first`. To measure recovery after a booking, consider [all three withdrawal positions](holdout-positions.md) in both preflight and planning. That design uses 33 trials per home, 27 requiring service. Register and compare the two designs separately.
+
 ## Rehearse with a known outcome
 
 Use the [two public households](holdout.md#try-the-public-rehearsal) and their printed freeze commitment. Save the following small practice worker as `runs/holdout-demo/end_day.py`. It ends each day immediately.

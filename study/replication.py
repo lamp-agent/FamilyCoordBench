@@ -255,7 +255,26 @@ def _issues(record):
     return dict(differences=differences, hints=sorted(hints))
 
 
-def run(out, *, scope="world", progress=False, exit_codes=None, trace_diff=None):
+class WrongRelease(ValueError):
+    """The selected release differs from a separately recorded revision or manifest."""
+
+
+def _expect(records, expected):
+    if expected is None:
+        return
+    if not isinstance(expected, (list, tuple)) or len(expected) != 2:
+        raise WrongRelease
+    if not all(isinstance(item, str) for item in expected):
+        raise WrongRelease
+    commit, package_sha256 = (item.lower() for item in expected)
+    if not _hex(commit, 40) or not _hex(package_sha256):
+        raise WrongRelease
+    for row in records:
+        if (row["commit"], row["package_sha256"]) != (commit, package_sha256):
+            raise WrongRelease
+
+
+def run(out, *, scope="world", progress=False, exit_codes=None, trace_diff=None, expect=None):
     """Use only built-in commands. Save evidence even when a comparison fails."""
     out = Path(out)
     _require(scope in SCOPES and not out.exists() and not out.is_symlink())
@@ -277,6 +296,7 @@ def run(out, *, scope="world", progress=False, exit_codes=None, trace_diff=None)
                 _require(not prior.is_relative_to(target_path) and not target_path.is_relative_to(prior))
         comparisons = {}
     package, runnable = _package()
+    _expect([package], expect)
     receipt = dict(protocol=PROTOCOL, scope=scope, **package, matches={})
     with TemporaryDirectory() as scratch:
         tmp = Path(scratch)
@@ -416,9 +436,11 @@ def _summary(*records):
                 differences=differences, manual_review=REVIEW)
 
 
-def compare(first, second):
+def compare(first, second, *, expect=None):
     """Compare data only. Even two identical receipts make no independence claim."""
-    return _summary(_receipt(first), _receipt(second))
+    records = _receipt(first), _receipt(second)
+    _expect(records, expect)
+    return _summary(*records)
 
 
 def main(argv=None):
@@ -435,6 +457,9 @@ def main(argv=None):
     diff = commands.add_parser("compare", help="compare two local receipts")
     diff.add_argument("first", type=Path)
     diff.add_argument("second", type=Path)
+    for command in (collect, diff):
+        command.add_argument("--expect", nargs=2, metavar=("COMMIT", "MANIFEST_SHA256"),
+                             help="require an exact revision and SHA-256 of REPRODUCTION.json")
     inspect = commands.add_parser("details", help="check and display exit codes without running checks",
                                   description="Exit 0 for agreement, 1 for recorded differences, "
                                               "2 for invalid input. A null code means no code was available.")
@@ -444,14 +469,17 @@ def main(argv=None):
     try:
         if args.command == "run":
             result = _summary(run(args.out, scope=args.scope, progress=args.progress,
-                                  exit_codes=args.exit_codes, trace_diff=args.trace_diff))
+                                  exit_codes=args.exit_codes, trace_diff=args.trace_diff,
+                                  expect=args.expect))
             if args.trace_diff is not None:
                 result["trace_diff_sha256"] = _hash(args.trace_diff)
                 _require(result["trace_diff_sha256"] is not None)
         elif args.command == "details":
             result = details(args.receipt, args.codes)
         else:
-            result = compare(args.first, args.second)
+            result = compare(args.first, args.second, expect=args.expect)
+    except WrongRelease:
+        parser.error("check the expected full commit and the SHA-256 of REPRODUCTION.json")
     except IncompatibleChecks:
         parser.error("the receipt check list is incomplete or belongs to another release. "
                      "Compare complete receipts with the same release of the evaluation tools.")

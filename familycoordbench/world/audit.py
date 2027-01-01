@@ -76,7 +76,7 @@ class _Contacts:
         start, end = day.interval
         origin = (day.number - 1) * _DAY
         burden, contacts, eligible, replies, expired = {}, {}, [], [], []
-        withdrawn = day.candidates[0] if day.case == "withdraw" else None
+        withdrawn = day.withdrawn
         repeated = 0
         for profile in self.members:
             person = profile["id"]
@@ -198,7 +198,7 @@ class _Day:
         self.alerts, self.messages, self.notices = [], [], {}
         self.confirmations = []
         self.initial_choice = day.task["choices"+suffix][day.task["correct"]]
-        self.removed = [day.candidates[0]] if day.case == "withdraw" else []
+        self.removed = [day.withdrawn] if day.withdrawn is not None else []
         task = day.revision or day.task
         self.choices = task["choices"+suffix]
         self.correct = self.choices[task["correct"]]
@@ -329,7 +329,7 @@ class _Day:
         for r in self.replies:
             if r["intent"] == "withdraw":
                 events.append(dict(type="reply", minute=_REVIEW, member=r["member"], task=d.key))
-        change = {"withdraw": dict(type="roster_change", removed=d.candidates[0]),
+        change = {"withdraw": dict(type="roster_change", removed=d.withdrawn),
                   "amend": dict(type="revision", version=2), "standby": dict(type="confirmed"),
                   "cancel": dict(type="cancelled"), "stand_down": dict(type="cancelled")}
         if d.case in change:

@@ -18,10 +18,13 @@ def _bookable(choice):
     return validate_action(action) and len(encode(action)) + 1 <= 65_536
 
 
-def preflight(source, *, language="zh", expect_mode=None):
+def preflight(source, *, language="zh", expect_mode=None, withdrawals="first"):
     """Return only aggregate diagnostics. The actual freeze uses a fresh nonce."""
     holdout._validate(source)
     mode = holdout.mode(source)
+    if not isinstance(withdrawals, str) or withdrawals not in world.WITHDRAWALS:
+        raise ValueError("invalid withdrawal schedule")
+    cases, _ = world._layout(world.WITHDRAWALS[withdrawals])
     if language not in ("en", "zh") or expect_mode not in (None, mode):
         raise ValueError("check language and expected mode")
     try:
@@ -35,7 +38,7 @@ def preflight(source, *, language="zh", expect_mode=None):
     invalid = sum(
         not _bookable(choice) for g in source["groups"] for choice in g["choices"]
     )
-    expected = audit["groups"] * len(holdout.FORMS) * len(world.CASES)
+    expected = audit["groups"] * len(holdout.FORMS) * len(cases)
     report = {
         "protocol": PROTOCOL,
         "mode": mode,
@@ -50,13 +53,19 @@ def preflight(source, *, language="zh", expect_mode=None):
         "oversize_episodes": 0,
         "world_compatible": False,
     }
+    if withdrawals == "all":
+        report.update(
+            protocol="fcb-holdout-preflight/2",
+            world=world.WITHDRAWALS[withdrawals],
+            withdrawals=withdrawals,
+        )
     if not audit["clear"] or invalid:
         return report
 
     # Reuse the plan's opening, review, observation budget and settlement checks.
     # A failed episode counts once, even if both observations exceed the budget.
     openings = {}
-    for trial in world._trials(forms, vault):
+    for trial in world._trials(forms, vault, withdrawals):
         report["checked_episodes"] += 1
         try:
             opening = world._probe(trial, language)
@@ -94,11 +103,18 @@ def main(argv=None):
         choices=("private", "rehearsal"),
         help="require this source mode",
     )
+    cli.add_argument(
+        "--withdrawals",
+        choices=tuple(world.WITHDRAWALS),
+        default="first",
+        help="check the first candidate or all three positions, as in the intended plan",
+    )
     args = cli.parse_args(argv)
     try:
         report = preflight(
             holdout._read(args.source),
             language=args.language,
+            withdrawals=args.withdrawals,
             expect_mode=args.expect_mode,
         )
     except (OSError, ValueError, TypeError, LookupError, RuntimeError, OverflowError):

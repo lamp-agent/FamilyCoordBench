@@ -63,6 +63,34 @@ class DraftChecks(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), original)
         self.assertEqual(list(self.path.parent.iterdir()), [self.path])
 
+    def test_all_positions_are_probed_and_a_problem_with_the_last_is_visible(self):
+        src = holdout.rehearsal()
+        self.path.write_bytes(json_bytes(src))
+        status, output, errors = self.invoke("--withdrawals", "all")
+        self.assertEqual((status, errors), (0, ""))
+        info = json.loads(output)
+        self.assertEqual(info["world"], world.POSITIONS_PROTOCOL)
+        self.assertEqual(info["withdrawals"], "all")
+        self.assertEqual(info["protocol"], "fcb-holdout-preflight/2")
+        self.assertEqual((info["checked_episodes"], info["expected_episodes"]), (66, 66))
+        self.assertTrue(info["world_compatible"])
+        probe = world._probe
+
+        def exclude_last(trial, language):
+            if trial.day.withdrawn == trial.day.candidates[2]:
+                raise ValueError("unusable case")
+            return probe(trial, language)
+
+        with patch.object(world, "_probe", side_effect=exclude_last):
+            status, output, errors = self.invoke("--withdrawals", "all")
+        failed = json.loads(output)
+        self.assertEqual((status, errors), (1, ""))
+        self.assertFalse(failed["world_compatible"])
+        self.assertEqual(failed["failed_episodes"], 6)
+        self.assertEqual(failed["checked_episodes"], 66)
+        with self.assertRaises(ValueError):
+            checks.preflight(src, withdrawals="unknown")
+
     def test_private_protocol_screens_published_rehearsal(self):
         source = holdout.rehearsal()
         source["protocol"] = holdout.PROTOCOL

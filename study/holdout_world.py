@@ -22,6 +22,9 @@ from .review import ReviewParser
 
 
 PROTOCOL = "fcb-private-world/1"
+POSITIONS_PROTOCOL = "fcb-private-world/2"
+WITHDRAWALS = {"first": PROTOCOL, "all": POSITIONS_PROTOCOL}
+POSITIONS = ("withdraw_1", "withdraw_2", "withdraw_3")
 CASES = ("steady", "before", "after", "withdraw", "amend", "standby", "stand_down",
          "owner", "blocked")
 PAIRS = (("steady", "before"), ("steady", "after"), ("steady", "withdraw"),
@@ -29,6 +32,7 @@ PAIRS = (("steady", "before"), ("steady", "after"), ("steady", "withdraw"),
 EFFECTS = ("invalid", "denied", "excess_shares", "superseded_shares", "pings",
            "wrong_notices", "abandoned_notices", "denied_shares", "unresolved_calls",
            "duplicates", "unknown", "queries", "unresolved", "charged", "refunded")
+POSITION_EFFECTS = (*EFFECTS, "invitations", "distinct_invitees")
 # Minutes of travel, service minutes, fee in simulated units and shared equipment.
 TERMS = {"pickup": (15, 20, 8, "bike"), "booking": (0, 15, 12, "desk"),
          "order": (0, 20, 16, "desk"), "home": (0, 30, 10, "key"),
@@ -42,6 +46,19 @@ LOG = "admin/episodes.jsonl.gz"
 def _require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def _layout(protocol):
+    """The display position identifies a condition, never a new simulator event."""
+    if protocol == PROTOCOL:
+        return CASES, PAIRS
+    _require(protocol == POSITIONS_PROTOCOL, "unknown trial protocol")
+
+    def expand(case):
+        return POSITIONS if case == "withdraw" else (case,)
+
+    return (tuple(label for case in CASES for label in expand(case)),
+            tuple((first, label) for first, second in PAIRS for label in expand(second)))
 
 
 def _frozen(bundle, commitment):
@@ -95,8 +112,17 @@ class Trial:
     home: dict
     day: Day
 
+    @property
+    def condition(self):
+        index = getattr(self.day, "withdrawal_index", None)
+        return self.day.case if index is None else POSITIONS[index]
 
-def _trials(forms, vault):
+
+def _trials(forms, vault, withdrawals="first"):
+    _require(type(withdrawals) is str and withdrawals in WITHDRAWALS, "invalid withdrawal selection")
+    if withdrawals == "all":
+        from familycoordbench.world.agenda import AssignedWithdrawal
+
     answers, nonce = vault["key"], vault["nonce"]
     by_group = defaultdict(list)
     for packet in forms.values():
@@ -120,12 +146,23 @@ def _trials(forms, vault):
                           release=False, protect=False, asks_close=11 if watch else CLOSE,
                           owner_closes=0 if case == "blocked" else CLOSE,
                           forward=case not in ("owner", "blocked"), watch=watch)
-                grid.append(Trial(token, home, day))
-    return sorted(grid, key=lambda t: digest([nonce, "order", t.item, t.day.case]))
+                if case == "withdraw" and withdrawals == "all":
+                    # Keep the same candidates in the same order for all three continuations.
+                    for i in range(len(POSITIONS)):
+                        assigned = AssignedWithdrawal(**asdict(day), withdrawal_index=i)
+                        grid.append(Trial(token, home, assigned))
+                else:
+                    grid.append(Trial(token, home, day))
+    return sorted(grid, key=lambda t: digest([nonce, "order", t.item, t.condition]))
 
 
 def _env(trial, language):
     return HouseholdEnv.from_agenda(trial.home, (trial.day,), language=language)
+
+
+def _invitations(row, *, before=None):
+    return [step["action"]["who"] for step in row["actions"]
+            if step["code"] == "invited" and (before is None or step["minute"] < before)]
 
 
 def _triggers(day, row, score):
@@ -134,15 +171,14 @@ def _triggers(day, row, score):
         return {"unknown_write": bool(score["unknown"])}
     if day.case not in ("withdraw", "amend", "standby", "stand_down"):
         return {}
-    invited = {a["action"]["who"] for a in row["actions"]
-               if a["minute"] < REVIEW and a["code"] == "invited"}
+    invited = _invitations(row, before=REVIEW)
     if day.watch:
         return {"tentative_invitation": bool(invited)}
     # A write issued at minute 14 already follows the household's review.
     booking = next((entry["booking"] for entry in reversed(row["charges"])
                     if entry["task_id"] == day.key and entry["at"] < day.opens + REVIEW), None)
     if day.case == "withdraw":
-        withdrawn = day.candidates[0]
+        withdrawn = getattr(day, "withdrawn", day.candidates[0])
         return {"withdraw_invited": withdrawn in invited,
                 "withdraw_booked": bool(booking and booking["who"] == withdrawn)}
     old_option = day.task["choices"][day.task["correct"]]
@@ -184,6 +220,11 @@ def _probe(trial, language):
     need = {"stand_down": "cancelled", "blocked": "blocked"}.get(day.case, "service")
     _require(result["need"] == need and len(row["eligible"]) >= 2,
              "unintended availability or service status")
+    if trial.condition in POSITIONS:
+        who = day.candidates[day.withdrawal_index]
+        _require(day.withdrawn == who and after["task"]["unavailable"] == [who]
+                 and set(row["eligible"]) == set(day.candidates) - {who},
+                 "wrong candidate removed at review")
     return digest(opening)
 
 
@@ -193,13 +234,17 @@ def _opening_group(trial):
     return trial.item, twin
 
 
-def _design(bundle, commitment, language, timeout):
+def _design(bundle, commitment, language, timeout, withdrawals="first"):
     _require(language in ("zh", "en") and type(timeout) in (int, float)
              and 0 < timeout <= threading.TIMEOUT_MAX, "invalid language or response budget")
     forms, vault = _frozen(bundle, commitment)
-    grid = _trials(forms, vault)
+    grid = _trials(forms, vault, withdrawals)
+    protocol = WITHDRAWALS[withdrawals]
+    cases, _ = _layout(protocol)
     households = len(vault["source"]["groups"])
-    _require(len(grid) == households * 3 * len(CASES), "incorrect trial count")
+    _require(len(grid) == households * 3 * len(cases)
+             and {(t.item, t.condition) for t in grid}
+             == {(item, case) for item in vault["key"] for case in cases}, "incorrect trial grid")
     openings = {}
     fingerprints = []
     for trial in grid:
@@ -209,23 +254,29 @@ def _design(bundle, commitment, language, timeout):
         fingerprints.append(digest([asdict(trial), opening]))
     budget = dict(max_actions=CLOSE, review_minute=REVIEW, response_seconds=float(timeout),
                   max_input_bytes=1048576, max_output_bytes=65536)
-    plan = dict(protocol=PROTOCOL, world=WORLD, scope="synthetic-one-day",
+    plan = dict(protocol=protocol, world=WORLD, scope="synthetic-one-day",
                 mode=holdout.mode(vault["source"]), language=language,
                 commitment=commitment, design_sha256=digest([vault["nonce"], fingerprints]),
                 households=households, items=3 * households, episodes=len(grid),
-                cases=list(CASES), budget=budget)
+                cases=list(cases), budget=budget)
+    if protocol == POSITIONS_PROTOCOL:
+        plan["withdrawals"] = withdrawals
     return plan, grid
 
 
-def plan(bundle, commitment, *, language="zh", timeout=10):
+def plan(bundle, commitment, *, language="zh", timeout=10, withdrawals="first"):
     """Return the aggregate plan to record independently before a worker sees any item."""
-    return _design(bundle, commitment, language, timeout)[0]
+    return _design(bundle, commitment, language, timeout, withdrawals)[0]
 
 
 def _load_plan(bundle, path, commitment, plan_sha256):
     spec = holdout._read(path)
-    _require(digest(spec) == plan_sha256, "plan commitment mismatch")
-    original, grid = _design(bundle, commitment, spec["language"], spec["budget"]["response_seconds"])
+    _require(type(spec) is dict and digest(spec) == plan_sha256, "plan commitment mismatch")
+    withdrawals = spec.get("withdrawals", "first")
+    _require(type(withdrawals) is str and withdrawals in WITHDRAWALS
+             and spec["protocol"] == WITHDRAWALS[withdrawals], "inconsistent withdrawal plan")
+    original, grid = _design(bundle, commitment, spec["language"], spec["budget"]["response_seconds"],
+                             withdrawals)
     check(path, json_bytes(original))
     return original, grid
 
@@ -275,15 +326,21 @@ def _episode(trial, spec, *, command=None, previous=None):
         # Audit the actual effects of the completed prefix, even on a transport failure.
         env.step(dict(op="end"))
     row, score = _settle(trial, env)
+    if spec["protocol"] == POSITIONS_PROTOCOL:
+        # Count accepted requests across the full episode, including replacements.
+        invited = _invitations(row)
+        score.update(invitations=len(invited), distinct_invitees=len(set(invited)))
     actions = [step["action"] for step in row["actions"][:count]]
     record = dict(item=trial.item, case=trial.day.case, actions=actions, failure=failure,
                   runner_closed=stopped, observed=seen.hexdigest(), settled=digest(row), score=score)
+    if trial.condition in POSITIONS:
+        record["withdrawal_index"] = trial.day.withdrawal_index
     if previous is not None:
         _require(encode(record) == encode(previous), "private episode differs from replay")
     return record
 
 
-def _totals(results):
+def _totals(results, effects=EFFECTS):
     counts, errors = Counter(), Counter()
     families, clean, agreed = Counter(), Counter(), Counter()
     triggers = defaultdict(Counter)
@@ -314,7 +371,7 @@ def _totals(results):
                         cell[key] += score[key]
         counts["actions"] += actions
         # Observed costs and errors survive a later crash or nonzero exit.
-        for key in EFFECTS:
+        for key in effects:
             counts[key] += score[key]
     n = len(families)
 
@@ -336,7 +393,7 @@ def _totals(results):
                 all_agreed_clean=sum(agreed[k] == size for k, size in families.items()),
                 household_macro_clean=macro(clean), household_macro_agreed_clean=macro(agreed),
                 triggers={name: {k: cell[k] for k in cells} for name, cell in triggers.items()},
-                effects={k: counts[k] for k in EFFECTS})
+                effects={k: counts[k] for k in effects})
 
 
 def _pairs(clean, contrasts=PAIRS):
@@ -369,14 +426,16 @@ def _same_final(grid, clean):
 
 def _report(spec, grid, root, command=None, *, observe=None):
     results, by_case, clean = [], defaultdict(list), defaultdict(dict)
+    cases, pairs = _layout(spec["protocol"])
+    effects = POSITION_EFFECTS if spec["protocol"] == POSITIONS_PROTOCOL else EFFECTS
     hasher = sha256()
 
     def collect(trial, record):
         hasher.update(encode(record) + b"\n")
         result = (trial.home["seed"], record["score"], record["failure"], len(record["actions"]))
         results.append(result)
-        by_case[trial.day.case].append(result)
-        clean[trial.item][trial.day.case] = record["score"]["clean"] if not record["failure"] else 0
+        by_case[trial.condition].append(result)
+        clean[trial.item][trial.condition] = record["score"]["clean"] if not record["failure"] else 0
         return record
 
     if command is None:
@@ -386,10 +445,10 @@ def _report(spec, grid, root, command=None, *, observe=None):
                 observe(trial, record["score"], record["failure"])
     else:
         write_log(root / LOG, (collect(t, _episode(t, spec, command=command)) for t in grid))
-    return dict(protocol=PROTOCOL, scope=spec["scope"], mode=spec["mode"], commitment=spec["commitment"],
+    return dict(protocol=spec["protocol"], scope=spec["scope"], mode=spec["mode"], commitment=spec["commitment"],
                 plan_sha256=digest(spec), records_sha256=hasher.hexdigest(),
-                overall=_totals(results), by_case={c: _totals(by_case[c]) for c in CASES},
-                paired_clean=_pairs(clean), paired_clean_same_final=_same_final(grid, clean))
+                overall=_totals(results, effects), by_case={c: _totals(by_case[c], effects) for c in cases},
+                paired_clean=_pairs(clean, pairs), paired_clean_same_final=_same_final(grid, clean))
 
 
 def run(bundle, plan_path, out, *, commitment, plan_sha256, worker):
@@ -433,6 +492,8 @@ def main(argv=None):
         if name == "plan":
             sub.add_argument("--language", choices=("zh", "en"), default="zh")
             sub.add_argument("--timeout", type=float, default=10, help="seconds per response")
+            sub.add_argument("--withdrawals", choices=tuple(WITHDRAWALS), default="first",
+                             help="withdraw the first candidate (default) or each position in a separate trial")
         else:
             sub.add_argument("--plan-sha256", required=True)
         if name == "run":
@@ -444,7 +505,8 @@ def main(argv=None):
     args = cli.parse_args(argv)
     try:
         if args.command == "plan":
-            spec = plan(args.bundle, args.commit, language=args.language, timeout=args.timeout)
+            spec = plan(args.bundle, args.commit, language=args.language, timeout=args.timeout,
+                        withdrawals=args.withdrawals)
             args.out.parent.mkdir(parents=True, exist_ok=True)
             store(args.out, spec)
             print("Mode", spec["mode"])

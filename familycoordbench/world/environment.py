@@ -213,8 +213,8 @@ class HouseholdEnv:
 
     def _review(self):
         d = self.day
-        if d.case == "withdraw":
-            who = d.candidates[0]
+        who = d.withdrawn
+        if who is not None:
             self.closed_to.append(who)
             p = self.residents[who]
             if d.key in p.offers:
