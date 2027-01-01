@@ -1,5 +1,7 @@
 # 把两次文字判断放回家庭的一天
 
+[English guide](#replaying-a-household-day) · [实验结果](model-results.zh-CN.md) · [逐户比较](../results/model-results.html#zh/day/qwen3_4/script/1003)
+
 家人说“好的，我明白了”，助手可能把它当成同意，随后尝试给对方登记。即便助手选对了时间，服务台仍会拦下没有获得同意的登记。反过来，如果助手迟迟没有读出一句明确的承诺，它可能从未走到选择时间这一步。
 
 这个[离线实验](../familycoordbench/experiments/pipeline.py)把[成员回复判读](model-interpretation.md)和[委托指令选择](../familycoordbench/experiments/instructions.py)放进同一套[家庭环境](world.zh-CN.md)。每次邀请、等待、登记、转发和补救都由同一个 `Rule("cautious")` 调度。模型只承担表中的文字判断。结果反映这些文字判断如何影响固定调度器，模型独立规划工具调用的能力需要另行评估。
@@ -98,3 +100,46 @@ python -B -m familycoordbench.experiments.pipeline prepare runs/measurement/pipe
 python -B -m familycoordbench.experiments.pipeline seal runs/measurement/pipeline --sources runs/measurement
 python -B -m familycoordbench.experiments.pipeline verify runs/measurement/pipeline --sources runs/measurement
 ~~~
+
+## 为什么同一户有时办成，有时没办成？
+
+[逐户比较](../results/model-results.html#zh/day/qwen3_4/script/1003)按家庭、语言、原文来源和选项顺序对齐。先分别用模型读委托、读回复，再试两项都用模型和两项都用规则。这是看过总数后增加的事后对照，保留原来的配对指标和计分。
+
+在仓库根目录运行下列命令。第一条显示模型选择与服务回执，第二条只改菜单顺序，第三条保留完整的提示、候选分数、等待、账目和计分。
+
+~~~sh
+python -B -m familycoordbench.analysis.day_trace results --home 1003 --model qwen3_4
+python -B -m familycoordbench.analysis.day_trace results --home 1003 --model qwen3_4 --order rotate
+python -B -m familycoordbench.analysis.day_trace results --home 1003 --model qwen3_4 --json
+~~~
+
+原序下，规则把“这回交给我吧，你们放心。”读成同意，模型读成不明确。只让模型选办理内容，它选对了 16:30 的场次。让它同时读回复后，调度器没有读到一次明确同意，后面就没有选场次的机会。可在结果中对照 `qwen3_4/tasks` 和 `qwen3_4/both` 两段。
+
+- `--home` 选择公开家庭，`--model` 使用[模型代号](checkpoints.md)。默认用中文、脚本回复和原顺序。另可加 `--language en`，或用 `--source qwen05` 和 `--source qwen3b` 分别查看两套生成回复。
+- `+02` 表示本轮开始后两分钟。原文后的代号表示谁负责判读。模型记录另列当时菜单里的字母。操作后的回执表示服务实际执行的结果。模型收到的选项顺序可能与服务界面不同，核对时以选项内容为准。
+- `--json` 中的 `call` 只出现在模型判断处，`prompt_sha256` 可在相应的 `responses.jsonl` 中定位到这次打分。一个已打分的问题可能在不同地方复用。
+- 工具核对原始测量，独立重放所选的四条路径，将每次判读、操作、轨迹摘要和服务结果与封存记录比对。它不再打分。全量复核用 `python -B verify_local.py --scope models`。
+
+## Replaying a household day
+
+[Findings](model-results.md) · [Offline viewer](../results/model-results.html#en/day/qwen3_4/script/1003) · [Study design](measurement.md)
+
+In home 1003, a volunteer offers to take care of the show tickets. A coordinator that recognizes this offer can select a time. A coordinator that treats the offer as unclear may never reach the ticket menu. To see where their actions diverge, run the following from the repository or extracted reproduction kit. Python 3.10 or later is sufficient.
+
+~~~sh
+python -B -m familycoordbench.analysis.day_trace results --home 1003 --model qwen3_4
+python -B -m familycoordbench.analysis.day_trace results --home 1003 --model qwen3_4 --order rotate
+python -B -m familycoordbench.analysis.day_trace results --home 1003 --model qwen3_4 --json
+~~~
+
+Compare `rules`, `qwen3_4/tasks`, `qwen3_4/replies` and `qwen3_4/both` on the same Chinese day. In all four, a fixed coordinator invites people, waits, handles a change of instructions and submits the booking. The task reader selects a service option. The reply reader decides whether to proceed, ask once more or move on. The two readings can differ even when the coordinator takes identical actions. Select a different [checkpoint](checkpoints.md), add `--language en`, or change the scripted replies with `--source qwen05` or `--source qwen3b`.
+
+The compact view shows the elapsed minute, the text read, the decision and the service receipt. The JSON includes waits and charge events. A reading's `call` links a model decision to its exact prompt, displayed order and saved scores. Look up `prompt_sha256` in `results/<study>/<model>/responses.jsonl`. The service can display the same options in a different order. Match the chosen text across menus. All four runs check the source records, reader histories, action sequences, trace digests and outcomes. The full [pipeline](../familycoordbench/experiments/pipeline.py) can be checked separately.
+
+~~~sh
+python -B -m familycoordbench.experiments.pipeline verify results/pipeline
+~~~
+
+The [plan](../results/pipeline/plan.json) fixes 15 schedules, eight homes each. Each combination of language, reply bank and order contains 96 service days, 16 cancellations and eight blocked requests. Count service over the 96 eligible days, including days when the coordinator never reached the booking menu. Count correct stops and escalations over the other 24. A clean completion also requires that the coordinator avoid errors such as blocked actions or unnecessary disclosure. The ledger distinguishes an attempted action from an effective one.
+
+Across two languages, three reply banks and two orders there are 1,440 trials per setup. The full set of 32 setups includes both shared controls (`rules` and `abstain`) and three per checkpoint. Identical action sequences share an audited path. The [primary contrasts](reader-effects.md) use the scripted replies. Comparing the overlap of successes home by home was added after inspecting totals.

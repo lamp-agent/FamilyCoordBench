@@ -35,6 +35,12 @@ For each model and split, the [paired analysis](../familycoordbench/analysis/pai
 
 Order and priority diagnostics compare the people contacted, in sequence. Each contrast has 40 pairs overall. A pair counts once if the sequence changes in any matched calendar. Within one configuration, `changes_after_answer` also counts a planning control that stops after one reply in some calendars and continues in others.
 
+### Does a fixed position give the same result?
+
+The original comparison uses the first available letter twice. A [post hoc check](../familycoordbench/analysis/contact_positions.py) also evaluates all 12 combinations of four first choices and three second choices. A position rule ignores both the written request and the first person's answer. The second letter refers to the menu that remains after the first contact. Each rule still receives the same two contacts and the same allocation procedure.
+
+[Inspect one checkpoint](../results/model-results.html#en/tools/qwen05/positions) or check [all 12 rules](model-tables.md). For a match, the contacts, actions and settlements have to agree on all 16 calendars in a configuration. Two different choices can earn the same number of points. Even a complete match shows only that a fixed rule reproduced the observed behavior on this grid.
+
 ## Model calls and replay
 
 Both plans use `smol360`, `qwen05`, `qwen15` and `qwen3b` with 1,024 tokens of context, six CPU threads and seed 42. The [local runtime](local-inference.md) resets context, scores the allowed single-token letters and picks the largest next-token logit. Ties go to the first listed letter. No output token is sampled.

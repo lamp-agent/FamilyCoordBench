@@ -20,9 +20,18 @@ The tool creates the output directory if needed. Keep the receipt locally and re
 | --- | --- |
 | `world` (default) | Chinese and English household matches plus interpretation |
 | `members` | Cooperation, member voices and recall |
+| `models` | Recorded model choices, handoffs, paired comparisons and [published reports](model-results.md) |
+| `month` | The [30-day follow-up](carryover.md), an independent recount of daily records and the household calendar |
 | `all` | Every offline check listed by this release, including earlier studies |
 
 Every scope also rebuilds **both matches** in a temporary directory. Each starts from household 1000, runs for 30 simulated days and uses the four built-in rules `agreement`, `reactive`, `immediate` and `no_repair`. The runner uses fixed commands. A manifest or receipt cannot specify a worker or a command. The archive checks replay existing evidence. Only the two household matches are generated from scratch.
+
+For a focused check of one result, run the corresponding command. Both work offline without loading a model. Use the same revision and scope on each machine.
+
+~~~sh
+python -B -m study.replication run --scope models --progress --out runs/models.json
+python -B -m study.replication run --scope month --progress --out runs/month.json
+~~~
 
 ## Read a receipt
 
@@ -42,10 +51,10 @@ For paired values within a receipt, the reference comes first and the local obse
 
 ## Compare two receipts
 
-Use the same release and scope when comparing runs. A reviewer with both local files can run
+For the `world` run above, save the other team’s `world` receipt for the same commit as `runs/other-world.json`. Keep both receipts on one machine and use the following command.
 
 ~~~sh
-python -B -m study.replication compare runs/first.json runs/second.json
+python -B -m study.replication compare runs/receipt.json runs/other-world.json
 ~~~
 
 The comparison reads the two records and checks their structure and diagnoses. It prints versions, scopes, differences and questions for human review. It runs no experiments. `first` and `second` report discrepancies against the published archives, even if both runs failed identically. `between` lists differences across the two records. Empty forms, missing observations presented as successes and inconsistent diagnoses cannot yield a clean comparison.

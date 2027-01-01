@@ -1,0 +1,11 @@
+{
+  "protocol": "fcb-pipeline/0.21.0-draft.1",
+  "sha256": {
+    "cells.jsonl.gz": "f0df174fe3bf51aa2d3f66c3126b9d53a8fbac61b4a8e9038524b05c7c222a65",
+    "episodes.jsonl.gz": "2065e0b8751db193d37d37442b609c94e37c5dea527d5197ca1f789d6e725594",
+    "households.jsonl.gz": "3ca720013b72c05d14b22bec9373b72b89f66ce13bc986fe1b5c6017d72fd084",
+    "plan.json": "14c5332544496003b104b23d2261a2f93af078b4011c85857f1acc4b3af5303c",
+    "results.json": "aeb93e66852a94ac6f46665131954d5baac7916e0b468c015752f2a9e9ae8efc",
+    "sources.json": "76d451c4eb0f3aabab1dbb998ae4eca22612021bb9c14a36cb7732cb7cce3a00"
+  }
+}

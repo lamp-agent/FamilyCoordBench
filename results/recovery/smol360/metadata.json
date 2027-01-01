@@ -1,0 +1,23 @@
+{
+  "add_bos": false,
+  "backend": "gguf",
+  "device": "cpu",
+  "expected_version": "0.3.19",
+  "model": "smol360",
+  "n_batch": 512,
+  "n_ctx": 1024,
+  "name": "SmolLM2-360M-Instruct",
+  "platform": "Windows",
+  "python": "3.12.10",
+  "repeat_penalty": 1.0,
+  "revision": "593b5a2e04c8f3e4ee880263f93e0bd2901ad47f",
+  "runtime": "llama-cpp-python",
+  "seed": 42,
+  "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+  "source": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+  "temperature": 0.0,
+  "template": "chatml",
+  "template_sha256": "dc126cf0155881b6f71b8e9a239956ae0ba45f68df08b016dadddf4c61120217",
+  "threads": 6,
+  "version": "0.3.19"
+}

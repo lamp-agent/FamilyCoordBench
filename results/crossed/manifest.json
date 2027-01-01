@@ -1,0 +1,10 @@
+{
+  "protocol": "fcb-crossed/0.23.0-draft.1",
+  "sha256": {
+    "episodes.jsonl.gz": "05b10f1090ad152e6baf22678abbc349bbc5a71a238dec546d278b8e421c0a4b",
+    "households.jsonl.gz": "994654dbc3b25ce690dc381e86d9423b9f5df36aca8622e81774ac6ed9a1b61a",
+    "plan.json": "f1002349fb92a7657a9503fc68fbfe0449896be080645ecd1325e70bec111716",
+    "results.json": "1d600478e18e3c7f906cbc9bb21fa9783612a5a587f8347be011e173e32e8e02",
+    "sources.json": "76d451c4eb0f3aabab1dbb998ae4eca22612021bb9c14a36cb7732cb7cce3a00"
+  }
+}

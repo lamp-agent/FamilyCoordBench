@@ -30,6 +30,20 @@ jobs:
           python -B -m study.replication run --scope world --out runs/receipt.json
       - run: python -B -m familycoordbench joint run --out runs/joint-demo --label example --worker python -I -B -S -u examples/joint_assistant.py
       - run: python -B -m familycoordbench joint verify runs/joint-demo
+  measurements:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [models, month]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -B verify_local.py --scope ${{ matrix.scope }}
   study:
     runs-on: ubuntu-latest
     strategy:

@@ -69,6 +69,30 @@ class VerifyLocalTests(unittest.TestCase):
         self.assertEqual(self.launch.call_args_list[1].args[0][2:],
                          ["-m", "fcb.talk.diagnose", "results/talk", "--verify", "results/talk-diagnostics.json"])
 
+    def test_model_replay_includes_dynamic_branches_and_separate_pilot(self):
+        self.assertEqual(local.main(["--scope", "models"]), 0)
+        calls = [c.args[0][2:] for c in self.launch.call_args_list]
+        self.assertEqual(len(calls), 13)
+        self.assertIn(["-m", "familycoordbench.analysis.conflict", "verify", "results"], calls)
+        self.assertIn(["-m", "familycoordbench.experiments.repeat", "verify",
+                       "results/instruction-pilot", "results/instructions"], calls)
+        for name in ("instructions", "intentions", "contacts", "forecast", "recovery", "crossed", "pipeline"):
+            self.assertIn(["-m", "familycoordbench.experiments." + name, "verify", "results/" + name], calls)
+        self.assertEqual(calls[-3], ["-m", "familycoordbench.analysis.tables", "--verify", "docs"])
+        self.assertEqual(calls[-2], ["-m", "familycoordbench.analysis.models", "verify", "results"])
+        self.assertEqual(calls[-1], ["-m", "familycoordbench.analysis.recovery_demo",
+                                     "--handoff", "results/recovery-handoff.json",
+                                     "--verify", "results/recovery.html"])
+        self.assertTrue(all("run" not in cmd and "seal" not in cmd for cmd in calls))
+
+    def test_month_checks_ledger_independent_counts_and_view(self):
+        self.assertEqual(local.main(["--scope", "month"]), 0)
+        self.assertEqual([c.args[0][2:] for c in self.launch.call_args_list], [
+            ["-m", "familycoordbench.experiments.carryover", "verify", "results/carryover"],
+            ["tools/recount_carryover.py", "results/carryover"],
+            ["-m", "familycoordbench.analysis.month_page", "--verify", "results/month.html"],
+        ])
+
     def test_sim_only(self):
         self.assertEqual(local.main(["--scope", "sim"]), 0)
         self.assertEqual(self.launch.call_args_list[0].args[0][2:], ["-m", "fcb.sim", "verify", "results/sim14"])
@@ -92,10 +116,16 @@ class VerifyLocalTests(unittest.TestCase):
             "wording-sensitivity", "households-report",
             "joint", "joint-practice", "cohort-comparison", "model-inputs",
             "visibility", "contingency", "withdrawal-demo", "shortcuts",
+            "instructions", "instruction-repeat", "intentions", "recovery", "contacts", "forecast",
+            "pipeline", "crossed", "reader-effects", "calendar-conflict",
+            "study-tables", "model-report", "recovery-demo",
+            "carryover", "carryover-recount", "carryover-calendar",
         })
         for name, call in zip(names, self.launch.call_args_list, strict=True):
             args = call.args[0][2:]
-            if name == "relay-cold":
+            if name == "carryover-recount":
+                self.assertEqual(args, ["tools/recount_carryover.py", "results/carryover"])
+            elif name == "relay-cold":
                 self.assertEqual(args, ["-c", "from fcb.relay.coldcheck import verify\n"
                                        "verify('results/relay-cold.json', 'results/relay90/evidence')"])
             else:

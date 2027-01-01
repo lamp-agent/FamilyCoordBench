@@ -127,6 +127,20 @@ class ReproductionPackageTests(unittest.TestCase):
                 package.build(self.out, repo=self.repo, commit=revision)
         self.assertFalse(self.out.exists())
 
+    def test_measured_logs_require_known_studies_and_exact_aliases(self):
+        for prefix in ("results/", "results/linux-cpu/"):
+            for name in ("instructions/qwen3_4/responses.jsonl", "intentions/smol17/metadata.json",
+                         "recovery/qwen05/decisions.jsonl", "contacts/smol360/metadata.json",
+                         "pipeline/households.jsonl.gz", "forecast/menus.jsonl"):
+                self.assertTrue(package._public(prefix + name), name)
+            for name in ("instructions/alex/responses.jsonl", "contacts/qwen3_4/metadata.json",
+                         "recovery/other.json", "pipeline/qwen05/metadata.json", "pipeline/alex.jsonl.gz",
+                         "forecast/private/decisions.jsonl", "intentions/smol17/unknown.json"):
+                self.assertFalse(package._public(prefix + name), name)
+        for name in ("linux-cpu/foo/results.json", "linux-cpu/instruction-pilot/manifest.json",
+                     "cpu-comparison/home.json", "instruction-pilot/qwen3b/metadata.json"):
+            self.assertFalse(package._public("results/" + name), name)
+
     def test_private_data_weights_and_unsafe_names_are_excluded_even_when_tracked(self):
         for name in (".env", ".git/config", "runs/a.json", "study-private/blank-A.jsonl",
                      "results/participants/A.json", "results/human-scores.json", "study/responses.csv",

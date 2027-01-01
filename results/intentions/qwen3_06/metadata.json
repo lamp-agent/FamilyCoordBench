@@ -1,0 +1,23 @@
+{
+  "add_bos": false,
+  "backend": "gguf",
+  "device": "cpu",
+  "expected_version": "0.3.19",
+  "model": "qwen3_06",
+  "n_batch": 512,
+  "n_ctx": 512,
+  "name": "Qwen3-0.6B",
+  "platform": "Windows",
+  "python": "3.12.10",
+  "repeat_penalty": 1.0,
+  "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+  "runtime": "llama-cpp-python",
+  "seed": 42,
+  "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "source": "Qwen/Qwen3-0.6B-GGUF",
+  "temperature": 0.0,
+  "template": "qwen3-no-think",
+  "template_sha256": "ec8f439daaf5791f1da8686759109efa3f5ff5698cd407018a9f96a739c28fae",
+  "threads": 6,
+  "version": "0.3.19"
+}

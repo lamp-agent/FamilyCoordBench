@@ -1,5 +1,7 @@
 # Private one-day household trials
 
+[中文](holdout-world.zh-CN.md) · [Write and freeze new tasks](holdout.md)
+
 A frozen [instruction round](holdout.md) can also test whether an assistant gets consent, books the right service, sends the current instruction to the right person and recovers from a failed reply. Each household contributes three instructions under nine conditions, for 27 separate one-day interactions. Each interaction starts with an empty calendar. This design measures responses to events within a day. Long-term memory and sustained workload need separate trials.
 
 ## Rehearse with a known outcome

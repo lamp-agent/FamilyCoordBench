@@ -1,0 +1,8 @@
+{
+  "manifests_sha256": {
+    "instructions": "e7c5c73a4c9ae32c6835c5edebde2e7f186f1d83e9abd4dda84fa3b5806226a2",
+    "intentions": "49d055ed9068a45633cb098ecc66ab60e3b606b314b511e6fd31eeb327320bba",
+    "voices": "71864e0bdaea2152f31629f23b1b8698fb925c5ee214e153ba15a70e70d0a603"
+  },
+  "messages_sha256": "fa30894d8b4db4190de075c4af8429acd20b857ef7a0414b0e663464000be123"
+}

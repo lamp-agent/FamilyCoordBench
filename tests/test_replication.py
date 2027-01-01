@@ -64,7 +64,7 @@ class ReceiptTests(unittest.TestCase):
         if args[2] == "verify_local.py":
             scope = args[4]
             self.assertEqual(args[2:-1], ["verify_local.py", "--scope", scope, "--json"])
-            names = rep._checks(scope)
+            names = [c.name for c in verify_local.scopes()[scope]]
             checks = [dict(name=n, status="failed" if n in self.fail else "passed",
                            exit_code=int(n in self.fail), elapsed_seconds=3.5) for n in names]
             code = int(any(n in self.fail for n in names))
@@ -117,6 +117,86 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(different["commit"], ["a"*40, "b"*40])
         self.assertEqual(different["checks.world"], [None, "passed"])
         self.assertEqual(self.launches.call_count, 6)
+
+    def test_focused_scopes_replay_only_the_selected_checks_and_rebuild_both_matches(self):
+        paths = []
+        for scope, checks in (("models", verify_local.MODELS), ("month", verify_local.MONTH)):
+            path = self.out.with_name(scope + ".json")
+            paths.append(path)
+            self.launches.reset_mock()
+            with self.subTest(scope=scope), redirect_stdout(StringIO()):
+                self.assertEqual(rep.main(["run", "--scope", scope, "--out", str(path)]), 0)
+                row = rep._receipt(path)
+                self.assertEqual(row["protocol"], "fcb-local-replication/1")
+                self.assertEqual(row["scope"], scope)
+                self.assertEqual(row["checks"], {c.name: "passed" for c in checks})
+                self.assertEqual(set(row["matches"]), {"zh", "en"})
+                self.assertFalse(rep.compare(path, path)["differences"])
+                verifier, zh, en = [call.args[0] for call in self.launches.call_args_list]
+                self.assertEqual(verifier[2:-1], ["verify_local.py", "--scope", scope, "--json"])
+                self.assertEqual([cmd[cmd.index("--language") + 1] for cmd in (zh, en)], ["zh", "en"])
+
+        self.launches.reset_mock()
+        with redirect_stdout(StringIO()) as printed:
+            self.assertEqual(rep.main(["compare", *map(str, paths)]), 1)
+        differences = json.loads(printed.getvalue())["differences"]
+        self.assertEqual(set(differences), {"between"})
+        self.assertEqual(differences["between"]["scope"], ["models", "month"])
+        self.assertEqual(differences["between"]["checks.model-report"], ["passed", None])
+        self.assertEqual(differences["between"]["checks.carryover-recount"], [None, "passed"])
+        self.launches.assert_not_called()
+
+    def test_receipts_cannot_replace_the_local_check_list_or_select_another_command(self):
+        bad = self.out.with_name("invalid.json")
+        for scope, other in (("month", "models"), ("models", "month")):
+            path = self.out.with_name(scope + ".json")
+            row = rep.run(path, scope=scope)
+            self.launches.reset_mock()
+            short = row["checks"].copy()
+            short.popitem()
+            for edited in (
+                dict(row, scope=other), dict(row, scope="all"), dict(row, scope="design"),
+                dict(row, checks=short), dict(row, checks=dict.fromkeys(rep._checks(other), "passed")),
+                dict(row, checks=dict(row["checks"], command="passed")),
+                dict(row, command=["verify_local.py", "--scope", "all"]),
+            ):
+                write(bad, edited)
+                with self.subTest(scope=scope), self.assertRaises(ValueError):
+                    rep.compare(path, bad)
+            self.launches.assert_not_called()
+        for invalid in ("design", "models --scope all", "tools/recount_carryover.py"):
+            with self.assertRaises(ValueError):
+                rep.run(self.out, scope=invalid)
+            with self.assertRaises(ValueError):
+                rep._verify(invalid, self.root)
+        self.launches.assert_not_called()
+
+    def test_a_verifier_report_for_another_scope_cannot_pass(self):
+        names = rep._checks("month")
+        for scope, checks in (("models", names), ("month", rep._checks("models"))):
+            rows = [{"name": name, "status": "passed", "exit_code": 0} for name in checks]
+            write(self.root / "status.json", {"scope": scope, "checks": rows, "ok": True})
+            with patch.object(rep, "_launch", return_value=0):
+                self.assertEqual(rep._verify("month", self.root), dict.fromkeys(names, "unavailable"))
+
+    def test_failed_recount_remains_visible_even_if_two_receipts_match(self):
+        self.fail.add("carryover-recount")
+        row = rep.run(self.out, scope="month")
+        diff = rep.compare(self.out, self.out)["differences"]
+        self.assertEqual(set(diff), {"first", "second"})
+        self.assertEqual(diff["first"]["differences"], {"archive.carryover-recount": "failed"})
+        row["checks"]["carryover-recount"] = "passed"
+        write(self.out, row)
+        with self.assertRaises(ValueError):
+            rep.compare(self.out, self.out)
+
+    def test_unlisted_month_recount_cannot_run(self):
+        tool = self.root / "tools" / "recount_carryover.py"
+        tool.parent.mkdir(exist_ok=True)
+        tool.write_bytes(b"unlisted")
+        with self.assertRaises(ValueError):
+            rep.run(self.out, scope="month")
+        self.launches.assert_not_called()
 
     def test_different_metric_missing_report_and_recompressed_trace_remain_separate(self):
         changed = deepcopy(self.scores)

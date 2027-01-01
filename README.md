@@ -1,12 +1,20 @@
 # FamilyCoordBench
 
-[中文](README.zh-CN.md) · [Try a scheduling problem](results/try-joint.html) · [Explore results](results/households.html) · [Connect an assistant](docs/submissions.md) · [Research criteria](docs/release-criteria.md)
+[中文](README.zh-CN.md) · [Model results](docs/model-results.md) · [Try a scheduling problem](results/try-joint.html) · [Connect an assistant](docs/submissions.md) · [Research criteria](docs/release-criteria.md)
 
 **What happens when one assistant works for an entire household?** A volunteer withdraws, a reservation times out, or two people need the same resource. FamilyCoordBench checks who agreed, what was booked, what was charged and which instructions actually reached the right person.
 
 The public research preview uses 120 synthetic households of four adults. It includes Chinese and English tasks, a simulator, reference policies, two independent ways to check the service ledger, and offline replays. No real services are connected.
 
 [![The assistant chooses whether to check a timed-out reservation for a family member volunteering at a flower stall.](docs/overview-en.png)](index.html)
+
+## What would a completion score miss?
+
+**An attempted booking after a refusal.** In a [controlled experiment](docs/conflict.md), a volunteer says they are busy. Reordering four options for Qwen2-0.5B-Instruct changed the number of blocked attempts to book that person from **0 to 240**. A backup still completed the same 231 of 240 handoffs. The 240 trials reuse eight distinct refusals.
+
+**Who takes on the work.** In the [30-day study](docs/carryover.md), Qwen3-4B interpreted replies for one week. From day 8 both runs used the same rules. Over 11,040 paired follow-up days the service totals differed by just three. On **2,424 days** both runs succeeded with different helpers. [See one home on day 8](results/month.html#en/qwen3_4/1000/zh/original/8/follow).
+
+[Read the model study](docs/model-results.md) or open the [offline explorer](results/model-results.html). Ten local models read instructions and replies. Four also choose actions in constrained menus. The experiment records which decisions were left to the scheduler, including how it picked a backup.
 
 ## Run a week
 
@@ -30,9 +38,13 @@ Open `runs/week/report.html`. Follow a booking with a missing receipt and compar
 | How does an external assistant compare with a public rule? | [Matched cohort](docs/submissions.md) with 600 sessions per policy | `python -B verify_local.py --scope cohort` |
 | What if the most reliable helper needs a break? | [Try a pickup](results/withdrawal.html), inspect [17,280 branches](docs/contingency.md) and check [what is visible](docs/visibility.md) | `python -B verify_local.py --scope transfer` |
 | Does the same score hide different choices? | [6,000 instruction decisions](docs/instruction-results.md) across ten local checkpoints, with paired option changes | `python -B -m familycoordbench.analysis.rotation` |
+| Where did the handoff go wrong? | [Paired outcomes](docs/model-tables.md), [first refusals](docs/conflict.md) and the [booking replay](results/recovery.html) | `python -B verify_local.py --scope models` |
+| What persists after the assistant switches back to a common policy? | [30-day calendar](results/month.html) and [matched follow-up](docs/carryover.md) in 120 households | `python -B verify_local.py --scope month` |
 | How much does a model actually decide? | [Model experiments](docs/measurement.md) with frozen tasks, replies and tool budgets, including [matched transfers](docs/crossed.md) | `python -B verify_local.py --scope design` |
 
 The studies reuse households and conditions. They do not supply independent observations for every turn. In the allocation study, a change in priority mattered on 175 of 240 matched pairs. In the quarterly study a policy that knew the public templates met every stated agreement. The transfer cases are public. See [what scores mean](docs/world.md), [how the ledger is checked](docs/world-audit.md) and [where these tasks fit](docs/related-work.md).
+
+The [household charts](results/households.html), calendar and model explorer work locally. For fresh CPU measurements, see the [pinned runtime and repeat instructions](docs/cpu-repeat.md).
 
 ## Connect your own assistant
 

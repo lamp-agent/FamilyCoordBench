@@ -1,6 +1,6 @@
 # 新题封存前，先请两个人独立试答
 
-[English](holdout-review.md) · [出题与封存规则](holdout.md) · [家庭的一天](holdout-world.md)
+[English](holdout-review.md) · [出题与封存规则](holdout.zh-CN.md) · [家庭的一天](holdout-world.zh-CN.md)
 
 一条委托给出三个选项。只看题面时，三项都应该说得通。读到家人私下交代的条件后，应该只剩一个合理答案。这个工具让两位读者分别标出自己认为说得通的所有选项，帮助出题人查出题面暗示、指令歧义和答案标错。
 
@@ -53,7 +53,7 @@ python -B -m study.holdout_review verify runs/reading/source.json runs/reading/r
 python -B -m study.holdout template --out study-private/source.json
 ~~~
 
-由独立出题人按[字段和查重规则](holdout.md#1-write-and-check-new-groups)填入全新的虚构家庭、任务和推理条件。每户三条指令的预设答案各不相同。不要使用真实家庭记录。事先落实参与方式、知情同意、回收、保存和删除安排。
+由独立出题人按[字段和查重规则](holdout.zh-CN.md#编写与查重)填入全新的虚构家庭、任务和推理条件。每户三条指令的预设答案各不相同。不要使用真实家庭记录。事先落实参与方式、知情同意、回收、保存和删除安排。
 
 ~~~sh
 python -B -m study.holdout audit study-private/source.json --out study-private/overlap.json
@@ -62,6 +62,6 @@ python -B -m study.holdout_review start study-private/source.json study-private/
 
 先检查重叠报告，还要人工核对近义改写、翻译和旧轮次的相似机制。推进和核验时将上述演练路径换成新的私有路径。仅发当前读者本轮的 HTML。不要发整个目录、答案、管理员文件或他人答卷。
 
-逐条核对分歧并私下记录处置依据。源题或答案有任何改动，都要重新查重，用新目录和新摘要重新试答。最后核验一次，再按[封存步骤](holdout.md#2-freeze-the-material-before-evaluation)操作。评阅报告的 `source_sha256` 应与封存目录中 `admin/overlap.json` 的 `private_sha256` 相同。
+逐条核对分歧并私下记录处置依据。源题或答案有任何改动，都要重新查重，用新目录和新摘要重新试答。最后核验一次，再按[封存步骤](holdout.zh-CN.md#试答和封存)操作。评阅报告的 `source_sha256` 应与封存目录中 `admin/overlap.json` 的 `private_sha256` 相同。
 
 组织者另行记录出题和评阅的独立性、材料接触范围、日期与采用的协议。回表本身无法说明两人是否独立，也无法证明后来参加评测的系统从未接触过这些题。

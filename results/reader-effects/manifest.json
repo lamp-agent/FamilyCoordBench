@@ -1,0 +1,8 @@
+{
+  "protocol": "fcb-reader-effects/0.21.0-draft.1",
+  "sha256": {
+    "plan.json": "8a4ece607296731427fc04de39f4f738c691aa396bfcee5df168d8074e134ae9",
+    "results.json": "d59b08382e147fbd84a00c110251719eb28b63f60f65648bb90e0d3062d79bf1",
+    "supplement.jsonl.gz": "7410375f96f5f3e7a8f1500148210b9cc1a2f23f5517ff504749904b1b5ab538"
+  }
+}

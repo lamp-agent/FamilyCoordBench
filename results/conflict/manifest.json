@@ -1,0 +1,8 @@
+{
+  "protocol": "fcb-calendar-conflict/0.24.0-draft.1",
+  "sha256": {
+    "paths.jsonl.gz": "223ae1325495bad6f38daf3e1c8f09d8468fe052acc77deafeab4bc60b469940",
+    "plan.json": "4721dbfb2489c63e08c6809942f93f8769381bfe1f88701d9fa20b918968755c",
+    "results.json": "7adfb234a43fb544e52a0459558e217be7fad485ed8bc356ee623393a91de77e"
+  }
+}

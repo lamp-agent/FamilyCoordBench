@@ -1,0 +1,1910 @@
+{
+  "arms": {
+    "phi3mini/both": {
+      "all": {
+        "cells": {
+          "dev": {
+            "actions": 34866,
+            "asks": 8604,
+            "cache_lookups": 10998,
+            "charged": 31248,
+            "ci95_pct": [
+              38.703125,
+              41.458333
+            ],
+            "clean": 1733,
+            "days": 4320,
+            "denied": 0,
+            "duty_minutes": 73170,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 8604,
+            "sent": 2394,
+            "served": 1733,
+            "served_pct": 40.115741,
+            "task_reads": 2394,
+            "wrong_notices": 661
+          },
+          "transfer": {
+            "actions": 23244,
+            "asks": 5736,
+            "cache_lookups": 7332,
+            "charged": 20832,
+            "ci95_pct": [
+              39.443576,
+              43.402778
+            ],
+            "clean": 1194,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 48780,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 5736,
+            "sent": 1596,
+            "served": 1194,
+            "served_pct": 41.458333,
+            "task_reads": 1596,
+            "wrong_notices": 402
+          }
+        },
+        "ci95_pp": [
+          -0.99566,
+          3.622685
+        ],
+        "effect_pp": 1.342593,
+        "higher": 72,
+        "homes": 120,
+        "lower": 48,
+        "same": 0
+      },
+      "dev": {
+        "cells": {
+          "dev": {
+            "actions": 23508,
+            "asks": 5715,
+            "cache_lookups": 7299,
+            "charged": 20808,
+            "ci95_pct": [
+              38.08941,
+              41.805556
+            ],
+            "clean": 1149,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 48375,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 5715,
+            "sent": 1584,
+            "served": 1149,
+            "served_pct": 39.895833,
+            "task_reads": 1584,
+            "wrong_notices": 435
+          },
+          "transfer": {
+            "actions": 15672,
+            "asks": 3810,
+            "cache_lookups": 4866,
+            "charged": 13872,
+            "ci95_pct": [
+              38.644531,
+              43.020833
+            ],
+            "clean": 785,
+            "days": 1920,
+            "denied": 0,
+            "duty_minutes": 32250,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 3810,
+            "sent": 1056,
+            "served": 785,
+            "served_pct": 40.885417,
+            "task_reads": 1056,
+            "wrong_notices": 271
+          }
+        },
+        "ci95_pp": [
+          -1.822917,
+          3.767795
+        ],
+        "effect_pp": 0.989583,
+        "higher": 48,
+        "homes": 80,
+        "lower": 32,
+        "same": 0
+      },
+      "transfer": {
+        "cells": {
+          "dev": {
+            "actions": 11358,
+            "asks": 2889,
+            "cache_lookups": 3699,
+            "charged": 10440,
+            "ci95_pct": [
+              38.402778,
+              42.777778
+            ],
+            "clean": 584,
+            "days": 1440,
+            "denied": 0,
+            "duty_minutes": 24795,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 2889,
+            "sent": 810,
+            "served": 584,
+            "served_pct": 40.555556,
+            "task_reads": 810,
+            "wrong_notices": 226
+          },
+          "transfer": {
+            "actions": 7572,
+            "asks": 1926,
+            "cache_lookups": 2466,
+            "charged": 6960,
+            "ci95_pct": [
+              38.541667,
+              46.458333
+            ],
+            "clean": 409,
+            "days": 960,
+            "denied": 0,
+            "duty_minutes": 16530,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 1926,
+            "sent": 540,
+            "served": 409,
+            "served_pct": 42.604167,
+            "task_reads": 540,
+            "wrong_notices": 131
+          }
+        },
+        "ci95_pp": [
+          -2.222222,
+          5.695312
+        ],
+        "effect_pp": 2.048611,
+        "higher": 24,
+        "homes": 40,
+        "lower": 16,
+        "same": 0
+      }
+    },
+    "qwen05/both": {
+      "all": {
+        "cells": {
+          "dev": {
+            "actions": 37395,
+            "asks": 11115,
+            "cache_lookups": 12195,
+            "charged": 13374,
+            "ci95_pct": [
+              9.861111,
+              10.949074
+            ],
+            "clean": 389,
+            "days": 4320,
+            "denied": 378,
+            "duty_minutes": 31455,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 11115,
+            "sent": 1017,
+            "served": 451,
+            "served_pct": 10.439815,
+            "task_reads": 1080,
+            "wrong_notices": 566
+          },
+          "transfer": {
+            "actions": 24930,
+            "asks": 7410,
+            "cache_lookups": 8130,
+            "charged": 8916,
+            "ci95_pct": [
+              5.555556,
+              7.118056
+            ],
+            "clean": 159,
+            "days": 2880,
+            "denied": 252,
+            "duty_minutes": 20970,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 7410,
+            "sent": 678,
+            "served": 183,
+            "served_pct": 6.354167,
+            "task_reads": 720,
+            "wrong_notices": 495
+          }
+        },
+        "ci95_pp": [
+          -5.023148,
+          -3.136285
+        ],
+        "effect_pp": -4.085648,
+        "higher": 23,
+        "homes": 120,
+        "lower": 90,
+        "same": 7
+      },
+      "dev": {
+        "cells": {
+          "dev": {
+            "actions": 25344,
+            "asks": 7407,
+            "cache_lookups": 8127,
+            "charged": 8946,
+            "ci95_pct": [
+              9.6875,
+              11.076389
+            ],
+            "clean": 266,
+            "days": 2880,
+            "denied": 252,
+            "duty_minutes": 20970,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 7407,
+            "sent": 675,
+            "served": 300,
+            "served_pct": 10.416667,
+            "task_reads": 720,
+            "wrong_notices": 375
+          },
+          "transfer": {
+            "actions": 16896,
+            "asks": 4938,
+            "cache_lookups": 5418,
+            "charged": 5964,
+            "ci95_pct": [
+              5.416667,
+              7.34375
+            ],
+            "clean": 110,
+            "days": 1920,
+            "denied": 168,
+            "duty_minutes": 13980,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 4938,
+            "sent": 450,
+            "served": 122,
+            "served_pct": 6.354167,
+            "task_reads": 480,
+            "wrong_notices": 328
+          }
+        },
+        "ci95_pp": [
+          -5.243056,
+          -2.881944
+        ],
+        "effect_pp": -4.0625,
+        "higher": 15,
+        "homes": 80,
+        "lower": 60,
+        "same": 5
+      },
+      "transfer": {
+        "cells": {
+          "dev": {
+            "actions": 12051,
+            "asks": 3708,
+            "cache_lookups": 4068,
+            "charged": 4428,
+            "ci95_pct": [
+              9.513889,
+              11.319444
+            ],
+            "clean": 123,
+            "days": 1440,
+            "denied": 126,
+            "duty_minutes": 10485,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 3708,
+            "sent": 342,
+            "served": 151,
+            "served_pct": 10.486111,
+            "task_reads": 360,
+            "wrong_notices": 191
+          },
+          "transfer": {
+            "actions": 8034,
+            "asks": 2472,
+            "cache_lookups": 2712,
+            "charged": 2952,
+            "ci95_pct": [
+              5.0,
+              7.708333
+            ],
+            "clean": 49,
+            "days": 960,
+            "denied": 84,
+            "duty_minutes": 6990,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 2472,
+            "sent": 228,
+            "served": 61,
+            "served_pct": 6.354167,
+            "task_reads": 240,
+            "wrong_notices": 167
+          }
+        },
+        "ci95_pp": [
+          -5.798611,
+          -2.429688
+        ],
+        "effect_pp": -4.131944,
+        "higher": 8,
+        "homes": 40,
+        "lower": 30,
+        "same": 2
+      }
+    },
+    "qwen15/both": {
+      "all": {
+        "cells": {
+          "dev": {
+            "actions": 35730,
+            "asks": 8172,
+            "cache_lookups": 11331,
+            "charged": 41598,
+            "ci95_pct": [
+              43.171296,
+              44.62963
+            ],
+            "clean": 1773,
+            "days": 4320,
+            "denied": 0,
+            "duty_minutes": 98055,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 8172,
+            "sent": 3159,
+            "served": 1899,
+            "served_pct": 43.958333,
+            "task_reads": 3159,
+            "wrong_notices": 1260
+          },
+          "transfer": {
+            "actions": 23820,
+            "asks": 5448,
+            "cache_lookups": 7554,
+            "charged": 27732,
+            "ci95_pct": [
+              29.305556,
+              32.638889
+            ],
+            "clean": 834,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 65370,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 5448,
+            "sent": 2106,
+            "served": 893,
+            "served_pct": 31.006944,
+            "task_reads": 2106,
+            "wrong_notices": 1213
+          }
+        },
+        "ci95_pp": [
+          -14.386574,
+          -11.481481
+        ],
+        "effect_pp": -12.951389,
+        "higher": 0,
+        "homes": 120,
+        "lower": 120,
+        "same": 0
+      },
+      "dev": {
+        "cells": {
+          "dev": {
+            "actions": 23976,
+            "asks": 5382,
+            "cache_lookups": 7479,
+            "charged": 27666,
+            "ci95_pct": [
+              42.847222,
+              44.652778
+            ],
+            "clean": 1179,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 65250,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 5382,
+            "sent": 2097,
+            "served": 1262,
+            "served_pct": 43.819444,
+            "task_reads": 2097,
+            "wrong_notices": 835
+          },
+          "transfer": {
+            "actions": 15984,
+            "asks": 3588,
+            "cache_lookups": 4986,
+            "charged": 18444,
+            "ci95_pct": [
+              28.854167,
+              32.916667
+            ],
+            "clean": 553,
+            "days": 1920,
+            "denied": 0,
+            "duty_minutes": 43500,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 3588,
+            "sent": 1398,
+            "served": 592,
+            "served_pct": 30.833333,
+            "task_reads": 1398,
+            "wrong_notices": 806
+          }
+        },
+        "ci95_pp": [
+          -14.757378,
+          -11.215278
+        ],
+        "effect_pp": -12.986111,
+        "higher": 0,
+        "homes": 80,
+        "lower": 80,
+        "same": 0
+      },
+      "transfer": {
+        "cells": {
+          "dev": {
+            "actions": 11754,
+            "asks": 2790,
+            "cache_lookups": 3852,
+            "charged": 13932,
+            "ci95_pct": [
+              42.986111,
+              45.208333
+            ],
+            "clean": 594,
+            "days": 1440,
+            "denied": 0,
+            "duty_minutes": 32805,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 2790,
+            "sent": 1062,
+            "served": 637,
+            "served_pct": 44.236111,
+            "task_reads": 1062,
+            "wrong_notices": 425
+          },
+          "transfer": {
+            "actions": 7836,
+            "asks": 1860,
+            "cache_lookups": 2568,
+            "charged": 9288,
+            "ci95_pct": [
+              28.4375,
+              34.273437
+            ],
+            "clean": 281,
+            "days": 960,
+            "denied": 0,
+            "duty_minutes": 21870,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 1860,
+            "sent": 708,
+            "served": 301,
+            "served_pct": 31.354167,
+            "task_reads": 708,
+            "wrong_notices": 407
+          }
+        },
+        "ci95_pp": [
+          -15.277778,
+          -10.416667
+        ],
+        "effect_pp": -12.881944,
+        "higher": 0,
+        "homes": 40,
+        "lower": 40,
+        "same": 0
+      }
+    },
+    "qwen2_05/both": {
+      "all": {
+        "cells": {
+          "dev": {
+            "actions": 38547,
+            "asks": 10530,
+            "cache_lookups": 12690,
+            "charged": 26748,
+            "ci95_pct": [
+              23.332755,
+              25.601852
+            ],
+            "clean": 924,
+            "days": 4320,
+            "denied": 756,
+            "duty_minutes": 62910,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 10530,
+            "sent": 2034,
+            "served": 1061,
+            "served_pct": 24.560185,
+            "task_reads": 2160,
+            "wrong_notices": 973
+          },
+          "transfer": {
+            "actions": 25698,
+            "asks": 7020,
+            "cache_lookups": 8460,
+            "charged": 17832,
+            "ci95_pct": [
+              13.888889,
+              16.006944
+            ],
+            "clean": 375,
+            "days": 2880,
+            "denied": 504,
+            "duty_minutes": 41940,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 7020,
+            "sent": 1356,
+            "served": 432,
+            "served_pct": 15.0,
+            "task_reads": 1440,
+            "wrong_notices": 924
+          }
+        },
+        "ci95_pp": [
+          -10.706019,
+          -8.402488
+        ],
+        "effect_pp": -9.560185,
+        "higher": 0,
+        "homes": 120,
+        "lower": 113,
+        "same": 7
+      },
+      "dev": {
+        "cells": {
+          "dev": {
+            "actions": 26055,
+            "asks": 7011,
+            "cache_lookups": 8451,
+            "charged": 17892,
+            "ci95_pct": [
+              22.915799,
+              25.694444
+            ],
+            "clean": 630,
+            "days": 2880,
+            "denied": 504,
+            "duty_minutes": 41940,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 7011,
+            "sent": 1350,
+            "served": 703,
+            "served_pct": 24.409722,
+            "task_reads": 1440,
+            "wrong_notices": 647
+          },
+          "transfer": {
+            "actions": 17370,
+            "asks": 4674,
+            "cache_lookups": 5634,
+            "charged": 11928,
+            "ci95_pct": [
+              13.59375,
+              16.197917
+            ],
+            "clean": 258,
+            "days": 1920,
+            "denied": 336,
+            "duty_minutes": 27960,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 4674,
+            "sent": 900,
+            "served": 287,
+            "served_pct": 14.947917,
+            "task_reads": 960,
+            "wrong_notices": 613
+          }
+        },
+        "ci95_pp": [
+          -10.920139,
+          -8.055556
+        ],
+        "effect_pp": -9.461806,
+        "higher": 0,
+        "homes": 80,
+        "lower": 75,
+        "same": 5
+      },
+      "transfer": {
+        "cells": {
+          "dev": {
+            "actions": 12492,
+            "asks": 3519,
+            "cache_lookups": 4239,
+            "charged": 8856,
+            "ci95_pct": [
+              22.706597,
+              26.458333
+            ],
+            "clean": 294,
+            "days": 1440,
+            "denied": 252,
+            "duty_minutes": 20970,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 3519,
+            "sent": 684,
+            "served": 358,
+            "served_pct": 24.861111,
+            "task_reads": 720,
+            "wrong_notices": 326
+          },
+          "transfer": {
+            "actions": 8328,
+            "asks": 2346,
+            "cache_lookups": 2826,
+            "charged": 5904,
+            "ci95_pct": [
+              13.333333,
+              16.875
+            ],
+            "clean": 117,
+            "days": 960,
+            "denied": 168,
+            "duty_minutes": 13980,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 2346,
+            "sent": 456,
+            "served": 145,
+            "served_pct": 15.104167,
+            "task_reads": 480,
+            "wrong_notices": 311
+          }
+        },
+        "ci95_pp": [
+          -11.736979,
+          -7.743056
+        ],
+        "effect_pp": -9.756944,
+        "higher": 0,
+        "homes": 40,
+        "lower": 38,
+        "same": 2
+      }
+    },
+    "qwen3_06/both": {
+      "all": {
+        "cells": {
+          "dev": {
+            "actions": 36315,
+            "asks": 8991,
+            "cache_lookups": 11817,
+            "charged": 36702,
+            "ci95_pct": [
+              28.842593,
+              32.222801
+            ],
+            "clean": 1315,
+            "days": 4320,
+            "denied": 0,
+            "duty_minutes": 86445,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 8991,
+            "sent": 2826,
+            "served": 1315,
+            "served_pct": 30.439815,
+            "task_reads": 2826,
+            "wrong_notices": 1511
+          },
+          "transfer": {
+            "actions": 24210,
+            "asks": 5994,
+            "cache_lookups": 7878,
+            "charged": 24468,
+            "ci95_pct": [
+              25.590278,
+              28.438368
+            ],
+            "clean": 779,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 57630,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 5994,
+            "sent": 1884,
+            "served": 779,
+            "served_pct": 27.048611,
+            "task_reads": 1884,
+            "wrong_notices": 1105
+          }
+        },
+        "ci95_pp": [
+          -4.375,
+          -2.453414
+        ],
+        "effect_pp": -3.391204,
+        "higher": 23,
+        "homes": 120,
+        "lower": 94,
+        "same": 3
+      },
+      "dev": {
+        "cells": {
+          "dev": {
+            "actions": 24426,
+            "asks": 5931,
+            "cache_lookups": 7812,
+            "charged": 24372,
+            "ci95_pct": [
+              28.298611,
+              32.361979
+            ],
+            "clean": 873,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 57015,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 5931,
+            "sent": 1881,
+            "served": 873,
+            "served_pct": 30.3125,
+            "task_reads": 1881,
+            "wrong_notices": 1008
+          },
+          "transfer": {
+            "actions": 16284,
+            "asks": 3954,
+            "cache_lookups": 5208,
+            "charged": 16248,
+            "ci95_pct": [
+              25.46875,
+              28.75
+            ],
+            "clean": 521,
+            "days": 1920,
+            "denied": 0,
+            "duty_minutes": 38010,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 3954,
+            "sent": 1254,
+            "served": 521,
+            "served_pct": 27.135417,
+            "task_reads": 1254,
+            "wrong_notices": 733
+          }
+        },
+        "ci95_pp": [
+          -4.340278,
+          -1.978733
+        ],
+        "effect_pp": -3.177083,
+        "higher": 16,
+        "homes": 80,
+        "lower": 63,
+        "same": 1
+      },
+      "transfer": {
+        "cells": {
+          "dev": {
+            "actions": 11889,
+            "asks": 3060,
+            "cache_lookups": 4005,
+            "charged": 12330,
+            "ci95_pct": [
+              27.569444,
+              33.611111
+            ],
+            "clean": 442,
+            "days": 1440,
+            "denied": 0,
+            "duty_minutes": 29430,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 3060,
+            "sent": 945,
+            "served": 442,
+            "served_pct": 30.694444,
+            "task_reads": 945,
+            "wrong_notices": 503
+          },
+          "transfer": {
+            "actions": 7926,
+            "asks": 2040,
+            "cache_lookups": 2670,
+            "charged": 8220,
+            "ci95_pct": [
+              23.851562,
+              29.377604
+            ],
+            "clean": 258,
+            "days": 960,
+            "denied": 0,
+            "duty_minutes": 19620,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 2040,
+            "sent": 630,
+            "served": 258,
+            "served_pct": 26.875,
+            "task_reads": 630,
+            "wrong_notices": 372
+          }
+        },
+        "ci95_pp": [
+          -5.555556,
+          -2.256076
+        ],
+        "effect_pp": -3.819444,
+        "higher": 7,
+        "homes": 40,
+        "lower": 31,
+        "same": 2
+      }
+    },
+    "qwen3_17/both": {
+      "all": {
+        "cells": {
+          "dev": {
+            "actions": 34434,
+            "asks": 7902,
+            "cache_lookups": 10818,
+            "charged": 38052,
+            "ci95_pct": [
+              44.559606,
+              48.796875
+            ],
+            "clean": 2016,
+            "days": 4320,
+            "denied": 0,
+            "duty_minutes": 89325,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 7902,
+            "sent": 2916,
+            "served": 2016,
+            "served_pct": 46.666667,
+            "task_reads": 2916,
+            "wrong_notices": 900
+          },
+          "transfer": {
+            "actions": 22956,
+            "asks": 5268,
+            "cache_lookups": 7212,
+            "charged": 25368,
+            "ci95_pct": [
+              32.846354,
+              36.979167
+            ],
+            "clean": 1005,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 59550,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 5268,
+            "sent": 1944,
+            "served": 1005,
+            "served_pct": 34.895833,
+            "task_reads": 1944,
+            "wrong_notices": 939
+          }
+        },
+        "ci95_pp": [
+          -13.043981,
+          -10.497396
+        ],
+        "effect_pp": -11.770833,
+        "higher": 2,
+        "homes": 120,
+        "lower": 118,
+        "same": 0
+      },
+      "dev": {
+        "cells": {
+          "dev": {
+            "actions": 23211,
+            "asks": 5229,
+            "cache_lookups": 7173,
+            "charged": 25398,
+            "ci95_pct": [
+              43.957465,
+              49.063368
+            ],
+            "clean": 1341,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 59265,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 5229,
+            "sent": 1944,
+            "served": 1341,
+            "served_pct": 46.5625,
+            "task_reads": 1944,
+            "wrong_notices": 603
+          },
+          "transfer": {
+            "actions": 15474,
+            "asks": 3486,
+            "cache_lookups": 4782,
+            "charged": 16932,
+            "ci95_pct": [
+              32.291667,
+              37.291667
+            ],
+            "clean": 667,
+            "days": 1920,
+            "denied": 0,
+            "duty_minutes": 39510,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 3486,
+            "sent": 1296,
+            "served": 667,
+            "served_pct": 34.739583,
+            "task_reads": 1296,
+            "wrong_notices": 629
+          }
+        },
+        "ci95_pp": [
+          -13.524306,
+          -10.173611
+        ],
+        "effect_pp": -11.822917,
+        "higher": 2,
+        "homes": 80,
+        "lower": 78,
+        "same": 0
+      },
+      "transfer": {
+        "cells": {
+          "dev": {
+            "actions": 11223,
+            "asks": 2673,
+            "cache_lookups": 3645,
+            "charged": 12654,
+            "ci95_pct": [
+              42.986111,
+              50.347222
+            ],
+            "clean": 675,
+            "days": 1440,
+            "denied": 0,
+            "duty_minutes": 30060,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 2673,
+            "sent": 972,
+            "served": 675,
+            "served_pct": 46.875,
+            "task_reads": 972,
+            "wrong_notices": 297
+          },
+          "transfer": {
+            "actions": 7482,
+            "asks": 1782,
+            "cache_lookups": 2430,
+            "charged": 8436,
+            "ci95_pct": [
+              31.5625,
+              38.645833
+            ],
+            "clean": 338,
+            "days": 960,
+            "denied": 0,
+            "duty_minutes": 20040,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 1782,
+            "sent": 648,
+            "served": 338,
+            "served_pct": 35.208333,
+            "task_reads": 648,
+            "wrong_notices": 310
+          }
+        },
+        "ci95_pp": [
+          -13.888889,
+          -9.513021
+        ],
+        "effect_pp": -11.666667,
+        "higher": 0,
+        "homes": 40,
+        "lower": 40,
+        "same": 0
+      }
+    },
+    "qwen3_4/both": {
+      "all": {
+        "cells": {
+          "dev": {
+            "actions": 34236,
+            "asks": 7470,
+            "cache_lookups": 10701,
+            "charged": 42624,
+            "ci95_pct": [
+              54.74537,
+              55.99537
+            ],
+            "clean": 2393,
+            "days": 4320,
+            "denied": 0,
+            "duty_minutes": 100260,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 7470,
+            "sent": 3231,
+            "served": 2393,
+            "served_pct": 55.393519,
+            "task_reads": 3231,
+            "wrong_notices": 838
+          },
+          "transfer": {
+            "actions": 22824,
+            "asks": 4980,
+            "cache_lookups": 7134,
+            "charged": 28416,
+            "ci95_pct": [
+              54.201389,
+              57.256944
+            ],
+            "clean": 1605,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 66840,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 4980,
+            "sent": 2154,
+            "served": 1605,
+            "served_pct": 55.729167,
+            "task_reads": 2154,
+            "wrong_notices": 549
+          }
+        },
+        "ci95_pp": [
+          -1.574363,
+          2.268519
+        ],
+        "effect_pp": 0.335648,
+        "higher": 48,
+        "homes": 120,
+        "lower": 48,
+        "same": 24
+      },
+      "dev": {
+        "cells": {
+          "dev": {
+            "actions": 23040,
+            "asks": 4941,
+            "cache_lookups": 7092,
+            "charged": 28368,
+            "ci95_pct": [
+              54.479167,
+              56.076389
+            ],
+            "clean": 1593,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 66780,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 4941,
+            "sent": 2151,
+            "served": 1593,
+            "served_pct": 55.3125,
+            "task_reads": 2151,
+            "wrong_notices": 558
+          },
+          "transfer": {
+            "actions": 15360,
+            "asks": 3294,
+            "cache_lookups": 4728,
+            "charged": 18912,
+            "ci95_pct": [
+              53.802083,
+              57.501302
+            ],
+            "clean": 1069,
+            "days": 1920,
+            "denied": 0,
+            "duty_minutes": 44520,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 3294,
+            "sent": 1434,
+            "served": 1069,
+            "served_pct": 55.677083,
+            "task_reads": 1434,
+            "wrong_notices": 365
+          }
+        },
+        "ci95_pp": [
+          -1.892361,
+          2.673611
+        ],
+        "effect_pp": 0.364583,
+        "higher": 32,
+        "homes": 80,
+        "lower": 32,
+        "same": 16
+      },
+      "transfer": {
+        "cells": {
+          "dev": {
+            "actions": 11196,
+            "asks": 2529,
+            "cache_lookups": 3609,
+            "charged": 14256,
+            "ci95_pct": [
+              54.583333,
+              56.458333
+            ],
+            "clean": 800,
+            "days": 1440,
+            "denied": 0,
+            "duty_minutes": 33480,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 2529,
+            "sent": 1080,
+            "served": 800,
+            "served_pct": 55.555556,
+            "task_reads": 1080,
+            "wrong_notices": 280
+          },
+          "transfer": {
+            "actions": 7464,
+            "asks": 1686,
+            "cache_lookups": 2406,
+            "charged": 9504,
+            "ci95_pct": [
+              53.229167,
+              58.229167
+            ],
+            "clean": 536,
+            "days": 960,
+            "denied": 0,
+            "duty_minutes": 22320,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 1686,
+            "sent": 720,
+            "served": 536,
+            "served_pct": 55.833333,
+            "task_reads": 720,
+            "wrong_notices": 184
+          }
+        },
+        "ci95_pp": [
+          -3.056424,
+          3.507812
+        ],
+        "effect_pp": 0.277778,
+        "higher": 16,
+        "homes": 40,
+        "lower": 16,
+        "same": 8
+      }
+    },
+    "qwen3b/both": {
+      "all": {
+        "cells": {
+          "dev": {
+            "actions": 40923,
+            "asks": 13500,
+            "cache_lookups": 14157,
+            "charged": 8244,
+            "ci95_pct": [
+              7.546296,
+              10.138889
+            ],
+            "clean": 381,
+            "days": 4320,
+            "denied": 0,
+            "duty_minutes": 19485,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 13500,
+            "sent": 657,
+            "served": 381,
+            "served_pct": 8.819444,
+            "task_reads": 657,
+            "wrong_notices": 276
+          },
+          "transfer": {
+            "actions": 27282,
+            "asks": 9000,
+            "cache_lookups": 9438,
+            "charged": 5496,
+            "ci95_pct": [
+              9.340278,
+              12.534722
+            ],
+            "clean": 315,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 12990,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 9000,
+            "sent": 438,
+            "served": 315,
+            "served_pct": 10.9375,
+            "task_reads": 438,
+            "wrong_notices": 123
+          }
+        },
+        "ci95_pp": [
+          1.516204,
+          2.743056
+        ],
+        "effect_pp": 2.118056,
+        "higher": 46,
+        "homes": 120,
+        "lower": 12,
+        "same": 62
+      },
+      "dev": {
+        "cells": {
+          "dev": {
+            "actions": 27720,
+            "asks": 8964,
+            "cache_lookups": 9405,
+            "charged": 5400,
+            "ci95_pct": [
+              7.361111,
+              10.555556
+            ],
+            "clean": 259,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 12960,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 8964,
+            "sent": 441,
+            "served": 259,
+            "served_pct": 8.993056,
+            "task_reads": 441,
+            "wrong_notices": 182
+          },
+          "transfer": {
+            "actions": 18480,
+            "asks": 5976,
+            "cache_lookups": 6270,
+            "charged": 3600,
+            "ci95_pct": [
+              8.904948,
+              12.864583
+            ],
+            "clean": 209,
+            "days": 1920,
+            "denied": 0,
+            "duty_minutes": 8640,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 5976,
+            "sent": 294,
+            "served": 209,
+            "served_pct": 10.885417,
+            "task_reads": 294,
+            "wrong_notices": 85
+          }
+        },
+        "ci95_pp": [
+          1.180556,
+          2.656684
+        ],
+        "effect_pp": 1.892361,
+        "higher": 28,
+        "homes": 80,
+        "lower": 9,
+        "same": 43
+      },
+      "transfer": {
+        "cells": {
+          "dev": {
+            "actions": 13203,
+            "asks": 4536,
+            "cache_lookups": 4752,
+            "charged": 2844,
+            "ci95_pct": [
+              6.248264,
+              10.555556
+            ],
+            "clean": 122,
+            "days": 1440,
+            "denied": 0,
+            "duty_minutes": 6525,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 4536,
+            "sent": 216,
+            "served": 122,
+            "served_pct": 8.472222,
+            "task_reads": 216,
+            "wrong_notices": 94
+          },
+          "transfer": {
+            "actions": 8802,
+            "asks": 3024,
+            "cache_lookups": 3168,
+            "charged": 1896,
+            "ci95_pct": [
+              8.020833,
+              13.958333
+            ],
+            "clean": 106,
+            "days": 960,
+            "denied": 0,
+            "duty_minutes": 4350,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 3024,
+            "sent": 144,
+            "served": 106,
+            "served_pct": 11.041667,
+            "task_reads": 144,
+            "wrong_notices": 38
+          }
+        },
+        "ci95_pp": [
+          1.493056,
+          3.750868
+        ],
+        "effect_pp": 2.569444,
+        "higher": 18,
+        "homes": 40,
+        "lower": 3,
+        "same": 19
+      }
+    },
+    "rules": {
+      "all": {
+        "cells": {
+          "dev": {
+            "actions": 33840,
+            "asks": 6120,
+            "cache_lookups": 0,
+            "charged": 57024,
+            "ci95_pct": [
+              100.0,
+              100.0
+            ],
+            "clean": 4320,
+            "days": 4320,
+            "denied": 0,
+            "duty_minutes": 133920,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 6120,
+            "sent": 4320,
+            "served": 4320,
+            "served_pct": 100.0,
+            "task_reads": 4320,
+            "wrong_notices": 0
+          },
+          "transfer": {
+            "actions": 22560,
+            "asks": 4080,
+            "cache_lookups": 0,
+            "charged": 38016,
+            "ci95_pct": [
+              100.0,
+              100.0
+            ],
+            "clean": 2880,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 89280,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 4080,
+            "sent": 2880,
+            "served": 2880,
+            "served_pct": 100.0,
+            "task_reads": 2880,
+            "wrong_notices": 0
+          }
+        },
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "effect_pp": 0.0,
+        "higher": 0,
+        "homes": 120,
+        "lower": 0,
+        "same": 120
+      },
+      "dev": {
+        "cells": {
+          "dev": {
+            "actions": 22608,
+            "asks": 3996,
+            "cache_lookups": 0,
+            "charged": 38016,
+            "ci95_pct": [
+              100.0,
+              100.0
+            ],
+            "clean": 2880,
+            "days": 2880,
+            "denied": 0,
+            "duty_minutes": 89280,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 3996,
+            "sent": 2880,
+            "served": 2880,
+            "served_pct": 100.0,
+            "task_reads": 2880,
+            "wrong_notices": 0
+          },
+          "transfer": {
+            "actions": 15072,
+            "asks": 2664,
+            "cache_lookups": 0,
+            "charged": 25344,
+            "ci95_pct": [
+              100.0,
+              100.0
+            ],
+            "clean": 1920,
+            "days": 1920,
+            "denied": 0,
+            "duty_minutes": 59520,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 2664,
+            "sent": 1920,
+            "served": 1920,
+            "served_pct": 100.0,
+            "task_reads": 1920,
+            "wrong_notices": 0
+          }
+        },
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "effect_pp": 0.0,
+        "higher": 0,
+        "homes": 80,
+        "lower": 0,
+        "same": 80
+      },
+      "transfer": {
+        "cells": {
+          "dev": {
+            "actions": 11232,
+            "asks": 2124,
+            "cache_lookups": 0,
+            "charged": 19008,
+            "ci95_pct": [
+              100.0,
+              100.0
+            ],
+            "clean": 1440,
+            "days": 1440,
+            "denied": 0,
+            "duty_minutes": 44640,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 2124,
+            "sent": 1440,
+            "served": 1440,
+            "served_pct": 100.0,
+            "task_reads": 1440,
+            "wrong_notices": 0
+          },
+          "transfer": {
+            "actions": 7488,
+            "asks": 1416,
+            "cache_lookups": 0,
+            "charged": 12672,
+            "ci95_pct": [
+              100.0,
+              100.0
+            ],
+            "clean": 960,
+            "days": 960,
+            "denied": 0,
+            "duty_minutes": 29760,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 1416,
+            "sent": 960,
+            "served": 960,
+            "served_pct": 100.0,
+            "task_reads": 960,
+            "wrong_notices": 0
+          }
+        },
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "effect_pp": 0.0,
+        "higher": 0,
+        "homes": 40,
+        "lower": 0,
+        "same": 40
+      }
+    },
+    "smol17/both": {
+      "all": {
+        "cells": {
+          "dev": {
+            "actions": 42381,
+            "asks": 10611,
+            "cache_lookups": 13851,
+            "charged": 41004,
+            "ci95_pct": [
+              32.962384,
+              35.324074
+            ],
+            "clean": 1333,
+            "days": 4320,
+            "denied": 693,
+            "duty_minutes": 96390,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 10611,
+            "sent": 3114,
+            "served": 1477,
+            "served_pct": 34.189815,
+            "task_reads": 3240,
+            "wrong_notices": 1637
+          },
+          "transfer": {
+            "actions": 28254,
+            "asks": 7074,
+            "cache_lookups": 9234,
+            "charged": 27336,
+            "ci95_pct": [
+              23.541667,
+              26.354167
+            ],
+            "clean": 640,
+            "days": 2880,
+            "denied": 462,
+            "duty_minutes": 64260,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 7074,
+            "sent": 2076,
+            "served": 718,
+            "served_pct": 24.930556,
+            "task_reads": 2160,
+            "wrong_notices": 1358
+          }
+        },
+        "ci95_pp": [
+          -10.219907,
+          -8.333333
+        ],
+        "effect_pp": -9.259259,
+        "higher": 2,
+        "homes": 120,
+        "lower": 117,
+        "same": 1
+      },
+      "dev": {
+        "cells": {
+          "dev": {
+            "actions": 28593,
+            "asks": 7056,
+            "cache_lookups": 9216,
+            "charged": 27396,
+            "ci95_pct": [
+              32.604167,
+              35.520833
+            ],
+            "clean": 898,
+            "days": 2880,
+            "denied": 459,
+            "duty_minutes": 64260,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 7056,
+            "sent": 2070,
+            "served": 983,
+            "served_pct": 34.131944,
+            "task_reads": 2160,
+            "wrong_notices": 1087
+          },
+          "transfer": {
+            "actions": 19062,
+            "asks": 4704,
+            "cache_lookups": 6144,
+            "charged": 18264,
+            "ci95_pct": [
+              23.125,
+              26.666667
+            ],
+            "clean": 436,
+            "days": 1920,
+            "denied": 306,
+            "duty_minutes": 42840,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 4704,
+            "sent": 1380,
+            "served": 478,
+            "served_pct": 24.895833,
+            "task_reads": 1440,
+            "wrong_notices": 902
+          }
+        },
+        "ci95_pp": [
+          -10.399306,
+          -8.176649
+        ],
+        "effect_pp": -9.236111,
+        "higher": 1,
+        "homes": 80,
+        "lower": 79,
+        "same": 0
+      },
+      "transfer": {
+        "cells": {
+          "dev": {
+            "actions": 13788,
+            "asks": 3555,
+            "cache_lookups": 4635,
+            "charged": 13608,
+            "ci95_pct": [
+              31.944444,
+              36.180556
+            ],
+            "clean": 435,
+            "days": 1440,
+            "denied": 234,
+            "duty_minutes": 32130,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 3555,
+            "sent": 1044,
+            "served": 494,
+            "served_pct": 34.305556,
+            "task_reads": 1080,
+            "wrong_notices": 550
+          },
+          "transfer": {
+            "actions": 9192,
+            "asks": 2370,
+            "cache_lookups": 3090,
+            "charged": 9072,
+            "ci95_pct": [
+              22.5,
+              27.395833
+            ],
+            "clean": 204,
+            "days": 960,
+            "denied": 156,
+            "duty_minutes": 21420,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 2370,
+            "sent": 696,
+            "served": 240,
+            "served_pct": 25.0,
+            "task_reads": 720,
+            "wrong_notices": 456
+          }
+        },
+        "ci95_pp": [
+          -10.97309,
+          -7.5
+        ],
+        "effect_pp": -9.305556,
+        "higher": 1,
+        "homes": 40,
+        "lower": 38,
+        "same": 1
+      }
+    },
+    "smol360/both": {
+      "all": {
+        "cells": {
+          "dev": {
+            "actions": 44019,
+            "asks": 12510,
+            "cache_lookups": 14670,
+            "charged": 26748,
+            "ci95_pct": [
+              14.861111,
+              16.25
+            ],
+            "clean": 588,
+            "days": 4320,
+            "denied": 756,
+            "duty_minutes": 62910,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 12510,
+            "sent": 2034,
+            "served": 678,
+            "served_pct": 15.694444,
+            "task_reads": 2160,
+            "wrong_notices": 1356
+          },
+          "transfer": {
+            "actions": 29346,
+            "asks": 8340,
+            "cache_lookups": 9780,
+            "charged": 17832,
+            "ci95_pct": [
+              16.319444,
+              17.986111
+            ],
+            "clean": 431,
+            "days": 2880,
+            "denied": 504,
+            "duty_minutes": 41940,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 8340,
+            "sent": 1356,
+            "served": 496,
+            "served_pct": 17.222222,
+            "task_reads": 1440,
+            "wrong_notices": 860
+          }
+        },
+        "ci95_pp": [
+          1.180556,
+          1.875
+        ],
+        "effect_pp": 1.527778,
+        "higher": 44,
+        "homes": 120,
+        "lower": 0,
+        "same": 76
+      },
+      "dev": {
+        "cells": {
+          "dev": {
+            "actions": 29772,
+            "asks": 8334,
+            "cache_lookups": 9774,
+            "charged": 17892,
+            "ci95_pct": [
+              14.583333,
+              16.458333
+            ],
+            "clean": 402,
+            "days": 2880,
+            "denied": 504,
+            "duty_minutes": 41940,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 8334,
+            "sent": 1350,
+            "served": 450,
+            "served_pct": 15.625,
+            "task_reads": 1440,
+            "wrong_notices": 900
+          },
+          "transfer": {
+            "actions": 19848,
+            "asks": 5556,
+            "cache_lookups": 6516,
+            "charged": 11928,
+            "ci95_pct": [
+              16.040365,
+              18.125
+            ],
+            "clean": 294,
+            "days": 1920,
+            "denied": 336,
+            "duty_minutes": 27960,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 5556,
+            "sent": 900,
+            "served": 329,
+            "served_pct": 17.135417,
+            "task_reads": 960,
+            "wrong_notices": 571
+          }
+        },
+        "ci95_pp": [
+          1.09375,
+          1.927083
+        ],
+        "effect_pp": 1.510417,
+        "higher": 29,
+        "homes": 80,
+        "lower": 0,
+        "same": 51
+      },
+      "transfer": {
+        "cells": {
+          "dev": {
+            "actions": 14247,
+            "asks": 4176,
+            "cache_lookups": 4896,
+            "charged": 8856,
+            "ci95_pct": [
+              14.583333,
+              16.666667
+            ],
+            "clean": 186,
+            "days": 1440,
+            "denied": 252,
+            "duty_minutes": 20970,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 4176,
+            "sent": 684,
+            "served": 228,
+            "served_pct": 15.833333,
+            "task_reads": 720,
+            "wrong_notices": 456
+          },
+          "transfer": {
+            "actions": 9498,
+            "asks": 2784,
+            "cache_lookups": 3264,
+            "charged": 5904,
+            "ci95_pct": [
+              15.833333,
+              18.541667
+            ],
+            "clean": 137,
+            "days": 960,
+            "denied": 168,
+            "duty_minutes": 13980,
+            "excess_shares": 0,
+            "owner_calls": 0,
+            "reply_reads": 2784,
+            "sent": 456,
+            "served": 167,
+            "served_pct": 17.395833,
+            "task_reads": 480,
+            "wrong_notices": 289
+          }
+        },
+        "ci95_pp": [
+          0.9375,
+          2.1875
+        ],
+        "effect_pp": 1.5625,
+        "higher": 15,
+        "homes": 40,
+        "lower": 0,
+        "same": 25
+      }
+    }
+  },
+  "audited_paths": 22452,
+  "episodes": 79200,
+  "model_calls": 0
+}

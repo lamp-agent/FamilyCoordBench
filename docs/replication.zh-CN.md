@@ -1,6 +1,6 @@
 # 从一份干净的副本复现家庭协调实验
 
-[English](replication.md) · [外部团队记录表](replication-record.md) · [正式版验收条件](release-criteria.md)
+[English](replication.md) · [外部团队记录表](replication-record.zh-CN.md) · [正式版验收条件](release-criteria.md)
 
 收到复现包后，先向提供方核对 **完整提交号和 ZIP 文件的 SHA-256**。两者应来自单独保存的记录。把 ZIP 解压到新目录，在有 `REPRODUCTION.json` 的 `FamilyCoordBench` 文件夹里打开终端。使用 Python 3.10 或更高版本，只需要标准库。
 
@@ -17,19 +17,30 @@ python -B -m study.replication run --scope world --out runs/first.json
 - `en.trace` 不同而 `en.decoded_trace` 一致时，先查压缩环境。如果某项服务计数也不同，先核对配置和解压后的交接记录。差异都应保留。
 - 退出码 0 表示所选核对全部一致，1 表示发现差异，2 表示无法进行这次核对。每次重跑请另选输出路径。
 
+## 只复核一项模型结论
+
+要核对[模型怎么影响当天交接](model-results.zh-CN.md)，可以选 `models`。要检查[第一周的误判对后续三周的影响](carryover.zh-CN.md)，可以选 `month`。每条命令单独生成回执。
+
+~~~sh
+python -B -m study.replication run --scope models --progress --out runs/models.json
+python -B -m study.replication run --scope month --progress --out runs/month.json
+~~~
+
+两个范围都会核对分发包里的所有文件，重建中英文家庭对照。`models` 用已封存的选择检查交接结果、配对比较和公开图表。`month` 还会用另一套程序从逐日记录重新计数，并核对月历。全程都不需要运行模型。请用同一提交、同一范围的回执比较两次结果。
+
 ## 要验收完整研究结果
 
 ~~~sh
 python -B -m study.replication run --scope all --progress --out runs/full.json
 ~~~
 
-`all` 会按当前版本列出的全部离线实验逐项重放，耗时比 `world` 长。无论选什么范围，只有上面两组 30 天实验会在回执里并列展示从头生成和已发布的结果。两份回执应使用相同提交、相同范围。
+`all` 会按当前版本列出的全部离线实验逐项重放，耗时比 `world` 长。无论选什么范围，只有上面两组 30 天实验会在回执里并列展示从头生成和已发布的结果。收到另一团队用同一提交生成的 `all` 回执后，将其另存为 `runs/other-team.json`，再运行下面的命令。
 
 ~~~sh
 python -B -m study.replication compare runs/full.json runs/other-team.json
 ~~~
 
-`first`、`second` 表示各自相对参考记录的差异，`between` 表示两次执行之间的差异。两份都在同一步失败，仍然算有差异。按[记录表](replication-record.md)另外登记团队独立性、软件环境、尝试次数和差异处理。公开署名请先征得同意。
+`first`、`second` 表示各自相对参考记录的差异，`between` 表示两次执行之间的差异。两份都在同一步失败，仍然算有差异。按[记录表](replication-record.zh-CN.md)另外登记团队独立性、软件环境、尝试次数和差异处理。公开署名请先征得同意。
 
 **模型实测分三层。** 离线重放可检查已有选择与后果。有指定模型文件时，可用[分词核验](tokenization.md)检查输入。要取得新模型分数，请按[测量步骤](measurement.zh-CN.md)另开新目录重新推理。报告时说明完成了哪一层。
 

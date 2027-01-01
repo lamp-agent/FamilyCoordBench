@@ -29,7 +29,7 @@ PUBLIC = set("""
 LICENSE LICENSE-DATA LICENSING.md make_demo.py MANIFEST.in PILOT.md PILOT.zh-CN.md
 pyproject.toml README.md README.zh-CN.md run.py test_contract.py test_metrics.py verify_local.py
 Dockerfile CITATION.cff archive.html docs/FamilyTalk.html docs/familytalk-preview.png fcb/arena/practice.html fcb/relay/voices.json
-results/try-joint.html results/model-results.html results/withdrawal.html results/recovery.html
+results/try-joint.html results/model-results.html results/withdrawal.html results/recovery.html results/month.html
 docs/overview-en.png docs/overview-zh.png
 examples/README.md examples/core-summary.json examples/extended-summary.json examples/forgetful-seed3.json
 study/form.html study/handoff-form.html study/language-form.html study/practice.jsonl study/practice-key.jsonl
@@ -41,6 +41,32 @@ SOURCES = {"examples", "familycoordbench", "fcb", "study", "tests", "tools"}
 SENSITIVE = re.compile(
     r"(?:^|[./_-])(?:admin|private|participants?|respondents?|humans?|ratings?|submissions?|answers?|"
     r"reviewers?|annotators?|contacts?|secrets?|credentials?|weights?|keys?|holdout)(?:[./_-]|$)", re.I)
+
+
+READERS = {"smol360", "qwen2_05", "qwen05", "qwen3_06", "qwen15", "smol17",
+           "qwen3_17", "phi3mini", "qwen3b", "qwen3_4"}
+ACTORS = {"smol360", "qwen05", "qwen15", "qwen3b"}
+MEASURED = {
+    "instructions": set(), "intentions": set(),
+    "contacts": {"episodes.jsonl.gz"},
+    "recovery": {"episodes.jsonl.gz", "controls.jsonl.gz"},
+    "forecast": {"menus.jsonl", "selections.jsonl.gz", "branches.jsonl.gz"},
+    "pipeline": {"sources.json", "cells.jsonl.gz", "episodes.jsonl.gz", "households.jsonl.gz"},
+}
+
+
+def _measurement(parts):
+    """Only the named protocols and checkpoints can carry individual decision logs."""
+    if len(parts) not in (2, 3) or parts[0] not in MEASURED:
+        return False
+    study = parts[0]
+    if len(parts) == 2:
+        return parts[1] in ({"plan.json", "manifest.json", "results.json"} | MEASURED[study])
+    if study == "pipeline":
+        return False
+    if study in ("instructions", "intentions"):
+        return parts[1] in READERS and parts[2] in {"metadata.json", "responses.jsonl"}
+    return parts[1] in ACTORS and parts[2] in {"metadata.json", "decisions.jsonl"}
 
 
 def _public(name):
@@ -60,22 +86,21 @@ def _public(name):
         return name.endswith(".md")
     if top in SOURCES:
         return name.endswith(".py")
-    if top == "results" and parts[0] in ("contacts", "recovery", "forecast"):
-        # Only aggregate files, simulated branches and the four local checkpoints.
-        if len(parts) == 2:
-            if parts[1] in {"plan.json", "manifest.json", "results.json"}:
-                return True
-            if parts[0] == "forecast":
-                return parts[1] in {"menus.jsonl", "selections.jsonl.gz", "branches.jsonl.gz"}
-            return parts[1] == "episodes.jsonl.gz" or (
-                parts[0] == "recovery" and parts[1] == "controls.jsonl.gz")
-        return (len(parts) == 3 and parts[1] in {"smol360", "qwen05", "qwen15", "qwen3b"}
-                and parts[2] in {"metadata.json", "decisions.jsonl"})
+    if top == "results":
+        if parts[0] == "linux-cpu":
+            return _measurement(parts[1:])
+        if parts[0] in MEASURED:
+            return _measurement(parts)
+        if parts[0] == "instruction-pilot":
+            return ((len(parts) == 2 and parts[1] in {"binding.json", "manifest.json", "results.json"}) or
+                    (len(parts) == 3 and parts[1] in {"qwen05", "qwen2_05", "smol360"}
+                     and parts[2] in {"metadata.json", "responses.jsonl"}))
+        if parts[0] == "cpu-comparison":
+            return len(parts) == 2 and parts[1] in {
+                "windows.json", "linux.json", "windows-tokens.json", "linux-tokens.json", "comparison.json"}
     if top != "results" or SENSITIVE.search(name):
         return False
     if name.endswith(".jsonl"):
-        if parts[-1] == "responses.jsonl":
-            return parts[0] in ("instructions", "instruction-pilot", "intentions") and len(parts) == 3
         return (parts[-1] in {"actions.jsonl", "dialogues.jsonl", "measurements.jsonl", "readings.jsonl",
                              "rule.jsonl", "scores.jsonl", "timings.jsonl", "turns.jsonl", "utterances.jsonl"}
                 or bool(re.fullmatch(r"results/(arena90|forks|forks-screen)/inputs/[A-H]\.jsonl", name)))

@@ -9,10 +9,18 @@ Copyright © FamilyCoordBench contributors. The project code is available under 
 | Directory in `results/` | Family unit | Purpose |
 | --- | --- | --- |
 | `instructions`, `instruction-pilot` | 25 task templates in two languages | [6,000 choices](instruction-results.md) from ten local checkpoints. The 1,800 earlier pilot decisions support a separate repeat comparison |
+| `intentions` | 136 distinct language and message pairs, representing 144 reply slots | [Reply readings](model-interpretation.md) in two option orders. A repeated text can have more than one intended meaning |
+| `pipeline`, `reader-effects` | 120 households, three reply banks, two languages, two menu orders, 32 policies | [46,080 simulated days](pipeline.md#replaying-a-household-day). [Day replay](../familycoordbench/analysis/day_trace.py) ties the readers’ choices to actions, receipts and charges. [Paired effects](reader-effects.md) use the 96 households needing service and scripted replies for the main comparison |
+| `conflict` | 120 homes, two calendars, two languages and four interpretations | [1,920 paths](conflict.md) reused for 16 first-reply readers in two orders. Eight distinct refusal texts are repeated across households |
+| `carryover`, `month.html` | 120 homes, two languages, 22 reader settings and 30 days | [158,400 simulated days](carryover.md). Only the first week uses the chosen reply reader. A common policy handles days 8–30 |
+| `recovery`, `contacts`, `recovery.html` | 20 households under two menu orders | [Four checkpoints](closed-loop.md) select actions after a timeout or choose whom to contact. Follow-up menus depend on earlier actions |
+| `recovery-handoff.json` | Seven settings on the same 320 recovery episodes | [Post hoc replays](recovery-demo.md) preserve a model prefix or stop after service. All share the original five-choice limit |
+| `model-report.json`, `model-results.html` | Aggregates from the measured and simulated studies | [Outcomes, costs and limits](model-results.md). The [numerical appendix](model-tables.md) reports distinct denominators by study |
+| `cpu-comparison` | [Two reference installations](cpu-repeat.md) | Package versions and native library fingerprints, with no model weights or machine names |
 | `contingency`, `withdrawal.html` | 120 households, three forecasts per home | [17,280 simulated branches](contingency.md), weighted using specified withdrawal probabilities. [Independent bounds](contingency-bound.md) |
 | `visibility` | 120 households in both languages | [Paired observations](visibility.md) before and after information becomes available |
 | `shortcuts.json` | 96 households needing service and 24 with other outcomes | [Position controls](shortcuts.md) with 2,400 simulated days, including sensitivity to template weights |
-| `crossed`, `forecast` | 120 households | Plans for [same-home instruction changes](crossed.md) and [recipient selection](forecast-selection.md). Forecast menus are public |
+| `crossed`, `forecast` | 120 households | [Same-home instruction changes](crossed.md) reuse earlier choices. [Recipient selection](forecast-selection.md) measures which volunteer is chosen under each objective |
 | `joint`, `try-joint.html` | 120 public households with two contact limits and a pair of priorities | Three simultaneous errands and an exhaustive evaluation of 16 possible calendars per card. [Assumptions and limits](joint.md) |
 | `cohort-cautious`, `cohort-example`, `cohort-comparison.json` | 40 transfer homes under all 15 morning conditions | 600 external worker sessions and a matched reference. The cautious rule repeats a subset of the matched study. [Evaluation protocol](submissions.md) |
 | `world`, `world-en` | Two language views of the same home for 30 days | Four reference assistants, visible action histories, private settlement digests and interactive replays |

@@ -81,11 +81,45 @@ TRANSFER = (
 )
 DESIGN = (
     Check("model-inputs",
-          ("-m", "familycoordbench.experiments.measurement", "verify", "results", "--pilot", "--transfer"),
+          ("-m", "familycoordbench.experiments.measurement", "verify", "results",
+           "--pilot", "--transfer", "--follow-up"),
           ("results/instruction-pilot/binding.json", "results/recovery/controls.jsonl.gz",
            *(f"results/{name}/plan.json" for name in
              ("instructions", "intentions", "recovery", "contacts", "pipeline", "reader-effects",
-              "forecast", "crossed")), "results/forecast/menus.jsonl")),
+              "forecast", "crossed", "carryover")), "results/forecast/menus.jsonl")),
+)
+MODELS = (
+    _trial("familycoordbench.experiments.instructions", "instructions"),
+    Check("instruction-repeat",
+          ("-m", "familycoordbench.experiments.repeat", "verify",
+           "results/instruction-pilot", "results/instructions"),
+          ("results/instruction-pilot/manifest.json", "results/instructions/manifest.json")),
+    *(_trial("familycoordbench.experiments." + name, name)
+      for name in ("intentions", "recovery", "contacts", "forecast", "pipeline", "crossed")),
+    _trial("familycoordbench.analysis.reader_effects", "reader-effects"),
+    Check("calendar-conflict",
+          ("-m", "familycoordbench.analysis.conflict", "verify", "results"),
+          ("results/conflict/manifest.json", "results/intentions/manifest.json")),
+    Check("study-tables",
+          ("-m", "familycoordbench.analysis.tables", "--verify", "docs"),
+          ("results/carryover/manifest.json", "results/model-report.json",
+           "docs/model-tables.md", "docs/model-tables.zh-CN.md")),
+    Check("model-report",
+          ("-m", "familycoordbench.analysis.models", "verify", "results"),
+          ("results/model-report.json", "results/model-results.html")),
+    Check("recovery-demo",
+          ("-m", "familycoordbench.analysis.recovery_demo", "--handoff", "results/recovery-handoff.json",
+           "--verify", "results/recovery.html"),
+          ("results/recovery/manifest.json", "results/recovery-handoff.json", "results/recovery.html")),
+)
+MONTH = (
+    _trial("familycoordbench.experiments.carryover", "carryover", "results/intentions/manifest.json"),
+    Check("carryover-recount",
+          ("tools/recount_carryover.py", "results/carryover"),
+          ("tools/recount_carryover.py", "results/carryover/manifest.json")),
+    Check("carryover-calendar",
+          ("-m", "familycoordbench.analysis.month_page", "--verify", "results/month.html"),
+          ("results/carryover/manifest.json", "results/month.html")),
 )
 COHORT = (
     Check("cohort-comparison",
@@ -144,8 +178,8 @@ def run_check(check):
 
 def scopes():
     studies = {"world": WORLD, "studies": STUDIES, "joint": JOINT, "cohort": COHORT,
-               "members": MEMBERS, "timing": TIMING, "design": DESIGN, "transfer": TRANSFER,
-               "handoff": HANDOFF, "talk": TALK, "sim": SIM, "forks": FORKS}
+               "members": MEMBERS, "timing": TIMING, "design": DESIGN, "transfer": TRANSFER, "models": MODELS,
+               "month": MONTH, "handoff": HANDOFF, "talk": TALK, "sim": SIM, "forks": FORKS}
     studies["all"] = sum(studies.values(), ()) + EARLIER
     return studies
 

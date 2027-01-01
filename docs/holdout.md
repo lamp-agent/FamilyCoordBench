@@ -1,5 +1,7 @@
 # A private test of instruction use
 
+[中文](holdout.zh-CN.md) · [One-day household trials](holdout-world.md)
+
 This kit lets an independent administrator write, check and freeze new synthetic errands. It tests one decision by an authorized recipient who already has the necessary instruction. The result says nothing about how a shared assistant negotiated permission or delivered the message. A full household trial must test those steps separately.
 
 The repository ships a blank form. The [public catalog](household-catalog.md), both public splits and the invented unit test fixtures are development material. Keep new households, instructions, answer keys and completed forms off the public repository.

@@ -1,5 +1,7 @@
 # External reproduction record
 
+[中文](replication-record.zh-CN.md) · [Run instructions](replication.md)
+
 Save a copy outside version control. Complete the first table before running the benchmark. Keep contact information and correspondence separate. Report all attempts, including differences and interruptions. The [receipt tool](replication.md) records computational outcomes. This form records who ran the study and under what conditions.
 
 ## Before the run

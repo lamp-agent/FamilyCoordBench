@@ -33,6 +33,12 @@ The [runtime](local-inference.md) compares next-token logits for A, B and C with
 - Each choice contributes 10 probability units. Divide `credit`, `ceiling` and `gap` by `weight` for the requested success probability, attainable maximum and shortfall. Divide `optimal` by `choices` for the fraction of maximizing selections. For either target the full denominator is 14,400 units across 1,440 choices. The conflict subset has 1,440 units across 144 choices.
 - `pairs` changes one factor at a time, from original to rotated order, clean to agreed clean, or Chinese to English. Compare `changed_member` with `changed_letter`. `both_optimal` means both selections maximize their respective objectives. Each delta sums the second score minus the first in tenths. Divide by ten times the pair count for the mean probability change.
 
+## How much weight does one menu carry?
+
+[Inspect the conflicts](../results/model-results.html#en/transfer/qwen05/conflict/menus) or see the [numerical appendix](model-tables.md). Each pair uses the same language, risk values, agreement costs and display order, once for each objective. Across all 1,440 household comparisons there are only 42 different pairs of prompts. The 144 comparisons with competing objectives use six different menus in two languages. One such pair can account for 5 to 20 of the 144 comparisons.
+
+The main analysis keeps each occurrence. An additional [sensitivity check](../familycoordbench/analysis/forecast_pairs.py) gives each distinct pair equal weight. It enumerates possible departures in displayed letter order, checks each selection against its recorded menu and reconstructs both the published counts and weighted credit before counting each pair once. If two helpers tie, either can be optimal. Changing the recipient alone does not establish that both goals were met. There is no new inference.
+
 ## Checking the handoff
 
 Both sealing and verification run all three possible nominations through the [simulator](../familycoordbench/contingency.py). Each faces three departures and both possible effects of a booking timeout. The procedure runs in Chinese for all comparisons. Only the ranking used to nominate the helper changes. The original observations and forecast weights stay intact.

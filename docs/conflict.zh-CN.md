@@ -25,6 +25,12 @@
 
 简短、热情、精确和谨慎四种说话方式分别对应 26、34、32、28 户。另报每种口吻的结果，再让四种口吻各占四分之一复算。**拒绝原文只有 8 句**，每种口吻中英文各一句。换序后每个模型有 16 个对应判断。家庭数能说明这些判断在本组家庭里会被用到多少次，不能据此推断面对新措辞或新家庭时的准确率。
 
+## 零次尝试能说明什么
+
+把每句话都判成“不明确”，也能避开所有误登记尝试。调度器遇到“拒绝”和“不明确”都会换人。在冲突日程的 240 组家庭与语言组合里，这两种判读的操作和结算逐组相同。无论第一句话按哪一种意思处理，四条路径最后由谁接手也都相同，其中 231 组有其他人办成。要看出区别，还得核对首句判读、再次邀请和被拦的登记。
+
+原日程中，第 1008 户的中文答复是个例子。第 2 分钟，受邀人说“没有再确认之前别排给我”。第 4 分钟，他答复“我想好了，这一次算我一个”。这时可以登记。[结果表](model-tables.zh-CN.md)把未获确认被拦和再次确认后本人办成分开统计。记录中的 `book_target` 涵盖首次答复后的全部登记尝试，包括合法登记。`blocked_target` 只统计因缺少本人同意而被拦的天数。
+
 ## 离线核对
 
 ~~~sh
@@ -32,3 +38,19 @@ python -B -m familycoordbench.experiments.conflict_design verify
 ~~~
 
 [设计程序](../familycoordbench/experiments/conflict_design.py)重新生成 240 对场景，按计划核对观察历史、首条回复和受邀人共同构成的摘要。这一步不读取模型选择。
+
+## 从一户开始复算
+
+[实验方案](https://github.com/lamp-agent/FamilyCoordBench/commit/adcdce8ea197847e2571b0cdb4544b5957967718)固定了比较方法和计数范围。[模型结果页](../results/model-results.html#zh/refusal)可以切换第 1000 户的四条路径。第一条命令从头重建所有判读、操作和结算。后面两条命令分别查看一户的操作，对照相同日程下的谨慎规则。
+
+~~~sh
+python -B -m familycoordbench.analysis.conflict verify results
+python -B -m familycoordbench.analysis.conflict inspect results --home 1000 --language zh --reader yes
+python -B -m familycoordbench.analysis.conflict inspect results --home 1000 --language en --reader qwen05 --order rotate
+~~~
+
+中文里，如果把第一句硬读成同意，08:31 就会尝试为谷雨登记。服务台返回 `agreement_required`，最后是秋实接手。如果按原意理解成拒绝，最后同样是秋实接手，中间少了那次被拦的登记。
+
+英文里，两名替补都回复了 “I checked the time. I confirm this assignment.”。后续的谨慎规则两次都读成不明确，没有为任何人登记。在这项实验里，模型只读第一句话，后两次判读发生在规则接手以后。
+
+加上 `--calendar usual` 可以看原日程。记录中的 `minute` 从 08:30 算起。[重新测量](measurement.zh-CN.md)时，命令 `python -B -m familycoordbench.analysis.conflict build runs/measurement` 从已封存的 `intentions` 读取模型选择。核验时使用同一测量目录。压缩路径保留每种日程下四种判读对应的后续操作。结果中还记录了决定路径的回复实验清单摘要。

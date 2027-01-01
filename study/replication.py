@@ -15,7 +15,7 @@ import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = "fcb-local-replication/1"
-SCOPES = ("world", "members", "all")
+SCOPES = ("world", "members", "models", "month", "all")
 WORLD = ("world", "world-en", "interpretation")
 MEMBERS = ("cooperation", "member-voices", "recall")
 LANGUAGES = {"zh": "world", "en": "world-en"}
@@ -55,10 +55,12 @@ def _require(condition):
 
 
 def _checks(scope):
-    if scope == "all":
-        from verify_local import scopes
-        return tuple(c.name for c in scopes()["all"])
-    return WORLD if scope == "world" else MEMBERS
+    """Use the local release's check names, never commands from a receipt."""
+    _require(type(scope) is str and scope in SCOPES)
+    if scope in ("world", "members"):
+        return WORLD if scope == "world" else MEMBERS
+    from verify_local import scopes
+    return tuple(c.name for c in scopes()[scope])
 
 
 def _object(pairs):
@@ -114,8 +116,8 @@ def _package():
     _require(len({name.lower() for name in files}) == len(files))
     paths = {name: _path(name) for name in sorted(files)}
     _require(all(_hex(value) for value in files.values()))
-    # No unlisted inputs in the extracted code and reference trees.
-    for folder in ("familycoordbench", "fcb", "study", "results"):
+    # The month checks also execute the independent recount in tools/.
+    for folder in ("familycoordbench", "fcb", "study", "tools", "results"):
         for path in (ROOT / folder).rglob("*"):
             if path.is_file() and "__pycache__" not in path.parts:
                 _require(path.relative_to(ROOT).as_posix() in files)

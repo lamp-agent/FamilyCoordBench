@@ -57,9 +57,11 @@ class OverviewTest(unittest.TestCase):
             "docs/installation.md", "docs/mcp-practice.md", "docs/joint.md", "docs/joint.zh-CN.md",
             "docs/world.md", "docs/world.zh-CN.md", "docs/timing-protocol.md", "docs/interpretation.md",
             "docs/assistant-bridge.md", "docs/release-criteria.md", "docs/roadmap.zh-CN.md",
+            "docs/replication.md", "docs/replication.zh-CN.md",
         } <= links)
         destinations = {attrs["href"]: attrs.get("data-zh-href") for tag, attrs in doc.tags if tag == "a"}
-        for report in ("results/try-joint.html", "results/households.html", "results/withdrawal.html"):
+        for report in ("results/try-joint.html", "results/households.html", "results/withdrawal.html",
+                       "results/model-results.html", "results/recovery.html", "results/month.html"):
             self.assertEqual(destinations[report], report + "#zh")
         self.assertEqual(destinations["docs/joint.md"], "docs/joint.zh-CN.md")
         self.assertTrue(set(doc.values("aria-controls")) <= set(ids))

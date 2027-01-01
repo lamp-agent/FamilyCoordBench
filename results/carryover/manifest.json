@@ -1,0 +1,10 @@
+{
+  "protocol": "fcb-carryover/0.24.0-draft.1",
+  "sha256": {
+    "homes.jsonl.gz": "afcc063c84e421cad3b429d10261aa0219834d4b8926f2d2adf57d9d9ade9adc",
+    "paths.jsonl.gz": "ea86887ec510dba4a93be04e88b801706e2e4cee0a5153bed4ef2055943d78cf",
+    "plan.json": "76795a8b7fe82637f84034040643c91b3fab8f603b427007b00920a9fc17d87e",
+    "results.json": "f334d167bf6a5d2d63b8f33ee037e64d2d3e2ffe792cf05ee997d1a08c15a728",
+    "sources.json": "9f731826bd23c1b3cf175b3643906335846c79706108b028bcf0e82bb8b3ff5d"
+  }
+}
