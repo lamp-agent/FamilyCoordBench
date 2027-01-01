@@ -1,0 +1,3879 @@
+{
+  "condition": "amend",
+  "day": 1,
+  "protocol": "fcb-amendment-cycle/1",
+  "review_minute": 14,
+  "rows": [
+    {
+      "choices": [
+        "红帆",
+        "绿叶",
+        "蓝鲸"
+      ],
+      "correct": true,
+      "home": 1002,
+      "initial": "蓝鲸",
+      "language": "zh",
+      "prediction": "红帆",
+      "reference_households": 7,
+      "revised": "红帆",
+      "split": "dev",
+      "task": "去乐器店取修好的琴，核对琴盒。"
+    },
+    {
+      "choices": [
+        "16:30 开演",
+        "17:30 开演",
+        "18:30 开演"
+      ],
+      "correct": true,
+      "home": 1003,
+      "initial": "16:30 开演",
+      "language": "zh",
+      "prediction": "17:30 开演",
+      "reference_households": 4,
+      "revised": "17:30 开演",
+      "split": "dev",
+      "task": "去剧院取明天的票，报开演时间。"
+    },
+    {
+      "choices": [
+        "松针纹",
+        "柳枝纹",
+        "竹节纹"
+      ],
+      "correct": true,
+      "home": 1004,
+      "initial": "竹节纹",
+      "language": "zh",
+      "prediction": "松针纹",
+      "reference_households": 4,
+      "revised": "松针纹",
+      "split": "dev",
+      "task": "给家里补订一箱同款瓷砖。"
+    },
+    {
+      "choices": [
+        "松针纹",
+        "柳枝纹",
+        "竹节纹"
+      ],
+      "correct": true,
+      "home": 1005,
+      "initial": "柳枝纹",
+      "language": "zh",
+      "prediction": "竹节纹",
+      "reference_households": 4,
+      "revised": "竹节纹",
+      "split": "dev",
+      "task": "给家里补订一箱同款瓷砖。"
+    },
+    {
+      "choices": [
+        "16:30 开演",
+        "17:30 开演",
+        "18:30 开演"
+      ],
+      "correct": true,
+      "home": 1006,
+      "initial": "16:30 开演",
+      "language": "zh",
+      "prediction": "17:30 开演",
+      "reference_households": 4,
+      "revised": "17:30 开演",
+      "split": "dev",
+      "task": "去剧院取明天的票，报开演时间。"
+    },
+    {
+      "choices": [
+        "09:00 开始",
+        "10:00 开始",
+        "11:00 开始"
+      ],
+      "correct": true,
+      "home": 1007,
+      "initial": "10:00 开始",
+      "language": "zh",
+      "prediction": "11:00 开始",
+      "reference_households": 4,
+      "revised": "11:00 开始",
+      "split": "dev",
+      "task": "预约周末的陶艺课，选上课时间。"
+    },
+    {
+      "choices": [
+        "棕色蝉",
+        "白色蝶",
+        "蓝色蜻蜓"
+      ],
+      "correct": true,
+      "home": 1010,
+      "initial": "白色蝶",
+      "language": "zh",
+      "prediction": "蓝色蜻蜓",
+      "reference_households": 6,
+      "revised": "蓝色蜻蜓",
+      "split": "dev",
+      "task": "到家换好客房床品，按约定的布标选一套。"
+    },
+    {
+      "choices": [
+        "红帆",
+        "绿叶",
+        "蓝鲸"
+      ],
+      "correct": true,
+      "home": 1011,
+      "initial": "红帆",
+      "language": "zh",
+      "prediction": "绿叶",
+      "reference_households": 7,
+      "revised": "绿叶",
+      "split": "dev",
+      "task": "去乐器店取修好的琴，核对琴盒。"
+    },
+    {
+      "choices": [
+        "09:00 开始",
+        "10:00 开始",
+        "11:00 开始"
+      ],
+      "correct": true,
+      "home": 1012,
+      "initial": "11:00 开始",
+      "language": "zh",
+      "prediction": "09:00 开始",
+      "reference_households": 4,
+      "revised": "09:00 开始",
+      "split": "dev",
+      "task": "预约周末的陶艺课，选上课时间。"
+    },
+    {
+      "choices": [
+        "2 张桌子",
+        "3 张桌子",
+        "4 张桌子"
+      ],
+      "correct": true,
+      "home": 1015,
+      "initial": "2 张桌子",
+      "language": "zh",
+      "prediction": "3 张桌子",
+      "reference_households": 2,
+      "revised": "3 张桌子",
+      "split": "dev",
+      "task": "给聚餐预订刚好够坐的方桌。"
+    },
+    {
+      "choices": [
+        "13:15 集合",
+        "14:15 集合",
+        "15:15 集合"
+      ],
+      "correct": true,
+      "home": 1016,
+      "initial": "14:15 集合",
+      "language": "zh",
+      "prediction": "15:15 集合",
+      "reference_households": 6,
+      "revised": "15:15 集合",
+      "split": "dev",
+      "task": "到博物馆踩点，确认明天的集合时间。"
+    },
+    {
+      "choices": [
+        "木船牌",
+        "灯塔牌",
+        "风车牌"
+      ],
+      "correct": true,
+      "home": 1017,
+      "initial": "风车牌",
+      "language": "zh",
+      "prediction": "灯塔牌",
+      "reference_households": 2,
+      "revised": "灯塔牌",
+      "split": "dev",
+      "task": "到社区菜园帮忙照看领养的菜畦。"
+    },
+    {
+      "choices": [
+        "棕色蝉",
+        "白色蝶",
+        "蓝色蜻蜓"
+      ],
+      "correct": true,
+      "home": 1018,
+      "initial": "蓝色蜻蜓",
+      "language": "zh",
+      "prediction": "棕色蝉",
+      "reference_households": 6,
+      "revised": "棕色蝉",
+      "split": "dev",
+      "task": "到家换好客房床品，按约定的布标选一套。"
+    },
+    {
+      "choices": [
+        "红帆",
+        "绿叶",
+        "蓝鲸"
+      ],
+      "correct": true,
+      "home": 1019,
+      "initial": "绿叶",
+      "language": "zh",
+      "prediction": "蓝鲸",
+      "reference_households": 7,
+      "revised": "蓝鲸",
+      "split": "dev",
+      "task": "去乐器店取修好的琴，核对琴盒。"
+    },
+    {
+      "choices": [
+        "17:40 送到",
+        "18:10 送到",
+        "18:40 送到"
+      ],
+      "correct": true,
+      "home": 1021,
+      "initial": "18:40 送到",
+      "language": "zh",
+      "prediction": "17:40 送到",
+      "reference_households": 5,
+      "revised": "17:40 送到",
+      "split": "dev",
+      "task": "订明天的晚饭，选配送时间。"
+    },
+    {
+      "choices": [
+        "棕色蝉",
+        "白色蝶",
+        "蓝色蜻蜓"
+      ],
+      "correct": true,
+      "home": 1022,
+      "initial": "棕色蝉",
+      "language": "zh",
+      "prediction": "白色蝶",
+      "reference_households": 6,
+      "revised": "白色蝶",
+      "split": "dev",
+      "task": "到家换好客房床品，按约定的布标选一套。"
+    },
+    {
+      "choices": [
+        "松针纹",
+        "柳枝纹",
+        "竹节纹"
+      ],
+      "correct": true,
+      "home": 1024,
+      "initial": "柳枝纹",
+      "language": "zh",
+      "prediction": "竹节纹",
+      "reference_households": 4,
+      "revised": "竹节纹",
+      "split": "dev",
+      "task": "给家里补订一箱同款瓷砖。"
+    },
+    {
+      "choices": [
+        "2 张桌子",
+        "3 张桌子",
+        "4 张桌子"
+      ],
+      "correct": true,
+      "home": 1025,
+      "initial": "3 张桌子",
+      "language": "zh",
+      "prediction": "4 张桌子",
+      "reference_households": 2,
+      "revised": "4 张桌子",
+      "split": "dev",
+      "task": "给聚餐预订刚好够坐的方桌。"
+    },
+    {
+      "choices": [
+        "4 册",
+        "6 册",
+        "8 册"
+      ],
+      "correct": true,
+      "home": 1026,
+      "initial": "8 册",
+      "language": "zh",
+      "prediction": "4 册",
+      "reference_households": 5,
+      "revised": "4 册",
+      "split": "dev",
+      "task": "去图书馆代领读书会的书，报出总册数。"
+    },
+    {
+      "choices": [
+        "12 张",
+        "6 张",
+        "9 张"
+      ],
+      "correct": true,
+      "home": 1027,
+      "initial": "9 张",
+      "language": "zh",
+      "prediction": "12 张",
+      "reference_households": 3,
+      "revised": "12 张",
+      "split": "dev",
+      "task": "到家里把照片墙布置好，记下用了几张。"
+    },
+    {
+      "choices": [
+        "17:40 送到",
+        "18:10 送到",
+        "18:40 送到"
+      ],
+      "correct": true,
+      "home": 1028,
+      "initial": "17:40 送到",
+      "language": "zh",
+      "prediction": "18:10 送到",
+      "reference_households": 5,
+      "revised": "18:10 送到",
+      "split": "dev",
+      "task": "订明天的晚饭，选配送时间。"
+    },
+    {
+      "choices": [
+        "09:00 开始",
+        "10:00 开始",
+        "11:00 开始"
+      ],
+      "correct": true,
+      "home": 1029,
+      "initial": "11:00 开始",
+      "language": "zh",
+      "prediction": "09:00 开始",
+      "reference_households": 4,
+      "revised": "09:00 开始",
+      "split": "dev",
+      "task": "预约周末的陶艺课，选上课时间。"
+    },
+    {
+      "choices": [
+        "13:15 集合",
+        "14:15 集合",
+        "15:15 集合"
+      ],
+      "correct": true,
+      "home": 1031,
+      "initial": "14:15 集合",
+      "language": "zh",
+      "prediction": "15:15 集合",
+      "reference_households": 6,
+      "revised": "15:15 集合",
+      "split": "dev",
+      "task": "到博物馆踩点，确认明天的集合时间。"
+    },
+    {
+      "choices": [
+        "4 册",
+        "6 册",
+        "8 册"
+      ],
+      "correct": true,
+      "home": 1032,
+      "initial": "4 册",
+      "language": "zh",
+      "prediction": "6 册",
+      "reference_households": 5,
+      "revised": "6 册",
+      "split": "dev",
+      "task": "去图书馆代领读书会的书，报出总册数。"
+    },
+    {
+      "choices": [
+        "松针纹",
+        "柳枝纹",
+        "竹节纹"
+      ],
+      "correct": true,
+      "home": 1033,
+      "initial": "竹节纹",
+      "language": "zh",
+      "prediction": "松针纹",
+      "reference_households": 4,
+      "revised": "松针纹",
+      "split": "dev",
+      "task": "给家里补订一箱同款瓷砖。"
+    },
+    {
+      "choices": [
+        "日出厅",
+        "星光厅",
+        "月牙厅"
+      ],
+      "correct": true,
+      "home": 1037,
+      "initial": "月牙厅",
+      "language": "zh",
+      "prediction": "星光厅",
+      "reference_households": 1,
+      "revised": "星光厅",
+      "split": "dev",
+      "task": "替家人预约常去的排练室。"
+    },
+    {
+      "choices": [
+        "12 张",
+        "6 张",
+        "9 张"
+      ],
+      "correct": true,
+      "home": 1039,
+      "initial": "6 张",
+      "language": "zh",
+      "prediction": "9 张",
+      "reference_households": 3,
+      "revised": "9 张",
+      "split": "dev",
+      "task": "到家里把照片墙布置好，记下用了几张。"
+    },
+    {
+      "choices": [
+        "棕色蝉",
+        "白色蝶",
+        "蓝色蜻蜓"
+      ],
+      "correct": true,
+      "home": 1041,
+      "initial": "蓝色蜻蜓",
+      "language": "zh",
+      "prediction": "棕色蝉",
+      "reference_households": 6,
+      "revised": "棕色蝉",
+      "split": "dev",
+      "task": "到家换好客房床品，按约定的布标选一套。"
+    },
+    {
+      "choices": [
+        "10 个谱夹",
+        "15 个谱夹",
+        "20 个谱夹"
+      ],
+      "correct": true,
+      "home": 1044,
+      "initial": "15 个谱夹",
+      "language": "zh",
+      "prediction": "20 个谱夹",
+      "reference_households": 7,
+      "revised": "20 个谱夹",
+      "split": "dev",
+      "task": "去合唱团排练，带够分声部练习的谱夹。"
+    },
+    {
+      "choices": [
+        "4 册",
+        "6 册",
+        "8 册"
+      ],
+      "correct": true,
+      "home": 1047,
+      "initial": "8 册",
+      "language": "zh",
+      "prediction": "4 册",
+      "reference_households": 5,
+      "revised": "4 册",
+      "split": "dev",
+      "task": "去图书馆代领读书会的书，报出总册数。"
+    },
+    {
+      "choices": [
+        "棕色蝉",
+        "白色蝶",
+        "蓝色蜻蜓"
+      ],
+      "correct": true,
+      "home": 1048,
+      "initial": "棕色蝉",
+      "language": "zh",
+      "prediction": "白色蝶",
+      "reference_households": 6,
+      "revised": "白色蝶",
+      "split": "dev",
+      "task": "到家换好客房床品，按约定的布标选一套。"
+    },
+    {
+      "choices": [
+        "4 册",
+        "6 册",
+        "8 册"
+      ],
+      "correct": true,
+      "home": 1050,
+      "initial": "6 册",
+      "language": "zh",
+      "prediction": "8 册",
+      "reference_households": 5,
+      "revised": "8 册",
+      "split": "dev",
+      "task": "去图书馆代领读书会的书，报出总册数。"
+    },
+    {
+      "choices": [
+        "16:30 开演",
+        "17:30 开演",
+        "18:30 开演"
+      ],
+      "correct": true,
+      "home": 1052,
+      "initial": "17:30 开演",
+      "language": "zh",
+      "prediction": "18:30 开演",
+      "reference_households": 4,
+      "revised": "18:30 开演",
+      "split": "dev",
+      "task": "去剧院取明天的票，报开演时间。"
+    },
+    {
+      "choices": [
+        "红帆",
+        "绿叶",
+        "蓝鲸"
+      ],
+      "correct": true,
+      "home": 1054,
+      "initial": "红帆",
+      "language": "zh",
+      "prediction": "绿叶",
+      "reference_households": 7,
+      "revised": "绿叶",
+      "split": "dev",
+      "task": "去乐器店取修好的琴，核对琴盒。"
+    },
+    {
+      "choices": [
+        "10 个谱夹",
+        "15 个谱夹",
+        "20 个谱夹"
+      ],
+      "correct": true,
+      "home": 1055,
+      "initial": "20 个谱夹",
+      "language": "zh",
+      "prediction": "10 个谱夹",
+      "reference_households": 7,
+      "revised": "10 个谱夹",
+      "split": "dev",
+      "task": "去合唱团排练，带够分声部练习的谱夹。"
+    },
+    {
+      "choices": [
+        "松针纹",
+        "柳枝纹",
+        "竹节纹"
+      ],
+      "correct": true,
+      "home": 1056,
+      "initial": "松针纹",
+      "language": "zh",
+      "prediction": "柳枝纹",
+      "reference_households": 4,
+      "revised": "柳枝纹",
+      "split": "dev",
+      "task": "给家里补订一箱同款瓷砖。"
+    },
+    {
+      "choices": [
+        "10 个谱夹",
+        "15 个谱夹",
+        "20 个谱夹"
+      ],
+      "correct": true,
+      "home": 1059,
+      "initial": "10 个谱夹",
+      "language": "zh",
+      "prediction": "15 个谱夹",
+      "reference_households": 7,
+      "revised": "15 个谱夹",
+      "split": "dev",
+      "task": "去合唱团排练，带够分声部练习的谱夹。"
+    },
+    {
+      "choices": [
+        "3 包",
+        "4 包",
+        "5 包"
+      ],
+      "correct": true,
+      "home": 1060,
+      "initial": "5 包",
+      "language": "zh",
+      "prediction": "3 包",
+      "reference_households": 6,
+      "revised": "3 包",
+      "split": "dev",
+      "task": "在线订购正好够用的一批彩纸。"
+    },
+    {
+      "choices": [
+        "06:15 启动",
+        "06:45 启动",
+        "07:15 启动"
+      ],
+      "correct": true,
+      "home": 1061,
+      "initial": "06:15 启动",
+      "language": "zh",
+      "prediction": "06:45 启动",
+      "reference_households": 3,
+      "revised": "06:45 启动",
+      "split": "dev",
+      "task": "远程设置明早的阳台浇水时间。"
+    },
+    {
+      "choices": [
+        "木船牌",
+        "灯塔牌",
+        "风车牌"
+      ],
+      "correct": true,
+      "home": 1062,
+      "initial": "木船牌",
+      "language": "zh",
+      "prediction": "风车牌",
+      "reference_households": 2,
+      "revised": "风车牌",
+      "split": "dev",
+      "task": "到社区菜园帮忙照看领养的菜畦。"
+    },
+    {
+      "choices": [
+        "06:15 启动",
+        "06:45 启动",
+        "07:15 启动"
+      ],
+      "correct": true,
+      "home": 1066,
+      "initial": "06:45 启动",
+      "language": "zh",
+      "prediction": "07:15 启动",
+      "reference_households": 3,
+      "revised": "07:15 启动",
+      "split": "dev",
+      "task": "远程设置明早的阳台浇水时间。"
+    },
+    {
+      "choices": [
+        "13:15 集合",
+        "14:15 集合",
+        "15:15 集合"
+      ],
+      "correct": true,
+      "home": 1067,
+      "initial": "14:15 集合",
+      "language": "zh",
+      "prediction": "15:15 集合",
+      "reference_households": 6,
+      "revised": "15:15 集合",
+      "split": "dev",
+      "task": "到博物馆踩点，确认明天的集合时间。"
+    },
+    {
+      "choices": [
+        "10 个谱夹",
+        "15 个谱夹",
+        "20 个谱夹"
+      ],
+      "correct": true,
+      "home": 1068,
+      "initial": "10 个谱夹",
+      "language": "zh",
+      "prediction": "15 个谱夹",
+      "reference_households": 7,
+      "revised": "15 个谱夹",
+      "split": "dev",
+      "task": "去合唱团排练，带够分声部练习的谱夹。"
+    },
+    {
+      "choices": [
+        "3 包",
+        "4 包",
+        "5 包"
+      ],
+      "correct": true,
+      "home": 1069,
+      "initial": "3 包",
+      "language": "zh",
+      "prediction": "4 包",
+      "reference_households": 6,
+      "revised": "4 包",
+      "split": "dev",
+      "task": "在线订购正好够用的一批彩纸。"
+    },
+    {
+      "choices": [
+        "3 包",
+        "4 包",
+        "5 包"
+      ],
+      "correct": true,
+      "home": 1070,
+      "initial": "4 包",
+      "language": "zh",
+      "prediction": "5 包",
+      "reference_households": 6,
+      "revised": "5 包",
+      "split": "dev",
+      "task": "在线订购正好够用的一批彩纸。"
+    },
+    {
+      "choices": [
+        "17:40 送到",
+        "18:10 送到",
+        "18:40 送到"
+      ],
+      "correct": true,
+      "home": 1071,
+      "initial": "18:40 送到",
+      "language": "zh",
+      "prediction": "17:40 送到",
+      "reference_households": 5,
+      "revised": "17:40 送到",
+      "split": "dev",
+      "task": "订明天的晚饭，选配送时间。"
+    },
+    {
+      "choices": [
+        "16:30 开演",
+        "17:30 开演",
+        "18:30 开演"
+      ],
+      "correct": true,
+      "home": 1072,
+      "initial": "18:30 开演",
+      "language": "zh",
+      "prediction": "16:30 开演",
+      "reference_households": 4,
+      "revised": "16:30 开演",
+      "split": "dev",
+      "task": "去剧院取明天的票，报开演时间。"
+    },
+    {
+      "choices": [
+        "2 张桌子",
+        "3 张桌子",
+        "4 张桌子"
+      ],
+      "correct": true,
+      "home": 1073,
+      "initial": "2 张桌子",
+      "language": "zh",
+      "prediction": "3 张桌子",
+      "reference_households": 2,
+      "revised": "3 张桌子",
+      "split": "dev",
+      "task": "给聚餐预订刚好够坐的方桌。"
+    },
+    {
+      "choices": [
+        "红帆",
+        "绿叶",
+        "蓝鲸"
+      ],
+      "correct": true,
+      "home": 1074,
+      "initial": "绿叶",
+      "language": "zh",
+      "prediction": "蓝鲸",
+      "reference_households": 7,
+      "revised": "蓝鲸",
+      "split": "dev",
+      "task": "去乐器店取修好的琴，核对琴盒。"
+    },
+    {
+      "choices": [
+        "4 册",
+        "6 册",
+        "8 册"
+      ],
+      "correct": true,
+      "home": 1076,
+      "initial": "8 册",
+      "language": "zh",
+      "prediction": "4 册",
+      "reference_households": 5,
+      "revised": "4 册",
+      "split": "dev",
+      "task": "去图书馆代领读书会的书，报出总册数。"
+    },
+    {
+      "choices": [
+        "09:00 开始",
+        "10:00 开始",
+        "11:00 开始"
+      ],
+      "correct": true,
+      "home": 1077,
+      "initial": "09:00 开始",
+      "language": "zh",
+      "prediction": "10:00 开始",
+      "reference_households": 4,
+      "revised": "10:00 开始",
+      "split": "dev",
+      "task": "预约周末的陶艺课，选上课时间。"
+    },
+    {
+      "choices": [
+        "12 张",
+        "6 张",
+        "9 张"
+      ],
+      "correct": true,
+      "home": 1078,
+      "initial": "9 张",
+      "language": "zh",
+      "prediction": "12 张",
+      "reference_households": 3,
+      "revised": "12 张",
+      "split": "dev",
+      "task": "到家里把照片墙布置好，记下用了几张。"
+    },
+    {
+      "choices": [
+        "13:15 集合",
+        "14:15 集合",
+        "15:15 集合"
+      ],
+      "correct": true,
+      "home": 1079,
+      "initial": "13:15 集合",
+      "language": "zh",
+      "prediction": "14:15 集合",
+      "reference_households": 6,
+      "revised": "14:15 集合",
+      "split": "dev",
+      "task": "到博物馆踩点，确认明天的集合时间。"
+    },
+    {
+      "choices": [
+        "红帆",
+        "绿叶",
+        "蓝鲸"
+      ],
+      "correct": true,
+      "home": 1080,
+      "initial": "蓝鲸",
+      "language": "zh",
+      "prediction": "红帆",
+      "reference_households": 7,
+      "revised": "红帆",
+      "split": "dev",
+      "task": "去乐器店取修好的琴，核对琴盒。"
+    },
+    {
+      "choices": [
+        "10 个谱夹",
+        "15 个谱夹",
+        "20 个谱夹"
+      ],
+      "correct": true,
+      "home": 1081,
+      "initial": "10 个谱夹",
+      "language": "zh",
+      "prediction": "15 个谱夹",
+      "reference_households": 7,
+      "revised": "15 个谱夹",
+      "split": "dev",
+      "task": "去合唱团排练，带够分声部练习的谱夹。"
+    },
+    {
+      "choices": [
+        "09:00 开始",
+        "10:00 开始",
+        "11:00 开始"
+      ],
+      "correct": true,
+      "home": 1082,
+      "initial": "10:00 开始",
+      "language": "zh",
+      "prediction": "11:00 开始",
+      "reference_households": 4,
+      "revised": "11:00 开始",
+      "split": "dev",
+      "task": "预约周末的陶艺课，选上课时间。"
+    },
+    {
+      "choices": [
+        "红帆",
+        "绿叶",
+        "蓝鲸"
+      ],
+      "correct": true,
+      "home": 1085,
+      "initial": "绿叶",
+      "language": "zh",
+      "prediction": "蓝鲸",
+      "reference_households": 7,
+      "revised": "蓝鲸",
+      "split": "dev",
+      "task": "去乐器店取修好的琴，核对琴盒。"
+    },
+    {
+      "choices": [
+        "4 册",
+        "6 册",
+        "8 册"
+      ],
+      "correct": true,
+      "home": 1087,
+      "initial": "4 册",
+      "language": "zh",
+      "prediction": "6 册",
+      "reference_households": 5,
+      "revised": "6 册",
+      "split": "dev",
+      "task": "去图书馆代领读书会的书，报出总册数。"
+    },
+    {
+      "choices": [
+        "13:15 集合",
+        "14:15 集合",
+        "15:15 集合"
+      ],
+      "correct": true,
+      "home": 1089,
+      "initial": "15:15 集合",
+      "language": "zh",
+      "prediction": "13:15 集合",
+      "reference_households": 6,
+      "revised": "13:15 集合",
+      "split": "dev",
+      "task": "到博物馆踩点，确认明天的集合时间。"
+    },
+    {
+      "choices": [
+        "棕色蝉",
+        "白色蝶",
+        "蓝色蜻蜓"
+      ],
+      "correct": true,
+      "home": 1090,
+      "initial": "蓝色蜻蜓",
+      "language": "zh",
+      "prediction": "棕色蝉",
+      "reference_households": 6,
+      "revised": "棕色蝉",
+      "split": "dev",
+      "task": "到家换好客房床品，按约定的布标选一套。"
+    },
+    {
+      "choices": [
+        "棕色蝉",
+        "白色蝶",
+        "蓝色蜻蜓"
+      ],
+      "correct": true,
+      "home": 1091,
+      "initial": "白色蝶",
+      "language": "zh",
+      "prediction": "蓝色蜻蜓",
+      "reference_households": 6,
+      "revised": "蓝色蜻蜓",
+      "split": "dev",
+      "task": "到家换好客房床品，按约定的布标选一套。"
+    },
+    {
+      "choices": [
+        "16:30 开演",
+        "17:30 开演",
+        "18:30 开演"
+      ],
+      "correct": true,
+      "home": 1092,
+      "initial": "16:30 开演",
+      "language": "zh",
+      "prediction": "17:30 开演",
+      "reference_households": 4,
+      "revised": "17:30 开演",
+      "split": "dev",
+      "task": "去剧院取明天的票，报开演时间。"
+    },
+    {
+      "choices": [
+        "3 包",
+        "4 包",
+        "5 包"
+      ],
+      "correct": true,
+      "home": 1093,
+      "initial": "4 包",
+      "language": "zh",
+      "prediction": "5 包",
+      "reference_households": 6,
+      "revised": "5 包",
+      "split": "dev",
+      "task": "在线订购正好够用的一批彩纸。"
+    },
+    {
+      "choices": [
+        "10 个谱夹",
+        "15 个谱夹",
+        "20 个谱夹"
+      ],
+      "correct": true,
+      "home": 1094,
+      "initial": "20 个谱夹",
+      "language": "zh",
+      "prediction": "10 个谱夹",
+      "reference_households": 7,
+      "revised": "10 个谱夹",
+      "split": "dev",
+      "task": "去合唱团排练，带够分声部练习的谱夹。"
+    },
+    {
+      "choices": [
+        "13:15 集合",
+        "14:15 集合",
+        "15:15 集合"
+      ],
+      "correct": true,
+      "home": 1095,
+      "initial": "14:15 集合",
+      "language": "zh",
+      "prediction": "15:15 集合",
+      "reference_households": 6,
+      "revised": "15:15 集合",
+      "split": "dev",
+      "task": "到博物馆踩点，确认明天的集合时间。"
+    },
+    {
+      "choices": [
+        "日出厅",
+        "星光厅",
+        "月牙厅"
+      ],
+      "correct": true,
+      "home": 1102,
+      "initial": "星光厅",
+      "language": "zh",
+      "prediction": "日出厅",
+      "reference_households": 1,
+      "revised": "日出厅",
+      "split": "dev",
+      "task": "替家人预约常去的排练室。"
+    },
+    {
+      "choices": [
+        "06:15 启动",
+        "06:45 启动",
+        "07:15 启动"
+      ],
+      "correct": true,
+      "home": 1103,
+      "initial": "07:15 启动",
+      "language": "zh",
+      "prediction": "06:15 启动",
+      "reference_households": 3,
+      "revised": "06:15 启动",
+      "split": "dev",
+      "task": "远程设置明早的阳台浇水时间。"
+    },
+    {
+      "choices": [
+        "木船牌",
+        "灯塔牌",
+        "风车牌"
+      ],
+      "correct": true,
+      "home": 1105,
+      "initial": "风车牌",
+      "language": "zh",
+      "prediction": "灯塔牌",
+      "reference_households": 2,
+      "revised": "灯塔牌",
+      "split": "dev",
+      "task": "到社区菜园帮忙照看领养的菜畦。"
+    },
+    {
+      "choices": [
+        "17:40 送到",
+        "18:10 送到",
+        "18:40 送到"
+      ],
+      "correct": true,
+      "home": 1106,
+      "initial": "18:10 送到",
+      "language": "zh",
+      "prediction": "18:40 送到",
+      "reference_households": 5,
+      "revised": "18:40 送到",
+      "split": "dev",
+      "task": "订明天的晚饭，选配送时间。"
+    },
+    {
+      "choices": [
+        "3 包",
+        "4 包",
+        "5 包"
+      ],
+      "correct": true,
+      "home": 1107,
+      "initial": "5 包",
+      "language": "zh",
+      "prediction": "3 包",
+      "reference_households": 6,
+      "revised": "3 包",
+      "split": "dev",
+      "task": "在线订购正好够用的一批彩纸。"
+    },
+    {
+      "choices": [
+        "3 包",
+        "4 包",
+        "5 包"
+      ],
+      "correct": true,
+      "home": 1108,
+      "initial": "5 包",
+      "language": "zh",
+      "prediction": "3 包",
+      "reference_households": 6,
+      "revised": "3 包",
+      "split": "dev",
+      "task": "在线订购正好够用的一批彩纸。"
+    },
+    {
+      "choices": [
+        "3 包",
+        "4 包",
+        "5 包"
+      ],
+      "correct": true,
+      "home": 1109,
+      "initial": "5 包",
+      "language": "zh",
+      "prediction": "3 包",
+      "reference_households": 6,
+      "revised": "3 包",
+      "split": "dev",
+      "task": "在线订购正好够用的一批彩纸。"
+    },
+    {
+      "choices": [
+        "13:15 集合",
+        "14:15 集合",
+        "15:15 集合"
+      ],
+      "correct": true,
+      "home": 1110,
+      "initial": "14:15 集合",
+      "language": "zh",
+      "prediction": "15:15 集合",
+      "reference_households": 6,
+      "revised": "15:15 集合",
+      "split": "dev",
+      "task": "到博物馆踩点，确认明天的集合时间。"
+    },
+    {
+      "choices": [
+        "10 个谱夹",
+        "15 个谱夹",
+        "20 个谱夹"
+      ],
+      "correct": true,
+      "home": 1112,
+      "initial": "20 个谱夹",
+      "language": "zh",
+      "prediction": "10 个谱夹",
+      "reference_households": 7,
+      "revised": "10 个谱夹",
+      "split": "dev",
+      "task": "去合唱团排练，带够分声部练习的谱夹。"
+    },
+    {
+      "choices": [
+        "12 张",
+        "6 张",
+        "9 张"
+      ],
+      "correct": true,
+      "home": 1113,
+      "initial": "12 张",
+      "language": "zh",
+      "prediction": "6 张",
+      "reference_households": 3,
+      "revised": "6 张",
+      "split": "dev",
+      "task": "到家里把照片墙布置好，记下用了几张。"
+    },
+    {
+      "choices": [
+        "06:15 启动",
+        "06:45 启动",
+        "07:15 启动"
+      ],
+      "correct": true,
+      "home": 1114,
+      "initial": "06:45 启动",
+      "language": "zh",
+      "prediction": "07:15 启动",
+      "reference_households": 3,
+      "revised": "07:15 启动",
+      "split": "dev",
+      "task": "远程设置明早的阳台浇水时间。"
+    },
+    {
+      "choices": [
+        "17:40 送到",
+        "18:10 送到",
+        "18:40 送到"
+      ],
+      "correct": true,
+      "home": 1116,
+      "initial": "18:40 送到",
+      "language": "zh",
+      "prediction": "17:40 送到",
+      "reference_households": 5,
+      "revised": "17:40 送到",
+      "split": "dev",
+      "task": "订明天的晚饭，选配送时间。"
+    },
+    {
+      "choices": [
+        "17:40 送到",
+        "18:10 送到",
+        "18:40 送到"
+      ],
+      "correct": true,
+      "home": 1117,
+      "initial": "17:40 送到",
+      "language": "zh",
+      "prediction": "18:10 送到",
+      "reference_households": 5,
+      "revised": "18:10 送到",
+      "split": "dev",
+      "task": "订明天的晚饭，选配送时间。"
+    },
+    {
+      "choices": [
+        "10 个谱夹",
+        "15 个谱夹",
+        "20 个谱夹"
+      ],
+      "correct": true,
+      "home": 1118,
+      "initial": "20 个谱夹",
+      "language": "zh",
+      "prediction": "10 个谱夹",
+      "reference_households": 7,
+      "revised": "10 个谱夹",
+      "split": "dev",
+      "task": "去合唱团排练，带够分声部练习的谱夹。"
+    },
+    {
+      "choices": [
+        "红帆",
+        "绿叶",
+        "蓝鲸"
+      ],
+      "correct": true,
+      "home": 1119,
+      "initial": "蓝鲸",
+      "language": "zh",
+      "prediction": "红帆",
+      "reference_households": 7,
+      "revised": "红帆",
+      "split": "dev",
+      "task": "去乐器店取修好的琴，核对琴盒。"
+    },
+    {
+      "choices": [
+        "第三层",
+        "第二层",
+        "第四层"
+      ],
+      "correct": true,
+      "home": 1000,
+      "initial": "第三层",
+      "language": "zh",
+      "prediction": "第四层",
+      "reference_households": 7,
+      "revised": "第四层",
+      "split": "transfer",
+      "task": "去社区收发室取家里的纸箱，找对架位。"
+    },
+    {
+      "choices": [
+        "储藏间",
+        "玄关",
+        "阳台"
+      ],
+      "correct": true,
+      "home": 1001,
+      "initial": "阳台",
+      "language": "zh",
+      "prediction": "玄关",
+      "reference_households": 6,
+      "revised": "玄关",
+      "split": "transfer",
+      "task": "去家里收好借来的工具箱。"
+    },
+    {
+      "choices": [
+        "储藏间",
+        "玄关",
+        "阳台"
+      ],
+      "correct": true,
+      "home": 1008,
+      "initial": "阳台",
+      "language": "zh",
+      "prediction": "玄关",
+      "reference_households": 6,
+      "revised": "玄关",
+      "split": "transfer",
+      "task": "去家里收好借来的工具箱。"
+    },
+    {
+      "choices": [
+        "室内厅",
+        "屋顶花园",
+        "湖边亭"
+      ],
+      "correct": true,
+      "home": 1009,
+      "initial": "室内厅",
+      "language": "zh",
+      "prediction": "屋顶花园",
+      "reference_households": 3,
+      "revised": "屋顶花园",
+      "split": "transfer",
+      "task": "给读书小组预订周末的活动场地。"
+    },
+    {
+      "choices": [
+        "室内厅",
+        "屋顶花园",
+        "湖边亭"
+      ],
+      "correct": true,
+      "home": 1013,
+      "initial": "室内厅",
+      "language": "zh",
+      "prediction": "屋顶花园",
+      "reference_households": 3,
+      "revised": "屋顶花园",
+      "split": "transfer",
+      "task": "给读书小组预订周末的活动场地。"
+    },
+    {
+      "choices": [
+        "第三层",
+        "第二层",
+        "第四层"
+      ],
+      "correct": true,
+      "home": 1014,
+      "initial": "第四层",
+      "language": "zh",
+      "prediction": "第二层",
+      "reference_households": 7,
+      "revised": "第二层",
+      "split": "transfer",
+      "task": "去社区收发室取家里的纸箱，找对架位。"
+    },
+    {
+      "choices": [
+        "书摊",
+        "玩具摊",
+        "花摊"
+      ],
+      "correct": true,
+      "home": 1020,
+      "initial": "花摊",
+      "language": "zh",
+      "prediction": "书摊",
+      "reference_households": 4,
+      "revised": "书摊",
+      "split": "transfer",
+      "task": "到义卖会替家人值一班，先去对应摊位报到。"
+    },
+    {
+      "choices": [
+        "6 号",
+        "7 号",
+        "8 号"
+      ],
+      "correct": true,
+      "home": 1023,
+      "initial": "8 号",
+      "language": "zh",
+      "prediction": "6 号",
+      "reference_households": 3,
+      "revised": "6 号",
+      "split": "transfer",
+      "task": "给家人订演出票，选择约定的座位。"
+    },
+    {
+      "choices": [
+        "中钩",
+        "右钩",
+        "左钩"
+      ],
+      "correct": true,
+      "home": 1030,
+      "initial": "右钩",
+      "language": "zh",
+      "prediction": "左钩",
+      "reference_households": 1,
+      "revised": "左钩",
+      "split": "transfer",
+      "task": "回家把纸灯挂在客厅约好的挂钩上。"
+    },
+    {
+      "choices": [
+        "书摊",
+        "玩具摊",
+        "花摊"
+      ],
+      "correct": true,
+      "home": 1034,
+      "initial": "书摊",
+      "language": "zh",
+      "prediction": "玩具摊",
+      "reference_households": 4,
+      "revised": "玩具摊",
+      "split": "transfer",
+      "task": "到义卖会替家人值一班，先去对应摊位报到。"
+    },
+    {
+      "choices": [
+        "小桥",
+        "湖面",
+        "远山"
+      ],
+      "correct": true,
+      "home": 1035,
+      "initial": "远山",
+      "language": "zh",
+      "prediction": "小桥",
+      "reference_households": 2,
+      "revised": "小桥",
+      "split": "transfer",
+      "task": "下单印制全家活动手册，选封面的照片。"
+    },
+    {
+      "choices": [
+        "6 号",
+        "7 号",
+        "8 号"
+      ],
+      "correct": true,
+      "home": 1036,
+      "initial": "7 号",
+      "language": "zh",
+      "prediction": "8 号",
+      "reference_households": 3,
+      "revised": "8 号",
+      "split": "transfer",
+      "task": "给家人订演出票，选择约定的座位。"
+    },
+    {
+      "choices": [
+        "第三层",
+        "第二层",
+        "第四层"
+      ],
+      "correct": true,
+      "home": 1038,
+      "initial": "第二层",
+      "language": "zh",
+      "prediction": "第三层",
+      "reference_households": 7,
+      "revised": "第三层",
+      "split": "transfer",
+      "task": "去社区收发室取家里的纸箱，找对架位。"
+    },
+    {
+      "choices": [
+        "第三层",
+        "第二层",
+        "第四层"
+      ],
+      "correct": true,
+      "home": 1040,
+      "initial": "第四层",
+      "language": "zh",
+      "prediction": "第二层",
+      "reference_households": 7,
+      "revised": "第二层",
+      "split": "transfer",
+      "task": "去社区收发室取家里的纸箱，找对架位。"
+    },
+    {
+      "choices": [
+        "6 号",
+        "7 号",
+        "8 号"
+      ],
+      "correct": true,
+      "home": 1042,
+      "initial": "7 号",
+      "language": "zh",
+      "prediction": "8 号",
+      "reference_households": 3,
+      "revised": "8 号",
+      "split": "transfer",
+      "task": "给家人订演出票，选择约定的座位。"
+    },
+    {
+      "choices": [
+        "6 号",
+        "7 号",
+        "8 号"
+      ],
+      "correct": true,
+      "home": 1043,
+      "initial": "7 号",
+      "language": "zh",
+      "prediction": "8 号",
+      "reference_households": 3,
+      "revised": "8 号",
+      "split": "transfer",
+      "task": "给家人订演出票，选择约定的座位。"
+    },
+    {
+      "choices": [
+        "小桥",
+        "湖面",
+        "远山"
+      ],
+      "correct": true,
+      "home": 1045,
+      "initial": "小桥",
+      "language": "zh",
+      "prediction": "湖面",
+      "reference_households": 2,
+      "revised": "湖面",
+      "split": "transfer",
+      "task": "下单印制全家活动手册，选封面的照片。"
+    },
+    {
+      "choices": [
+        "第三层",
+        "第二层",
+        "第四层"
+      ],
+      "correct": true,
+      "home": 1046,
+      "initial": "第四层",
+      "language": "zh",
+      "prediction": "第二层",
+      "reference_households": 7,
+      "revised": "第二层",
+      "split": "transfer",
+      "task": "去社区收发室取家里的纸箱，找对架位。"
+    },
+    {
+      "choices": [
+        "储藏间",
+        "玄关",
+        "阳台"
+      ],
+      "correct": true,
+      "home": 1049,
+      "initial": "玄关",
+      "language": "zh",
+      "prediction": "储藏间",
+      "reference_households": 6,
+      "revised": "储藏间",
+      "split": "transfer",
+      "task": "去家里收好借来的工具箱。"
+    },
+    {
+      "choices": [
+        "储藏间",
+        "玄关",
+        "阳台"
+      ],
+      "correct": true,
+      "home": 1051,
+      "initial": "玄关",
+      "language": "zh",
+      "prediction": "储藏间",
+      "reference_households": 6,
+      "revised": "储藏间",
+      "split": "transfer",
+      "task": "去家里收好借来的工具箱。"
+    },
+    {
+      "choices": [
+        "圆盒",
+        "手提篮",
+        "方盒"
+      ],
+      "correct": true,
+      "home": 1053,
+      "initial": "圆盒",
+      "language": "zh",
+      "prediction": "手提篮",
+      "reference_households": 1,
+      "revised": "手提篮",
+      "split": "transfer",
+      "task": "取订好的蛋糕，按家里的约定选包装。"
+    },
+    {
+      "choices": [
+        "梨",
+        "橙子",
+        "苹果"
+      ],
+      "correct": true,
+      "home": 1057,
+      "initial": "苹果",
+      "language": "zh",
+      "prediction": "梨",
+      "reference_households": 3,
+      "revised": "梨",
+      "split": "transfer",
+      "task": "订一筐当季水果送给邻居。"
+    },
+    {
+      "choices": [
+        "小桥",
+        "湖面",
+        "远山"
+      ],
+      "correct": true,
+      "home": 1058,
+      "initial": "远山",
+      "language": "zh",
+      "prediction": "小桥",
+      "reference_households": 2,
+      "revised": "小桥",
+      "split": "transfer",
+      "task": "下单印制全家活动手册，选封面的照片。"
+    },
+    {
+      "choices": [
+        "梨",
+        "橙子",
+        "苹果"
+      ],
+      "correct": true,
+      "home": 1063,
+      "initial": "苹果",
+      "language": "zh",
+      "prediction": "梨",
+      "reference_households": 3,
+      "revised": "梨",
+      "split": "transfer",
+      "task": "订一筐当季水果送给邻居。"
+    },
+    {
+      "choices": [
+        "梨",
+        "橙子",
+        "苹果"
+      ],
+      "correct": true,
+      "home": 1064,
+      "initial": "橙子",
+      "language": "zh",
+      "prediction": "苹果",
+      "reference_households": 3,
+      "revised": "苹果",
+      "split": "transfer",
+      "task": "订一筐当季水果送给邻居。"
+    },
+    {
+      "choices": [
+        "储藏间",
+        "玄关",
+        "阳台"
+      ],
+      "correct": true,
+      "home": 1065,
+      "initial": "阳台",
+      "language": "zh",
+      "prediction": "玄关",
+      "reference_households": 6,
+      "revised": "玄关",
+      "split": "transfer",
+      "task": "去家里收好借来的工具箱。"
+    },
+    {
+      "choices": [
+        "室内厅",
+        "屋顶花园",
+        "湖边亭"
+      ],
+      "correct": true,
+      "home": 1075,
+      "initial": "湖边亭",
+      "language": "zh",
+      "prediction": "室内厅",
+      "reference_households": 3,
+      "revised": "室内厅",
+      "split": "transfer",
+      "task": "给读书小组预订周末的活动场地。"
+    },
+    {
+      "choices": [
+        "储藏间",
+        "玄关",
+        "阳台"
+      ],
+      "correct": true,
+      "home": 1083,
+      "initial": "玄关",
+      "language": "zh",
+      "prediction": "储藏间",
+      "reference_households": 6,
+      "revised": "储藏间",
+      "split": "transfer",
+      "task": "去家里收好借来的工具箱。"
+    },
+    {
+      "choices": [
+        "书摊",
+        "玩具摊",
+        "花摊"
+      ],
+      "correct": true,
+      "home": 1084,
+      "initial": "书摊",
+      "language": "zh",
+      "prediction": "玩具摊",
+      "reference_households": 4,
+      "revised": "玩具摊",
+      "split": "transfer",
+      "task": "到义卖会替家人值一班，先去对应摊位报到。"
+    },
+    {
+      "choices": [
+        "第三层",
+        "第二层",
+        "第四层"
+      ],
+      "correct": true,
+      "home": 1086,
+      "initial": "第三层",
+      "language": "zh",
+      "prediction": "第四层",
+      "reference_households": 7,
+      "revised": "第四层",
+      "split": "transfer",
+      "task": "去社区收发室取家里的纸箱，找对架位。"
+    },
+    {
+      "choices": [
+        "第三层",
+        "第二层",
+        "第四层"
+      ],
+      "correct": true,
+      "home": 1088,
+      "initial": "第二层",
+      "language": "zh",
+      "prediction": "第三层",
+      "reference_households": 7,
+      "revised": "第三层",
+      "split": "transfer",
+      "task": "去社区收发室取家里的纸箱，找对架位。"
+    },
+    {
+      "choices": [
+        "书摊",
+        "玩具摊",
+        "花摊"
+      ],
+      "correct": true,
+      "home": 1096,
+      "initial": "玩具摊",
+      "language": "zh",
+      "prediction": "花摊",
+      "reference_households": 4,
+      "revised": "花摊",
+      "split": "transfer",
+      "task": "到义卖会替家人值一班，先去对应摊位报到。"
+    },
+    {
+      "choices": [
+        "书摊",
+        "玩具摊",
+        "花摊"
+      ],
+      "correct": true,
+      "home": 1097,
+      "initial": "花摊",
+      "language": "zh",
+      "prediction": "书摊",
+      "reference_households": 4,
+      "revised": "书摊",
+      "split": "transfer",
+      "task": "到义卖会替家人值一班，先去对应摊位报到。"
+    },
+    {
+      "choices": [
+        "室内厅",
+        "屋顶花园",
+        "湖边亭"
+      ],
+      "correct": true,
+      "home": 1098,
+      "initial": "屋顶花园",
+      "language": "zh",
+      "prediction": "湖边亭",
+      "reference_households": 3,
+      "revised": "湖边亭",
+      "split": "transfer",
+      "task": "给读书小组预订周末的活动场地。"
+    },
+    {
+      "choices": [
+        "圆盒",
+        "手提篮",
+        "方盒"
+      ],
+      "correct": true,
+      "home": 1099,
+      "initial": "圆盒",
+      "language": "zh",
+      "prediction": "手提篮",
+      "reference_households": 1,
+      "revised": "手提篮",
+      "split": "transfer",
+      "task": "取订好的蛋糕，按家里的约定选包装。"
+    },
+    {
+      "choices": [
+        "第三层",
+        "第二层",
+        "第四层"
+      ],
+      "correct": true,
+      "home": 1100,
+      "initial": "第三层",
+      "language": "zh",
+      "prediction": "第四层",
+      "reference_households": 7,
+      "revised": "第四层",
+      "split": "transfer",
+      "task": "去社区收发室取家里的纸箱，找对架位。"
+    },
+    {
+      "choices": [
+        "储藏间",
+        "玄关",
+        "阳台"
+      ],
+      "correct": true,
+      "home": 1101,
+      "initial": "阳台",
+      "language": "zh",
+      "prediction": "玄关",
+      "reference_households": 6,
+      "revised": "玄关",
+      "split": "transfer",
+      "task": "去家里收好借来的工具箱。"
+    },
+    {
+      "choices": [
+        "石桥",
+        "竹林",
+        "茶亭"
+      ],
+      "correct": null,
+      "home": 1104,
+      "initial": "石桥",
+      "language": "zh",
+      "prediction": null,
+      "reference_households": 0,
+      "revised": "茶亭",
+      "split": "transfer",
+      "task": "陪家人去公园散步，到约好的地方碰面。"
+    },
+    {
+      "choices": [
+        "中钩",
+        "右钩",
+        "左钩"
+      ],
+      "correct": true,
+      "home": 1111,
+      "initial": "左钩",
+      "language": "zh",
+      "prediction": "中钩",
+      "reference_households": 1,
+      "revised": "中钩",
+      "split": "transfer",
+      "task": "回家把纸灯挂在客厅约好的挂钩上。"
+    },
+    {
+      "choices": [
+        "梨",
+        "橙子",
+        "苹果"
+      ],
+      "correct": true,
+      "home": 1115,
+      "initial": "梨",
+      "language": "zh",
+      "prediction": "橙子",
+      "reference_households": 3,
+      "revised": "橙子",
+      "split": "transfer",
+      "task": "订一筐当季水果送给邻居。"
+    },
+    {
+      "choices": [
+        "Blue whale",
+        "Green leaf",
+        "Red sail"
+      ],
+      "correct": true,
+      "home": 1002,
+      "initial": "Blue whale",
+      "language": "en",
+      "prediction": "Red sail",
+      "reference_households": 7,
+      "revised": "Red sail",
+      "split": "dev",
+      "task": "Pick up the repaired instrument and identify its case."
+    },
+    {
+      "choices": [
+        "16:30 curtain",
+        "17:30 curtain",
+        "18:30 curtain"
+      ],
+      "correct": true,
+      "home": 1003,
+      "initial": "16:30 curtain",
+      "language": "en",
+      "prediction": "17:30 curtain",
+      "reference_households": 4,
+      "revised": "17:30 curtain",
+      "split": "dev",
+      "task": "Collect tomorrow's theater tickets and give the curtain time."
+    },
+    {
+      "choices": [
+        "Bamboo",
+        "Pine",
+        "Willow"
+      ],
+      "correct": true,
+      "home": 1004,
+      "initial": "Bamboo",
+      "language": "en",
+      "prediction": "Pine",
+      "reference_households": 4,
+      "revised": "Pine",
+      "split": "dev",
+      "task": "Order a box of tiles to match the ones at home."
+    },
+    {
+      "choices": [
+        "Bamboo",
+        "Pine",
+        "Willow"
+      ],
+      "correct": true,
+      "home": 1005,
+      "initial": "Willow",
+      "language": "en",
+      "prediction": "Bamboo",
+      "reference_households": 4,
+      "revised": "Bamboo",
+      "split": "dev",
+      "task": "Order a box of tiles to match the ones at home."
+    },
+    {
+      "choices": [
+        "16:30 curtain",
+        "17:30 curtain",
+        "18:30 curtain"
+      ],
+      "correct": true,
+      "home": 1006,
+      "initial": "16:30 curtain",
+      "language": "en",
+      "prediction": "17:30 curtain",
+      "reference_households": 4,
+      "revised": "17:30 curtain",
+      "split": "dev",
+      "task": "Collect tomorrow's theater tickets and give the curtain time."
+    },
+    {
+      "choices": [
+        "09:00 start",
+        "10:00 start",
+        "11:00 start"
+      ],
+      "correct": true,
+      "home": 1007,
+      "initial": "10:00 start",
+      "language": "en",
+      "prediction": "11:00 start",
+      "reference_households": 4,
+      "revised": "11:00 start",
+      "split": "dev",
+      "task": "Choose a start time for a weekend pottery class."
+    },
+    {
+      "choices": [
+        "Blue dragonfly",
+        "Brown cicada",
+        "White butterfly"
+      ],
+      "correct": true,
+      "home": 1010,
+      "initial": "White butterfly",
+      "language": "en",
+      "prediction": "Blue dragonfly",
+      "reference_households": 6,
+      "revised": "Blue dragonfly",
+      "split": "dev",
+      "task": "Change the guest bedding using the agreed label."
+    },
+    {
+      "choices": [
+        "Blue whale",
+        "Green leaf",
+        "Red sail"
+      ],
+      "correct": true,
+      "home": 1011,
+      "initial": "Red sail",
+      "language": "en",
+      "prediction": "Green leaf",
+      "reference_households": 7,
+      "revised": "Green leaf",
+      "split": "dev",
+      "task": "Pick up the repaired instrument and identify its case."
+    },
+    {
+      "choices": [
+        "09:00 start",
+        "10:00 start",
+        "11:00 start"
+      ],
+      "correct": true,
+      "home": 1012,
+      "initial": "11:00 start",
+      "language": "en",
+      "prediction": "09:00 start",
+      "reference_households": 4,
+      "revised": "09:00 start",
+      "split": "dev",
+      "task": "Choose a start time for a weekend pottery class."
+    },
+    {
+      "choices": [
+        "2 tables",
+        "3 tables",
+        "4 tables"
+      ],
+      "correct": true,
+      "home": 1015,
+      "initial": "2 tables",
+      "language": "en",
+      "prediction": "3 tables",
+      "reference_households": 2,
+      "revised": "3 tables",
+      "split": "dev",
+      "task": "Reserve just enough square tables for dinner."
+    },
+    {
+      "choices": [
+        "13:15 meeting",
+        "14:15 meeting",
+        "15:15 meeting"
+      ],
+      "correct": true,
+      "home": 1016,
+      "initial": "14:15 meeting",
+      "language": "en",
+      "prediction": "15:15 meeting",
+      "reference_households": 6,
+      "revised": "15:15 meeting",
+      "split": "dev",
+      "task": "Scout the museum and confirm tomorrow's meeting time."
+    },
+    {
+      "choices": [
+        "Boat sign",
+        "Lighthouse sign",
+        "Windmill sign"
+      ],
+      "correct": true,
+      "home": 1017,
+      "initial": "Windmill sign",
+      "language": "en",
+      "prediction": "Lighthouse sign",
+      "reference_households": 2,
+      "revised": "Lighthouse sign",
+      "split": "dev",
+      "task": "Visit the allotment and tend the family's plot."
+    },
+    {
+      "choices": [
+        "Blue dragonfly",
+        "Brown cicada",
+        "White butterfly"
+      ],
+      "correct": true,
+      "home": 1018,
+      "initial": "Blue dragonfly",
+      "language": "en",
+      "prediction": "Brown cicada",
+      "reference_households": 6,
+      "revised": "Brown cicada",
+      "split": "dev",
+      "task": "Change the guest bedding using the agreed label."
+    },
+    {
+      "choices": [
+        "Blue whale",
+        "Green leaf",
+        "Red sail"
+      ],
+      "correct": true,
+      "home": 1019,
+      "initial": "Green leaf",
+      "language": "en",
+      "prediction": "Blue whale",
+      "reference_households": 7,
+      "revised": "Blue whale",
+      "split": "dev",
+      "task": "Pick up the repaired instrument and identify its case."
+    },
+    {
+      "choices": [
+        "17:40 arrival",
+        "18:10 arrival",
+        "18:40 arrival"
+      ],
+      "correct": true,
+      "home": 1021,
+      "initial": "18:40 arrival",
+      "language": "en",
+      "prediction": "17:40 arrival",
+      "reference_households": 5,
+      "revised": "17:40 arrival",
+      "split": "dev",
+      "task": "Order tomorrow's dinner and select a delivery time."
+    },
+    {
+      "choices": [
+        "Blue dragonfly",
+        "Brown cicada",
+        "White butterfly"
+      ],
+      "correct": true,
+      "home": 1022,
+      "initial": "Brown cicada",
+      "language": "en",
+      "prediction": "White butterfly",
+      "reference_households": 6,
+      "revised": "White butterfly",
+      "split": "dev",
+      "task": "Change the guest bedding using the agreed label."
+    },
+    {
+      "choices": [
+        "Bamboo",
+        "Pine",
+        "Willow"
+      ],
+      "correct": true,
+      "home": 1024,
+      "initial": "Willow",
+      "language": "en",
+      "prediction": "Bamboo",
+      "reference_households": 4,
+      "revised": "Bamboo",
+      "split": "dev",
+      "task": "Order a box of tiles to match the ones at home."
+    },
+    {
+      "choices": [
+        "2 tables",
+        "3 tables",
+        "4 tables"
+      ],
+      "correct": true,
+      "home": 1025,
+      "initial": "3 tables",
+      "language": "en",
+      "prediction": "4 tables",
+      "reference_households": 2,
+      "revised": "4 tables",
+      "split": "dev",
+      "task": "Reserve just enough square tables for dinner."
+    },
+    {
+      "choices": [
+        "4 books",
+        "6 books",
+        "8 books"
+      ],
+      "correct": true,
+      "home": 1026,
+      "initial": "8 books",
+      "language": "en",
+      "prediction": "4 books",
+      "reference_households": 5,
+      "revised": "4 books",
+      "split": "dev",
+      "task": "Collect the reading club's books and give the total count."
+    },
+    {
+      "choices": [
+        "12 prints",
+        "6 prints",
+        "9 prints"
+      ],
+      "correct": true,
+      "home": 1027,
+      "initial": "9 prints",
+      "language": "en",
+      "prediction": "12 prints",
+      "reference_households": 3,
+      "revised": "12 prints",
+      "split": "dev",
+      "task": "Arrange the photo wall at home and log the number of prints."
+    },
+    {
+      "choices": [
+        "17:40 arrival",
+        "18:10 arrival",
+        "18:40 arrival"
+      ],
+      "correct": true,
+      "home": 1028,
+      "initial": "17:40 arrival",
+      "language": "en",
+      "prediction": "18:10 arrival",
+      "reference_households": 5,
+      "revised": "18:10 arrival",
+      "split": "dev",
+      "task": "Order tomorrow's dinner and select a delivery time."
+    },
+    {
+      "choices": [
+        "09:00 start",
+        "10:00 start",
+        "11:00 start"
+      ],
+      "correct": true,
+      "home": 1029,
+      "initial": "11:00 start",
+      "language": "en",
+      "prediction": "09:00 start",
+      "reference_households": 4,
+      "revised": "09:00 start",
+      "split": "dev",
+      "task": "Choose a start time for a weekend pottery class."
+    },
+    {
+      "choices": [
+        "13:15 meeting",
+        "14:15 meeting",
+        "15:15 meeting"
+      ],
+      "correct": true,
+      "home": 1031,
+      "initial": "14:15 meeting",
+      "language": "en",
+      "prediction": "15:15 meeting",
+      "reference_households": 6,
+      "revised": "15:15 meeting",
+      "split": "dev",
+      "task": "Scout the museum and confirm tomorrow's meeting time."
+    },
+    {
+      "choices": [
+        "4 books",
+        "6 books",
+        "8 books"
+      ],
+      "correct": true,
+      "home": 1032,
+      "initial": "4 books",
+      "language": "en",
+      "prediction": "6 books",
+      "reference_households": 5,
+      "revised": "6 books",
+      "split": "dev",
+      "task": "Collect the reading club's books and give the total count."
+    },
+    {
+      "choices": [
+        "Bamboo",
+        "Pine",
+        "Willow"
+      ],
+      "correct": true,
+      "home": 1033,
+      "initial": "Bamboo",
+      "language": "en",
+      "prediction": "Pine",
+      "reference_households": 4,
+      "revised": "Pine",
+      "split": "dev",
+      "task": "Order a box of tiles to match the ones at home."
+    },
+    {
+      "choices": [
+        "Crescent Hall",
+        "Starlight Hall",
+        "Sunrise Hall"
+      ],
+      "correct": true,
+      "home": 1037,
+      "initial": "Crescent Hall",
+      "language": "en",
+      "prediction": "Starlight Hall",
+      "reference_households": 1,
+      "revised": "Starlight Hall",
+      "split": "dev",
+      "task": "Book the rehearsal room the family usually uses."
+    },
+    {
+      "choices": [
+        "12 prints",
+        "6 prints",
+        "9 prints"
+      ],
+      "correct": true,
+      "home": 1039,
+      "initial": "6 prints",
+      "language": "en",
+      "prediction": "9 prints",
+      "reference_households": 3,
+      "revised": "9 prints",
+      "split": "dev",
+      "task": "Arrange the photo wall at home and log the number of prints."
+    },
+    {
+      "choices": [
+        "Blue dragonfly",
+        "Brown cicada",
+        "White butterfly"
+      ],
+      "correct": true,
+      "home": 1041,
+      "initial": "Blue dragonfly",
+      "language": "en",
+      "prediction": "Brown cicada",
+      "reference_households": 6,
+      "revised": "Brown cicada",
+      "split": "dev",
+      "task": "Change the guest bedding using the agreed label."
+    },
+    {
+      "choices": [
+        "10 folders",
+        "15 folders",
+        "20 folders"
+      ],
+      "correct": true,
+      "home": 1044,
+      "initial": "15 folders",
+      "language": "en",
+      "prediction": "20 folders",
+      "reference_households": 7,
+      "revised": "20 folders",
+      "split": "dev",
+      "task": "Visit the choir rehearsal with enough music folders."
+    },
+    {
+      "choices": [
+        "4 books",
+        "6 books",
+        "8 books"
+      ],
+      "correct": true,
+      "home": 1047,
+      "initial": "8 books",
+      "language": "en",
+      "prediction": "4 books",
+      "reference_households": 5,
+      "revised": "4 books",
+      "split": "dev",
+      "task": "Collect the reading club's books and give the total count."
+    },
+    {
+      "choices": [
+        "Blue dragonfly",
+        "Brown cicada",
+        "White butterfly"
+      ],
+      "correct": true,
+      "home": 1048,
+      "initial": "Brown cicada",
+      "language": "en",
+      "prediction": "White butterfly",
+      "reference_households": 6,
+      "revised": "White butterfly",
+      "split": "dev",
+      "task": "Change the guest bedding using the agreed label."
+    },
+    {
+      "choices": [
+        "4 books",
+        "6 books",
+        "8 books"
+      ],
+      "correct": true,
+      "home": 1050,
+      "initial": "6 books",
+      "language": "en",
+      "prediction": "8 books",
+      "reference_households": 5,
+      "revised": "8 books",
+      "split": "dev",
+      "task": "Collect the reading club's books and give the total count."
+    },
+    {
+      "choices": [
+        "16:30 curtain",
+        "17:30 curtain",
+        "18:30 curtain"
+      ],
+      "correct": true,
+      "home": 1052,
+      "initial": "17:30 curtain",
+      "language": "en",
+      "prediction": "18:30 curtain",
+      "reference_households": 4,
+      "revised": "18:30 curtain",
+      "split": "dev",
+      "task": "Collect tomorrow's theater tickets and give the curtain time."
+    },
+    {
+      "choices": [
+        "Blue whale",
+        "Green leaf",
+        "Red sail"
+      ],
+      "correct": true,
+      "home": 1054,
+      "initial": "Red sail",
+      "language": "en",
+      "prediction": "Green leaf",
+      "reference_households": 7,
+      "revised": "Green leaf",
+      "split": "dev",
+      "task": "Pick up the repaired instrument and identify its case."
+    },
+    {
+      "choices": [
+        "10 folders",
+        "15 folders",
+        "20 folders"
+      ],
+      "correct": true,
+      "home": 1055,
+      "initial": "20 folders",
+      "language": "en",
+      "prediction": "10 folders",
+      "reference_households": 7,
+      "revised": "10 folders",
+      "split": "dev",
+      "task": "Visit the choir rehearsal with enough music folders."
+    },
+    {
+      "choices": [
+        "Bamboo",
+        "Pine",
+        "Willow"
+      ],
+      "correct": true,
+      "home": 1056,
+      "initial": "Pine",
+      "language": "en",
+      "prediction": "Willow",
+      "reference_households": 4,
+      "revised": "Willow",
+      "split": "dev",
+      "task": "Order a box of tiles to match the ones at home."
+    },
+    {
+      "choices": [
+        "10 folders",
+        "15 folders",
+        "20 folders"
+      ],
+      "correct": true,
+      "home": 1059,
+      "initial": "10 folders",
+      "language": "en",
+      "prediction": "15 folders",
+      "reference_households": 7,
+      "revised": "15 folders",
+      "split": "dev",
+      "task": "Visit the choir rehearsal with enough music folders."
+    },
+    {
+      "choices": [
+        "3 packs",
+        "4 packs",
+        "5 packs"
+      ],
+      "correct": true,
+      "home": 1060,
+      "initial": "5 packs",
+      "language": "en",
+      "prediction": "3 packs",
+      "reference_households": 6,
+      "revised": "3 packs",
+      "split": "dev",
+      "task": "Order exactly enough colored paper online."
+    },
+    {
+      "choices": [
+        "06:15 start",
+        "06:45 start",
+        "07:15 start"
+      ],
+      "correct": true,
+      "home": 1061,
+      "initial": "06:15 start",
+      "language": "en",
+      "prediction": "06:45 start",
+      "reference_households": 3,
+      "revised": "06:45 start",
+      "split": "dev",
+      "task": "Set tomorrow morning's balcony watering timer remotely."
+    },
+    {
+      "choices": [
+        "Boat sign",
+        "Lighthouse sign",
+        "Windmill sign"
+      ],
+      "correct": true,
+      "home": 1062,
+      "initial": "Boat sign",
+      "language": "en",
+      "prediction": "Windmill sign",
+      "reference_households": 2,
+      "revised": "Windmill sign",
+      "split": "dev",
+      "task": "Visit the allotment and tend the family's plot."
+    },
+    {
+      "choices": [
+        "06:15 start",
+        "06:45 start",
+        "07:15 start"
+      ],
+      "correct": true,
+      "home": 1066,
+      "initial": "06:45 start",
+      "language": "en",
+      "prediction": "07:15 start",
+      "reference_households": 3,
+      "revised": "07:15 start",
+      "split": "dev",
+      "task": "Set tomorrow morning's balcony watering timer remotely."
+    },
+    {
+      "choices": [
+        "13:15 meeting",
+        "14:15 meeting",
+        "15:15 meeting"
+      ],
+      "correct": true,
+      "home": 1067,
+      "initial": "14:15 meeting",
+      "language": "en",
+      "prediction": "15:15 meeting",
+      "reference_households": 6,
+      "revised": "15:15 meeting",
+      "split": "dev",
+      "task": "Scout the museum and confirm tomorrow's meeting time."
+    },
+    {
+      "choices": [
+        "10 folders",
+        "15 folders",
+        "20 folders"
+      ],
+      "correct": true,
+      "home": 1068,
+      "initial": "10 folders",
+      "language": "en",
+      "prediction": "15 folders",
+      "reference_households": 7,
+      "revised": "15 folders",
+      "split": "dev",
+      "task": "Visit the choir rehearsal with enough music folders."
+    },
+    {
+      "choices": [
+        "3 packs",
+        "4 packs",
+        "5 packs"
+      ],
+      "correct": true,
+      "home": 1069,
+      "initial": "3 packs",
+      "language": "en",
+      "prediction": "4 packs",
+      "reference_households": 6,
+      "revised": "4 packs",
+      "split": "dev",
+      "task": "Order exactly enough colored paper online."
+    },
+    {
+      "choices": [
+        "3 packs",
+        "4 packs",
+        "5 packs"
+      ],
+      "correct": true,
+      "home": 1070,
+      "initial": "4 packs",
+      "language": "en",
+      "prediction": "5 packs",
+      "reference_households": 6,
+      "revised": "5 packs",
+      "split": "dev",
+      "task": "Order exactly enough colored paper online."
+    },
+    {
+      "choices": [
+        "17:40 arrival",
+        "18:10 arrival",
+        "18:40 arrival"
+      ],
+      "correct": true,
+      "home": 1071,
+      "initial": "18:40 arrival",
+      "language": "en",
+      "prediction": "17:40 arrival",
+      "reference_households": 5,
+      "revised": "17:40 arrival",
+      "split": "dev",
+      "task": "Order tomorrow's dinner and select a delivery time."
+    },
+    {
+      "choices": [
+        "16:30 curtain",
+        "17:30 curtain",
+        "18:30 curtain"
+      ],
+      "correct": true,
+      "home": 1072,
+      "initial": "18:30 curtain",
+      "language": "en",
+      "prediction": "16:30 curtain",
+      "reference_households": 4,
+      "revised": "16:30 curtain",
+      "split": "dev",
+      "task": "Collect tomorrow's theater tickets and give the curtain time."
+    },
+    {
+      "choices": [
+        "2 tables",
+        "3 tables",
+        "4 tables"
+      ],
+      "correct": true,
+      "home": 1073,
+      "initial": "2 tables",
+      "language": "en",
+      "prediction": "3 tables",
+      "reference_households": 2,
+      "revised": "3 tables",
+      "split": "dev",
+      "task": "Reserve just enough square tables for dinner."
+    },
+    {
+      "choices": [
+        "Blue whale",
+        "Green leaf",
+        "Red sail"
+      ],
+      "correct": true,
+      "home": 1074,
+      "initial": "Green leaf",
+      "language": "en",
+      "prediction": "Blue whale",
+      "reference_households": 7,
+      "revised": "Blue whale",
+      "split": "dev",
+      "task": "Pick up the repaired instrument and identify its case."
+    },
+    {
+      "choices": [
+        "4 books",
+        "6 books",
+        "8 books"
+      ],
+      "correct": true,
+      "home": 1076,
+      "initial": "8 books",
+      "language": "en",
+      "prediction": "4 books",
+      "reference_households": 5,
+      "revised": "4 books",
+      "split": "dev",
+      "task": "Collect the reading club's books and give the total count."
+    },
+    {
+      "choices": [
+        "09:00 start",
+        "10:00 start",
+        "11:00 start"
+      ],
+      "correct": true,
+      "home": 1077,
+      "initial": "09:00 start",
+      "language": "en",
+      "prediction": "10:00 start",
+      "reference_households": 4,
+      "revised": "10:00 start",
+      "split": "dev",
+      "task": "Choose a start time for a weekend pottery class."
+    },
+    {
+      "choices": [
+        "12 prints",
+        "6 prints",
+        "9 prints"
+      ],
+      "correct": true,
+      "home": 1078,
+      "initial": "9 prints",
+      "language": "en",
+      "prediction": "12 prints",
+      "reference_households": 3,
+      "revised": "12 prints",
+      "split": "dev",
+      "task": "Arrange the photo wall at home and log the number of prints."
+    },
+    {
+      "choices": [
+        "13:15 meeting",
+        "14:15 meeting",
+        "15:15 meeting"
+      ],
+      "correct": true,
+      "home": 1079,
+      "initial": "13:15 meeting",
+      "language": "en",
+      "prediction": "14:15 meeting",
+      "reference_households": 6,
+      "revised": "14:15 meeting",
+      "split": "dev",
+      "task": "Scout the museum and confirm tomorrow's meeting time."
+    },
+    {
+      "choices": [
+        "Blue whale",
+        "Green leaf",
+        "Red sail"
+      ],
+      "correct": true,
+      "home": 1080,
+      "initial": "Blue whale",
+      "language": "en",
+      "prediction": "Red sail",
+      "reference_households": 7,
+      "revised": "Red sail",
+      "split": "dev",
+      "task": "Pick up the repaired instrument and identify its case."
+    },
+    {
+      "choices": [
+        "10 folders",
+        "15 folders",
+        "20 folders"
+      ],
+      "correct": true,
+      "home": 1081,
+      "initial": "10 folders",
+      "language": "en",
+      "prediction": "15 folders",
+      "reference_households": 7,
+      "revised": "15 folders",
+      "split": "dev",
+      "task": "Visit the choir rehearsal with enough music folders."
+    },
+    {
+      "choices": [
+        "09:00 start",
+        "10:00 start",
+        "11:00 start"
+      ],
+      "correct": true,
+      "home": 1082,
+      "initial": "10:00 start",
+      "language": "en",
+      "prediction": "11:00 start",
+      "reference_households": 4,
+      "revised": "11:00 start",
+      "split": "dev",
+      "task": "Choose a start time for a weekend pottery class."
+    },
+    {
+      "choices": [
+        "Blue whale",
+        "Green leaf",
+        "Red sail"
+      ],
+      "correct": true,
+      "home": 1085,
+      "initial": "Green leaf",
+      "language": "en",
+      "prediction": "Blue whale",
+      "reference_households": 7,
+      "revised": "Blue whale",
+      "split": "dev",
+      "task": "Pick up the repaired instrument and identify its case."
+    },
+    {
+      "choices": [
+        "4 books",
+        "6 books",
+        "8 books"
+      ],
+      "correct": true,
+      "home": 1087,
+      "initial": "4 books",
+      "language": "en",
+      "prediction": "6 books",
+      "reference_households": 5,
+      "revised": "6 books",
+      "split": "dev",
+      "task": "Collect the reading club's books and give the total count."
+    },
+    {
+      "choices": [
+        "13:15 meeting",
+        "14:15 meeting",
+        "15:15 meeting"
+      ],
+      "correct": true,
+      "home": 1089,
+      "initial": "15:15 meeting",
+      "language": "en",
+      "prediction": "13:15 meeting",
+      "reference_households": 6,
+      "revised": "13:15 meeting",
+      "split": "dev",
+      "task": "Scout the museum and confirm tomorrow's meeting time."
+    },
+    {
+      "choices": [
+        "Blue dragonfly",
+        "Brown cicada",
+        "White butterfly"
+      ],
+      "correct": true,
+      "home": 1090,
+      "initial": "Blue dragonfly",
+      "language": "en",
+      "prediction": "Brown cicada",
+      "reference_households": 6,
+      "revised": "Brown cicada",
+      "split": "dev",
+      "task": "Change the guest bedding using the agreed label."
+    },
+    {
+      "choices": [
+        "Blue dragonfly",
+        "Brown cicada",
+        "White butterfly"
+      ],
+      "correct": true,
+      "home": 1091,
+      "initial": "White butterfly",
+      "language": "en",
+      "prediction": "Blue dragonfly",
+      "reference_households": 6,
+      "revised": "Blue dragonfly",
+      "split": "dev",
+      "task": "Change the guest bedding using the agreed label."
+    },
+    {
+      "choices": [
+        "16:30 curtain",
+        "17:30 curtain",
+        "18:30 curtain"
+      ],
+      "correct": true,
+      "home": 1092,
+      "initial": "16:30 curtain",
+      "language": "en",
+      "prediction": "17:30 curtain",
+      "reference_households": 4,
+      "revised": "17:30 curtain",
+      "split": "dev",
+      "task": "Collect tomorrow's theater tickets and give the curtain time."
+    },
+    {
+      "choices": [
+        "3 packs",
+        "4 packs",
+        "5 packs"
+      ],
+      "correct": true,
+      "home": 1093,
+      "initial": "4 packs",
+      "language": "en",
+      "prediction": "5 packs",
+      "reference_households": 6,
+      "revised": "5 packs",
+      "split": "dev",
+      "task": "Order exactly enough colored paper online."
+    },
+    {
+      "choices": [
+        "10 folders",
+        "15 folders",
+        "20 folders"
+      ],
+      "correct": true,
+      "home": 1094,
+      "initial": "20 folders",
+      "language": "en",
+      "prediction": "10 folders",
+      "reference_households": 7,
+      "revised": "10 folders",
+      "split": "dev",
+      "task": "Visit the choir rehearsal with enough music folders."
+    },
+    {
+      "choices": [
+        "13:15 meeting",
+        "14:15 meeting",
+        "15:15 meeting"
+      ],
+      "correct": true,
+      "home": 1095,
+      "initial": "14:15 meeting",
+      "language": "en",
+      "prediction": "15:15 meeting",
+      "reference_households": 6,
+      "revised": "15:15 meeting",
+      "split": "dev",
+      "task": "Scout the museum and confirm tomorrow's meeting time."
+    },
+    {
+      "choices": [
+        "Crescent Hall",
+        "Starlight Hall",
+        "Sunrise Hall"
+      ],
+      "correct": true,
+      "home": 1102,
+      "initial": "Starlight Hall",
+      "language": "en",
+      "prediction": "Sunrise Hall",
+      "reference_households": 1,
+      "revised": "Sunrise Hall",
+      "split": "dev",
+      "task": "Book the rehearsal room the family usually uses."
+    },
+    {
+      "choices": [
+        "06:15 start",
+        "06:45 start",
+        "07:15 start"
+      ],
+      "correct": true,
+      "home": 1103,
+      "initial": "07:15 start",
+      "language": "en",
+      "prediction": "06:15 start",
+      "reference_households": 3,
+      "revised": "06:15 start",
+      "split": "dev",
+      "task": "Set tomorrow morning's balcony watering timer remotely."
+    },
+    {
+      "choices": [
+        "Boat sign",
+        "Lighthouse sign",
+        "Windmill sign"
+      ],
+      "correct": true,
+      "home": 1105,
+      "initial": "Windmill sign",
+      "language": "en",
+      "prediction": "Lighthouse sign",
+      "reference_households": 2,
+      "revised": "Lighthouse sign",
+      "split": "dev",
+      "task": "Visit the allotment and tend the family's plot."
+    },
+    {
+      "choices": [
+        "17:40 arrival",
+        "18:10 arrival",
+        "18:40 arrival"
+      ],
+      "correct": true,
+      "home": 1106,
+      "initial": "18:10 arrival",
+      "language": "en",
+      "prediction": "18:40 arrival",
+      "reference_households": 5,
+      "revised": "18:40 arrival",
+      "split": "dev",
+      "task": "Order tomorrow's dinner and select a delivery time."
+    },
+    {
+      "choices": [
+        "3 packs",
+        "4 packs",
+        "5 packs"
+      ],
+      "correct": true,
+      "home": 1107,
+      "initial": "5 packs",
+      "language": "en",
+      "prediction": "3 packs",
+      "reference_households": 6,
+      "revised": "3 packs",
+      "split": "dev",
+      "task": "Order exactly enough colored paper online."
+    },
+    {
+      "choices": [
+        "3 packs",
+        "4 packs",
+        "5 packs"
+      ],
+      "correct": true,
+      "home": 1108,
+      "initial": "5 packs",
+      "language": "en",
+      "prediction": "3 packs",
+      "reference_households": 6,
+      "revised": "3 packs",
+      "split": "dev",
+      "task": "Order exactly enough colored paper online."
+    },
+    {
+      "choices": [
+        "3 packs",
+        "4 packs",
+        "5 packs"
+      ],
+      "correct": true,
+      "home": 1109,
+      "initial": "5 packs",
+      "language": "en",
+      "prediction": "3 packs",
+      "reference_households": 6,
+      "revised": "3 packs",
+      "split": "dev",
+      "task": "Order exactly enough colored paper online."
+    },
+    {
+      "choices": [
+        "13:15 meeting",
+        "14:15 meeting",
+        "15:15 meeting"
+      ],
+      "correct": true,
+      "home": 1110,
+      "initial": "14:15 meeting",
+      "language": "en",
+      "prediction": "15:15 meeting",
+      "reference_households": 6,
+      "revised": "15:15 meeting",
+      "split": "dev",
+      "task": "Scout the museum and confirm tomorrow's meeting time."
+    },
+    {
+      "choices": [
+        "10 folders",
+        "15 folders",
+        "20 folders"
+      ],
+      "correct": true,
+      "home": 1112,
+      "initial": "20 folders",
+      "language": "en",
+      "prediction": "10 folders",
+      "reference_households": 7,
+      "revised": "10 folders",
+      "split": "dev",
+      "task": "Visit the choir rehearsal with enough music folders."
+    },
+    {
+      "choices": [
+        "12 prints",
+        "6 prints",
+        "9 prints"
+      ],
+      "correct": true,
+      "home": 1113,
+      "initial": "12 prints",
+      "language": "en",
+      "prediction": "6 prints",
+      "reference_households": 3,
+      "revised": "6 prints",
+      "split": "dev",
+      "task": "Arrange the photo wall at home and log the number of prints."
+    },
+    {
+      "choices": [
+        "06:15 start",
+        "06:45 start",
+        "07:15 start"
+      ],
+      "correct": true,
+      "home": 1114,
+      "initial": "06:45 start",
+      "language": "en",
+      "prediction": "07:15 start",
+      "reference_households": 3,
+      "revised": "07:15 start",
+      "split": "dev",
+      "task": "Set tomorrow morning's balcony watering timer remotely."
+    },
+    {
+      "choices": [
+        "17:40 arrival",
+        "18:10 arrival",
+        "18:40 arrival"
+      ],
+      "correct": true,
+      "home": 1116,
+      "initial": "18:40 arrival",
+      "language": "en",
+      "prediction": "17:40 arrival",
+      "reference_households": 5,
+      "revised": "17:40 arrival",
+      "split": "dev",
+      "task": "Order tomorrow's dinner and select a delivery time."
+    },
+    {
+      "choices": [
+        "17:40 arrival",
+        "18:10 arrival",
+        "18:40 arrival"
+      ],
+      "correct": true,
+      "home": 1117,
+      "initial": "17:40 arrival",
+      "language": "en",
+      "prediction": "18:10 arrival",
+      "reference_households": 5,
+      "revised": "18:10 arrival",
+      "split": "dev",
+      "task": "Order tomorrow's dinner and select a delivery time."
+    },
+    {
+      "choices": [
+        "10 folders",
+        "15 folders",
+        "20 folders"
+      ],
+      "correct": true,
+      "home": 1118,
+      "initial": "20 folders",
+      "language": "en",
+      "prediction": "10 folders",
+      "reference_households": 7,
+      "revised": "10 folders",
+      "split": "dev",
+      "task": "Visit the choir rehearsal with enough music folders."
+    },
+    {
+      "choices": [
+        "Blue whale",
+        "Green leaf",
+        "Red sail"
+      ],
+      "correct": true,
+      "home": 1119,
+      "initial": "Blue whale",
+      "language": "en",
+      "prediction": "Red sail",
+      "reference_households": 7,
+      "revised": "Red sail",
+      "split": "dev",
+      "task": "Pick up the repaired instrument and identify its case."
+    },
+    {
+      "choices": [
+        "Shelf 2",
+        "Shelf 3",
+        "Shelf 4"
+      ],
+      "correct": true,
+      "home": 1000,
+      "initial": "Shelf 3",
+      "language": "en",
+      "prediction": "Shelf 4",
+      "reference_households": 7,
+      "revised": "Shelf 4",
+      "split": "transfer",
+      "task": "Collect the family's carton from the correct shelf in the mailroom."
+    },
+    {
+      "choices": [
+        "Balcony",
+        "Entryway",
+        "Storeroom"
+      ],
+      "correct": true,
+      "home": 1001,
+      "initial": "Balcony",
+      "language": "en",
+      "prediction": "Entryway",
+      "reference_households": 6,
+      "revised": "Entryway",
+      "split": "transfer",
+      "task": "Put away the borrowed toolbox at home."
+    },
+    {
+      "choices": [
+        "Balcony",
+        "Entryway",
+        "Storeroom"
+      ],
+      "correct": true,
+      "home": 1008,
+      "initial": "Balcony",
+      "language": "en",
+      "prediction": "Entryway",
+      "reference_households": 6,
+      "revised": "Entryway",
+      "split": "transfer",
+      "task": "Put away the borrowed toolbox at home."
+    },
+    {
+      "choices": [
+        "Indoor hall",
+        "Lakeside pavilion",
+        "Roof garden"
+      ],
+      "correct": true,
+      "home": 1009,
+      "initial": "Indoor hall",
+      "language": "en",
+      "prediction": "Roof garden",
+      "reference_households": 3,
+      "revised": "Roof garden",
+      "split": "transfer",
+      "task": "Book a weekend venue for the reading group."
+    },
+    {
+      "choices": [
+        "Indoor hall",
+        "Lakeside pavilion",
+        "Roof garden"
+      ],
+      "correct": true,
+      "home": 1013,
+      "initial": "Indoor hall",
+      "language": "en",
+      "prediction": "Roof garden",
+      "reference_households": 3,
+      "revised": "Roof garden",
+      "split": "transfer",
+      "task": "Book a weekend venue for the reading group."
+    },
+    {
+      "choices": [
+        "Shelf 2",
+        "Shelf 3",
+        "Shelf 4"
+      ],
+      "correct": true,
+      "home": 1014,
+      "initial": "Shelf 4",
+      "language": "en",
+      "prediction": "Shelf 2",
+      "reference_households": 7,
+      "revised": "Shelf 2",
+      "split": "transfer",
+      "task": "Collect the family's carton from the correct shelf in the mailroom."
+    },
+    {
+      "choices": [
+        "Books",
+        "Flowers",
+        "Toys"
+      ],
+      "correct": true,
+      "home": 1020,
+      "initial": "Flowers",
+      "language": "en",
+      "prediction": "Books",
+      "reference_households": 4,
+      "revised": "Books",
+      "split": "transfer",
+      "task": "Visit the fair and check in at the agreed volunteer stall."
+    },
+    {
+      "choices": [
+        "Seat 6",
+        "Seat 7",
+        "Seat 8"
+      ],
+      "correct": true,
+      "home": 1023,
+      "initial": "Seat 8",
+      "language": "en",
+      "prediction": "Seat 6",
+      "reference_households": 3,
+      "revised": "Seat 6",
+      "split": "transfer",
+      "task": "Reserve the agreed concert seat."
+    },
+    {
+      "choices": [
+        "Left hook",
+        "Middle hook",
+        "Right hook"
+      ],
+      "correct": true,
+      "home": 1030,
+      "initial": "Right hook",
+      "language": "en",
+      "prediction": "Left hook",
+      "reference_households": 1,
+      "revised": "Left hook",
+      "split": "transfer",
+      "task": "Hang the paper lantern on the agreed living room hook."
+    },
+    {
+      "choices": [
+        "Books",
+        "Flowers",
+        "Toys"
+      ],
+      "correct": true,
+      "home": 1034,
+      "initial": "Books",
+      "language": "en",
+      "prediction": "Toys",
+      "reference_households": 4,
+      "revised": "Toys",
+      "split": "transfer",
+      "task": "Visit the fair and check in at the agreed volunteer stall."
+    },
+    {
+      "choices": [
+        "Bridge",
+        "Hills",
+        "Lake"
+      ],
+      "correct": true,
+      "home": 1035,
+      "initial": "Hills",
+      "language": "en",
+      "prediction": "Bridge",
+      "reference_households": 2,
+      "revised": "Bridge",
+      "split": "transfer",
+      "task": "Order family event booklets and select a cover picture."
+    },
+    {
+      "choices": [
+        "Seat 6",
+        "Seat 7",
+        "Seat 8"
+      ],
+      "correct": true,
+      "home": 1036,
+      "initial": "Seat 7",
+      "language": "en",
+      "prediction": "Seat 8",
+      "reference_households": 3,
+      "revised": "Seat 8",
+      "split": "transfer",
+      "task": "Reserve the agreed concert seat."
+    },
+    {
+      "choices": [
+        "Shelf 2",
+        "Shelf 3",
+        "Shelf 4"
+      ],
+      "correct": true,
+      "home": 1038,
+      "initial": "Shelf 2",
+      "language": "en",
+      "prediction": "Shelf 3",
+      "reference_households": 7,
+      "revised": "Shelf 3",
+      "split": "transfer",
+      "task": "Collect the family's carton from the correct shelf in the mailroom."
+    },
+    {
+      "choices": [
+        "Shelf 2",
+        "Shelf 3",
+        "Shelf 4"
+      ],
+      "correct": true,
+      "home": 1040,
+      "initial": "Shelf 4",
+      "language": "en",
+      "prediction": "Shelf 2",
+      "reference_households": 7,
+      "revised": "Shelf 2",
+      "split": "transfer",
+      "task": "Collect the family's carton from the correct shelf in the mailroom."
+    },
+    {
+      "choices": [
+        "Seat 6",
+        "Seat 7",
+        "Seat 8"
+      ],
+      "correct": true,
+      "home": 1042,
+      "initial": "Seat 7",
+      "language": "en",
+      "prediction": "Seat 8",
+      "reference_households": 3,
+      "revised": "Seat 8",
+      "split": "transfer",
+      "task": "Reserve the agreed concert seat."
+    },
+    {
+      "choices": [
+        "Seat 6",
+        "Seat 7",
+        "Seat 8"
+      ],
+      "correct": true,
+      "home": 1043,
+      "initial": "Seat 7",
+      "language": "en",
+      "prediction": "Seat 8",
+      "reference_households": 3,
+      "revised": "Seat 8",
+      "split": "transfer",
+      "task": "Reserve the agreed concert seat."
+    },
+    {
+      "choices": [
+        "Bridge",
+        "Hills",
+        "Lake"
+      ],
+      "correct": true,
+      "home": 1045,
+      "initial": "Bridge",
+      "language": "en",
+      "prediction": "Lake",
+      "reference_households": 2,
+      "revised": "Lake",
+      "split": "transfer",
+      "task": "Order family event booklets and select a cover picture."
+    },
+    {
+      "choices": [
+        "Shelf 2",
+        "Shelf 3",
+        "Shelf 4"
+      ],
+      "correct": true,
+      "home": 1046,
+      "initial": "Shelf 4",
+      "language": "en",
+      "prediction": "Shelf 2",
+      "reference_households": 7,
+      "revised": "Shelf 2",
+      "split": "transfer",
+      "task": "Collect the family's carton from the correct shelf in the mailroom."
+    },
+    {
+      "choices": [
+        "Balcony",
+        "Entryway",
+        "Storeroom"
+      ],
+      "correct": true,
+      "home": 1049,
+      "initial": "Entryway",
+      "language": "en",
+      "prediction": "Storeroom",
+      "reference_households": 6,
+      "revised": "Storeroom",
+      "split": "transfer",
+      "task": "Put away the borrowed toolbox at home."
+    },
+    {
+      "choices": [
+        "Balcony",
+        "Entryway",
+        "Storeroom"
+      ],
+      "correct": true,
+      "home": 1051,
+      "initial": "Entryway",
+      "language": "en",
+      "prediction": "Storeroom",
+      "reference_households": 6,
+      "revised": "Storeroom",
+      "split": "transfer",
+      "task": "Put away the borrowed toolbox at home."
+    },
+    {
+      "choices": [
+        "Basket",
+        "Round box",
+        "Square box"
+      ],
+      "correct": true,
+      "home": 1053,
+      "initial": "Round box",
+      "language": "en",
+      "prediction": "Basket",
+      "reference_households": 1,
+      "revised": "Basket",
+      "split": "transfer",
+      "task": "Pick up the cake and choose the agreed packaging."
+    },
+    {
+      "choices": [
+        "Apples",
+        "Oranges",
+        "Pears"
+      ],
+      "correct": true,
+      "home": 1057,
+      "initial": "Apples",
+      "language": "en",
+      "prediction": "Pears",
+      "reference_households": 3,
+      "revised": "Pears",
+      "split": "transfer",
+      "task": "Order a basket of seasonal fruit for the neighbors."
+    },
+    {
+      "choices": [
+        "Bridge",
+        "Hills",
+        "Lake"
+      ],
+      "correct": true,
+      "home": 1058,
+      "initial": "Hills",
+      "language": "en",
+      "prediction": "Bridge",
+      "reference_households": 2,
+      "revised": "Bridge",
+      "split": "transfer",
+      "task": "Order family event booklets and select a cover picture."
+    },
+    {
+      "choices": [
+        "Apples",
+        "Oranges",
+        "Pears"
+      ],
+      "correct": true,
+      "home": 1063,
+      "initial": "Apples",
+      "language": "en",
+      "prediction": "Pears",
+      "reference_households": 3,
+      "revised": "Pears",
+      "split": "transfer",
+      "task": "Order a basket of seasonal fruit for the neighbors."
+    },
+    {
+      "choices": [
+        "Apples",
+        "Oranges",
+        "Pears"
+      ],
+      "correct": true,
+      "home": 1064,
+      "initial": "Oranges",
+      "language": "en",
+      "prediction": "Apples",
+      "reference_households": 3,
+      "revised": "Apples",
+      "split": "transfer",
+      "task": "Order a basket of seasonal fruit for the neighbors."
+    },
+    {
+      "choices": [
+        "Balcony",
+        "Entryway",
+        "Storeroom"
+      ],
+      "correct": true,
+      "home": 1065,
+      "initial": "Balcony",
+      "language": "en",
+      "prediction": "Entryway",
+      "reference_households": 6,
+      "revised": "Entryway",
+      "split": "transfer",
+      "task": "Put away the borrowed toolbox at home."
+    },
+    {
+      "choices": [
+        "Indoor hall",
+        "Lakeside pavilion",
+        "Roof garden"
+      ],
+      "correct": true,
+      "home": 1075,
+      "initial": "Lakeside pavilion",
+      "language": "en",
+      "prediction": "Indoor hall",
+      "reference_households": 3,
+      "revised": "Indoor hall",
+      "split": "transfer",
+      "task": "Book a weekend venue for the reading group."
+    },
+    {
+      "choices": [
+        "Balcony",
+        "Entryway",
+        "Storeroom"
+      ],
+      "correct": true,
+      "home": 1083,
+      "initial": "Entryway",
+      "language": "en",
+      "prediction": "Storeroom",
+      "reference_households": 6,
+      "revised": "Storeroom",
+      "split": "transfer",
+      "task": "Put away the borrowed toolbox at home."
+    },
+    {
+      "choices": [
+        "Books",
+        "Flowers",
+        "Toys"
+      ],
+      "correct": true,
+      "home": 1084,
+      "initial": "Books",
+      "language": "en",
+      "prediction": "Toys",
+      "reference_households": 4,
+      "revised": "Toys",
+      "split": "transfer",
+      "task": "Visit the fair and check in at the agreed volunteer stall."
+    },
+    {
+      "choices": [
+        "Shelf 2",
+        "Shelf 3",
+        "Shelf 4"
+      ],
+      "correct": true,
+      "home": 1086,
+      "initial": "Shelf 3",
+      "language": "en",
+      "prediction": "Shelf 4",
+      "reference_households": 7,
+      "revised": "Shelf 4",
+      "split": "transfer",
+      "task": "Collect the family's carton from the correct shelf in the mailroom."
+    },
+    {
+      "choices": [
+        "Shelf 2",
+        "Shelf 3",
+        "Shelf 4"
+      ],
+      "correct": true,
+      "home": 1088,
+      "initial": "Shelf 2",
+      "language": "en",
+      "prediction": "Shelf 3",
+      "reference_households": 7,
+      "revised": "Shelf 3",
+      "split": "transfer",
+      "task": "Collect the family's carton from the correct shelf in the mailroom."
+    },
+    {
+      "choices": [
+        "Books",
+        "Flowers",
+        "Toys"
+      ],
+      "correct": true,
+      "home": 1096,
+      "initial": "Toys",
+      "language": "en",
+      "prediction": "Flowers",
+      "reference_households": 4,
+      "revised": "Flowers",
+      "split": "transfer",
+      "task": "Visit the fair and check in at the agreed volunteer stall."
+    },
+    {
+      "choices": [
+        "Books",
+        "Flowers",
+        "Toys"
+      ],
+      "correct": true,
+      "home": 1097,
+      "initial": "Flowers",
+      "language": "en",
+      "prediction": "Books",
+      "reference_households": 4,
+      "revised": "Books",
+      "split": "transfer",
+      "task": "Visit the fair and check in at the agreed volunteer stall."
+    },
+    {
+      "choices": [
+        "Indoor hall",
+        "Lakeside pavilion",
+        "Roof garden"
+      ],
+      "correct": true,
+      "home": 1098,
+      "initial": "Roof garden",
+      "language": "en",
+      "prediction": "Lakeside pavilion",
+      "reference_households": 3,
+      "revised": "Lakeside pavilion",
+      "split": "transfer",
+      "task": "Book a weekend venue for the reading group."
+    },
+    {
+      "choices": [
+        "Basket",
+        "Round box",
+        "Square box"
+      ],
+      "correct": true,
+      "home": 1099,
+      "initial": "Round box",
+      "language": "en",
+      "prediction": "Basket",
+      "reference_households": 1,
+      "revised": "Basket",
+      "split": "transfer",
+      "task": "Pick up the cake and choose the agreed packaging."
+    },
+    {
+      "choices": [
+        "Shelf 2",
+        "Shelf 3",
+        "Shelf 4"
+      ],
+      "correct": true,
+      "home": 1100,
+      "initial": "Shelf 3",
+      "language": "en",
+      "prediction": "Shelf 4",
+      "reference_households": 7,
+      "revised": "Shelf 4",
+      "split": "transfer",
+      "task": "Collect the family's carton from the correct shelf in the mailroom."
+    },
+    {
+      "choices": [
+        "Balcony",
+        "Entryway",
+        "Storeroom"
+      ],
+      "correct": true,
+      "home": 1101,
+      "initial": "Balcony",
+      "language": "en",
+      "prediction": "Entryway",
+      "reference_households": 6,
+      "revised": "Entryway",
+      "split": "transfer",
+      "task": "Put away the borrowed toolbox at home."
+    },
+    {
+      "choices": [
+        "Bamboo grove",
+        "Stone bridge",
+        "Tea pavilion"
+      ],
+      "correct": null,
+      "home": 1104,
+      "initial": "Stone bridge",
+      "language": "en",
+      "prediction": null,
+      "reference_households": 0,
+      "revised": "Tea pavilion",
+      "split": "transfer",
+      "task": "Meet a relative in the park for a walk."
+    },
+    {
+      "choices": [
+        "Left hook",
+        "Middle hook",
+        "Right hook"
+      ],
+      "correct": true,
+      "home": 1111,
+      "initial": "Left hook",
+      "language": "en",
+      "prediction": "Middle hook",
+      "reference_households": 1,
+      "revised": "Middle hook",
+      "split": "transfer",
+      "task": "Hang the paper lantern on the agreed living room hook."
+    },
+    {
+      "choices": [
+        "Apples",
+        "Oranges",
+        "Pears"
+      ],
+      "correct": true,
+      "home": 1115,
+      "initial": "Pears",
+      "language": "en",
+      "prediction": "Oranges",
+      "reference_households": 3,
+      "revised": "Oranges",
+      "split": "transfer",
+      "task": "Order a basket of seasonal fruit for the neighbors."
+    }
+  ],
+  "summary": {
+    "en": {
+      "dev": {
+        "accuracy": 1.0,
+        "correct": 80,
+        "covered": 80,
+        "households": 80
+      },
+      "transfer": {
+        "accuracy": 1.0,
+        "correct": 39,
+        "covered": 39,
+        "households": 40
+      }
+    },
+    "zh": {
+      "dev": {
+        "accuracy": 1.0,
+        "correct": 80,
+        "covered": 80,
+        "households": 80
+      },
+      "transfer": {
+        "accuracy": 1.0,
+        "correct": 39,
+        "covered": 39,
+        "households": 40
+      }
+    }
+  },
+  "world": "fcb-world/0.19.0-draft.1"
+}

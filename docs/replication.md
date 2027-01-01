@@ -54,7 +54,7 @@ The attachment contains digests and coordinates. It omits messages, action text 
 | --- | --- |
 | `world` (default) | Chinese and English household matches plus interpretation |
 | `members` | Cooperation, member voices and recall |
-| `transfer` | [Public history forecasts](history-forecasts.md), the paired review design, observation checks and the [pickup experiment](contingency.md) |
+| `transfer` | [Public history forecasts](history-forecasts.md), the [amendment cycle](amendment-design.md), the paired review design, observation checks and the [pickup experiment](contingency.md) |
 | `design` | Model inputs, confirmation plan, [second contacts](second-contact.md), [one-minute changes](contact-boundary.md), [fees and timing](contact-fees.md), offline examples and separate solutions from the Chinese questions |
 | `models` | Recorded model choices, handoffs, paired comparisons and [published reports](model-results.md) |
 | `month` | The [30-day follow-up](carryover.md), an independent recount of daily records and the household calendar |

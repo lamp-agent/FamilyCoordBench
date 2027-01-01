@@ -1,6 +1,6 @@
 # 家人还没确认，助手为什么能猜到答案？
 
-[English](history-forecasts.md) · [逐户预测](../results/history-forecasts.json) · [公开排程](../familycoordbench/world/agenda.py) · [配对试验计划](../results/review-window/plan.json)
+[English](history-forecasts.md) · [逐户预测](../results/history-forecasts.json) · [公开排程](../familycoordbench/world/agenda.py) · [配对试验计划](../results/review-window/plan.json) · [家人改口时的规律](amendment-design.zh-CN.md)
 
 第 1000 户第 1 天有一件暂定的事，复核时取消了。第 4 天又来一件暂定的事。第 11 分钟就要停止邀请，第 14 分钟才有结果。一个记得第 1 天的助手可以在第 0 分钟判断这次会确认。因为这套公开排程每 15 天恰好安排一次确认、一次取消。
 

@@ -53,7 +53,7 @@ python -B -m study.replication_diff runs/check.json runs/trace.json --sha256 SHA
 
 选择 `design` 可以核对模型输入、承诺判断计划、[第二位联系人](second-contact.zh-CN.md)、[一分钟对照](contact-boundary.zh-CN.md)和[费用与改期](contact-fees.zh-CN.md)的设计。程序从中文原题独立求解，复算简化规则的成绩，并检查离线试做页。
 
-选择 `transfer` 可以核对[从历史提前预测复核结果](history-forecasts.zh-CN.md)、配对试验计划、观察范围和[取件实验](contingency.zh-CN.md)。
+选择 `transfer` 可以核对[从历史提前预测复核结果](history-forecasts.zh-CN.md)、[改口的循环规律](amendment-design.zh-CN.md)、配对试验计划、观察范围和[取件实验](contingency.zh-CN.md)。
 
 要核对[模型怎么影响当天交接](model-results.zh-CN.md)，可以选 `models`。要检查[第一周的误判对后续三周的影响](carryover.zh-CN.md)，可以选 `month`。每条命令单独生成回执。
 

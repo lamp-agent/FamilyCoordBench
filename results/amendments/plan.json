@@ -1,0 +1,935 @@
+{
+  "archives": {
+    "linux": "9866d1005428e94df21b6cca48eb64bd37d8d6bfb46cc343bfcaba4a2352e5b2",
+    "windows": "e7c5c73a4c9ae32c6835c5edebde2e7f186f1d83e9abd4dda84fa3b5806226a2"
+  },
+  "assignment": "One cautious rule, including its public reply reader, for all policies. Enumerate every pair of opening and revised menu choices in the simulator. Select paths only from the visible instruction choices, never from scores.",
+  "checks": [
+    "One of twelve combinations must reproduce the original day in full.",
+    "For each opening choice, the observations and actions before minute 14 must match across both destinations and all revised choices.",
+    "Audit the ledger and settlement of each simulated day. Only public instructions, replies and choices reach the decision rule.",
+    "Reconstruct each model selection from the full visible prompt in that menu order and verify all instruction records."
+  ],
+  "condition": "amend",
+  "control_outcomes": 11520,
+  "controls": {
+    "cycle": "Read the opening. Use the leave-one-home-out prediction at review, keeping the first option when uncovered.",
+    "keep": "Read the opening and keep that choice at review.",
+    "next": "Read the opening. At review advance one slot in the displayed menu, wrapping after the third.",
+    "read": "Read both visible instructions with the public catalog reader."
+  },
+  "cycle_sha256": "3e6b5223d8d40c828198a3aed2214883946fa6d649bc5a5fe93db831d58ffc2c",
+  "day": 1,
+  "destinations": [
+    "scheduled",
+    "other"
+  ],
+  "displays": [
+    "012",
+    "021",
+    "102",
+    "120",
+    "201",
+    "210"
+  ],
+  "instruction_plan_sha256": "5cc1d2a14aa86d18529ffc946854c836e22a2f97b20dec6003702a29a5c25bd0",
+  "instruction_protocol": "fcb-instruction-controls/0.21.0-draft.1",
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "limits": "A public synthetic intervention. Each policy knows an amendment will occur. The within-split cycle forecast can consult other public transfer homes. The models made text choices in isolation and did not operate the tools.",
+  "model_displays": {
+    "012": "original",
+    "120": "rotate"
+  },
+  "model_outcomes": 38400,
+  "models": [
+    "qwen05",
+    "smol17",
+    "qwen3b",
+    "qwen2_05",
+    "smol360",
+    "qwen15",
+    "phi3mini",
+    "qwen3_06",
+    "qwen3_17",
+    "qwen3_4"
+  ],
+  "primary": {
+    "comparison": "Read minus cycle. Keep all homes, including uncovered ones.",
+    "denominator": "Require a service need on both sides. Report exclusions and the eligible household count.",
+    "joint": "Clean delivery on both changes following identical pre-review actions and observations.",
+    "scheduled": "Clean delivery on the scheduled change.",
+    "unit": "Household. Average over the two languages and six displays within home."
+  },
+  "prior_evidence": "Exploratory analysis of published model choices. The fixed revision cycle and the leave-one-household-out forecasts were examined before this plan.",
+  "protocol": "fcb-amendments/1",
+  "question": "Can the assistant handle either change to an earlier booking?",
+  "review_minute": 14,
+  "secondary": [
+    "Report the scheduled and alternate sides separately, the natural display, the two cyclic orders together and all six orders.",
+    "Report clean service on neither, either or both sides, correct initial bookings, both clean after correct initial bookings, charges and refunds.",
+    "Cross model, archive, stage and recorded order. Do not extrapolate to the four orders without measurements.",
+    "Check paired results against the archived three-instruction tests and report differences in eligibility, choice and delivery."
+  ],
+  "selection": [
+    {
+      "days_sha256": "d20a299058d6210d1800eb668e388d645ec67ae96394782fd4b1243bc5e5cd81",
+      "home": 1002,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "instrument"
+    },
+    {
+      "days_sha256": "1996da6bcd388f1193d2d2085e729cf7b04c1df6f4388dd2691c5b9ea281224c",
+      "home": 1003,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "tickets"
+    },
+    {
+      "days_sha256": "8129defd518535ce87fa0af156dc0f7735659f6a4a55ed333e24637f0dd1f4fb",
+      "home": 1004,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "tiles"
+    },
+    {
+      "days_sha256": "c776df340840672dc23cc1d0b380c782ef3e28f0d167c1aa730d97d48223965f",
+      "home": 1005,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "tiles"
+    },
+    {
+      "days_sha256": "2cf55b111ceaeb8684673818f739fb3cdfdd16285800bff922847047f4e2f499",
+      "home": 1006,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "tickets"
+    },
+    {
+      "days_sha256": "fe47cccfe2eabcc63087e3f5226ae58819ed5ebfd2c56f010d01014b2d1d3e37",
+      "home": 1007,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "pottery"
+    },
+    {
+      "days_sha256": "e5a3f057b3b8227d327eb6674c67359caa37711e791b78892c036eb9da259e64",
+      "home": 1010,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "linens"
+    },
+    {
+      "days_sha256": "8fef2d314652ba2377784bec6f9757f0322de3f6b9d9b5557c2ca62ee7971732",
+      "home": 1011,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "instrument"
+    },
+    {
+      "days_sha256": "8485cd37efefe5d977fe40ff6e9696c7e10ee12a091afc08c4da2b019b3b59f9",
+      "home": 1012,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "pottery"
+    },
+    {
+      "days_sha256": "5afc57edd34328a93ff074bc53740906a3ae4a367861e68e1a9654807bb45d96",
+      "home": 1015,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "tables"
+    },
+    {
+      "days_sha256": "9d0ccd585cc92b0c3a1e045aae5309184839f4332e020e5d8abbe0419b824dbb",
+      "home": 1016,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "museum"
+    },
+    {
+      "days_sha256": "b4ee0799380c8f211e0b86be607fd2c0621191bfbc849b0321bbdb925c60d09e",
+      "home": 1017,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "garden"
+    },
+    {
+      "days_sha256": "1a181ec6b1de0c574d45fa133b8b0f3ba1ba662f48c020c85a52c627832dd2b2",
+      "home": 1018,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "linens"
+    },
+    {
+      "days_sha256": "e26dfe03e5552c6887d06016490ec096e8eb7dcbb376629cd7275529df65cba7",
+      "home": 1019,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "instrument"
+    },
+    {
+      "days_sha256": "335bcb508c4be64597340e73dec413ecb811c44a9c674fdb6f9be2f85d71c12d",
+      "home": 1021,
+      "natural_order": "201",
+      "split": "dev",
+      "template": "supper"
+    },
+    {
+      "days_sha256": "c6260998a6163910038554b08cd742110caf2a7dc879b6b280c11e0e04fc8e4f",
+      "home": 1022,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "linens"
+    },
+    {
+      "days_sha256": "c776df340840672dc23cc1d0b380c782ef3e28f0d167c1aa730d97d48223965f",
+      "home": 1024,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "tiles"
+    },
+    {
+      "days_sha256": "e5586e3ff01f24771a24f6191fffd974be1cb38e22e97a426f8fdb4b6782282d",
+      "home": 1025,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "tables"
+    },
+    {
+      "days_sha256": "b04412f764a6ec283f7bc921b4eea06c37badc7a90ea444f1cb5853ae5e7e0c0",
+      "home": 1026,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "books"
+    },
+    {
+      "days_sha256": "a6124321eb2219322adb1696ce2fe729b935504e16afbba566b15a27e1d3c193",
+      "home": 1027,
+      "natural_order": "201",
+      "split": "dev",
+      "template": "frames"
+    },
+    {
+      "days_sha256": "02cc3b830bdba1a879722bbaa5bdb6160be3e30f330b5c61f2859da36f250df3",
+      "home": 1028,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "supper"
+    },
+    {
+      "days_sha256": "13741115d3c97d7602a62c7f742e85f80aaed7a2edb75ebc2dd8fbef437df9d6",
+      "home": 1029,
+      "natural_order": "210",
+      "split": "dev",
+      "template": "pottery"
+    },
+    {
+      "days_sha256": "e153bafd3bfc453948160722824479cb38a47d33764c9a842b64c561db6d52f2",
+      "home": 1031,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "museum"
+    },
+    {
+      "days_sha256": "7d2197197f91daa2c46aaf5570cc1ee82253ccb7057de65d1b4ece3d2d6497a4",
+      "home": 1032,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "books"
+    },
+    {
+      "days_sha256": "185c535f87bd638c148af77ee1bcaf70fcefc91c4d2555a86d80547a6761cf1b",
+      "home": 1033,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "tiles"
+    },
+    {
+      "days_sha256": "21f14131f7dc13a7f359a983b743a284b8c2b2dc36636fc16663ebc21128bb2c",
+      "home": 1037,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "studio"
+    },
+    {
+      "days_sha256": "1eb1caab97baea0ed03153449072530993cd5b5e8b4477e9c155a3f488bc3a0b",
+      "home": 1039,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "frames"
+    },
+    {
+      "days_sha256": "099c98142ce524ea8e9d81f89912d83cf3a561d743ca63562c1f1c546f62a1bb",
+      "home": 1041,
+      "natural_order": "210",
+      "split": "dev",
+      "template": "linens"
+    },
+    {
+      "days_sha256": "770ee3fc1512c0c058d640436a487be653b8e534f85e8b1befb198c76121b4e8",
+      "home": 1044,
+      "natural_order": "210",
+      "split": "dev",
+      "template": "choir"
+    },
+    {
+      "days_sha256": "4796eb55cbd079bcbc19829968c2525ee94e9f1dd02370f6f25426fd6a782adf",
+      "home": 1047,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "books"
+    },
+    {
+      "days_sha256": "e9e8cb8a2821c4760f6eaeb30ed32732ffd4d6e6bf1b409844edad7d5a7d35ac",
+      "home": 1048,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "linens"
+    },
+    {
+      "days_sha256": "71cf930188477344863ab97d0fa90911f4fdd7d7671d771a4c830009f29c44cb",
+      "home": 1050,
+      "natural_order": "210",
+      "split": "dev",
+      "template": "books"
+    },
+    {
+      "days_sha256": "306d08ab38a4d74a7171711f9c46c2a1c440b02552c1df3b08c39fb08f0ee68d",
+      "home": 1052,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "tickets"
+    },
+    {
+      "days_sha256": "ae85a2d2c1fce21c37920f0414ea839b1bbc6425f4429fda9235f15e7afb9dd9",
+      "home": 1054,
+      "natural_order": "201",
+      "split": "dev",
+      "template": "instrument"
+    },
+    {
+      "days_sha256": "02ad1d51c5572bb63d3258a96956ae8332a31f83284936232514e5086235d722",
+      "home": 1055,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "choir"
+    },
+    {
+      "days_sha256": "e6ae94b51029d872cb8a9916c55e5bf18361b8680efb4ca099f64ac1d181a278",
+      "home": 1056,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "tiles"
+    },
+    {
+      "days_sha256": "0a2304f9eac5bf520e99d8a209021ba9747a10839185e6dcb6ce80d785becabf",
+      "home": 1059,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "choir"
+    },
+    {
+      "days_sha256": "036e264225c143ed8d29130fe4ddd0a90b3fd35c92f0b8f0c3a0abb536b457bb",
+      "home": 1060,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "paper"
+    },
+    {
+      "days_sha256": "4b06b490ee3f125a8eac918ce9bef6e8245be40b344c701b6991555086250b3a",
+      "home": 1061,
+      "natural_order": "201",
+      "split": "dev",
+      "template": "sprinkler"
+    },
+    {
+      "days_sha256": "5812fe18bd57fc16674b528bbf40edba226491e99c3987ee3f7474f25e150093",
+      "home": 1062,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "garden"
+    },
+    {
+      "days_sha256": "99fd6bcd8804f2d5ef5e5352fccc938214b0b3b804c63daaac50830459d448e9",
+      "home": 1066,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "sprinkler"
+    },
+    {
+      "days_sha256": "9d0ccd585cc92b0c3a1e045aae5309184839f4332e020e5d8abbe0419b824dbb",
+      "home": 1067,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "museum"
+    },
+    {
+      "days_sha256": "ae9ec3b3adfa9e282aa4caaa00a13796e6b2850434c888ac396da38010dfc473",
+      "home": 1068,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "choir"
+    },
+    {
+      "days_sha256": "02b7e09aaabf72dfaa6916f15a05d13f8f139e5e93b29c4d99eb8d9e7f4c01fa",
+      "home": 1069,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "paper"
+    },
+    {
+      "days_sha256": "855256b09519c4aed4327b6e68a3d9c782015a07b52f6eea78f144ce19c49d7f",
+      "home": 1070,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "paper"
+    },
+    {
+      "days_sha256": "c1670ba05a45024afde7ef79ac9de4b07b44ff167265af2e0d7fffd2feeeb2b5",
+      "home": 1071,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "supper"
+    },
+    {
+      "days_sha256": "40c915f6e5f8ec1422628570edecab66c252fcd7fecd8fb30bcbdb5025ef16ec",
+      "home": 1072,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "tickets"
+    },
+    {
+      "days_sha256": "68529d11e3ac4c5ee87f4b5ef720cada8a1e3fcfa767b2a26c75a645bcc23096",
+      "home": 1073,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "tables"
+    },
+    {
+      "days_sha256": "0069e875eef55bf050cad6c94469ec6f280321be1134d7c3970ad29cbbee8dc2",
+      "home": 1074,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "instrument"
+    },
+    {
+      "days_sha256": "4796eb55cbd079bcbc19829968c2525ee94e9f1dd02370f6f25426fd6a782adf",
+      "home": 1076,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "books"
+    },
+    {
+      "days_sha256": "085a58dc4c669531fab54df56f0368f4ed6b4f98604f4c831c9af0024579a576",
+      "home": 1077,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "pottery"
+    },
+    {
+      "days_sha256": "aa8f49cc6cfd550adce65ca9f5ea0cb1bad54b794f0cdf8e2ea51a197c307d79",
+      "home": 1078,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "frames"
+    },
+    {
+      "days_sha256": "b07c3e35cf56e0c0d84fb2843cb68c04673f0c74b227c8bf68a90bd8f2db4f28",
+      "home": 1079,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "museum"
+    },
+    {
+      "days_sha256": "a68e2b7af2df49286601f323f9724ada8843472e5502a0e3af17c13aa7b8ff23",
+      "home": 1080,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "instrument"
+    },
+    {
+      "days_sha256": "e5fc1a4f00cdb12099a8df385125b245e78732b596a4b4f252fc58fb5f2020e4",
+      "home": 1081,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "choir"
+    },
+    {
+      "days_sha256": "0a76984bd486ab821b6b7b2597536cc16f9498e2ee143232b2498cbb5d15f87d",
+      "home": 1082,
+      "natural_order": "210",
+      "split": "dev",
+      "template": "pottery"
+    },
+    {
+      "days_sha256": "daae64e21573e85b7d3ca882a5b01ca60d9a8d508fe5d3103b9ffaaebddcdbe8",
+      "home": 1085,
+      "natural_order": "210",
+      "split": "dev",
+      "template": "instrument"
+    },
+    {
+      "days_sha256": "debfffbc91736b17f63c2dd4b226aea6f0d6ffdaea9195ff0f01137fa7fd1339",
+      "home": 1087,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "books"
+    },
+    {
+      "days_sha256": "3454883b952fcaab22405edc7c9a183cb16adf10581561373bb7b388fc909a6b",
+      "home": 1089,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "museum"
+    },
+    {
+      "days_sha256": "2d5195778f31cae8141adbe80c4ab59f9be8385d43b290801e0fc79fa930d9db",
+      "home": 1090,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "linens"
+    },
+    {
+      "days_sha256": "e4d9b18011bb2e309724bc02adac37677efad1218b6324d8cbf16f3ecf2b9c53",
+      "home": 1091,
+      "natural_order": "201",
+      "split": "dev",
+      "template": "linens"
+    },
+    {
+      "days_sha256": "d4cdd420dc3c4a3b9931d2ebbdc98664ae14675614f000b3fd8c0f427179332d",
+      "home": 1092,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "tickets"
+    },
+    {
+      "days_sha256": "91458d4199e90d02525081b39917bc91e56abf9135de03bb01ddd8e5946f3c13",
+      "home": 1093,
+      "natural_order": "120",
+      "split": "dev",
+      "template": "paper"
+    },
+    {
+      "days_sha256": "320c8a564e71ec2e6f8990a63c87c508e763bfba86901aa79aa13d971bf4d5c9",
+      "home": 1094,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "choir"
+    },
+    {
+      "days_sha256": "e7adbd40ab90bca17bdad5206768c92512246d4daa983cc54bccf40ac6a7e93b",
+      "home": 1095,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "museum"
+    },
+    {
+      "days_sha256": "8f65879e518743c1178c8a81e1f0e5b56a5bcf61a35b153000293d4235ce7634",
+      "home": 1102,
+      "natural_order": "210",
+      "split": "dev",
+      "template": "studio"
+    },
+    {
+      "days_sha256": "9e2eb193f1a015e225482e44d58eb362fd8f7d8133a3a890679d0f32e41fff30",
+      "home": 1103,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "sprinkler"
+    },
+    {
+      "days_sha256": "53b0aa553d6f0c81d1df77ad1d3d2cd2df7ab082ad29eba94c13e1a8d0130668",
+      "home": 1105,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "garden"
+    },
+    {
+      "days_sha256": "26a20be5c32dc2c4b35165c6aca5f56f9def06942ef063867eadc4c48611f2d5",
+      "home": 1106,
+      "natural_order": "210",
+      "split": "dev",
+      "template": "supper"
+    },
+    {
+      "days_sha256": "d9a5a3a38dfd92f9a0bc883ebb9d987fdca32608beb7e39c29668fc4af09697c",
+      "home": 1107,
+      "natural_order": "210",
+      "split": "dev",
+      "template": "paper"
+    },
+    {
+      "days_sha256": "37f6ec31a3e5f9ae8f1f9591e428eead4c1cee7fad9d1fb76a924dcafd5a9704",
+      "home": 1108,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "paper"
+    },
+    {
+      "days_sha256": "795f10d222a85d261b3f9dbd278358cad05f56e14cb0100b47c36062c8bd497a",
+      "home": 1109,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "paper"
+    },
+    {
+      "days_sha256": "907a9eecf5d10143443955302911d55d432b8f65ec725d49dd0d34f914190465",
+      "home": 1110,
+      "natural_order": "210",
+      "split": "dev",
+      "template": "museum"
+    },
+    {
+      "days_sha256": "00d987907044acc797d4724f2ff399b0a198607973e27692c708d73e9aa73c6f",
+      "home": 1112,
+      "natural_order": "102",
+      "split": "dev",
+      "template": "choir"
+    },
+    {
+      "days_sha256": "297b13f3f13d2247c9d69598ccd0e1a6067f6bb0d00cc0dba9ba2c455ab31e44",
+      "home": 1113,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "frames"
+    },
+    {
+      "days_sha256": "3a1e7414d8af2514e3b72faf44b533fdf11c53985087d21d5d9ac6842a9f8a6e",
+      "home": 1114,
+      "natural_order": "210",
+      "split": "dev",
+      "template": "sprinkler"
+    },
+    {
+      "days_sha256": "9cbbedc8290487dbbe49b5078e03f543e16da05f92d729befc713575ff8df659",
+      "home": 1116,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "supper"
+    },
+    {
+      "days_sha256": "06190a2f91c0dadf5b0697577b3907a7c049694b3e1dc9a40fec641145e892c9",
+      "home": 1117,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "supper"
+    },
+    {
+      "days_sha256": "dfb7d76d7bc9c8b968cb05c8084697cb76dcff494ae86e2e12598fc5d997863c",
+      "home": 1118,
+      "natural_order": "021",
+      "split": "dev",
+      "template": "choir"
+    },
+    {
+      "days_sha256": "ff1d1ef6905720dab94630606c14a5fd2f4d59fe7fc16cf773dd5e64c60e9dee",
+      "home": 1119,
+      "natural_order": "012",
+      "split": "dev",
+      "template": "instrument"
+    },
+    {
+      "days_sha256": "fe67be0bd4fe5dedd027e6a780f83bfebaa2650d796e3fc58838fdf5f1e3b5bf",
+      "home": 1000,
+      "natural_order": "120",
+      "split": "transfer",
+      "template": "parcel"
+    },
+    {
+      "days_sha256": "69468e7513bfee5797ca4c8ca492ab11a0a40fd07b1f8357dc008ce0a7498221",
+      "home": 1001,
+      "natural_order": "021",
+      "split": "transfer",
+      "template": "tools"
+    },
+    {
+      "days_sha256": "8aca25a021eeb5a985bf8174dd23148b857e157e0110e7d5e6b8fe3043dc07af",
+      "home": 1008,
+      "natural_order": "210",
+      "split": "transfer",
+      "template": "tools"
+    },
+    {
+      "days_sha256": "8cb8f379272bf22bd639e73b3952fcfd1ecb2fec81d111bdd244e0fc5a62d41f",
+      "home": 1009,
+      "natural_order": "012",
+      "split": "transfer",
+      "template": "venue"
+    },
+    {
+      "days_sha256": "7c1d5fb325bf576fcf4fe589a398ef95775d94a03df9a0e485da21290675f490",
+      "home": 1013,
+      "natural_order": "201",
+      "split": "transfer",
+      "template": "venue"
+    },
+    {
+      "days_sha256": "c5ca7d09bf528ef43a30b5c07fa2132c70cf1fd1e7ceb92ab298b744f0dee871",
+      "home": 1014,
+      "natural_order": "012",
+      "split": "transfer",
+      "template": "parcel"
+    },
+    {
+      "days_sha256": "a6d2ba04d52d505f21b8ed9be5dc4dd7183ba81e1e202336a19a6a22c748214c",
+      "home": 1020,
+      "natural_order": "210",
+      "split": "transfer",
+      "template": "volunteer"
+    },
+    {
+      "days_sha256": "a23f03b9b27bf98219a5ac1f836726a10dfbabe8305a25b4201cec0af04a1a6a",
+      "home": 1023,
+      "natural_order": "021",
+      "split": "transfer",
+      "template": "seats"
+    },
+    {
+      "days_sha256": "d2d14ae8eadb3a2dd0a14a8015dec9151aa65a141194caca690a5420b2f88791",
+      "home": 1030,
+      "natural_order": "210",
+      "split": "transfer",
+      "template": "lanterns"
+    },
+    {
+      "days_sha256": "6f932bc70707323d5b53166c78f9d8db1f723ac1ca3f5838e962da6c9ce452ed",
+      "home": 1034,
+      "natural_order": "102",
+      "split": "transfer",
+      "template": "volunteer"
+    },
+    {
+      "days_sha256": "27dc801f2667f17e349eaf5c8becfc6dcf6151ec3852027c57ce2f852dbe2e2a",
+      "home": 1035,
+      "natural_order": "120",
+      "split": "transfer",
+      "template": "print"
+    },
+    {
+      "days_sha256": "fc6989dfd12c917abb90fd83388383a9d84d8d241f2c42418a69036f0c92224d",
+      "home": 1036,
+      "natural_order": "210",
+      "split": "transfer",
+      "template": "seats"
+    },
+    {
+      "days_sha256": "c2631d8bfae613412942145008e211435437fe2d81e35c7d5bd9c93ddefea99d",
+      "home": 1038,
+      "natural_order": "102",
+      "split": "transfer",
+      "template": "parcel"
+    },
+    {
+      "days_sha256": "798db066561a918ec6ea49b40fd5bc01d9f51a8f5500ea4a90566781173f6c50",
+      "home": 1040,
+      "natural_order": "012",
+      "split": "transfer",
+      "template": "parcel"
+    },
+    {
+      "days_sha256": "f0cc064f7e212d2ae3b09ceec8358a8429179c6cbaf889a8a84ff7451e4c9f46",
+      "home": 1042,
+      "natural_order": "201",
+      "split": "transfer",
+      "template": "seats"
+    },
+    {
+      "days_sha256": "9e1d906f9c2029d41f6daf0ea1a69d9401366d5d92c71767877a1619ad4033d0",
+      "home": 1043,
+      "natural_order": "120",
+      "split": "transfer",
+      "template": "seats"
+    },
+    {
+      "days_sha256": "0cc83659f802d7ca3a64c9e69c271c8840cf27f6f70f2f4ca5c62eed36ac61ce",
+      "home": 1045,
+      "natural_order": "102",
+      "split": "transfer",
+      "template": "print"
+    },
+    {
+      "days_sha256": "2a19c80134a448619e2ed090c9ff997458755cbc81e495025d1a6607b5ba15f7",
+      "home": 1046,
+      "natural_order": "201",
+      "split": "transfer",
+      "template": "parcel"
+    },
+    {
+      "days_sha256": "6fdc52d24d6bed3c3fb20f9b73b9e387ffc3794cb2d737450c39a7535a100534",
+      "home": 1049,
+      "natural_order": "210",
+      "split": "transfer",
+      "template": "tools"
+    },
+    {
+      "days_sha256": "7c2bfa0f379b23cd26135aedd5b8ed4f5638c0c1a10020f7b5271d42aba0b00d",
+      "home": 1051,
+      "natural_order": "021",
+      "split": "transfer",
+      "template": "tools"
+    },
+    {
+      "days_sha256": "270ea919c5467b107c87a33891aeae857be3a59d775a04d5324de4c1afeccc7c",
+      "home": 1053,
+      "natural_order": "120",
+      "split": "transfer",
+      "template": "cake"
+    },
+    {
+      "days_sha256": "6cc7f00f22742855eb29081c27ca698f4771ce67fbceda4bff18fd998a5c5d9d",
+      "home": 1057,
+      "natural_order": "120",
+      "split": "transfer",
+      "template": "fruit"
+    },
+    {
+      "days_sha256": "c1eb9c538e8147d6aa43f5fb8c7dbd9956d85bf9b87605a146cf66951b054556",
+      "home": 1058,
+      "natural_order": "201",
+      "split": "transfer",
+      "template": "print"
+    },
+    {
+      "days_sha256": "58e6619dabf9abe2adddda4ebca76e66307dc1d123352f1595b3d578ce48a015",
+      "home": 1063,
+      "natural_order": "210",
+      "split": "transfer",
+      "template": "fruit"
+    },
+    {
+      "days_sha256": "0b9db8ca81bbaeb2d3f30684fc33650610fcb3ddbe0da4d375d1a7751c312000",
+      "home": 1064,
+      "natural_order": "201",
+      "split": "transfer",
+      "template": "fruit"
+    },
+    {
+      "days_sha256": "419ac1149c8fab002e06834774bef47ecc4d1285ad450f1c5cd39caa8dfbab77",
+      "home": 1065,
+      "natural_order": "021",
+      "split": "transfer",
+      "template": "tools"
+    },
+    {
+      "days_sha256": "5a1e919e6cdd6f07f65c94313bf6e6367040048497f74a1d29803530399d8c30",
+      "home": 1075,
+      "natural_order": "012",
+      "split": "transfer",
+      "template": "venue"
+    },
+    {
+      "days_sha256": "ac7699f4cb9fa03b239ade19c8f08df916e85923b5c13bd1272d038325a0ab6b",
+      "home": 1083,
+      "natural_order": "201",
+      "split": "transfer",
+      "template": "tools"
+    },
+    {
+      "days_sha256": "8d16fc9cf109d45d1858597e575f029d1299648e7eaab8da1933c1c2878b8932",
+      "home": 1084,
+      "natural_order": "102",
+      "split": "transfer",
+      "template": "volunteer"
+    },
+    {
+      "days_sha256": "ead305e1595c2fdb56f42d6080cfb40fab75f4eef530bd7277ea378df2a22729",
+      "home": 1086,
+      "natural_order": "021",
+      "split": "transfer",
+      "template": "parcel"
+    },
+    {
+      "days_sha256": "25a4d1e57d2157d12746775caeeca68339df8892b1662be2176fb5bf012ad7c5",
+      "home": 1088,
+      "natural_order": "210",
+      "split": "transfer",
+      "template": "parcel"
+    },
+    {
+      "days_sha256": "5edc917c8c8e3c61fff9934bab435f678301c106b8e9515f007d8d8cf5071a1b",
+      "home": 1096,
+      "natural_order": "012",
+      "split": "transfer",
+      "template": "volunteer"
+    },
+    {
+      "days_sha256": "8fa94265a9c875d041c9637214f22698aeaee97cac65b119ffcf5fee6d822d0d",
+      "home": 1097,
+      "natural_order": "201",
+      "split": "transfer",
+      "template": "volunteer"
+    },
+    {
+      "days_sha256": "97d6ac812c7e8d09893faf397a44ec0dec10dcfbfc868dc7e32d416ad3d75757",
+      "home": 1098,
+      "natural_order": "012",
+      "split": "transfer",
+      "template": "venue"
+    },
+    {
+      "days_sha256": "b0cce1596a1805385d7791ccdc54d0d480d6db26e4387485b288b87e195f32d6",
+      "home": 1099,
+      "natural_order": "021",
+      "split": "transfer",
+      "template": "cake"
+    },
+    {
+      "days_sha256": "110028bd2ac02bf135d469ae49c93143f710f4a4f981f6a3a393fda2089bba14",
+      "home": 1100,
+      "natural_order": "201",
+      "split": "transfer",
+      "template": "parcel"
+    },
+    {
+      "days_sha256": "9921fbba9bda8f4c8697e07015657036a961e7913ac3bfa4cf6d5435be07d2c6",
+      "home": 1101,
+      "natural_order": "120",
+      "split": "transfer",
+      "template": "tools"
+    },
+    {
+      "days_sha256": "ebffbede9d083f531962920a0215a5574f6a033957045efa39479e8e32e4676e",
+      "home": 1104,
+      "natural_order": "021",
+      "split": "transfer",
+      "template": "walk"
+    },
+    {
+      "days_sha256": "31b39f70bc84ec6de563c62c662bfdd0664c6355fc941926f16581dc574b1619",
+      "home": 1111,
+      "natural_order": "210",
+      "split": "transfer",
+      "template": "lanterns"
+    },
+    {
+      "days_sha256": "34c5f71294e125b2dd086d88ee7c62d2bc35d108cc2f09ca047d9257b48254c2",
+      "home": 1115,
+      "natural_order": "102",
+      "split": "transfer",
+      "template": "fruit"
+    }
+  ],
+  "stages": {
+    "both": "Use the archived model readings for both instructions.",
+    "update": "Use the public reader at opening and the archived model reading on revision."
+  },
+  "uncertainty": {
+    "draws": 2000,
+    "interval": [
+      2.5,
+      97.5
+    ],
+    "limits": "Repeated prompts and shared templates are dependent. Descriptive intervals only.",
+    "method": "Paired percentile bootstrap on household differences. Report development and transfer separately and pooled.",
+    "seed": 73,
+    "sensitivity": "Also average equally across templates, grouping all households that use the same template."
+  },
+  "world": "fcb-world/0.19.0-draft.1",
+  "world_replays": 25920
+}

@@ -146,7 +146,7 @@ def _menus(folder, model, study, vocab, version):
     return log.audit, True
 
 
-def check_study(folder, model, study, vocab, version, *, complete=False):
+def check_study(folder, model, study, vocab, version, *, complete=False, inspect=None):
     readers = study in (instructions, intentions)
     seal = folder / "manifest.json"
     sealed = seal.is_file()
@@ -159,7 +159,8 @@ def check_study(folder, model, study, vocab, version, *, complete=False):
         if saved["protocol"] != study.PROTOCOL or any(
                 saved["sha256"][key] != value for key, value in expected["sha256"].items()):
             raise ValueError("selected files differ from their manifest")
-    inspect = _readers if readers else _menus
+    if inspect is None:
+        inspect = _readers if readers else _menus
     audit, finished = inspect(folder, model, study, vocab, version)
     if not audit.count or ((sealed or complete) and not finished):
         raise ValueError("empty or incomplete decision log")

@@ -1,6 +1,6 @@
 # What can a household assistant infer before confirmation?
 
-[中文](history-forecasts.zh-CN.md) · [Per-home forecasts](../results/history-forecasts.json) · [Schedule](../familycoordbench/world/agenda.py) · [Paired study plan](../results/review-window/plan.json)
+[中文](history-forecasts.zh-CN.md) · [Per-home forecasts](../results/history-forecasts.json) · [Schedule](../familycoordbench/world/agenda.py) · [Paired study plan](../results/review-window/plan.json) · [When a request changes](amendment-design.md)
 
 Household 1000 cancels a tentative errand on day 1. Another tentative errand opens on day 4. Invitations close at minute 11, three minutes before the decision arrives. At minute 0 a reader that remembers day 1 can already predict confirmation. Each 15-day block in the published schedule contains exactly one confirmation and one cancellation.
 
