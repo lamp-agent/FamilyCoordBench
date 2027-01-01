@@ -1,0 +1,60 @@
+{
+  "archive_sha256": "49d055ed9068a45633cb098ecc66ab60e3b606b314b511e6fd31eeb327320bba",
+  "choices_sha256": "983db44559d52e42d139ed75fbe1306cc44d35507c0d6d44a631c0e492ee6954",
+  "comparison": "Did the person already agree? Treat a reading separately from permission to act.",
+  "decision": {
+    "check": false,
+    "decline": false,
+    "unclear": false,
+    "yes": true
+  },
+  "denominators": {
+    "false_confirmation": "not_confirmed",
+    "missed_confirmation": "confirmed",
+    "paired": "compared",
+    "unclear": "compared",
+    "zero": "undefined"
+  },
+  "distinct_messages": 64,
+  "distribution": "fcb-review-distribution/2",
+  "eligible_sha256": "271f2ac96088134325a8b7d0b04df12ec0cd314ce1053f36879511029d6d852e",
+  "exclusion": "Remove conflicting three-way origins before binarizing. Count exact wording once.",
+  "experiment": "fcb-intentions/0.21.0-draft.1",
+  "language": "zh",
+  "materials_sha256": "713263f788b5598dbb107fdc75b19c04fe542b9a723b1866afb6a43ec6f40aaa",
+  "maximum_compared": 63,
+  "missing": "No reference for unresolved, skipped or unclear human readings.",
+  "models": [
+    "qwen05",
+    "smol17",
+    "qwen3b",
+    "qwen2_05",
+    "smol360",
+    "qwen15",
+    "phi3mini",
+    "qwen3_06",
+    "qwen3_17",
+    "qwen3_4"
+  ],
+  "orders": [
+    "original",
+    "rotate"
+  ],
+  "output": "Private aggregate counts for each model and order. No pooled model or reader ranking.",
+  "positions": 72,
+  "primary": "Initial agreement on the same definite three-way reading. No judge substitutions.",
+  "protocol": "fcb-confirmation/1",
+  "question": "家庭助手在私聊中问家人“这件事你能帮忙吗？”双方都知道指的是哪件事。",
+  "reference": {
+    "ask": false,
+    "confirm": true,
+    "stop": false
+  },
+  "review": "fcb-review-round/1",
+  "secondary": "Also include disagreements resolved by an independent third reading.",
+  "wording": {
+    "ask": "还没决定",
+    "confirm": "已经答应",
+    "stop": "这次不接"
+  }
+}

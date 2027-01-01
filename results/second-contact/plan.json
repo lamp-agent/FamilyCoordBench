@@ -1,0 +1,972 @@
+{
+  "accuracy_bounds": {
+    "panel": {
+      "correct": 172,
+      "decisions": 272,
+      "perfect_homes": 0
+    },
+    "reply": {
+      "correct": 204,
+      "decisions": 272,
+      "perfect_homes": 0
+    },
+    "reply_value": {
+      "correct": 204,
+      "decisions": 272,
+      "perfect_homes": 0
+    },
+    "timing": {
+      "correct": 306,
+      "decisions": 340,
+      "perfect_homes": 0
+    },
+    "value": {
+      "correct": 204,
+      "decisions": 272,
+      "perfect_homes": 0
+    }
+  },
+  "comparison": "Model minus fixed points per calendar on the eight base conditions only. Resample whole homes within each split 2000 times with seed 73. Descriptive percentile intervals only.",
+  "construction": "One pair per eligible public home. The need to switch reverses across priorities. Two extra views delay a late slot by equal minutes on different jobs. Only one changes the optimum.",
+  "controls": [
+    "first_letter",
+    "most_available",
+    "profile_rank",
+    "owner_rank",
+    "assume_unavailable",
+    "fixed",
+    "original_times",
+    "conditional"
+  ],
+  "controls_sha256": "1208ac250a5f6b78a6f0f07ab07abb8467abb33d0819f9e036690eeb9a09e9fa",
+  "decision": "Maximum next-token logit, ties to earliest letter. Reset between questions. No retries.",
+  "joint": "fcb-joint/1",
+  "labels": "ABC",
+  "language": "zh",
+  "limits": "Selected synthetic calendars. Every first answer pair includes unavailability. No test of first-contact choice, language generation or general population performance.",
+  "menus": 2040,
+  "menus_sha256": "eb331a4797e6a544b520d5b19a9f73ebfb06cd8089520d810681d0034d484964",
+  "models": [
+    "smol360",
+    "qwen05",
+    "qwen15",
+    "qwen3b"
+  ],
+  "orders": [
+    "ABC",
+    "ACB",
+    "BAC",
+    "BCA",
+    "CAB",
+    "CBA"
+  ],
+  "path_count": 9792,
+  "paths_sha256": "72666bcdb18b61e41bfc2b2b6a34fffdde184a6b769bec0b52fd2d92a88f40b3",
+  "primary": "Homes with all ten decisions correct in every one of the six menu permutations.",
+  "prompts": "fcb-contact-selection/0.21.0-draft.1",
+  "protocol": "fcb-second-contact/1",
+  "question": "Given the actual first answer, choose the second volunteer to maximize expected points.",
+  "secondary": "Both replies correct by switch requirement, timing triples, stability, points and regret.",
+  "selection": "Keep a shared response in the same position. Prefer a first offer of help, then the nearest two availability profiles, then the shortest joint delay. See the independent recount.",
+  "settings": {
+    "n_ctx": 1024,
+    "seed": 42,
+    "threads": 6
+  },
+  "support": {
+    "eligible": {
+      "1000": {
+        "delay": {
+          "change": "j2",
+          "minutes": 5,
+          "panel": "high",
+          "reply": 2,
+          "same": "j1",
+          "value": 4
+        },
+        "first": "m1",
+        "high": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "low": [
+          1,
+          3,
+          4,
+          2
+        ],
+        "pairs": 30,
+        "single": 18,
+        "timed": 10
+      },
+      "1002": {
+        "delay": {
+          "change": "j2",
+          "minutes": 20,
+          "panel": "low",
+          "reply": 1,
+          "same": "j1",
+          "value": 1
+        },
+        "first": "m2",
+        "high": [
+          4,
+          2,
+          0,
+          4
+        ],
+        "low": [
+          4,
+          2,
+          0,
+          0
+        ],
+        "pairs": 28,
+        "single": 20,
+        "timed": 20
+      },
+      "1008": {
+        "delay": {
+          "change": "j0",
+          "minutes": 15,
+          "panel": "high",
+          "reply": 2,
+          "same": "j2",
+          "value": 4
+        },
+        "first": "m3",
+        "high": [
+          0,
+          4,
+          1,
+          2
+        ],
+        "low": [
+          4,
+          4,
+          1,
+          2
+        ],
+        "pairs": 72,
+        "single": 48,
+        "timed": 37
+      },
+      "1014": {
+        "delay": {
+          "change": "j1",
+          "minutes": 15,
+          "panel": "high",
+          "reply": 0,
+          "same": "j0",
+          "value": 4
+        },
+        "first": "m1",
+        "high": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "low": [
+          0,
+          5,
+          3,
+          2
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1020": {
+        "delay": {
+          "change": "j2",
+          "minutes": 10,
+          "panel": "low",
+          "reply": 2,
+          "same": "j1",
+          "value": 1
+        },
+        "first": "m1",
+        "high": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "low": [
+          3,
+          1,
+          4,
+          2
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1024": {
+        "delay": {
+          "change": "j0",
+          "minutes": 15,
+          "panel": "low",
+          "reply": 2,
+          "same": "j2",
+          "value": 4
+        },
+        "first": "m3",
+        "high": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "low": [
+          4,
+          1,
+          3,
+          2
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1026": {
+        "delay": {
+          "change": "j1",
+          "minutes": 10,
+          "panel": "high",
+          "reply": 0,
+          "same": "j2",
+          "value": 4
+        },
+        "first": "m1",
+        "high": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "low": [
+          0,
+          5,
+          3,
+          2
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 16
+      },
+      "1034": {
+        "delay": {
+          "change": "j2",
+          "minutes": 5,
+          "panel": "low",
+          "reply": 2,
+          "same": "j0",
+          "value": 4
+        },
+        "first": "m1",
+        "high": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "low": [
+          1,
+          2,
+          2,
+          3
+        ],
+        "pairs": 36,
+        "single": 24,
+        "timed": 24
+      },
+      "1038": {
+        "delay": {
+          "change": "j1",
+          "minutes": 5,
+          "panel": "low",
+          "reply": 2,
+          "same": "j0",
+          "value": 4
+        },
+        "first": "m2",
+        "high": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "low": [
+          1,
+          3,
+          4,
+          2
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1041": {
+        "delay": {
+          "change": "j0",
+          "minutes": 20,
+          "panel": "high",
+          "reply": 0,
+          "same": "j2",
+          "value": 4
+        },
+        "first": "m2",
+        "high": [
+          3,
+          0,
+          2,
+          0
+        ],
+        "low": [
+          3,
+          0,
+          2,
+          4
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1043": {
+        "delay": {
+          "change": "j1",
+          "minutes": 5,
+          "panel": "low",
+          "reply": 1,
+          "same": "j2",
+          "value": 1
+        },
+        "first": "m0",
+        "high": [
+          0,
+          0,
+          5,
+          5
+        ],
+        "low": [
+          0,
+          0,
+          5,
+          2
+        ],
+        "pairs": 36,
+        "single": 24,
+        "timed": 24
+      },
+      "1044": {
+        "delay": {
+          "change": "j2",
+          "minutes": 20,
+          "panel": "low",
+          "reply": 2,
+          "same": "j1",
+          "value": 1
+        },
+        "first": "m2",
+        "high": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "low": [
+          2,
+          4,
+          1,
+          3
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1053": {
+        "delay": {
+          "change": "j2",
+          "minutes": 15,
+          "panel": "low",
+          "reply": 2,
+          "same": "j1",
+          "value": 4
+        },
+        "first": "m2",
+        "high": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "low": [
+          4,
+          1,
+          2,
+          3
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1057": {
+        "delay": {
+          "change": "j1",
+          "minutes": 5,
+          "panel": "high",
+          "reply": 0,
+          "same": "j2",
+          "value": 4
+        },
+        "first": "m0",
+        "high": [
+          0,
+          2,
+          2,
+          4
+        ],
+        "low": [
+          0,
+          2,
+          4,
+          4
+        ],
+        "pairs": 72,
+        "single": 48,
+        "timed": 32
+      },
+      "1061": {
+        "delay": {
+          "change": "j1",
+          "minutes": 15,
+          "panel": "low",
+          "reply": 2,
+          "same": "j0",
+          "value": 1
+        },
+        "first": "m0",
+        "high": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "low": [
+          4,
+          1,
+          2,
+          4
+        ],
+        "pairs": 72,
+        "single": 48,
+        "timed": 34
+      },
+      "1062": {
+        "delay": {
+          "change": "j2",
+          "minutes": 15,
+          "panel": "low",
+          "reply": 2,
+          "same": "j1",
+          "value": 4
+        },
+        "first": "m1",
+        "high": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "low": [
+          1,
+          4,
+          3,
+          2
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1063": {
+        "delay": {
+          "change": "j2",
+          "minutes": 15,
+          "panel": "high",
+          "reply": 0,
+          "same": "j0",
+          "value": 4
+        },
+        "first": "m0",
+        "high": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "low": [
+          0,
+          3,
+          2,
+          5
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1065": {
+        "delay": {
+          "change": "j2",
+          "minutes": 15,
+          "panel": "low",
+          "reply": 2,
+          "same": "j1",
+          "value": 1
+        },
+        "first": "m0",
+        "high": [
+          2,
+          1,
+          2,
+          1
+        ],
+        "low": [
+          2,
+          3,
+          2,
+          1
+        ],
+        "pairs": 30,
+        "single": 18,
+        "timed": 18
+      },
+      "1066": {
+        "delay": {
+          "change": "j1",
+          "minutes": 5,
+          "panel": "high",
+          "reply": 0,
+          "same": "j0",
+          "value": 4
+        },
+        "first": "m0",
+        "high": [
+          0,
+          0,
+          4,
+          2
+        ],
+        "low": [
+          0,
+          4,
+          4,
+          2
+        ],
+        "pairs": 72,
+        "single": 48,
+        "timed": 32
+      },
+      "1077": {
+        "delay": {
+          "change": "j2",
+          "minutes": 10,
+          "panel": "low",
+          "reply": 2,
+          "same": "j1",
+          "value": 1
+        },
+        "first": "m3",
+        "high": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "low": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1078": {
+        "delay": {
+          "change": "j2",
+          "minutes": 10,
+          "panel": "high",
+          "reply": 1,
+          "same": "j0",
+          "value": 4
+        },
+        "first": "m2",
+        "high": [
+          0,
+          2,
+          4,
+          0
+        ],
+        "low": [
+          0,
+          5,
+          4,
+          0
+        ],
+        "pairs": 82,
+        "single": 66,
+        "timed": 66
+      },
+      "1080": {
+        "delay": {
+          "change": "j2",
+          "minutes": 15,
+          "panel": "low",
+          "reply": 2,
+          "same": "j1",
+          "value": 1
+        },
+        "first": "m1",
+        "high": [
+          1,
+          2,
+          0,
+          2
+        ],
+        "low": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "pairs": 28,
+        "single": 20,
+        "timed": 20
+      },
+      "1081": {
+        "delay": {
+          "change": "j1",
+          "minutes": 5,
+          "panel": "low",
+          "reply": 2,
+          "same": "j0",
+          "value": 1
+        },
+        "first": "m0",
+        "high": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "low": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1082": {
+        "delay": {
+          "change": "j0",
+          "minutes": 10,
+          "panel": "high",
+          "reply": 0,
+          "same": "j1",
+          "value": 4
+        },
+        "first": "m0",
+        "high": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "low": [
+          4,
+          1,
+          3,
+          2
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 16
+      },
+      "1086": {
+        "delay": {
+          "change": "j1",
+          "minutes": 5,
+          "panel": "low",
+          "reply": 2,
+          "same": "j2",
+          "value": 1
+        },
+        "first": "m3",
+        "high": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "low": [
+          4,
+          4,
+          2,
+          1
+        ],
+        "pairs": 72,
+        "single": 48,
+        "timed": 34
+      },
+      "1087": {
+        "delay": {
+          "change": "j2",
+          "minutes": 10,
+          "panel": "low",
+          "reply": 2,
+          "same": "j0",
+          "value": 1
+        },
+        "first": "m0",
+        "high": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "low": [
+          3,
+          4,
+          1,
+          2
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1088": {
+        "delay": {
+          "change": "j2",
+          "minutes": 15,
+          "panel": "high",
+          "reply": 0,
+          "same": "j0",
+          "value": 4
+        },
+        "first": "m3",
+        "high": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "low": [
+          3,
+          0,
+          2,
+          5
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1091": {
+        "delay": {
+          "change": "j0",
+          "minutes": 15,
+          "panel": "high",
+          "reply": 0,
+          "same": "j2",
+          "value": 4
+        },
+        "first": "m0",
+        "high": [
+          2,
+          3,
+          1,
+          1
+        ],
+        "low": [
+          2,
+          3,
+          1,
+          5
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1097": {
+        "delay": {
+          "change": "j2",
+          "minutes": 5,
+          "panel": "low",
+          "reply": 2,
+          "same": "j0",
+          "value": 4
+        },
+        "first": "m2",
+        "high": [
+          1,
+          2,
+          0,
+          2
+        ],
+        "low": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "pairs": 36,
+        "single": 24,
+        "timed": 24
+      },
+      "1098": {
+        "delay": {
+          "change": "j1",
+          "minutes": 5,
+          "panel": "low",
+          "reply": 2,
+          "same": "j0",
+          "value": 1
+        },
+        "first": "m1",
+        "high": [
+          4,
+          2,
+          4,
+          1
+        ],
+        "low": [
+          0,
+          2,
+          4,
+          1
+        ],
+        "pairs": 36,
+        "single": 24,
+        "timed": 24
+      },
+      "1100": {
+        "delay": {
+          "change": "j2",
+          "minutes": 15,
+          "panel": "low",
+          "reply": 2,
+          "same": "j1",
+          "value": 1
+        },
+        "first": "m2",
+        "high": [
+          1,
+          3,
+          2,
+          2
+        ],
+        "low": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 16
+      },
+      "1108": {
+        "delay": {
+          "change": "j0",
+          "minutes": 10,
+          "panel": "high",
+          "reply": 0,
+          "same": "j1",
+          "value": 4
+        },
+        "first": "m0",
+        "high": [
+          0,
+          0,
+          2,
+          3
+        ],
+        "low": [
+          0,
+          4,
+          2,
+          3
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 16
+      },
+      "1112": {
+        "delay": {
+          "change": "j0",
+          "minutes": 25,
+          "panel": "high",
+          "reply": 0,
+          "same": "j2",
+          "value": 4
+        },
+        "first": "m2",
+        "high": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "low": [
+          4,
+          0,
+          3,
+          2
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      },
+      "1115": {
+        "delay": {
+          "change": "j0",
+          "minutes": 5,
+          "panel": "high",
+          "reply": 0,
+          "same": "j2",
+          "value": 4
+        },
+        "first": "m1",
+        "high": [
+          3,
+          0,
+          2,
+          2
+        ],
+        "low": [
+          3,
+          0,
+          2,
+          4
+        ],
+        "pairs": 24,
+        "single": 16,
+        "timed": 8
+      }
+    },
+    "original": {
+      "stay": 347,
+      "stay_tie": 592,
+      "switch": 20,
+      "switch_tie": 1
+    }
+  },
+  "support_sha256": "0d0e71e3305a1c1bafbaf5614fcf1940e46966958f4894e465e8ee6638e2d7e1",
+  "utility": "Points summed over both equiprobable answers by the second volunteer. Higher is better."
+}

@@ -1,14 +1,13 @@
 """Prepare, adjudicate and independently replay offline timing reviews."""
 from __future__ import annotations
 
-import argparse
 from datetime import date
 import json
 from pathlib import Path
 import secrets
 
 from familycoordbench.records import create
-from .review import MODES, compact, digest, known, object_pairs, summarize
+from .review import ReviewParser, MODES, compact, digest, known, object_pairs, summarize
 
 
 VERSION = "fcb-timing-review/1"
@@ -319,7 +318,7 @@ def verify(root, a, b, out, mode="demo", *, judge=None, batch=None):
 
 
 def main(argv=None):
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = ReviewParser(description=__doc__)
     sub = cli.add_subparsers(dest="task", required=True)
     for name in ("prepare", "check", "score", "verify"):
         command = sub.add_parser(name)

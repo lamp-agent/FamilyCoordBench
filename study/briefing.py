@@ -1,7 +1,6 @@
 """Produce separate, private participant notices for a verified Chinese review distribution."""
 from __future__ import annotations
 
-import argparse
 from datetime import date, datetime, time, timedelta, timezone
 from html import escape
 import os
@@ -13,7 +12,7 @@ import unicodedata
 from familycoordbench.records import check, json_bytes
 from . import distribution
 from .resident_review import _private
-from .review import compact
+from .review import ReviewParser, compact
 from .timing_review import _load
 
 
@@ -297,7 +296,7 @@ def demo(out):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = ReviewParser(description=__doc__)
     actions = parser.add_subparsers(dest="task", required=True)
     actions.add_parser("template").add_argument("path", type=Path)
     actions.add_parser("demo").add_argument("out", type=Path)

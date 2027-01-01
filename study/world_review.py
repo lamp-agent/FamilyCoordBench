@@ -1,7 +1,6 @@
 """Prepare, check and reconcile two independent offline reviews of family decisions."""
 from __future__ import annotations
 
-import argparse
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -13,7 +12,7 @@ from familycoordbench.world.audit import audit
 from familycoordbench.world.environment import HouseholdEnv, PROTOCOL
 from familycoordbench.world.policies import read_reply
 from .resident_review import _private, _resolve
-from .review import MODES, compact, digest, known, summarize
+from .review import ReviewParser, MODES, compact, digest, known, summarize
 from .timing_review import _load
 
 
@@ -385,7 +384,7 @@ def verify(root, a, b, out, *, mode="demo", judge=None, batch=None):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = ReviewParser(description=__doc__)
     phases = parser.add_subparsers(dest="task", required=True)
     for name in ("prepare", "check", "score", "verify"):
         sub = phases.add_parser(name)

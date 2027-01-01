@@ -59,6 +59,10 @@ python -B -m study.review_round verify study-private/demo-forms study-private/de
 
 `comparison.initial` 仅采用双评一致的结论，`current` 加入已解决的裁决。程序给出的预设意图、服务完成和操作记录用于对照。读者可以认为一项满足模拟条件的操作给家人带来了额外负担。三项研究分别解读，不合并成一个总分。
 
+## 对照模型选择
+
+另见[承诺判断对照](confirmation.zh-CN.md)。工具从原始材料和整轮记录重新核对读者态度，仅在组织者目录生成比较。整轮和对照的分母相差一条时，两份汇总也可能暴露这一条的判断，请勿整份公开。
+
 ## 正式评阅
 
 所有命令默认演练。正式批次需在每一步加 `--mode human`，使用仓库外的受限目录或已忽略的 `study-private/`。请按[研究说明](human-study.zh-CN.md)安排自愿参与的成年人，提前说明用途、保管人、接触范围、删除日期、补偿安排、交回和撤回渠道。裁决者同样适用。工具检查批次与声明，`verified_human_participation` 始终为 `false`。12 份文件本身无法证明 12 位独立读者实际参与。

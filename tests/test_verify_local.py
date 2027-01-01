@@ -115,6 +115,7 @@ class VerifyLocalTests(unittest.TestCase):
             "world-matched", "world-history", "world-language", "world-horizon",
             "wording-sensitivity", "households-report",
             "joint", "joint-practice", "cohort-comparison", "model-inputs",
+            "confirmation-plan", "second-contact-plan", "second-contact-recount", "second-contact-text",
             "visibility", "contingency", "withdrawal-demo", "shortcuts",
             "instructions", "instruction-repeat", "intentions", "recovery", "contacts", "forecast",
             "pipeline", "crossed", "reader-effects", "calendar-conflict",
@@ -125,12 +126,18 @@ class VerifyLocalTests(unittest.TestCase):
             args = call.args[0][2:]
             if name == "carryover-recount":
                 self.assertEqual(args, ["tools/recount_carryover.py", "results/carryover"])
+            elif name == "second-contact-recount":
+                self.assertEqual(args, ["tools/recount_second_contact.py", "--verify",
+                                        "results/second-contact/plan.json"])
+            elif name == "second-contact-text":
+                self.assertEqual(args, ["-I", "-S", "tools/read_contact_menus.py",
+                                        "results/second-contact/menus.jsonl.gz"])
             elif name == "relay-cold":
                 self.assertEqual(args, ["-c", "from fcb.relay.coldcheck import verify\n"
                                        "verify('results/relay-cold.json', 'results/relay90/evidence')"])
             else:
                 self.assertEqual(args[0], "-m")
-                self.assertTrue({"verify", "--verify"}.intersection(args))
+                self.assertTrue({"verify", "--verify", "verify-plan"}.intersection(args))
                 self.assertNotIn("--out", args)
 
     def test_missing_input_is_a_failure_and_later_checks_still_run(self):

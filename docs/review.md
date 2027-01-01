@@ -2,7 +2,7 @@
 
 [分发指南](distribution.zh-CN.md) · [汇总和裁决](review-round.zh-CN.md) · [组织者记录表](review-plan.zh-CN.md)
 
-Would a volunteer hear “I understand” as consent? When two replies disagree, a service log can establish whether someone was contacted, but cannot establish how that person would have interpreted the exchange. This kit pairs independent readers on the same fictional material. The current questionnaires are in Chinese.
+Would a volunteer hear “I understand” as consent? When two replies disagree, a service log can establish whether someone was contacted, but cannot establish how that person would have interpreted the exchange. This kit pairs independent readers on the same fictional material. The current questionnaires are in Chinese. Save the [commitment comparison plan](confirmation.md) before collecting judgments to compare the model panel with agreed and adjudicated readings separately.
 
 | Question | Material | What to report |
 | --- | --- | --- |

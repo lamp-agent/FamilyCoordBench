@@ -20,6 +20,10 @@ The [30-day follow-up](carryover.md) changes only the first week's reply reader.
 
 The [paired analysis plan](../results/reader-effects/plan.json) fixes 20 main comparisons of the two readers on controlled scripted replies. The unit is a household needing service. Languages and orders are repeated conditions. Other speech banks and changes of order test sensitivity. The two generated banks include messages of uncertain interpretation. See the [reply study](model-interpretation.md), [household design](pipeline.md), [paired analysis](reader-effects.md) and [tool studies](closed-loop.md).
 
+## Two follow-up questions
+
+[Who to ask next](second-contact.md) fixes the first volunteer. In 34 households the next choice is tested under both replies, a priority change, a change to another person’s availability and two matched delays. [Reading commitment](confirmation.md) specifies which independent judgments will be compared with the ten saved model readings. These studies have separate denominators from the five experiments above.
+
 ## What the controls show
 
 The [service catalog](household-catalog.md) changes the private detail three times while holding a request and its menu fixed. Each variant requires a different answer. Each checkpoint sees 600 prompts, comprising 25 templates in Chinese and English, three presentations and four views.

@@ -1,7 +1,6 @@
 """Local adult review of anonymized Chinese private replies. No generation or upload."""
 from __future__ import annotations
 
-import argparse
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -9,7 +8,7 @@ import secrets
 
 from familycoordbench.experiments import voices
 from familycoordbench.households.speech import INTENTS, STYLES, scripted
-from .review import MODES, compact, digest, known, summarize, write_jsonl
+from .review import ReviewParser, MODES, compact, digest, known, summarize, write_jsonl
 from .timing_review import _load, _save
 
 
@@ -268,7 +267,7 @@ def score(root, a, b, out, *, mode="demo", judge=None, archive=ARCHIVE):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = ReviewParser(description=__doc__)
     phases = parser.add_subparsers(dest="task", required=True)
     build = phases.add_parser("prepare")
     build.add_argument("out", type=Path)
@@ -288,8 +287,8 @@ def main(argv=None):
         else:
             result = score(**params)
             print(compact({k: result[k] for k in ("status", "messages", "judge_items", "review_needed")}))
-    except (ValueError, OSError, TypeError, KeyError) as error:
-        parser.error(str(error))
+    except (ValueError, OSError, TypeError, KeyError, IndexError, RuntimeError):
+        parser.error("Check the review mode, packet, consent, storage paths and original replies.")
 
 
 _PAGE = r"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">

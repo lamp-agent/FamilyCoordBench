@@ -1,7 +1,6 @@
 """Reconcile a complete offline review round and replay it from its original returns."""
 from __future__ import annotations
 
-import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -10,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from familycoordbench.records import check, create, json_bytes
 from . import distribution, resident_review as members, timing_review as timing, world_review as world
-from .review import MODES, compact, load_rows, object_pairs
+from .review import ReviewParser, MODES, compact, load_rows, object_pairs
 
 
 VERSION = "fcb-review-round/1"
@@ -285,7 +284,7 @@ def verify(source, package, inbox, out, *, expected_digest, mode="demo", judges=
 
 
 def main(argv=None):
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = ReviewParser(description=__doc__)
     tasks = cli.add_subparsers(dest="task", required=True)
     for name in ("score", "verify"):
         sub = tasks.add_parser(name)

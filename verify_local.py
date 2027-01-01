@@ -87,6 +87,19 @@ DESIGN = (
            *(f"results/{name}/plan.json" for name in
              ("instructions", "intentions", "recovery", "contacts", "pipeline", "reader-effects",
               "forecast", "crossed", "carryover")), "results/forecast/menus.jsonl")),
+    Check("confirmation-plan",
+          ("-m", "study.confirmation", "plan", "--verify", "results/confirmation-plan.json"),
+          ("results/confirmation-plan.json", "results/intentions/manifest.json")),
+    Check("second-contact-plan",
+          ("-m", "familycoordbench.experiments.second_contact", "verify-plan", "results/second-contact"),
+          tuple(f"results/second-contact/{name}" for name in
+                ("plan.json", "menus.jsonl.gz", "paths.jsonl.gz", "controls.json"))),
+    Check("second-contact-recount",
+          ("tools/recount_second_contact.py", "--verify", "results/second-contact/plan.json"),
+          ("tools/recount_second_contact.py", "results/second-contact/plan.json")),
+    Check("second-contact-text",
+          ("-I", "-S", "tools/read_contact_menus.py", "results/second-contact/menus.jsonl.gz"),
+          ("tools/read_contact_menus.py", "results/second-contact/menus.jsonl.gz")),
 )
 MODELS = (
     _trial("familycoordbench.experiments.instructions", "instructions"),

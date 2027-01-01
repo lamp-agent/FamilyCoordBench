@@ -1,7 +1,6 @@
 """Build, check and restore separate offline packets for the six Chinese review pairs."""
 from __future__ import annotations
 
-import argparse
 from dataclasses import dataclass
 from datetime import date
 from hashlib import sha256
@@ -13,7 +12,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 from familycoordbench.records import check, create, json_bytes
 from . import resident_review as members, timing_review as timing, world_review as world
-from .review import MODES, compact, digest, known
+from .review import ReviewParser, MODES, compact, digest, known
 
 
 FORMAT = 2
@@ -331,7 +330,7 @@ def restore(source, out, inbox, destination, *, mode="demo", expected_digest=Non
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = ReviewParser(description=__doc__)
     actions = parser.add_subparsers(dest="task", required=True)
     for name in ("prepare", "pack", "verify", "restore"):
         sub = actions.add_parser(name)

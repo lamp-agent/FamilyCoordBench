@@ -31,6 +31,7 @@ python -B -m familycoordbench verify runs/week
 
 | 问题 | 实验材料 | 离线复算 |
 | --- | --- | --- |
+| 收到第一人的回复，接下来该联系谁？ | [第二位联系人](docs/second-contact.zh-CN.md)，34 户、两次等长的推迟和六种候选顺序 | `python -B verify_local.py --scope design` |
 | 家人改变优先级，什么时候必须调整安排？ | [三件事同时竞争](docs/joint.zh-CN.md)，只能联系两三个人，穷举 16 种日程 | `python -B verify_local.py --scope joint` |
 | 办成了，是否也守住授权和当周约定？ | [四组对照](docs/household-studies.zh-CN.md)，共 13,320 条轨迹 | `python -B verify_local.py --scope studies` |
 | 助手能记住谁收到过哪个版本吗？ | [成员仿真](docs/members.md)、[授权与回执](docs/household-memory.md)、[配对历史](docs/recall.zh-CN.md) | `python -B verify_local.py --scope members` |
@@ -63,7 +64,7 @@ python -B -m familycoordbench evaluate verify runs/first
 
 [复现包](docs/replication.zh-CN.md)从已提交版本生成，包含文件清单、中英文 30 天家庭实验和[外部复现记录表](docs/replication-record.zh-CN.md)。完整离线核验使用 `--scope all`。引用时请注明[版本](CITATION.cff)、提交号与实验协议。
 
-想请成年人独立判断回复含义和做法是否妥当，可以先看[组织者记录表](docs/review-plan.zh-CN.md)。工具能制作 [12 份单人盲评包](docs/distribution.zh-CN.md)和[知情说明](docs/briefing.zh-CN.md)，核对回表并[分别汇总初评与裁决](docs/review-round.zh-CN.md)。读者可先做[设备自检](study/device-check.zh-CN.html)。目前尚未收集真人意见。
+想请成年人独立判断回复含义和做法是否妥当，可以先看[组织者记录表](docs/review-plan.zh-CN.md)。工具能制作 [12 份单人盲评包](docs/distribution.zh-CN.md)和[知情说明](docs/briefing.zh-CN.md)，核对回表并[分别汇总初评与裁决](docs/review-round.zh-CN.md)。读者可先做[设备自检](study/device-check.zh-CN.html)。[承诺判断对照](docs/confirmation.zh-CN.md)说明如何将十个模型的选择与独立阅读意见逐句比较。目前尚未收集真人意见。
 
 [数据说明](docs/data-card.md) · [历史实验](docs/earlier-studies.zh-CN.md) · [贡献指南](CONTRIBUTING.md) · [正式版验收条件](docs/release-criteria.md)
 

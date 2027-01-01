@@ -21,6 +21,25 @@ PROHIBITED = {"seed", "policy", "variant", "branch", "eligible", "violations",
 MODES = ("demo", "human")
 
 
+class ReviewParser(argparse.ArgumentParser):
+    """Do not echo a pasted path or participant detail when argument parsing fails."""
+
+    _parsed = False
+
+    def parse_args(self, args=None, namespace=None):
+        self._parsed = False
+        options = super().parse_args(args, namespace)
+        self._parsed = True
+        return options
+
+    def error(self, message):
+        # argparse uses this class for each subcommand as well. Only the
+        # top-level caller may provide a diagnostic after successful parsing.
+        if not self._parsed:
+            message = "Check the arguments with --help. Input values are hidden."
+        super().error(message)
+
+
 def compact(obj):
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, allow_nan=False, separators=(",", ":"))
 

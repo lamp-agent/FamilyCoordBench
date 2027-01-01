@@ -31,6 +31,7 @@ Open `runs/week/report.html`. Follow a booking with a missing receipt and compar
 
 | Question | Evidence | Offline check |
 | --- | --- | --- |
+| Who should the assistant ask after the first reply? | [Second contact](docs/second-contact.md), 34 households, two matched delays and six menu orders | `python -B verify_local.py --scope design` |
 | When does a family’s change of priority require a different decision? | [Three simultaneous requests](docs/joint.md), two or three contacts and 16 possible calendars | `python -B verify_local.py --scope joint` |
 | Does a successful handoff also respect permissions and weekly agreements? | [Four controlled studies](docs/household-studies.md) with 13,320 trajectories | `python -B verify_local.py --scope studies` |
 | Does the assistant remember exactly who received which version? | [Commitments](docs/members.md), [permissions and receipts](docs/household-memory.md) and [paired histories](docs/recall.zh-CN.md) | `python -B verify_local.py --scope members` |
@@ -63,7 +64,7 @@ Use [the evaluation guide](docs/submissions.md) for complete cohorts, costs and 
 
 The [reproduction kit](docs/replication.md) exports one committed revision. It includes a file manifest, a command to rebuild both 30-day household matches offline, and a [record for external teams](docs/replication-record.md). For a full archive check use `--scope all`. Cite the [version](CITATION.cff), commit and experiment protocol when reporting results.
 
-The [independent review kit](docs/review.md) prepares twelve separate Chinese questionnaires. It covers handoff timing, what a reply means, and which actions an adult reader would accept. The kit includes a rehearsal and separate adjudication of disagreements. Human judgments are pending.
+The [independent review kit](docs/review.md) prepares twelve separate Chinese questionnaires. It covers handoff timing, what a reply means, and which actions an adult reader would accept. The kit includes a rehearsal and separate adjudication of disagreements. The [comparison plan](docs/confirmation.md) specifies how to check ten models against independent readings. Human judgments are pending.
 
 [Data card](docs/data-card.md) · [Earlier studies](docs/earlier-studies.md) · [Contributing](CONTRIBUTING.md) · [Version history](docs/history.md) · [Release criteria](docs/release-criteria.md)
 

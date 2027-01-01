@@ -2,6 +2,8 @@
 
 ## 目前进展
 
+[第二位联系人](second-contact.zh-CN.md)把同一户的两份首答、优先级、候选日程和两次等长推迟放在一起比较。34 户各有 10 种情形，每种做六种排列。[承诺判断对照](confirmation.zh-CN.md)预先规定独立读者的哪些判断可用于检查模型。
+
 [模型实测](model-results.zh-CN.md)覆盖十个本地模型的委托与回复判断，其中四个还负责选择操作。[完整数表](model-tables.zh-CN.md)分开统计任务结果、误操作、打扰和调用成本。可按[复现说明](replication.zh-CN.md)分别核对模型实验与 30 天跟踪，也可以在另一套 [CPU 环境](cpu-repeat.zh-CN.md)中重新推理。
 
 [复现包](replication.zh-CN.md)从指定提交导出，解压后可以离线核账、重建两组 30 天家庭生活并比较回执。外部团队还应填写[实验记录](replication-record.zh-CN.md)，保留每次尝试和差异。

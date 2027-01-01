@@ -24,7 +24,7 @@ FamilyCoordBench evaluates one assistant sharing responsibilities across people 
 
 Use the [evidence guide](evidence.md) to locate the current artifacts, reproduce each check and identify what still needs independent review.
 
-The [model report](model-results.md) covers controlled choices and paired household replays. The [CPU comparison](cpu-repeat.md) tests whether the same setup yields the same decisions on another runtime. Independent reviewers, a separate administrator for fresh tasks and an external reproduction team each supply different evidence. Their [records](replication-record.md) should distinguish public replay from new inference.
+The [second-contact study](second-contact.md) tests adaptation and timing while holding the first person fixed. The [confirmation plan](confirmation.md) defines how independent judgments enter a comparison with the models. The [model report](model-results.md) covers controlled choices and paired household replays. The [CPU comparison](cpu-repeat.md) tests whether the same setup yields the same decisions on another runtime. Independent reviewers, a separate administrator for fresh tasks and an external reproduction team each supply different evidence. Their [records](replication-record.md) should distinguish public replay from new inference.
 
 1. Reproduce the public experiment from a clean checkout on multiple operating systems. Replay must check decisions, side effects and scores. Include failures and the cost of each policy.
 2. Establish meaningful differences on fresh scenarios. Check simple text shortcuts, ordering effects and simulator-dependent reversals. Report uncertainty at household level. Exclude ambiguous or unverified cases from comparative claims.
