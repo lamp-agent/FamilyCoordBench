@@ -27,6 +27,13 @@ python -B -m study.distribution verify runs/blank runs/dispatch --digest DIGEST
 
 Inspect one ZIP in `runs/dispatch/envelopes/` offline. Extract it and open `review.html`. Each file is intended for one reader. Keep the source, administrator records and code mapping separate. The pages export answers as local JSON. They do not send them anywhere.
 
+To check which notice goes with which ZIP, run the two commands below. Use the `digest` printed by `demo` for `PAIR_DIGEST`. These fictional notices have expired dates and are only for rehearsals.
+
+~~~sh
+python -B -m study.dispatch demo runs/blank runs/dispatch runs/pairs --digest DIGEST
+python -B -m study.dispatch verify-demo runs/blank runs/dispatch runs/pairs --digest DIGEST --dispatch-digest PAIR_DIGEST
+~~~
+
 For a complete rehearsal, put the 12 demo returns in `runs/replies`. The initial scoring step checks the distribution, original forms, votes and consent fields. Each first-round disagreement with two definite answers can be reviewed independently. Keep missing and unclear answers separate.
 
 ~~~sh
@@ -41,5 +48,14 @@ Replace `ROUND_DIGEST` with the digest from scoring. Give each adjudicator only 
 Record the [study arrangements](review-plan.zh-CN.md) first. Participation is voluntary and limited to consenting adults. Inform readers of the purpose, recipient, retention date, access, compensation, deletion and withdrawal procedure. Keep the mapping from readers to delivery codes separate from their responses. Ask for no accounts, real household messages or schedules. Minimize subgroup disclosure when reporting aggregate results.
 
 The [distribution instructions](distribution.zh-CN.md) explain how to prepare new materials with `--mode human` and a future deletion date. Use restricted storage, a fresh batch and separate independent readers. The software can verify file consistency. Consent and independence require an organizer's records. Do not convert rehearsals into study data. Keep all response files, detailed results, contact lists and reviewer pages outside public archives.
+
+For a live round, first complete and verify the [participant information sheets](briefing.zh-CN.md). The optional pairing commands below take the original forms, distribution directory, completed settings, notice directory and a separate new output directory. Replace `DIGEST` with the recorded distribution digest and `PAIR_DIGEST` with the `digest` returned by `prepare`.
+
+~~~sh
+python -B -m study.dispatch prepare study-private/forms study-private/dispatch study-private/briefing-settings.json study-private/briefings study-private/paired --digest DIGEST
+python -B -m study.dispatch verify study-private/forms study-private/dispatch study-private/briefing-settings.json study-private/briefings study-private/paired --digest DIGEST --dispatch-digest PAIR_DIGEST
+~~~
+
+Verify before the return deadline. For each code, give the reader only the HTML notice in the first subfolder. After consent, give the same reader the original ZIP from the second subfolder. Keep the directories, code mapping, full notices and receipts with the organizer. The command sends nothing. Include the copies in the retention plan.
 
 Use [the round guide](review-round.zh-CN.md) to interpret denominators and distinguish observed agreement from adjudication. No human results accompany this kit.

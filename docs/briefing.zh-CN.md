@@ -74,6 +74,32 @@ python -B -m study.briefing verify study-private/forms study-private/dispatch st
 
 若已用旧版工具生成尚未发放的说明，请核对管理时区，在新目录重新生成含 UTC 换算的说明并复核。只更新说明无需重打 ZIP。对已发放的材料，如发现时间约定不一致，请与读者确认并保留原先承诺的撤回时间。
 
+## 把说明与单人问卷配对
+
+如需先演练，按[分发指南](distribution.zh-CN.md#先演练)准备演练原表和 ZIP。配对时使用同一批原表、分发包和独立保存的分发摘要 `DIGEST`。另存配对命令输出的 `digest`，替换核对命令中的 `PAIR_DIGEST`。
+
+~~~sh
+python -B -m study.dispatch demo study-private/demo-forms study-private/demo-dispatch study-private/demo-pairs --digest DIGEST
+python -B -m study.dispatch verify-demo study-private/demo-forms study-private/demo-dispatch study-private/demo-pairs --digest DIGEST --dispatch-digest PAIR_DIGEST
+~~~
+
+演练目录带有“仅供演练”标记。里面的说明使用虚构安排和已过去的日期，只供工作人员熟悉步骤。
+
+正式发放前，使用上节已经核验的说明和配置，再选一个新的受限目录。将下方的 `DIGEST` 换为正式分发摘要。将 `PAIR_DIGEST` 换为本次 `prepare` 打印的 `digest`。
+
+~~~sh
+python -B -m study.dispatch prepare study-private/forms study-private/dispatch study-private/briefing-settings.json study-private/briefings study-private/paired --digest DIGEST
+python -B -m study.dispatch verify study-private/forms study-private/dispatch study-private/briefing-settings.json study-private/briefings study-private/paired --digest DIGEST --dispatch-digest PAIR_DIGEST
+~~~
+
+新目录中每个代号只有两份文件。先单独向相应读者提供 `01-先提供/知情说明.html`。确认自愿参加后，再单独给这位读者 `02-同意后提供/<代号>.zip`。**不要直接发送代号目录、整批材料或管理员清单。** 软件只整理和核对文件，实际发放和同意记录由组织者保管。
+
+请在交回期限前核对。同一题材的不同组可以有不同的时长和日期。核验会重建每份说明，逐字节比对原始 ZIP 和说明，并检查是否缺件、多件或调换了文件。修改说明会改变配对摘要。请使用新目录保留新版，停用旧版，把副本计入本轮保管和删除范围。
+
+## 手动配对
+
+也可以按下列步骤从原来的两套目录中选取文件。
+
 1. 在分发目录的 `admin/manifest.json` 中查找单人 ZIP 对应的组别。
 2. 在说明目录的 `admin/index.json` 中查找该组的文件路径。交接时机、家人回复、家庭情境分别生成说明。四组家人回复的安排完全相同时共用一份，安排不同则分别生成。
 3. 只向相应读者单独提供 `pages/编号/知情说明.html` 和本人那一份原始 ZIP。保留 ZIP 原样。不要发送管理员索引、配置、其他人的问卷或整个说明目录。

@@ -65,7 +65,20 @@ The screen checks household IDs, unordered rosters including public name aliases
 
 Exit 1 means the private report identifies overlaps by input row, field and reference. Exit 2 indicates invalid input or an I/O problem. Freezing repeats the screen and stops on any match. Review false positives and change the task design if needed. The index excludes other repository text, unrelated experiments, external publications and other administrators' private rounds. Manually check those sources, translations, paraphrases, mixed-language options, renamed families and reused reasoning patterns. A clear screen and a private label alone cannot establish novelty.
 
+### Check earlier rounds you administer
+
+If the administrator retains earlier private rounds, compare the new draft before inviting readers. Replace `PIN` with the original recorded commitment. Repeat `--prior DIRECTORY PIN` for each retained round in both commands.
+
+~~~sh
+python -B -m study.holdout_history study-private/source.json --prior study-private/earlier PIN --out study-private/history.json
+python -B -m study.holdout_history study-private/source.json --prior study-private/earlier PIN --verify study-private/history.json
+~~~
+
+First clear the ordinary source check. The additional screen reopens the earlier blank forms, key and source against the commitment with the same protocol and public catalog. It checks the same fields, including new tasks against earlier instructions. The restricted report identifies matches by commitment, row numbers and field. It omits text and file paths. Exit 1 indicates overlapping groups. Exit 2 indicates invalid material, including mismatched commitments, repeated rounds or rehearsals. An omitted round is outside the screen. Record the coverage and review semantic similarities separately.
+
 Before freezing, ask two readers to solve each item independently, first with the brief alone and then with its instruction. The optional [two-stage review](holdout-review.md) prepares shuffled pages, collects the plausible choices and flags disagreements or items with multiple answers. Check that the public brief leaves the decision open and that exactly one option follows from the detail. Review the household identities, reasoning mechanisms, publication history and overlap against previous rounds. Resolve disagreements before collecting any submissions.
+
+Use a [reviewed freeze](holdout-review.md#bind-a-reviewed-round) to bind all eight returns and optional prior-round checks to the frozen material. This uses the form and commitment formats described in step 2. Choose one freeze path per round.
 
 ## 2. Freeze the material before evaluation
 

@@ -64,4 +64,17 @@ python -B -m study.holdout_review start study-private/source.json study-private/
 
 逐条核对分歧并私下记录处置依据。源题或答案有任何改动，都要重新查重，用新目录和新摘要重新试答。最后核验一次，再按[封存步骤](holdout.zh-CN.md#试答和封存)操作。评阅报告的 `source_sha256` 应与封存目录中 `admin/overlap.json` 的 `private_sha256` 相同。
 
+## 复核后封存
+
+八份试答回表齐全、最终报告没有待查项时，可以选择下面的命令。它会重建两位读者的四轮材料，再生成[原格式的试卷和封存摘要](holdout.zh-CN.md#试答和封存)。`REVIEW_DIGEST` 是开始试答时保存的摘要。分别记录第一条命令输出的封存摘要和复核凭据摘要，再把它们填入第二条命令的 `COMMITMENT` 与 `RECEIPT_SHA`。
+
+~~~sh
+python -B -m study.reviewed_holdout freeze study-private/source.json study-private/reading-01 --review REVIEW_DIGEST --expect-mode private --out study-private/round
+python -B -m study.reviewed_holdout verify study-private/source.json study-private/reading-01 study-private/round --review REVIEW_DIGEST --expect-mode private --commit COMMITMENT --receipt-sha256 RECEIPT_SHA
+~~~
+
+如果加做了[往轮查重](holdout.zh-CN.md#与保管中的往轮题目查重)，在**两条命令**末尾加上同一组 `--prior 目录 PIN`。未提供往轮时，凭据记录查过 0 轮。出现跨轮重叠或待查项时退出码为 1，输入不符、回表缺失或核验失败时为 2。演练时两条命令均换成演练目录和 `--expect-mode rehearsal`。如先前故意制造过分歧，需另起一轮无待查项的演练才能走到封存。
+
+`admin/reviewed.json` 和按需生成的 `admin/history.json` 仅由管理员保管。它们把协议、版本、试答记录、最终报告和往轮查重关联到同一份封存摘要。后续判分仍用原封存摘要。核验要读原始材料和相同的往轮，需在约定的保管期内完成。
+
 组织者另行记录出题和评阅的独立性、材料接触范围、日期与采用的协议。回表本身无法说明两人是否独立，也无法证明后来参加评测的系统从未接触过这些题。

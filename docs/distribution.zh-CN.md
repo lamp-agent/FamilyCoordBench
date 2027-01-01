@@ -48,6 +48,8 @@ python -B -m study.distribution verify study-private/demo-forms study-private/de
 
 不要发送整个目录或管理员文件。参评人可跳题、关闭页面或不交回。导出时文件名为 `<代号>.json`。读者保留代号，决定是否通过约定渠道交回。
 
+按[知情说明与单人问卷配对](briefing.zh-CN.md#把说明与单人问卷配对)可以在受限目录里逐人整理文件，先给说明，确认同意后再给问卷。发放前用独立记录的两个摘要复核。
+
 ## 核对回表并交给原始评分器
 
 收齐 12 份初评回表后，建议使用[整轮汇总和独立裁决](review-round.zh-CN.md)。以下分组方法适合先检查部分回表。正式邀请前请另存并填写[组织者记录表](review-plan.zh-CN.md)。

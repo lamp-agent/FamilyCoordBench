@@ -75,9 +75,22 @@ python -B -m study.holdout audit study-private/source.json --out study-private/o
 
 查重范围不含仓库其余文字、其他实验、外部出版物和其他团队的私有轮次。还要人工核对翻译、近义改写、混合语言选项、改名家庭和沿用的推理规则。仅凭 `clear` 或 `private` 无法证明题目从未公开。
 
+### 与保管中的往轮题目查重
+
+先通过上述常规查重。如果管理员仍保管往轮私有题，可在试答前加做轮次间查重。下列命令中的 `PIN` 是往轮事先独立保存的封存摘要。多轮时，两条命令都要按轮重复 `--prior 目录 PIN`。
+
+~~~sh
+python -B -m study.holdout_history study-private/source.json --prior study-private/earlier PIN --out study-private/history.json
+python -B -m study.holdout_history study-private/source.json --prior study-private/earlier PIN --verify study-private/history.json
+~~~
+
+程序按相同的协议和公开题库核对往轮题面、试卷和答案，再用相同字段交叉比较。新题干与旧指令之间的重复也会计入。私有报告用封存摘要、行号和字段定位重叠，省略文字和路径。有重叠时退出码为 1，材料有误时为 2。重复传同一轮、摘要不符、传入公开演练等都会报错。只核对提供的轮次，另行注明覆盖范围并检查语义重合。
+
 ## 试答和封存
 
 先请两位读者独立试答。只看题面时，检查三项是否都可能成立。再逐一给出指令，检查每次是否只剩一个合理选项。可用[双人试答工具](holdout-review.zh-CN.md)分批发放打乱顺序的页面，核对多解、无解和分歧。另行检查家庭身份、推理规则、发表记录和往轮重叠。先解决分歧，再收正式答卷。改动源题或答案后重新查重、试答。
+
+如需把八份回表和往轮查重一并关联到这次封存，请使用[复核后封存](holdout-review.zh-CN.md#复核后封存)。它保留普通试卷和封存摘要的格式。两种封存路径选一条即可。以下命令用于普通封存。
 
 ~~~sh
 python -B -m study.holdout freeze study-private/source.json --out study-private/round

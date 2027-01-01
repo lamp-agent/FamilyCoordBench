@@ -62,4 +62,17 @@ Follow [the writing and overlap checks](holdout.md#1-write-and-check-new-groups)
 
 Resolve flagged cases and document the reasons privately. **Any source edit, including an answer key change, requires a fresh review directory and digest.** Do a final verification before freezing. After freezing, compare `source_sha256` in the review report with `private_sha256` in the frozen round's `admin/overlap.json`. A mismatch means the frozen material differs from the reviewed material.
 
+## Bind a reviewed round
+
+For a complete review with no flagged cases, the following optional freeze replays both readers' four deliveries before creating the ordinary [forms and commitment](holdout.md#2-freeze-the-material-before-evaluation). Use the original `REVIEW_DIGEST`. Save the printed freeze commitment and reviewed receipt SHA-256 separately, then use them for `COMMITMENT` and `RECEIPT_SHA`.
+
+~~~sh
+python -B -m study.reviewed_holdout freeze study-private/source.json study-private/reading-01 --review REVIEW_DIGEST --expect-mode private --out study-private/round
+python -B -m study.reviewed_holdout verify study-private/source.json study-private/reading-01 study-private/round --review REVIEW_DIGEST --expect-mode private --commit COMMITMENT --receipt-sha256 RECEIPT_SHA
+~~~
+
+For an [earlier-round screen](holdout.md#check-earlier-rounds-you-administer), add the same `--prior DIRECTORY PIN` arguments to **both** commands. A match or flagged case stops the freeze with exit 1. Invalid input, missing returns or changes to a saved receipt stop verification with exit 2. Without earlier rounds the receipt records zero checked. To practice, use the rehearsal paths and `--expect-mode rehearsal` on both commands. A deliberately flagged rehearsal needs a fresh, unflagged review to complete this step.
+
+The administrator keeps `admin/reviewed.json` and any `admin/history.json` alongside the private key. They bind the protocol, release, review, final report and earlier-round check to the commitment. The evaluation still uses only the original commitment. Verification needs the original files and the same earlier rounds. Complete it within the agreed retention period.
+
 The organizer must establish that the readers were distinct, independent and unfamiliar with the keys. The files cannot verify participation, independence or the order in which people read the pages. Keep a separate record of those arrangements. Review originality, prior rounds and reasoning mechanisms separately.
