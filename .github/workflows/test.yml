@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scope: [models, month, portability]
+        scope: [models, month, portability, window]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -66,6 +66,7 @@ jobs:
   household:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [windows-latest, macos-15-intel, ubuntu-latest]
     steps:

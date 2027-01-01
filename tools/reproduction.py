@@ -33,6 +33,8 @@ results/try-joint.html results/model-results.html results/withdrawal.html result
 results/confirmation-plan.json results/second-contact.html results/contact-patterns.json results/contact-boundary.html
 results/contact-heuristics.json results/contact-fees.html
 results/history-forecasts.json results/review-window/plan.json
+results/review-window/manifest.json results/review-window/results.json
+results/review-window/episodes.jsonl.gz results/review-window.html
 docs/overview-en.png docs/overview-zh.png
 examples/README.md examples/core-summary.json examples/extended-summary.json examples/forgetful-seed3.json
 study/form.html study/handoff-form.html study/language-form.html study/practice.jsonl study/practice-key.jsonl

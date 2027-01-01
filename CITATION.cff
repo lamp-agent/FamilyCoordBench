@@ -4,7 +4,7 @@ title: FamilyCoordBench
 type: software
 authors:
   - name: FamilyCoordBench contributors
-version: "0.24.0.dev13"
+version: "0.24.0.dev14"
 repository-code: "https://github.com/lamp-agent/FamilyCoordBench"
 license:
   - MIT

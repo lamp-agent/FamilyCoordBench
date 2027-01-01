@@ -4,12 +4,12 @@ from io import StringIO
 import json
 from pathlib import Path
 import shutil
-import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
 from study import distribution as d
+from tests.test_distribution import run_form_scripts
 
 
 # No Object.hasOwn or replaceChildren in this deliberately small DOM. Run only
@@ -116,9 +116,7 @@ class DistributionIntegrityTests(unittest.TestCase):
     def test_reader_can_change_selection_and_preserve_skip_unclear_none_and_multiple(self):
         groups = ("timing-01", "members-01", "world-01")
         scripts = [self.scripts[g, "A"] for g in groups]
-        run = subprocess.run([shutil.which("node"), "-e", _REVISE], input=json.dumps(scripts).encode(),
-                             capture_output=True, timeout=10, check=True)
-        returned = json.loads(run.stdout)
+        returned = run_form_scripts(scripts, _REVISE)
         for group, response in zip(groups, returned, strict=True):
             records = response["votes"]
             form = response["form"]

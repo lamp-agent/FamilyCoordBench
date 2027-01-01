@@ -109,6 +109,14 @@ class VerifyLocalTests(unittest.TestCase):
         self.assertEqual(self.launch.call_args_list[1].args[0][2:],
                          ["-m", "fcb.sim.effects", "results/sim14", "--verify", "results/sim-effects.json"])
 
+    def test_window_replays_and_recounts_the_same_episodes(self):
+        self.assertEqual(local.main(["--scope", "window"]), 0)
+        self.assertEqual([c.args[0][2:] for c in self.launch.call_args_list], [
+            ["-m", "familycoordbench.experiments.review_window", "verify", "results/review-window"],
+            ["-I", "-S", "tools/recount_review_window.py", "results/review-window"],
+            ["-m", "familycoordbench.analysis.review_page", "--verify", "results/review-window.html"],
+        ])
+
     def test_all_includes_only_offline_verifiers(self):
         self.assertEqual(local.main(["--scope", "all", "--json", str(self.output)]), 0)
         status = json.loads(self.output.read_bytes())
@@ -134,10 +142,13 @@ class VerifyLocalTests(unittest.TestCase):
             "pipeline", "crossed", "reader-effects", "calendar-conflict",
             "study-tables", "model-report", "recovery-demo",
             "carryover", "carryover-recount", "carryover-calendar", "cpu-portability", "cpu-recount",
+            "review-window", "review-recount", "review-page",
         })
         for name, call in zip(names, self.launch.call_args_list, strict=True):
             args = call.args[0][2:]
-            if name == "carryover-recount":
+            if name == "review-recount":
+                self.assertEqual(args, ["-I", "-S", "tools/recount_review_window.py", "results/review-window"])
+            elif name == "carryover-recount":
                 self.assertEqual(args, ["tools/recount_carryover.py", "results/carryover"])
             elif name == "cpu-recount":
                 self.assertEqual(args, ["-I", "-S", "tools/recount_cpu_calls.py", "results",

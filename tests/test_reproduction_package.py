@@ -152,6 +152,8 @@ class ReproductionPackageTests(unittest.TestCase):
                      "contact-boundary/plan.json", "contact-boundary/menus.jsonl.gz",
                      "contact-boundary/controls.json", "contact-boundary/paths.jsonl.gz",
                      "history-forecasts.json", "review-window/plan.json",
+                     "review-window/results.json", "review-window/manifest.json",
+                     "review-window/episodes.jsonl.gz", "review-window.html",
                      "contact-heuristics.json", "contact-fees.html", "contact-fees/plan.json", "contact-fees/menus.jsonl.gz",
                      "contact-fees/controls.json", "contact-fees/paths.jsonl.gz"):
             self.assertTrue(package._public("results/" + path))

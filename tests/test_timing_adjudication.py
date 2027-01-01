@@ -6,7 +6,6 @@ from io import StringIO
 import json
 from pathlib import Path
 import shutil
-import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -199,12 +198,9 @@ class TimingAdjudicationTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "optional interface check requires Node")
     def test_judge_interface_exports_item_codes_and_scorable_answers(self):
-        from tests.test_distribution import _DOM
+        from tests.test_distribution import run_form_scripts
         timing.score(*self.args, self.first)
-        result = subprocess.run([shutil.which("node"), "-e", _DOM],
-                                input=json.dumps([script(self.first)]).encode(),
-                                capture_output=True, check=True, timeout=10)
-        reply, = json.loads(result.stdout)
+        reply, = run_form_scripts([script(self.first)])
         save(self.j, reply)
         report = timing.score(*self.args, self.final, judge=self.j)
         self.assertEqual(timing.verify(*self.args, self.final, judge=self.j), report)

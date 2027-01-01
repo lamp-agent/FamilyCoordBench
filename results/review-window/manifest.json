@@ -1,0 +1,8 @@
+{
+  "protocol": "fcb-review-window/1",
+  "sha256": {
+    "episodes.jsonl.gz": "61d299caaca1dc78f98fd5a743ce725b1c82ef297398e539f40e158362bd9009",
+    "plan.json": "0b96e53e14b44271a66b447f3d30eaee0d9ba473f2879d6a5733fec37a6ce960",
+    "results.json": "25904210778706aac5d8146efbc4b1120c3c123f35f0e0e6658ae1b44a09481b"
+  }
+}

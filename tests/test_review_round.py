@@ -2,16 +2,14 @@
 from contextlib import redirect_stderr, redirect_stdout
 from hashlib import sha256
 from io import StringIO
-import json
 from pathlib import Path
 import shutil
-import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
 from study import distribution as d, review_round as rr
-from tests.test_distribution import _DOM, page_form, save
+from tests.test_distribution import page_form, run_form_scripts, save
 
 
 def _answer(form, disagree=False):
@@ -176,9 +174,7 @@ class ReviewRoundTests(unittest.TestCase):
     def test_real_judge_scripts_match_all_six_scorers(self):
         scripts = [p.read_text(encoding="utf-8").split("<script>", 1)[1].split("</script>", 1)[0]
                    for p in self.judges.values()]
-        process = subprocess.run([shutil.which("node"), "-e", _DOM], input=d.compact(scripts).encode(),
-                                 capture_output=True, timeout=20, check=True)
-        for vote in json.loads(process.stdout):
+        for vote in run_form_scripts(scripts):
             save(self.replies / (vote["form"]["code"] + ".json"), vote)
         result = rr.score(*self.args, self.final, expected_digest=self.digest, judges=self.replies)
         self.assertEqual(result["judge_forms"], {"required": 6, "returned": 6, "awaiting": 0})

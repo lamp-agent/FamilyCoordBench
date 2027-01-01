@@ -81,6 +81,14 @@ process.stdout.write(JSON.stringify(input.map(run)));
 """
 
 
+def run_form_scripts(scripts, harness=_DOM):
+    # The first Node process on a hosted Windows runner can take over 10 s to start.
+    result = subprocess.run([shutil.which("node"), "-e", harness],
+                            input=json.dumps(scripts).encode(), capture_output=True,
+                            check=True, timeout=30)
+    return json.loads(result.stdout)
+
+
 class DistributionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -197,9 +205,7 @@ class DistributionTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "optional browser script smoke test requires Node")
     def test_browser_handlers_export_twelve_distinct_compatible_forms(self):
         scripts = [html.split("<script>", 1)[1].split("</script>", 1)[0] for html in self.pages]
-        run = subprocess.run([shutil.which("node"), "-e", _DOM], input=d.compact(scripts).encode(),
-                             capture_output=True, timeout=20, check=True)
-        self._roundtrip(json.loads(run.stdout))
+        self._roundtrip(run_form_scripts(scripts))
 
     def test_repeat_pack_does_not_change_sources_or_read_returns(self):
         src = self.folder / "sources"
