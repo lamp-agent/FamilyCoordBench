@@ -2,6 +2,8 @@
 
 [English](second-contact.md) · [试做和接入](#给自己的助手试做) · [公开计划](../results/second-contact/plan.json) · [参照策略](../results/second-contact/controls.json)
 
+**[先试三种时间安排](../results/second-contact.html#zh/1000/7/ABC)**。在本地打开 HTML，选一位家人，看两种可能答复分别能落实哪些预约、花多少钱。切换到规则策略，就能检查候选人调换位置后哪些题会出错。页面提供中英文讲解，模型使用中文原题。
+
 第 1000 户要取纸箱、到义卖会值班、印活动手册。晓晴已经回复“只晚场”。还能问一个人，你会问谁？
 
 | 三种安排 | 问知夏 | 问秋实 | 问谷雨 | 期望得分最高 |
@@ -65,6 +67,25 @@ python -B -m familycoordbench.experiments.second_contact score results/second-co
 ~~~
 
 将[示例程序](../examples/second_contact.py)里的 `choose` 替换为自己的策略。只将 `prompt` 中的系统说明、中文问题和 `labels` 交给助手，每题重置上下文。按题目 `id` 原样返回一条 `{"id":"…","choice":"A"}`，只能选 A、B、C 中的一个。可打乱返回顺序。重复、缺答、改动编号或多余字段都会阻止计分。公开题和答案均可下载，报告应注明助手可读的文件和上下文。
+
+## 查看自己的答题记录
+
+沿用上面导出的答题文件和成绩单，生成可以按题查看的本地报告。
+
+~~~sh
+python -B -m familycoordbench.analysis.second_page --answers runs/replies.jsonl --score runs/contact-score.json --out runs/contact-review.html
+python -B -m familycoordbench.analysis.second_page --answers runs/replies.jsonl --score runs/contact-score.json --verify runs/contact-review.html
+~~~
+
+打开 `runs/contact-review.html`。**这个文件含提交的全部 2,040 个选择**，请随本地实验记录保管。`--score` 为可选参数，提供后会用答题文件和家庭结果重新计算，核对成绩单原件后才生成页面。程序按题号匹配，答题记录的排列顺序不影响结果。两条命令都不会启动助手。
+
+示例程序总选两种可能答复中可选场次之和最多的人，并列时选靠前的一位。它答对 1,150/2,040 题。340 种情形里，有 154 种在六次换序后始终选同一人，其中 107 种六次都选对。点“下一组换序后改选他人”，可以看到选项字母对应的人。点“下一道时间对照错题”，可以逐个查看三种时间安排里的错题，包括原时间就选错的题。仅凭选错无法判断助手当时的理由。
+
+如果只需要一份可以转给别人试做的离线页，用下面的命令另存一份。不带答题文件时，只提供练习和公开的参照规则。
+
+~~~sh
+python -B -m familycoordbench.analysis.second_page --standalone --out runs/second-contact.html
+~~~
 
 ## 离线核对和重新测量
 

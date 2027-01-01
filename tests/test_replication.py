@@ -119,10 +119,11 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(self.launches.call_count, 6)
 
     def test_focused_scopes_replay_only_the_selected_checks_and_rebuild_both_matches(self):
-        paths = []
-        for scope, checks in (("models", verify_local.MODELS), ("month", verify_local.MONTH)):
+        paths = {}
+        for scope, checks in (("design", verify_local.DESIGN), ("models", verify_local.MODELS),
+                              ("month", verify_local.MONTH)):
             path = self.out.with_name(scope + ".json")
-            paths.append(path)
+            paths[scope] = str(path)
             self.launches.reset_mock()
             with self.subTest(scope=scope), redirect_stdout(StringIO()):
                 self.assertEqual(rep.main(["run", "--scope", scope, "--out", str(path)]), 0)
@@ -138,7 +139,7 @@ class ReceiptTests(unittest.TestCase):
 
         self.launches.reset_mock()
         with redirect_stdout(StringIO()) as printed:
-            self.assertEqual(rep.main(["compare", *map(str, paths)]), 1)
+            self.assertEqual(rep.main(["compare", paths["models"], paths["month"]]), 1)
         differences = json.loads(printed.getvalue())["differences"]
         self.assertEqual(set(differences), {"between"})
         self.assertEqual(differences["between"]["scope"], ["models", "month"])
@@ -164,7 +165,7 @@ class ReceiptTests(unittest.TestCase):
                 with self.subTest(scope=scope), self.assertRaises(ValueError):
                     rep.compare(path, bad)
             self.launches.assert_not_called()
-        for invalid in ("design", "models --scope all", "tools/recount_carryover.py"):
+        for invalid in ("timing", "models --scope all", "tools/recount_carryover.py"):
             with self.assertRaises(ValueError):
                 rep.run(self.out, scope=invalid)
             with self.assertRaises(ValueError):

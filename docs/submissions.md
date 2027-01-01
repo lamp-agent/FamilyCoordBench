@@ -4,7 +4,7 @@
 
 The runner hosts one trusted process per episode. A worker sees only the current observation and returns one JSON action on each turn. It can keep memory across days inside the episode. Never give an evaluated worker a saved episode, the private simulator state, hidden labels or a future event schedule. Use independent storage and process isolation for an administered evaluation. The local bridge itself does not prevent reading files on the machine.
 
-For a single decision without a persistent worker, try the [second-contact questions](second-contact.md#try-your-assistant). Export only the prompts, return one letter for each and score locally.
+For a single decision without a persistent worker, try the [second-contact questions](second-contact.md#try-your-assistant). Export only the prompts, return one letter for each and [inspect your choices across orders](second-contact.md#inspect-your-answers).
 
 ## Start with five episodes
 

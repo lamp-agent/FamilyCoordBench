@@ -30,7 +30,7 @@ LICENSE LICENSE-DATA LICENSING.md make_demo.py MANIFEST.in PILOT.md PILOT.zh-CN.
 pyproject.toml README.md README.zh-CN.md run.py test_contract.py test_metrics.py verify_local.py
 Dockerfile CITATION.cff archive.html docs/FamilyTalk.html docs/familytalk-preview.png fcb/arena/practice.html fcb/relay/voices.json
 results/try-joint.html results/model-results.html results/withdrawal.html results/recovery.html results/month.html
-results/confirmation-plan.json
+results/confirmation-plan.json results/second-contact.html
 docs/overview-en.png docs/overview-zh.png
 examples/README.md examples/core-summary.json examples/extended-summary.json examples/forgetful-seed3.json
 study/form.html study/handoff-form.html study/language-form.html study/practice.jsonl study/practice-key.jsonl

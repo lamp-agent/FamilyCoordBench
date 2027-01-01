@@ -195,6 +195,8 @@ class ExitCodeTests(unittest.TestCase):
         row["diagnosis"]["differences"]["zh.agreement.served"][1] = True
         self.out.write_text(json.dumps(row), encoding="utf-8")
         self.reject(codes, [{"receipt_sha256": sha256(self.out.read_bytes()).hexdigest()}])
+        with self.assertRaises(ValueError):
+            rep.compare(self.out, self.out)
 
     def test_existing_and_overlapping_outputs_are_rejected_before_launch(self):
         existing = self.root / "private"

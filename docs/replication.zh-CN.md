@@ -30,16 +30,19 @@ python -B -m study.replication details runs/repeat.json runs/codes.json
 
 在[记录表](replication-record.zh-CN.md)另记外层命令的退出码。回执与附件要成对保留，编辑回执的缩进或换行也会改变摘要。附件只用于排查，`compare` 仍比较两份回执。同为失败的两次运行可能有不同退出码，需分别查看附件。出具者和执行过程仍需独立核对。
 
-## 只复核一项模型结论
+## 单独复核实验设计或一项模型结论
+
+选择 `design` 可以核对模型输入、承诺判断计划和[第二位联系人](second-contact.zh-CN.md)的设计。程序从中文原题独立求解，并检查公开的离线试做页。
 
 要核对[模型怎么影响当天交接](model-results.zh-CN.md)，可以选 `models`。要检查[第一周的误判对后续三周的影响](carryover.zh-CN.md)，可以选 `month`。每条命令单独生成回执。
 
 ~~~sh
+python -B -m study.replication run --scope design --progress --out runs/design.json
 python -B -m study.replication run --scope models --progress --out runs/models.json
 python -B -m study.replication run --scope month --progress --out runs/month.json
 ~~~
 
-两个范围都会核对分发包里的所有文件，重建中英文家庭对照。`models` 用已封存的选择检查交接结果、配对比较和公开图表。`month` 还会用另一套程序从逐日记录重新计数，并核对月历。全程都不需要运行模型。请用同一提交、同一范围的回执比较两次结果。
+各范围都会核对分发包里的所有文件，重建中英文家庭对照。`models` 用已封存的选择检查交接结果、配对比较和公开图表。`month` 还会用另一套程序从逐日记录重新计数，并核对月历。全程都不需要运行模型。请用同一提交、同一范围的回执比较两次结果。
 
 ## 要验收完整研究结果
 

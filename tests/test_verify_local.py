@@ -116,6 +116,7 @@ class VerifyLocalTests(unittest.TestCase):
             "wording-sensitivity", "households-report",
             "joint", "joint-practice", "cohort-comparison", "model-inputs",
             "confirmation-plan", "second-contact-plan", "second-contact-recount", "second-contact-text",
+            "second-contact-page",
             "visibility", "contingency", "withdrawal-demo", "shortcuts",
             "instructions", "instruction-repeat", "intentions", "recovery", "contacts", "forecast",
             "pipeline", "crossed", "reader-effects", "calendar-conflict",

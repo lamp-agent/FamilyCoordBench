@@ -100,6 +100,11 @@ DESIGN = (
     Check("second-contact-text",
           ("-I", "-S", "tools/read_contact_menus.py", "results/second-contact/menus.jsonl.gz"),
           ("tools/read_contact_menus.py", "results/second-contact/menus.jsonl.gz")),
+    Check("second-contact-page",
+          ("-m", "familycoordbench.analysis.second_page", "--verify", "results/second-contact.html"),
+          ("results/second-contact.html", "results/second-contact/plan.json",
+           "results/second-contact/controls.json", "results/second-contact/menus.jsonl.gz",
+           "results/second-contact/paths.jsonl.gz")),
 )
 MODELS = (
     _trial("familycoordbench.experiments.instructions", "instructions"),

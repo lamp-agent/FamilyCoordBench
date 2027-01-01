@@ -142,12 +142,12 @@ class ReproductionPackageTests(unittest.TestCase):
             self.assertFalse(package._public("results/" + name), name)
 
     def test_design_files_exclude_local_comparisons_and_submission_data(self):
-        for path in ("confirmation-plan.json", "second-contact/menus.jsonl.gz",
+        for path in ("confirmation-plan.json", "second-contact.html", "second-contact/menus.jsonl.gz",
                      "second-contact/controls.json", "second-contact/paths.jsonl.gz",
                      "second-contact/plan.json"):
             self.assertTrue(package._public("results/" + path))
         for path in ("confirmation/report.json", "confirmation-current.json", "confirmations.json",
-                     "second-contact/local.json", "second-contact/answers.jsonl",
+                     "second-contact/local.json", "second-contact/answers.jsonl", "second-contact-local.html",
                      "linux-cpu/second-contact/plan.json"):
             self.assertFalse(package._public("results/" + path))
 

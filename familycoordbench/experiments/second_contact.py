@@ -410,6 +410,12 @@ def evaluate(root, answers):
     """Score public answers separately from the frozen local inference study."""
     spec, menus, paths, controls = validate(root)
     chosen = _answers(menus, answers)
+    return score_choices(spec, menus, paths, controls, chosen)
+
+
+def score_choices(spec, menus, paths, controls, chosen):
+    """Score one complete set of choices against the verified study material."""
+    chosen = list(chosen)
     result = _score(menus, paths, chosen)
     return dict(
         protocol=PROTOCOL,

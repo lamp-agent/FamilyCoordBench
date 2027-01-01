@@ -35,15 +35,17 @@ Record the outer command's own exit code on the [attempt form](replication-recor
 | --- | --- |
 | `world` (default) | Chinese and English household matches plus interpretation |
 | `members` | Cooperation, member voices and recall |
+| `design` | Model inputs, confirmation plan, [second-contact tasks and offline explorer](second-contact.md), including a separate solution from the Chinese questions |
 | `models` | Recorded model choices, handoffs, paired comparisons and [published reports](model-results.md) |
 | `month` | The [30-day follow-up](carryover.md), an independent recount of daily records and the household calendar |
 | `all` | Every offline check listed by this release, including earlier studies |
 
 Every scope also rebuilds **both matches** in a temporary directory. Each starts from household 1000, runs for 30 simulated days and uses the four built-in rules `agreement`, `reactive`, `immediate` and `no_repair`. The runner uses fixed commands. A manifest or receipt cannot specify a worker or a command. The archive checks replay existing evidence. Only the two household matches are generated from scratch.
 
-For a focused check of one result, run the corresponding command. Both work offline without loading a model. Use the same revision and scope on each machine.
+For a focused check, choose a command below. All work offline without loading a model. Use the same revision and scope on each machine.
 
 ~~~sh
+python -B -m study.replication run --scope design --progress --out runs/design.json
 python -B -m study.replication run --scope models --progress --out runs/models.json
 python -B -m study.replication run --scope month --progress --out runs/month.json
 ~~~

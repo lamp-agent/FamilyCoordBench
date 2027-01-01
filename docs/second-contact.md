@@ -2,6 +2,8 @@
 
 [中文](second-contact.zh-CN.md) · [Try your assistant](#try-your-assistant) · [Plan](../results/second-contact/plan.json) · [Reference policies](../results/second-contact/controls.json)
 
+**[Try the three schedules offline](../results/second-contact.html#en/1000/7/ABC).** Open the HTML file from a local copy. Pick a name to see both possible replies, the actual bookings and what each costs. Switch to a rule to check where it fails when the people move to different positions. Use the original Chinese prompt for model evaluation. The English interface explains the task.
+
 Household 1000 needs a parcel picked up, a stall staffed and booklets printed. Xiaoqing can do late slots only. The assistant can contact one more person. Who should it ask?
 
 | Schedule | Ask Zhixia | Ask Qiushi | Ask Guyu | Highest expected points |
@@ -65,6 +67,25 @@ python -B -m familycoordbench.experiments.second_contact score results/second-co
 ~~~
 
 Replace `choose` in the [example](../examples/second_contact.py). Give the assistant just the system message and Chinese question in `prompt`, plus `labels`. Reset the context each time. Return one line like `{"id":"…","choice":"A"}` per question, copying its ID and choosing A, B or C. Responses can be in any order. Missing, duplicate or altered IDs and extra fields prevent scoring. The questions and answers are public. Report what files and context your assistant could read.
+
+## Inspect your answers
+
+The page can check a saved score and show all decisions in context. Use the answer and score files from the commands above.
+
+~~~sh
+python -B -m familycoordbench.analysis.second_page --answers runs/replies.jsonl --score runs/contact-score.json --out runs/contact-review.html
+python -B -m familycoordbench.analysis.second_page --answers runs/replies.jsonl --score runs/contact-score.json --verify runs/contact-review.html
+~~~
+
+Open `runs/contact-review.html`. **This file contains all 2,040 submitted choices.** Keep it with the local run. The optional `--score` checks the exact score file against the answers and household outcomes before the page is written. File order does not matter for the answers. No assistant runs during either command.
+
+The example always favors the person with the most available slots across the two possible replies and resolves ties by display order. It gets 1,150 of 2,040 questions right. Across the 340 situations, it chooses the same person in all six orders 154 times. In 107 of those situations that person is optimal. Choose **Next order disagreement** to see how the letters map to people. **Next timing error** visits incorrect choices within the three-way time comparisons, including errors on the original schedule. A missed comparison alone cannot tell us why an assistant made that choice.
+
+To share a practice page without anyone's answers, use the following command in a fresh output location.
+
+~~~sh
+python -B -m familycoordbench.analysis.second_page --standalone --out runs/second-contact.html
+~~~
 
 ## Offline checks and new measurements
 

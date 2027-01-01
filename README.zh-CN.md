@@ -31,7 +31,7 @@ python -B -m familycoordbench verify runs/week
 
 | 问题 | 实验材料 | 离线复算 |
 | --- | --- | --- |
-| 收到第一人的回复，接下来该联系谁？ | [第二位联系人](docs/second-contact.zh-CN.md)，34 户、两次等长的推迟和六种候选顺序 | `python -B verify_local.py --scope design` |
+| 收到第一人的回复，接下来该联系谁？ | [试试两次推迟 5 分钟](results/second-contact.html#zh/1000/7/ABC)，或[复盘自己的助手](docs/second-contact.zh-CN.md#查看自己的答题记录)在 34 户的选择 | `python -B verify_local.py --scope design` |
 | 家人改变优先级，什么时候必须调整安排？ | [三件事同时竞争](docs/joint.zh-CN.md)，只能联系两三个人，穷举 16 种日程 | `python -B verify_local.py --scope joint` |
 | 办成了，是否也守住授权和当周约定？ | [四组对照](docs/household-studies.zh-CN.md)，共 13,320 条轨迹 | `python -B verify_local.py --scope studies` |
 | 助手能记住谁收到过哪个版本吗？ | [成员仿真](docs/members.md)、[授权与回执](docs/household-memory.md)、[配对历史](docs/recall.zh-CN.md) | `python -B verify_local.py --scope members` |
